@@ -255,7 +255,7 @@ THEMES = [
      'Equal-weight basket of LVMH, Hermès, Richemont, Kering and Moncler (local-currency prices), rebased to 100; no free luxury index exists',
      '"luxury stocks" OR LVMH OR Hermes OR Kering OR Richemont'),
     ('eu_def', 'Europe Defence', 'Europe', ['EUAD'], 'USD',
-     'Select STOXX Europe Aerospace & Defense ETF (EUAD), price in USD', '"European defence stocks" OR "European defense stocks" OR Rheinmetall'),
+     'Select STOXX Europe Aerospace & Defense ETF (EUAD), price in USD', '"European defence stocks" OR "European defense stocks" OR Rheinmetall OR "BAE Systems" OR Thales OR Leonardo OR Saab'),
     ('eu_bank', 'Europe Banks', 'Europe', ['EUFN'], 'USD',
      'iShares MSCI Europe Financials ETF (EUFN), price in USD', '"European banks" OR "euro zone banks" stocks'),
 ]
@@ -588,7 +588,23 @@ def reputable(src):
     return s in REPUTABLE or s.startswith('reuters') or s.startswith('bloomberg')
 
 
-def news(q, n=4):
+# A headline must mention at least one of these to count for that topic (keeps loose search hits out)
+MUST = {
+    'cb_fed': ['fed', 'federal reserve', 'powell', 'fomc'], 'cb_ecb': ['ecb', 'european central bank', 'lagarde'],
+    'cb_boe': ['bank of england', 'boe', 'bailey'], 'cb_boj': ['bank of japan', 'boj', 'ueda'],
+    'cb_pboc': ['pboc', "people's bank", 'loan prime', 'lpr', 'yuan'], 'cb_rbi': ['rbi', 'reserve bank of india', 'repo'],
+    'cb_bok': ['bank of korea', 'bok', 'rhee'], 'cb_mas': ['mas', 'monetary authority', 'singdollar', 'singapore dollar', 's$', 'inflation'],
+    'th_eu_def': ['defence', 'defense', 'rheinmetall', 'bae', 'leonardo', 'thales', 'saab', 'military', 'arms'],
+    'th_eu_lux': ['luxury', 'lvmh', 'hermes', 'hermès', 'kering', 'richemont', 'moncler', 'arnault', 'gucci'],
+    'th_cn_cons': ['consum', 'retail', 'spending', 'shoppers', 'e-commerce', 'alibaba', 'jd.com', 'pdd'],
+    'th_us_hc': ['hospital', 'health', 'insurer', 'unitedhealth', 'hca', 'medicare', 'medicaid'],
+    'th_us_ind': ['industrial', 'caterpillar', 'boeing', 'ge ', 'honeywell', 'manufactur', 'machinery'],
+    'bonds': ['yield', 'bond', 'treasur', 'gilt', 'bund', 'jgb'],
+    'credit': ['credit', 'bond', 'spread', 'junk', 'high-yield', 'debt'],
+}
+
+
+def news(q, n=4, key=None):
     items = []
     seen = set()
     for window in ('3d', '7d'):
@@ -600,6 +616,8 @@ def news(q, n=4):
             src_el = it.find('source')
             src = (src_el.text or '').strip() if src_el is not None else ''
             if not reputable(src) or any(p in title.lower() for p in JUNK):
+                continue
+            if key in MUST and not any(w in title.lower() for w in MUST[key]):
                 continue
             if src and title.endswith(' - ' + src):
                 title = title[: -len(' - ' + src)]
@@ -626,7 +644,7 @@ def update_headlines():
     queries.update({'th_' + t[0]: t[6] for t in THEMES})
     for key, q in queries.items():
         try:
-            out[key] = news(q)
+            out[key] = news(q, key=key)
             ok('news:' + key, f'{len(out[key])} headlines')
         except Exception as e:  # noqa: BLE001
             fail('news:' + key, e)
