@@ -6,7 +6,5 @@ jobs:
     steps:
       - run: |
           O="Origin: https://tanhautong-creator.github.io"
-          echo "== yahoo cors"; curl -s -m 20 -D - -o /dev/null -H "$O" "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1d&interval=1m" | grep -i "access-control\|^HTTP"
-          echo "== yahoo2 cors"; curl -s -m 20 -D - -o /dev/null -H "$O" "https://query2.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1d&interval=1m" | grep -i "access-control\|^HTTP"
-          echo "== eastmoney"; curl -s -m 20 -D - -H "$O" "https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&secids=100.SPX,1.000300,100.HSI,100.KS11,100.NIFTY,100.SXXP,100.SX5E,100.GDAXI,100.FTSE,100.FCHI&fields=f12,f14,f2,f3,f18,f124&ut=bd1d9ddb04089700cf9c27f6f7426281" | head -c 2500; echo
-          echo "== tencent"; curl -s -m 20 "https://qt.gtimg.cn/q=usINX,sh000300,hkHSI,r_hkHSI" | iconv -f gbk -t utf-8 | head -c 1500; echo
+          echo "== eastmoney"; curl -sL -m 20 -D - -H "$O" "https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&secids=100.SPX,1.000300,100.HSI,100.KS11,100.NIFTY,100.SXXP,100.SX5E,100.GDAXI,100.FTSE,100.FCHI,107.EEM&fields=f12,f14,f2,f3,f18,f124&ut=bd1d9ddb04089700cf9c27f6f7426281" | grep -v "^Set-Cookie" | head -c 3000; echo
+          echo "== tencent"; curl -s -m 20 "https://qt.gtimg.cn/q=usEEM,usSTOXX,gzSX5E,gzGDAXI,znbFTSE,usDAX,gbGDAXI,s_usEEM" | iconv -f gbk -t utf-8 | cut -c1-200
