@@ -240,7 +240,7 @@ THEMES = [
     ('us_hc', 'US Hospitals & Care', 'United States', ['IHF'], 'USD',
      'iShares US Healthcare Providers ETF (IHF): hospitals, health insurers and care providers', '"hospital stocks" OR "health insurers" OR UnitedHealth OR "HCA Healthcare"'),
     ('cn_cons', 'China Consumer', 'China', ['CHIQ'], 'USD',
-     'Global X MSCI China Consumer Discretionary ETF (CHIQ), price in USD', '"China consumer" OR "Chinese consumers" OR "China retail sales" stocks'),
+     'Global X MSCI China Consumer Discretionary ETF (CHIQ), price in USD', '"China consumer" OR "Chinese consumers" OR "China retail sales" OR "China consumption"'),
     ('cn_tech', 'China Internet & AI', 'China', ['KWEB'], 'USD',
      'KraneShares CSI China Internet ETF (KWEB), price in USD', '"Chinese tech stocks" OR "China tech stocks" OR Alibaba OR Tencent OR "Hang Seng Tech"'),
     ('in_cons', 'India Consumer', 'India', ['^CNXFMCG'], 'INR',
@@ -555,7 +555,7 @@ NEWS_Q = {
     'cb_pboc': '"People\'s Bank of China" OR PBOC OR "loan prime rate"',
     'cb_rbi': '"Reserve Bank of India" OR RBI "repo rate"',
     'cb_bok': '"Bank of Korea" rate',
-    'cb_mas': '"Monetary Authority of Singapore" OR "MAS" monetary policy Singapore dollar',
+    'cb_mas': '"Monetary Authority of Singapore" monetary policy OR "Singapore dollar" OR "Singapore core inflation"',
 }
 
 
@@ -580,7 +580,7 @@ REPUTABLE = {
 
 # Headlines that are product listings, stock tips or clickbait rather than market news
 JUNK = ('stock chart', 'to buy', 'got $', 'should you buy', 'price prediction', 'is it a buy', 'think you can',
-        'dividend stocks', 'stocks to watch', 'prediction:', 'once-in-a-generation', 'likely to double', 'should you', 'is this a', 'motley fool', 'millionaire', 'forever stock', 'no-brainer', 'to own for', 'overview (', 'etf tdr', ' overview |', 'etf |', 'ucits etf', 'quote |', 'price today', 'buy now')
+        'dividend stocks', 'stocks to watch', 'prediction:', 'research & ratings', 'ratings |', 'stock price |', 'once-in-a-generation', 'likely to double', 'should you', 'is this a', 'motley fool', 'millionaire', 'forever stock', 'no-brainer', 'to own for', 'overview (', 'etf tdr', ' overview |', 'etf |', 'ucits etf', 'quote |', 'price today', 'buy now')
 
 
 def reputable(src):
