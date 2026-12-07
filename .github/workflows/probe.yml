@@ -1,0 +1,11 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for q in NIFTY SOX NDX BKX "NIFTY IT" "NIFTY BANK" "NIFTY FMCG" "NIFTY PHARMA" 8035 6857 005930 000660 2330 2317 D05 MC.PA LVMH KWEB IGV ESGU EUAD ICLN ASEA IHF; do
+            echo "== $q"; curl -s -m 15 -G "https://searchapi.eastmoney.com/api/suggest/get" --data-urlencode "input=$q" -d "type=14&token=D43BF722C8E33BDC906FB84D85E326E8&count=4" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(' ',x.get('QuoteID'),x.get('Code'),x.get('Name'),x.get('SecurityTypeName')) for x in (d.get('QuotationCodeTable') or {}).get('Data') or []]"
+          done
+          echo "== tencent"; curl -s -m 20 "https://qt.gtimg.cn/q=usXLY,usKWEB,hk01398,usSOX,us.SOX,usNDX,us.NDX,jp8035,kr005930,tw2330" | iconv -f gbk -t utf-8 | cut -c1-120
