@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T08:20:53Z",
+ "run_at": "2026-12-07T08:23:05Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,11 +7,11 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3994.11 on 2026-12-07"
+   "detail": "Tencent sh000300 close 3994.11 on 2026-12-07"
   },
   "index:hsi": {
    "ok": true,
-   "detail": "Yahoo ^HSI close 22348.61 on 2026-12-07"
+   "detail": "Yahoo ^HSI close 22351.86 on 2026-12-07"
   },
   "index:kospi": {
    "ok": true,
