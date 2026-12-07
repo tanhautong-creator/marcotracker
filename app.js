@@ -42,7 +42,7 @@
     if (!TABS.includes(t)) t = 'overview';
     document.querySelectorAll('.mt-panel').forEach((p) => { p.hidden = p.id !== t; });
     document.querySelectorAll('.mt-tab').forEach((b) => { const on = b.dataset.tab === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    if (t === 'rates') charts.forEach((f) => f());
+    if (t === 'rates' || t === 'overview') charts.forEach((f) => f());
   };
   const go = (t) => { show(t); history.replaceState(null, '', '#' + t); };
   document.querySelectorAll('.mt-tab').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
@@ -87,7 +87,7 @@
     const L = $('ov-lede');
     if (rs.length) {
       const best = rs[0], worst = rs[rs.length - 1], up = rs.filter((r) => RET.get(r.key)['1d'] > 0).length;
-      L.replaceChildren(T('On the last close (' + dDay(latest) + '), ' + up + ' of ' + rs.length + ' indexes rose. ' + best.index + ' did best at '), el('b', null, pct(RET.get(best.key)['1d'])),
+      L.replaceChildren(T('On each index\'s latest close (the newest is ' + dDay(latest) + '), ' + up + ' of ' + rs.length + ' rose. ' + best.index + ' did best at '), el('b', null, pct(RET.get(best.key)['1d'])),
         T(' and ' + worst.index + ' worst at '), el('b', null, pct(RET.get(worst.key)['1d'])), T('.'));
       if (hy) L.append(T(' The US high-yield spread is '), el('b', null, pc(hy.oas)), T(', '), el('b', null, sbp(Math.round((hy.oas - hy.base_1w) * 100))), T(' on the week.'));
     }
@@ -357,7 +357,7 @@
     svg.append(sv('line', { class: 'ax', x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }));
     const y0 = new Date(xs0).getUTCFullYear(), y1 = new Date(xs1).getUTCFullYear(); const yStep = Math.max(1, Math.ceil((y1 - y0 + 1) / Math.max(2, Math.floor(W / 90))));
     for (let yr = y0 + 1; yr <= y1; yr += yStep) { const d = Date.UTC(yr, 0, 1); const tx = sv('text', { x: X(d), y: H - 6, 'text-anchor': 'middle' }); tx.textContent = yr; svg.append(tx); svg.append(sv('line', { class: 'ax', x1: X(d), x2: X(d), y1: H - m.b, y2: H - m.b + 4 })); }
-    if (isnum(med)) { svg.append(sv('line', { class: 'med', x1: m.l, x2: W - m.r, y1: Y(med), y2: Y(med) })); const tx = sv('text', { x: m.l + 4, y: Y(med) - 4 }); tx.textContent = 'median ' + yfmt(med); svg.append(tx); }
+    if (isnum(med)) { svg.append(sv('line', { class: 'med', x1: m.l, x2: W - m.r, y1: Y(med), y2: Y(med) })); const tx = sv('text', { x: W - m.r - 4, y: Y(med) + 14, 'text-anchor': 'end' }); tx.textContent = 'median ' + yfmt(med); svg.append(tx); }
     series.forEach((s, i) => {
       const pts = data.filter((r) => isnum(r[s.k])); if (!pts.length) return;
       svg.append(sv('path', { fill: 'none', 'stroke-width': 1.75, style: 'stroke:' + COL[s.c ?? i], d: pts.map((r, j) => (j ? 'L' : 'M') + X(x(r)).toFixed(1) + ',' + Y(+r[s.k]).toFixed(1)).join('') }));
@@ -382,14 +382,18 @@
   const ms = (s) => pd(s).getTime();
   const draw = () => {
     const U = rows('ust_hist'), SH = rows('spread_hist'), B = rows('baa_hist');
-    lineChart($('ust-chart'), { data: U, x: (r) => ms(r.date), yfmt: (v) => v.toFixed(1) + '%', series: [{ k: 'y3m', label: '3-month' }, { k: 'y2', label: '2-year' }, { k: 'y10', label: '10-year' }] });
-    lineChart($('hy-chart'), { data: SH, x: (r) => ms(r.date), yfmt: (v) => v.toFixed(1) + '%', med: median(SH.map((r) => r.hy)), series: [{ k: 'hy', label: 'High yield OAS', c: 0 }] });
-    lineChart($('ig-chart'), { data: SH, x: (r) => ms(r.date), yfmt: (v) => v.toFixed(2) + '%', med: median(SH.map((r) => r.ig)), series: [{ k: 'ig', label: 'Investment grade OAS', c: 1 }] });
-    lineChart($('baa-chart'), { data: B, x: (r) => ms(r.month + '-01'), yfmt: (v) => v.toFixed(1) + '%', med: median(B.map((r) => r.spread)), series: [{ k: 'spread', label: 'Baa − 10Y', c: 2 }] });
+    const onRates = !$('rates').hidden;
+    if (onRates) lineChart($('ust-chart'), { data: U, x: (r) => ms(r.date), yfmt: (v) => v.toFixed(1) + '%', series: [{ k: 'y3m', label: '3-month' }, { k: 'y2', label: '2-year' }, { k: 'y10', label: '10-year' }] });
+    for (const [hy, ig] of [['hy-chart', 'ig-chart'], ['ov-hy-chart', 'ov-ig-chart']]) {
+      const box = $(hy); if (box.closest('.mt-panel').hidden) continue;
+      lineChart(box, { data: SH, x: (r) => ms(r.date), yfmt: (v) => v.toFixed(1) + '%', med: median(SH.map((r) => r.hy)), series: [{ k: 'hy', label: 'High yield OAS', c: 0 }] });
+      lineChart($(ig), { data: SH, x: (r) => ms(r.date), yfmt: (v) => v.toFixed(2) + '%', med: median(SH.map((r) => r.ig)), series: [{ k: 'ig', label: 'Investment grade OAS', c: 1 }] });
+    }
+    if (onRates) lineChart($('baa-chart'), { data: B, x: (r) => ms(r.month + '-01'), yfmt: (v) => v.toFixed(1) + '%', med: median(B.map((r) => r.spread)), series: [{ k: 'spread', label: 'Baa − 10Y', c: 2 }] });
   };
   charts.push(draw);
-  if (!$('rates').hidden) draw();
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!$('rates').hidden) draw(); }, 200); });
+  draw();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
 
   // ---------- footer ----------
   const f = $('foot');
