@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          set +e
           t(){ echo "== $1"; curl -sS -m 25 -A "$2" -o /tmp/o -w "%{http_code} %{size_download} %{time_total}\n" "$3"; head -c 150 /tmp/o; echo; }
           B="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
           t fred-browser "$B" "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2026-11-01"
