@@ -234,7 +234,7 @@
         const tr = tb.insertRow(); tr.className = 'row'; tr.dataset.key = r.key;
         const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.name)); if (r.stale) n.append(el('span', 'stale-tag', 'stale'));
         n.append(el('small', null, (o.compact ? '' : r.sub + ' · ') + num(r.close) + ' · ' + dShort(r.as_of)));
-        cols.forEach(([p, , cap]) => { const val = r.ret[p]; const td = tr.insertCell(); td.textContent = isnum(val) ? (val > 0 ? '+' : '') + val.toFixed(1) : '—'; td.title = pct(val); shade(td, val, cap); });
+        cols.forEach(([p, , cap]) => { const val = r.ret[p]; const td = tr.insertCell(); td.textContent = isnum(val) ? (Math.abs(val) < 0.05 ? '0.0' : (val > 0 ? '+' : '') + val.toFixed(1)) : '—'; td.title = pct(val); shade(td, val, cap); });
         tr.append(spark(r.hist, num));
         tr.addEventListener('click', (e) => { if (e.target.closest('td.sp')) return; o.onRow ? o.onRow(r) : toggle(tr, r); });
         return tr;
