@@ -204,7 +204,7 @@
         row.append(tr); box.append(row);
       }
       const ax = el('div', 'dv-axis'); ax.append(el('span')); const tk = el('div', 'ticks');
-      const step = hi - lo > 60 ? 10 : 5;
+      const step = (hi - lo) > 60 || ((hi - lo) > 30 && box.clientWidth < 600) ? 10 : 5;
       for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) { const s = el('span', null, (t > 0 ? '+' : '') + t + '%'); s.style.left = x(t); tk.append(s); }
       ax.append(tk); box.append(ax);
     }
