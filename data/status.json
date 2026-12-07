@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T10:07:40Z",
+ "run_at": "2026-12-07T10:30:48Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -19,7 +19,7 @@
   },
   "index:nifty": {
    "ok": true,
-   "detail": "Yahoo ^NSEI close 25848.1 on 2026-12-07"
+   "detail": "Yahoo ^NSEI close 25921.2 on 2026-12-07"
   },
   "index:sxxp": {
    "ok": true,
@@ -57,6 +57,18 @@
    "ok": true,
    "detail": "IGV 100.92 on 2026-12-04"
   },
+  "theme:us_bank": {
+   "ok": true,
+   "detail": "^BKX 160.95 on 2026-12-04"
+  },
+  "theme:us_disc": {
+   "ok": true,
+   "detail": "XLY 119.95 on 2026-12-04"
+  },
+  "theme:us_stap": {
+   "ok": true,
+   "detail": "XLP 92.62 on 2026-12-04"
+  },
   "theme:us_ind": {
    "ok": true,
    "detail": "XLI 170.65 on 2026-12-04"
@@ -65,29 +77,65 @@
    "ok": true,
    "detail": "IHF 57.2 on 2026-12-04"
   },
-  "theme:cn_cons": {
+  "theme:us_esg": {
    "ok": true,
-   "detail": "CHIQ 15.03 on 2026-12-04"
+   "detail": "ESGU 159.82 on 2026-12-04"
   },
   "theme:cn_tech": {
    "ok": true,
    "detail": "KWEB 21.05 on 2026-12-04"
   },
-  "theme:in_cons": {
+  "theme:cn_cons": {
    "ok": true,
-   "detail": "^CNXFMCG 49508.3 on 2026-12-07"
+   "detail": "CHIQ 15.03 on 2026-12-04"
+  },
+  "theme:cn_bank": {
+   "ok": true,
+   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 155.22 on 2026-12-07"
   },
   "theme:in_it": {
    "ok": true,
-   "detail": "^CNXIT 34403.9 on 2026-12-07"
+   "detail": "^CNXIT 34443.95 on 2026-12-07"
   },
   "theme:in_bank": {
    "ok": true,
-   "detail": "^NSEBANK 64067.05 on 2026-12-07"
+   "detail": "^NSEBANK 64265.6 on 2026-12-07"
+  },
+  "theme:in_cons": {
+   "ok": true,
+   "detail": "^CNXFMCG 49623.45 on 2026-12-07"
   },
   "theme:in_pharma": {
    "ok": true,
-   "detail": "^CNXPHARMA 30298.25 on 2026-12-07"
+   "detail": "^CNXPHARMA 30338.6 on 2026-12-07"
+  },
+  "theme:jp_ai": {
+   "ok": true,
+   "detail": "8035.T + 6857.T + 6146.T + 9984.T 188.31 on 2026-12-07"
+  },
+  "theme:jp_bank": {
+   "ok": true,
+   "detail": "8306.T + 8316.T + 8411.T 180.77 on 2026-12-07"
+  },
+  "theme:kr_chips": {
+   "ok": true,
+   "detail": "005930.KS + 000660.KS 538.99 on 2026-12-07"
+  },
+  "theme:tw_ai": {
+   "ok": true,
+   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 169.61 on 2026-12-07"
+  },
+  "theme:sg_bank": {
+   "ok": true,
+   "detail": "D05.SI + O39.SI + U11.SI 135.68 on 2026-12-07"
+  },
+  "theme:asean": {
+   "ok": true,
+   "detail": "ASEA 19.0 on 2026-12-04"
+  },
+  "theme:eu_bank": {
+   "ok": true,
+   "detail": "EUFN 37.25 on 2026-12-04"
   },
   "theme:eu_lux": {
    "ok": true,
@@ -97,9 +145,9 @@
    "ok": true,
    "detail": "EUAD 40.34 on 2026-12-04"
   },
-  "theme:eu_bank": {
+  "theme:gl_clean": {
    "ok": true,
-   "detail": "EUFN 37.25 on 2026-12-04"
+   "detail": "ICLN 15.17 on 2026-12-04"
   },
   "yield:ust3m": {
    "ok": true,
@@ -182,8 +230,8 @@
    "detail": "4 headlines"
   },
   "news:csi": {
-   "ok": true,
-   "detail": "4 headlines"
+   "ok": false,
+   "detail": "https://news.google.com/rss/search?q=%22CSI+300%22+OR+%22China+stocks%22+OR+%22Shanghai+Composite%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen: HTTP Error 429: Too Many Requests"
   },
   "news:hsi": {
    "ok": true,
@@ -251,7 +299,7 @@
   },
   "news:cb_pboc": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:cb_rbi": {
    "ok": true,
@@ -277,11 +325,31 @@
    "ok": true,
    "detail": "3 headlines"
   },
+  "news:th_us_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_disc": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_us_stap": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
   "news:th_us_ind": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_us_hc": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_esg": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:th_cn_tech": {
    "ok": true,
    "detail": "4 headlines"
   },
@@ -289,13 +357,9 @@
    "ok": true,
    "detail": "0 headlines"
   },
-  "news:th_cn_tech": {
+  "news:th_cn_bank": {
    "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_in_cons": {
-   "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:th_in_it": {
    "ok": true,
@@ -305,7 +369,39 @@
    "ok": true,
    "detail": "4 headlines"
   },
+  "news:th_in_cons": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
   "news:th_in_pharma": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_jp_ai": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_jp_bank": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_kr_chips": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_tw_ai": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_sg_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_asean": {
+   "ok": true,
+   "detail": "0 headlines"
+  },
+  "news:th_eu_bank": {
    "ok": true,
    "detail": "2 headlines"
   },
@@ -317,13 +413,15 @@
    "ok": true,
    "detail": "2 headlines"
   },
-  "news:th_eu_bank": {
+  "news:th_gl_clean": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   }
  },
  "notes": [
   "CSI 300 from Tencent quotes (Eastmoney unavailable)"
  ],
- "failed": []
+ "failed": [
+  "news:csi"
+ ]
 }
