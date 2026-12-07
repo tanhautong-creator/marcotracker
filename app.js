@@ -24,6 +24,20 @@
     td.style.setProperty('--a', Math.min(22, Math.abs(v) / cap * 22).toFixed(1) + '%');
   };
   const GROUPS = ['Americas', 'Asia', 'Europe', 'Emerging markets'];
+  // tiny 1Y line: pts = [[date, value], ...]; upGood decides colour (green when it went the 'good' way)
+  const spark = (pts, upGood, fmtv) => {
+    const td = document.createElement('td'); td.className = 'sp';
+    pts = (pts || []).filter((p) => isnum(p[1]));
+    if (pts.length < 2) { td.textContent = '—'; return td; }
+    const W = 64, H = 18, vs = pts.map((p) => +p[1]), lo = Math.min(...vs), hi = Math.max(...vs);
+    const X = (i) => (i / (pts.length - 1) * (W - 2) + 1).toFixed(1), Y = (val) => (H - 2 - (val - lo) / (hi - lo || 1) * (H - 4)).toFixed(1);
+    const first = vs[0], last = vs[vs.length - 1], up = last >= first;
+    const col = up === upGood ? 'var(--ok)' : 'var(--bad)';
+    td.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><path fill="none" stroke-width="1.4" stroke-linejoin="round" style="stroke:' + col + '" d="' +
+      vs.map((val, i) => (i ? 'L' : 'M') + X(i) + ',' + Y(val)).join('') + '"/><circle r="1.8" cx="' + X(vs.length - 1) + '" cy="' + Y(last) + '" style="fill:' + col + '"/></svg>';
+    tip(td, '1Y: ' + fmtv(first) + ' on ' + dLong(pts[0][0]) + ' → ' + fmtv(last) + ' on ' + dLong(pts[pts.length - 1][0]) + ' · low ' + fmtv(lo) + ', high ' + fmtv(hi));
+    return td;
+  };
   const median = (a) => { const s = a.filter(isnum).map(Number).sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
 
   // tap-or-hover tooltip for anything with data-tip
@@ -51,12 +65,14 @@
 
   // ---------- load ----------
   const v = Date.now();
-  const files = ['indexes', 'drivers', 'drivers_note', 'headlines', 'policy', 'outlook', 'yields', 'spreads', 'spread_hist', 'ust_hist', 'baa_hist', 'status'];
+  const files = ['index_hist', 'indexes', 'drivers', 'drivers_note', 'headlines', 'policy', 'outlook', 'yields', 'spreads', 'spread_hist', 'ust_hist', 'baa_hist', 'status'];
   const D = {};
   await Promise.all(files.map(async (f) => {
     try { const r = await fetch('data/' + f + '.json?v=' + v, { cache: 'no-store' }); D[f] = r.ok ? await r.json() : null; } catch (e) { D[f] = null; }
   }));
   const rows = (f) => (D[f] && (Array.isArray(D[f]) ? D[f] : D[f].rows)) || [];
+  const IH = (D.index_hist && D.index_hist.series) || {};
+  const ixSpark = (r) => spark(IH[r.key], true, num);
   const IDX = rows('indexes').slice().sort((a, b) => a.order - b.order);
   const NEWS = (D.headlines && D.headlines.items) || {};
   const DRV = new Map(rows('drivers').map((r) => [r.key, r]));
@@ -67,11 +83,14 @@
   const RET = new Map(IDX.map((r) => { const o = {}; for (const p of P) { const b = +r['base_' + p]; o[p] = b ? Math.round((r.close / b - 1) * 10000) / 100 : null; } return [r.key, o]; }));
   const latest = IDX.reduce((m, r) => r.as_of > m ? r.as_of : m, '');
 
+  $('refresh').addEventListener('click', () => { $('refresh').disabled = true; $('refresh').textContent = 'Refreshing…'; location.reload(); });
   // ---------- status line ----------
   (() => {
     const s = D.status, st = $('status'); st.replaceChildren();
     const when = (s && s.run_at) || (D.indexes && D.indexes.updated);
-    st.append(T('Data refreshed ' + (when ? sgt(when) + ' (' + ago(when) + ')' : '—') + ' · latest index close ' + (latest ? dDay(latest) : '—')));
+    st.append(T('Data updated ' + (when ? sgt(when) + ' (' + ago(when) + ')' : '—') + '. Updates automatically about 3 times each trading day (around 6:47 AM, 4:47 PM and 12:47 AM SGT). '));
+    st.append(link('https://github.com/tanhautong-creator/marcotracker/actions/workflows/update-data.yml', 'Pull fresh data now'));
+    st.append(T(' (GitHub sign-in, then "Run workflow"; about 3 minutes, then tap Refresh).'));
     const bad = s && s.failed && s.failed.length ? s.failed : [];
     if (bad.length) {
       const det = el('details'); det.append(el('summary', null, bad.length + ' source' + (bad.length > 1 ? 's' : '') + ' failed; older figures kept'));
@@ -81,20 +100,16 @@
 
   // ---------- OVERVIEW ----------
   (() => {
-    const rs = IDX.filter((r) => r.key !== 'eem' && isnum(RET.get(r.key)['1d'])).sort((a, b) => RET.get(b.key)['1d'] - RET.get(a.key)['1d']);
     const S = new Map(rows('spreads').map((r) => [r.key, r]));
-    const hy = S.get('hy');
-    const L = $('ov-lede');
-    if (rs.length) {
-      const best = rs[0], worst = rs[rs.length - 1], up = rs.filter((r) => RET.get(r.key)['1d'] > 0).length;
-      L.replaceChildren(T('On each index\'s latest close (the newest is ' + dDay(latest) + '), ' + up + ' of ' + rs.length + ' rose. ' + best.index + ' did best at '), el('b', null, pct(RET.get(best.key)['1d'])),
-        T(' and ' + worst.index + ' worst at '), el('b', null, pct(RET.get(worst.key)['1d'])), T('.'));
-      if (hy) L.append(T(' The US high-yield spread is '), el('b', null, pc(hy.oas)), T(', '), el('b', null, sbp(Math.round((hy.oas - hy.base_1w) * 100))), T(' on the week.'));
-    }
+    const oldest = IDX.reduce((m, r) => !m || r.as_of < m ? r.as_of : m, '');
+    const sAsof = rows('spreads').reduce((m, r) => r.as_of > m ? r.as_of : m, '');
+    $('ov-dates').replaceChildren(T('Index closes to '), el('b', null, latest ? dDay(latest) : '—'),
+      T(oldest && oldest !== latest ? ' (some markets last closed ' + dDay(oldest) + '; each row shows its date)' : ''),
+      T(' · credit spreads as of '), el('b', null, sAsof ? dDay(sAsof) : '—'));
     const tb = $('ov-eq');
     for (const g of GROUPS) {
       const gr = IDX.filter((r) => r.group === g); if (!gr.length) continue;
-      const h = tb.insertRow(); h.className = 'grp'; const hc = h.insertCell(); hc.colSpan = 5; hc.textContent = g;
+      const h = tb.insertRow(); h.className = 'grp'; const hc = h.insertCell(); hc.colSpan = 6; hc.textContent = g;
       for (const r of gr) {
         const tr = tb.insertRow();
         const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.index));
@@ -104,11 +119,13 @@
           const val = RET.get(r.key)[p]; const td = tr.insertCell(); td.textContent = pct(val); shade(td, val, cap, true);
           tip(td, r['base_' + p + '_date'] && 'vs ' + num(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
         });
+        tr.append(ixSpark(r));
       }
     }
+    const SH1 = rows('spread_hist'); const SHcut = SH1.length ? SH1.slice(-53) : [];
     const cr = $('ov-cr'); let grp = null; let asof = '';
     for (const r of rows('spreads').filter((x) => ['hy', 'bb', 'ccc', 'ig', 'bbb'].includes(x.key)).sort((a, b) => a.order - b.order)) {
-      if (r.group !== grp) { grp = r.group; const g = cr.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 6; gc.textContent = grp; }
+      if (r.group !== grp) { grp = r.group; const g = cr.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 7; gc.textContent = grp; }
       if (r.as_of > asof) asof = r.as_of;
       const tr = cr.insertRow();
       const nm = tr.insertCell(); nm.className = 'nm'; nm.textContent = r.name.replace(/^US /, ''); if (r.stale) nm.append(el('span', 'stale-tag', 'stale'));
@@ -119,6 +136,7 @@
         tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
       });
       tip(tr.insertCell(), 'Share of daily closes since ' + dLong(r.window_start) + ' below today').textContent = ord(+r.win_pctile);
+      tr.append(spark(SHcut.map((w) => [w.date, w[r.key]]), false, (x) => pc(x)));
     }
     $('ov-cr-asof').textContent = asof ? 'As of ' + dDay(asof) + ' (FRED publishes ICE BofA data with a one-day lag). Percentile = where today sits among daily closes since ' + dLong((S.get('hy') || {}).window_start) + '. Source: FRED.' : '—';
 
@@ -135,7 +153,7 @@
 
   function headlineList(items, n) {
     const ul = el('ul', 'hl-list');
-    if (!items || !items.length) { ul.append(el('li', 'src', 'No headlines found in the last 3 days.')); return ul; }
+    if (!items || !items.length) { ul.append(el('li', 'src', 'No headlines from established outlets in the last 7 days.')); return ul; }
     for (const h of items.slice(0, n)) {
       const li = el('li'); li.append(link(h.url, h.title), T(' '), el('span', 'src', '· ' + (h.source || 'unknown source') + ', ' + ago(h.published))); ul.append(li);
     }
@@ -147,7 +165,7 @@
     const tb = $('idx-rows');
     for (const g of GROUPS) {
       const gr = IDX.filter((r) => r.group === g); if (!gr.length) continue;
-      const h = tb.insertRow(); h.className = 'grp'; const hc = h.insertCell(); hc.colSpan = 9; hc.textContent = g;
+      const h = tb.insertRow(); h.className = 'grp'; const hc = h.insertCell(); hc.colSpan = 10; hc.textContent = g;
       for (const r of gr) {
         const tr = tb.insertRow();
         const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.index)); if (r.stale) n.append(el('span', 'stale-tag', 'stale'));
@@ -159,6 +177,7 @@
           td.textContent = pct(val); shade(td, val, i < 2 ? 3 : i < 4 ? 10 : 25, true);
           tip(td, r['base_' + p + '_date'] && 'vs ' + num(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
         });
+        tr.append(ixSpark(r));
       }
     }
     const by = (p) => IDX.filter((r) => r.key !== 'eem' && isnum(RET.get(r.key)[p])).sort((a, b) => RET.get(b.key)[p] - RET.get(a.key)[p]);
@@ -173,41 +192,6 @@
   // ---------- DRIVERS ----------
   (() => {
     const asof = (D.drivers && D.drivers.asof) || NOTE.figures_asof;
-    $('dv-asof').textContent = asof ? dDay(asof) : '—';
-    $('dv-res').textContent = NOTE.researched ? dLong(NOTE.researched) : '—';
-    $('dv-headline').textContent = NOTE.headline || '—';
-    $('dv-lede').textContent = NOTE.lede || '';
-    if (asof && latest > asof) {
-      const s = $('dv-stale'); s.hidden = false;
-      s.textContent = 'This written note covers the market to ' + dDay(asof) + '. Index figures and the "Latest headlines" on each card are newer (to ' + dDay(latest) + ').';
-    }
-    for (const r of NOTE.backdrop || []) {
-      const d = el('div', 'dv-bd'); d.append(el('b', null, r.title), T(r.text + ' '));
-      const s = el('span', 'src'); (r.sources || []).forEach((x, i) => { if (i) s.append(T(' · ')); s.append(link(x.url, x.label)); });
-      d.append(s); $('dv-backdrop').append(d);
-    }
-    // chart
-    const box = $('dv-chart');
-    const all = IDX.flatMap((r) => ['1w', '1m', 'ytd'].map((p) => RET.get(r.key)[p])).filter(isnum);
-    if (all.length) {
-      const lo = Math.min(-5, Math.floor(Math.min(...all) / 5) * 5 - 1), hi = Math.max(5, Math.ceil(Math.max(...all) / 5) * 5 + 1);
-      const x = (val) => ((val - lo) / (hi - lo) * 100).toFixed(2) + '%';
-      for (const r of IDX) {
-        const R = RET.get(r.key); const vals = [R['1w'], R['1m'], R.ytd];
-        const row = el('div', 'dv-row'); const nm = el('div', 'nm', r.index.replace(' (EEM ETF)', ' (EEM)')); row.append(nm);
-        const tr = el('div', 'dv-track'); const z = el('div', 'zero'); z.style.left = x(0); tr.append(z);
-        const ok = vals.filter(isnum);
-        if (ok.length) { const sp = el('div', 'span'); sp.style.left = x(Math.min(...ok)); sp.style.width = 'calc(' + x(Math.max(...ok)) + ' - ' + x(Math.min(...ok)) + ')'; tr.append(sp); }
-        [['var(--cw)', R['1w'], '1W'], ['var(--c0)', R['1m'], '1M'], ['var(--c1)', R.ytd, 'YTD']].forEach(([c, val, l]) => {
-          if (!isnum(val)) return; const dot = el('span', 'dv-dot'); dot.style.left = x(val); dot.style.background = c; tip(dot, r.index + ' ' + l + ' ' + pct(val)); tr.append(dot);
-        });
-        row.append(tr); box.append(row);
-      }
-      const ax = el('div', 'dv-axis'); ax.append(el('span')); const tk = el('div', 'ticks');
-      const step = (hi - lo) > 60 || ((hi - lo) > 30 && box.clientWidth < 600) ? 10 : 5;
-      for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) { const s = el('span', null, (t > 0 ? '+' : '') + t + '%'); s.style.left = x(t); tk.append(s); }
-      ax.append(tk); box.append(ax);
-    }
     // cards
     const wrap = $('dv-cards');
     for (const g of GROUPS) {
@@ -219,11 +203,11 @@
         const chips = el('div', 'dv-chips');
         for (const [l, p] of [['1D', '1d'], ['1W', '1w'], ['1M', '1m'], ['YTD', 'ytd']]) { const val = RET.get(r.key)[p]; const ch = el('span', 'pill'); ch.append(el('small', null, l), el('span', val > 0 ? 'pos' : val < 0 ? 'neg' : '', pct(val))); chips.append(ch); }
         c.append(chips);
-        c.append(el('div', 'dv-sec', 'Latest headlines (automatic)')); c.append(headlineList(NEWS[r.key], 3));
+        c.append(el('div', 'dv-sec', 'Latest headlines')); c.append(headlineList(NEWS[r.key], 4));
         const d = DRV.get(r.key);
         if (d) {
-          c.append(el('div', 'dv-sec', 'Written drivers · as of ' + dShort(asof)));
-          c.append(el('p', null, d.what));
+          const det = el('details', 'dv-old'); det.append(el('summary', null, 'Earlier analysis, as of ' + dShort(asof) + ' (sourced)'));
+          det.append(el('p', null, d.what));
           const ul = el('ul');
           for (const w of d.why || []) {
             const li = el('li'); li.append(T(w.text + ' '));
@@ -231,7 +215,7 @@
             const s = el('span', 'src'); s.append(T('('), link(w.url, w.source), T(')')); li.append(s); ul.append(li);
           }
           if (d.yflag) { const li = el('li', 'src'); li.append(T(d.yflag + ' '), el('span', 'dv-flag', 'unverified')); ul.append(li); }
-          c.append(ul);
+          det.append(ul); c.append(det);
         }
         cards.append(c);
       }
@@ -266,7 +250,7 @@
         const days = Math.round((pd(r.date) - today) / 864e5);
         if (days < 0) it.classList.add('past');
         dt.append(el('b', null, (r.start && r.start !== r.date ? fmt(r.start, { day: 'numeric' }) + '–' : '') + dShort(r.date) + ' ' + r.date.slice(0, 4)));
-        dt.append(el('small', null, days > 0 ? 'in ' + days + (days === 1 ? ' day' : ' days') : days === 0 ? 'today' : 'past · see panel 1'));
+        dt.append(el('small', null, days > 0 ? 'in ' + days + (days === 1 ? ' day' : ' days') : days === 0 ? 'today' : 'past · see panel 4'));
       } else { dt.append(el('b', null, 'TBC'), el('small', null, 'date not confirmed')); }
       top.append(a, dt); it.append(top);
       const c = el('div', 'rb-body');
@@ -397,6 +381,6 @@
 
   // ---------- footer ----------
   const f = $('foot');
-  f.append(el('p', null, 'Data refreshes automatically every Tuesday–Saturday at about 6:47 AM Singapore time, after the US close. Sources: Yahoo Finance, Eastmoney, FRED (St. Louis Fed; ICE BofA and Moody\'s series), ECB Data Portal, Bank of England, Japan Ministry of Finance, Google News; policy rates and calendar from central bank websites.'));
+  f.append(el('p', null, 'Data updates automatically about three times each trading day (after the US, Asian and European closes). Sources: Yahoo Finance, Eastmoney, FRED (St. Louis Fed; ICE BofA and Moody\'s series), ECB Data Portal, Bank of England, Japan Ministry of Finance, Google News (established outlets only); policy rates and calendar from central bank websites.'));
   f.append(el('p', null, 'For information only, not investment advice. Figures may be delayed or revised by their sources.'));
 })();

@@ -11,7 +11,7 @@
 </head>
 <body>
 <div class="mt">
-  <div class="mt-status" id="status">Loading data…</div>
+  <div class="mt-bar"><div class="mt-status" id="status">Loading data…</div><button type="button" class="mt-refresh" id="refresh" aria-label="Reload latest data">↻ Refresh</button></div>
   <nav class="mt-tabs" role="tablist" aria-label="Dashboards">
     <button type="button" class="mt-tab on" role="tab" data-tab="overview" aria-selected="true">Overview</button>
     <button type="button" class="mt-tab" role="tab" data-tab="indexes" aria-selected="false">Index tracker</button>
@@ -23,18 +23,18 @@
   <section class="mt-panel ov" id="overview" role="tabpanel">
     <header class="ov-head">
       <h1>Market snapshot</h1>
-      <p class="ov-lede" id="ov-lede">—</p>
+      <p class="ov-lede" id="ov-dates">—</p>
       <p class="ov-sub">Equity returns are price returns in local currency; spreads are option-adjusted spreads over Treasuries from ICE BofA indexes on FRED.</p>
     </header>
     <div class="ov-grid">
       <section class="ov-card">
         <div><h2>Equity indexes</h2><p class="ov-k">Change from each index's last close. Tap a figure for the base close and date.</p></div>
-        <div class="ov-wrap"><table class="ov-t"><thead><tr><th>Index</th><th>1D</th><th>1W</th><th>1M</th><th>YTD</th></tr></thead><tbody id="ov-eq"></tbody></table></div>
+        <div class="ov-wrap"><table class="ov-t"><thead><tr><th>Index</th><th>1D</th><th>1W</th><th>1M</th><th>YTD</th><th class="sp-h">1Y</th></tr></thead><tbody id="ov-eq"></tbody></table></div>
         <button type="button" class="ov-link" data-goto="indexes">Full table with 3M and 6M</button>
       </section>
       <section class="ov-card">
         <div><h2>Credit spreads (OAS)</h2><p class="ov-k">Spread in percentage points and change in basis points. Wider spreads mean more stress, so widening shows in red.</p></div>
-        <div class="ov-wrap"><table class="ov-t"><thead><tr><th>Index</th><th>Spread</th><th>1W</th><th>1M</th><th class="hide-sm">1Y</th><th>Pctile</th></tr></thead><tbody id="ov-cr"></tbody></table></div>
+        <div class="ov-wrap"><table class="ov-t"><thead><tr><th>Index</th><th>Spread</th><th>1W</th><th>1M</th><th class="hide-sm">1Y chg</th><th>Pctile</th><th class="sp-h">1Y</th></tr></thead><tbody id="ov-cr"></tbody></table></div>
         <p class="ov-note" id="ov-cr-asof">—</p>
         <div class="rb-two">
           <div><h3>High yield OAS (weekly)</h3><div class="rb-chart sm" id="ov-hy-chart"></div></div>
@@ -45,7 +45,7 @@
       </section>
     </div>
     <section class="ov-card">
-      <div><h2>Big moves and the latest headlines</h2><p class="ov-k">Indexes that moved at least 1% on the day or 2% on the week, biggest daily move first. Headlines are collected automatically from Google News each morning and link to the publisher; they are context, not confirmed causes.</p></div>
+      <div><h2>Big moves and the latest headlines</h2><p class="ov-k">Indexes that moved at least 1% on the day or 2% on the week, biggest daily move first. Headlines are from established news organisations, collected automatically and linked to the publisher; they are context, not confirmed causes.</p></div>
       <ul class="ov-moves" id="ov-moves"></ul>
       <button type="button" class="ov-link" data-goto="drivers">All markets, headlines and written drivers</button>
     </section>
@@ -59,7 +59,7 @@
       <p class="gx-sub">Price returns in local currency (the emerging-markets proxy in US dollars), from each index's last close. Markets close at different times, so check the as-of date on each row.</p>
     </header>
     <section class="gx-card">
-      <div class="gx-wrap"><table class="gx-t"><thead><tr><th>Index</th><th>Last close</th><th>As of</th><th class="sep">1D</th><th>1W</th><th>1M</th><th>3M</th><th>6M</th><th>YTD</th></tr></thead><tbody id="idx-rows"></tbody></table></div>
+      <div class="gx-wrap"><table class="gx-t"><thead><tr><th>Index</th><th>Last close</th><th>As of</th><th class="sep">1D</th><th>1W</th><th>1M</th><th>3M</th><th>6M</th><th>YTD</th><th class="sp-h">1Y</th></tr></thead><tbody id="idx-rows"></tbody></table></div>
     </section>
     <details class="gx-notes">
       <summary>How the numbers are worked out, and sources</summary>
@@ -76,24 +76,16 @@
   <!-- ================= DRIVERS ================= -->
   <section class="mt-panel dv" id="drivers" role="tabpanel" hidden>
     <header class="dv-head">
-      <p class="dv-kicker">Written note · figures as of close <span id="dv-asof">—</span> · researched <span id="dv-res">—</span></p>
-      <h1 id="dv-headline">—</h1>
-      <p class="dv-stale" id="dv-stale" hidden></p>
-      <p class="dv-lede" id="dv-lede">—</p>
-      <div class="dv-bdgrid" id="dv-backdrop"></div>
+      <h1>Market news by index</h1>
+      <p class="gx-sub">Latest headlines for each market from established news organisations, collected automatically several times a day. Links go to the publisher; some are paywalled.</p>
     </header>
-    <section class="dv-chartcard">
-      <h2>Where each index stands now</h2>
-      <div class="dv-legend"><span><i class="c-w"></i>1 week</span><span><i class="c-m"></i>1 month</span><span><i class="c-y"></i>Year to date</span><span>Tap a dot for its value</span></div>
-      <div class="dv-rows" id="dv-chart" role="img" aria-label="1-week, 1-month and year-to-date returns for each index on one shared axis"></div>
-    </section>
     <div class="dv" id="dv-cards"></div>
     <details class="dv-notes">
       <summary>How to read this</summary>
       <ul>
-        <li>Figures in the chart and on each card's chips are live, from the Index tracker tab.</li>
-        <li>"Latest headlines" are collected automatically each morning from Google News search for that market (last 3 days) and link to the publisher. They are not checked by hand.</li>
-        <li>"Written drivers" were researched by hand on the date shown. Each driver links to the article it comes from; where a cause isn't established it's marked <span class="dv-flag">unverified</span>. Calendar-month figures quoted in news (for example "November") cover a different window from 1M, so they won't match exactly.</li>
+        <li>Figures on each card's chips are the same as the Index tracker tab.</li>
+        <li>Headlines come from a Google News search for each market (last 3 days, or 7 if fewer than 2 are found), kept only when the publisher is an established news organisation such as Reuters, Bloomberg, the FT, WSJ, CNBC, Nikkei, SCMP, Yonhap or the Economic Times. They link to the original article and are shown as published, not rewritten.</li>
+        <li>"Earlier analysis" (collapsed on each card) was researched by hand on the date shown. Each driver links to the article it comes from; where a cause isn't established it's marked <span class="dv-flag">unverified</span>. Calendar-month figures quoted in news (for example "November") cover a different window from 1M, so they won't match exactly.</li>
         <li>Some links are to aggregators republishing Reuters or dpa-AFX copy; the original agency is named where known.</li>
       </ul>
     </details>
@@ -108,25 +100,7 @@
     </header>
     <div class="rb-grid">
       <section class="rb-card">
-        <div><h2>1 · Policy rates now</h2><p class="rb-k">Current setting, last change and the latest decision. <span id="policy-rev"></span></p></div>
-        <div class="rb-list" id="policy-rows"></div>
-      </section>
-      <section class="rb-card">
-        <div><h2>2 · What's next: calendar and expectations</h2><p class="rb-k">Upcoming decisions in date order, with what markets or reports expected and why. Dates are local to each central bank. <span id="outlook-rev"></span></p></div>
-        <div class="rb-list" id="outlook-rows"></div>
-      </section>
-      <section class="rb-card">
-        <div><h2>3 · Government bond yields</h2><p class="rb-k">Latest yield and change in basis points (1bp = 0.01%). Rising yields mean falling bond prices.</p></div>
-        <div class="rb-wrap"><table class="rb-t"><thead><tr><th>Bond</th><th class="n">Yield</th><th class="n">1W</th><th class="n">1M</th><th class="n">1Y</th><th class="n">As of</th></tr></thead><tbody id="yield-rows"></tbody></table></div>
-        <div>
-          <h3>US Treasury yields, last 3 years (weekly)</h3>
-          <div class="rb-leg"><span><i class="c0"></i>3-month</span><span><i class="c1"></i>2-year</span><span><i class="c2"></i>10-year</span></div>
-          <div class="rb-chart" id="ust-chart"></div>
-          <p class="rb-note">Source: <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">FRED</a> series DGS3MO, DGS2, DGS10 (last daily close of each week).</p>
-        </div>
-      </section>
-      <section class="rb-card">
-        <div><h2>4 · Credit spreads (option-adjusted, over Treasuries)</h2><p class="rb-k">The extra yield a corporate bond pays over a Treasury, in percentage points. Wider spreads mean more pay for credit risk, and usually more stress.</p></div>
+        <div><h2>1 · Credit spreads (option-adjusted, over Treasuries)</h2><p class="rb-k">The extra yield a corporate bond pays over a Treasury, in percentage points. Wider spreads mean more pay for credit risk, and usually more stress.</p></div>
         <div class="rb-wrap"><table class="rb-t"><thead><tr><th>Index</th><th class="n">Spread</th><th class="n">1M</th><th class="n">1Y</th><th>Range in window</th><th class="n">Pctile</th></tr></thead><tbody id="spread-rows"></tbody></table></div>
         <p class="rb-note">Range shows low, median (tick) and high over the window, with today as the dot. Percentile = share of daily closes in the window below today's spread. FRED only publishes about the last 3 years of ICE BofA data, so the 40-year Baa row is the long-run check.</p>
         <div class="rb-two">
@@ -139,6 +113,24 @@
           <p class="rb-note">Source: <a href="https://fred.stlouisfed.org/series/BAA10Y" target="_blank" rel="noopener">FRED BAA10Y</a> (Moody's). Dashed line is the median since 1986.</p>
         </div>
       </section>
+      <section class="rb-card">
+        <div><h2>2 · Government bond yields</h2><p class="rb-k">Latest yield and change in basis points (1bp = 0.01%). Rising yields mean falling bond prices.</p></div>
+        <div class="rb-wrap"><table class="rb-t"><thead><tr><th>Bond</th><th class="n">Yield</th><th class="n">1W</th><th class="n">1M</th><th class="n">1Y</th><th class="n">As of</th></tr></thead><tbody id="yield-rows"></tbody></table></div>
+        <div>
+          <h3>US Treasury yields, last 3 years (weekly)</h3>
+          <div class="rb-leg"><span><i class="c0"></i>3-month</span><span><i class="c1"></i>2-year</span><span><i class="c2"></i>10-year</span></div>
+          <div class="rb-chart" id="ust-chart"></div>
+          <p class="rb-note">Source: <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">FRED</a> series DGS3MO, DGS2, DGS10 (last daily close of each week).</p>
+        </div>
+      </section>
+      <section class="rb-card">
+        <div><h2>3 · What's next: calendar and expectations</h2><p class="rb-k">Upcoming decisions in date order, with what markets or reports expected and why. Dates are local to each central bank. <span id="outlook-rev"></span></p></div>
+        <div class="rb-list" id="outlook-rows"></div>
+      </section>
+      <section class="rb-card">
+        <div><h2>4 · Policy rates now</h2><p class="rb-k">Current setting, last change and the latest decision. <span id="policy-rev"></span></p></div>
+        <div class="rb-list" id="policy-rows"></div>
+      </section>
     </div>
     <section class="rb-card rb-view">
       <h2>Is it a good time for bonds? What the numbers say</h2>
@@ -146,7 +138,7 @@
         <li><b>Income.</b> The 10-year Treasury yields <b data-ctx="ust10">—</b>, above <b data-ctx="ust10_pct">—</b> of weekly readings in the past three years, and the inflation-adjusted 10-year yield is <b data-ctx="tips10">—</b>.</li>
         <li><b>Credit spreads.</b> The high-yield spread of <b data-ctx="hy">—</b> is wider than <b data-ctx="hy_pct">—</b> of the past three years, while the 40-year Baa–Treasury spread of <b data-ctx="baa">—</b> is tighter than <b data-ctx="baa_tighter">—</b> of its history since 1986.</li>
         <li><b>Weakest borrowers.</b> CCC-and-lower spreads are <b data-ctx="ccc">—</b>, wider than <b data-ctx="ccc_pct">—</b> of the past three years, while BB spreads are <b data-ctx="bb">—</b>.</li>
-        <li><b>Curve.</b> The 2s10s Treasury curve is <b data-ctx="curve_bp">—</b>; see panel 2 for what central banks are expected to do next.</li>
+        <li><b>Curve.</b> The 2s10s Treasury curve is <b data-ctx="curve_bp">—</b>; see panel 3 for what central banks are expected to do next.</li>
       </ul>
       <p class="rb-note">The figures above update every morning; the wording does not. This summarises market data and is not personal investment advice.</p>
     </section>

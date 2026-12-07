@@ -2,8 +2,11 @@ name: Update data
 
 on:
   schedule:
-    # 22:47 UTC Mon-Fri = 6:47 AM Singapore time Tue-Sat (after the US close)
+    # Singapore times: 6:47 AM Tue-Sat (after the US close),
+    # 4:47 PM Mon-Fri (after Asia closes), 0:47 AM Tue-Sat (after Europe closes)
     - cron: '47 22 * * 1-5'
+    - cron: '47 8 * * 1-5'
+    - cron: '47 16 * * 1-5'
   workflow_dispatch:
 
 permissions:

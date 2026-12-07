@@ -192,6 +192,8 @@ def index_row(i, spec, s):
 
 def update_indexes():
     old = {r['key']: r for r in (load('indexes.json', {}) or {}).get('rows', [])}
+    old_hist = load('index_hist.json', {}) or {}
+    hist = {}
     rows = []
     for i, spec in enumerate(INDEXES):
         key, fetcher, sym = spec[0], spec[6], spec[7]
@@ -205,14 +207,21 @@ def update_indexes():
             if o and o.get('as_of', '') > r['as_of']:
                 raise RuntimeError(f"feed returned older data ({r['as_of']}) than stored ({o['as_of']})")
             rows.append(r)
+            cut = s[-1][0] - timedelta(days=366)
+            hist[key] = [[dt.isoformat(), c] for dt, c in s if dt >= cut]
             ok('index:' + key, f"{r['feed']} close {r['close']} on {r['as_of']}")
         except Exception as e:  # noqa: BLE001
             fail('index:' + key, e)
             if key in old:
                 o = dict(old[key]); o['order'] = i; o['stale'] = True
                 rows.append(o)
+            if key in old_hist.get('series', {}):
+                hist[key] = old_hist['series'][key]
     if rows:
         save('indexes.json', {'rows': rows, 'updated': STATUS['run_at']})
+    if hist:
+        save('index_hist.json', {'series': hist, 'updated': STATUS['run_at'],
+                                 'note': 'Daily closes over the last year, same feeds as indexes.json'})
 
 
 # ---------- FRED ----------
@@ -459,38 +468,58 @@ NEWS_Q = {
 }
 
 
-PREFERRED = ['reuters', 'bloomberg', 'associated press', 'ap news', 'cnbc', 'financial times', 'wall street journal', 'wsj',
-             'nikkei', 'south china morning post', 'scmp', 'yonhap', 'korea joongang', 'korea herald', 'korea times',
-             'economic times', 'business standard', 'mint', 'moneycontrol', 'business recorder', 'the star', 'marketwatch',
-             "barron's", 'barrons', 'investing.com', 'caixin', 'xinhua', 'the standard', 'rte', 'guardian', 'bbc', 'dw',
-             'le monde', 'les echos', 'handelsblatt', 'euronews', 'morningstar', 'fxstreet', 'kitco', 'the edge']
+# Only established news organisations (wire services, major financial papers and broadcasters,
+# leading national business papers). Paywalled outlets are fine; aggregators, blogs, stock-tip
+# and AI-written sites are dropped. Matched on Google News' source name, lower-cased.
+REPUTABLE = {
+    'reuters', 'bloomberg', 'bloomberg.com', 'associated press', 'ap news', 'afp', 'cnbc', 'financial times', 'ft.com',
+    'the wall street journal', 'wall street journal', 'wsj', 'marketwatch', "barron's", 'barrons', 'the economist',
+    'new york times', 'the new york times', 'washington post', 'the washington post', 'bbc', 'bbc news', 'the guardian',
+    'yahoo finance', 'fortune', 'cnn', 'cnn business', 'axios', 'politico', 'morningstar', 'the times', 'the telegraph',
+    'nikkei asia', 'nikkei', 'south china morning post', 'caixin global', 'caixin', 'the standard', 'rthk', 'the straits times',
+    'business times', 'the business times', 'channel newsasia', 'cna', 'the edge singapore', 'the edge malaysia',
+    'yonhap news agency', 'yonhap', 'korea joongang daily', 'the korea herald', 'korea herald', 'the korea times', 'korea times',
+    'the korea economic daily', 'kbs', 'the economic times', 'economic times', 'business standard', 'mint', 'livemint',
+    'the hindu businessline', 'hindu businessline', 'moneycontrol', 'ndtv profit', 'the hindu', 'hindustan times',
+    'business recorder', 'the star', 'japan times', 'the japan times', 'kyodo news', 'dw', 'deutsche welle', 'france 24',
+    'euronews', 'les echos', 'le monde', 'handelsblatt', 'frankfurter allgemeine', 'politico europe', 'the irish times',
+    'abc news', 'cbs news', 'nbc news', 'npr', 'sky news', 'the australian financial review', 'afr', 'the globe and mail',
+}
+
+
+def reputable(src):
+    s = (src or '').strip().lower()
+    return s in REPUTABLE or s.startswith('reuters') or s.startswith('bloomberg')
 
 
 def news(q, n=4):
-    url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode(
-        {'q': q + ' when:3d', 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
-    root = ET.fromstring(get(url))
     items = []
     seen = set()
-    for it in root.iter('item'):
-        title = (it.findtext('title') or '').strip()
-        src_el = it.find('source')
-        src = (src_el.text or '').strip() if src_el is not None else ''
-        if src and title.endswith(' - ' + src):
-            title = title[: -len(' - ' + src)]
-        k = title.lower()[:80]
-        if not title or k in seen:
-            continue
-        seen.add(k)
-        try:
-            pub = parsedate_to_datetime(it.findtext('pubDate')).astimezone(timezone.utc)
-        except Exception:  # noqa: BLE001
-            continue
-        items.append({'title': title, 'source': src, 'url': (it.findtext('link') or '').strip(),
-                      'published': pub.strftime('%Y-%m-%dT%H:%M:%SZ')})
-    # newest first, but outlets known for market reporting ahead of the rest
+    for window in ('3d', '7d'):
+        url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode(
+            {'q': q + ' when:' + window, 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
+        root = ET.fromstring(get(url))
+        for it in root.iter('item'):
+            title = (it.findtext('title') or '').strip()
+            src_el = it.find('source')
+            src = (src_el.text or '').strip() if src_el is not None else ''
+            if not reputable(src):
+                continue
+            if src and title.endswith(' - ' + src):
+                title = title[: -len(' - ' + src)]
+            k = title.lower()[:80]
+            if not title or k in seen:
+                continue
+            seen.add(k)
+            try:
+                pub = parsedate_to_datetime(it.findtext('pubDate')).astimezone(timezone.utc)
+            except Exception:  # noqa: BLE001
+                continue
+            items.append({'title': title, 'source': src, 'url': (it.findtext('link') or '').strip(),
+                          'published': pub.strftime('%Y-%m-%dT%H:%M:%SZ')})
+        if len(items) >= 2:
+            break
     items.sort(key=lambda x: x['published'], reverse=True)
-    items.sort(key=lambda x: 0 if any(p in x['source'].lower() for p in PREFERRED) else 1)
     return items[:n]
 
 
@@ -506,7 +535,7 @@ def update_headlines():
             out[key] = old.get(key, [])
         time.sleep(1)
     save('headlines.json', {'items': out, 'updated': STATUS['run_at'],
-                            'source': 'Google News RSS search, last 3 days'})
+                            'source': 'Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)'})
 
 
 def main():
