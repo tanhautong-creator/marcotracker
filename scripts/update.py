@@ -229,35 +229,72 @@ def update_indexes():
 # ---------- thematic trackers ----------
 # key, name, region, symbols, currency, what the tracker is (shown on the page), news query
 THEMES = [
-    ('us_semis', 'US Semis (AI Chips)', 'United States', ['^SOX'], 'USD',
+    # ---- United States
+    ('us_semis', 'US Semis (AI Chips)', 'United States', 'AI & Tech', ['^SOX'], 'USD',
      'PHLX Semiconductor Index (^SOX), the 30 largest US-listed chip companies', '"semiconductor stocks" OR "chip stocks" OR Nvidia'),
-    ('us_tech', 'US Big Tech', 'United States', ['^NDX'], 'USD',
+    ('us_tech', 'US Big Tech', 'United States', 'AI & Tech', ['^NDX'], 'USD',
      'Nasdaq-100 index (^NDX)', '"Nasdaq 100" OR "megacap tech" OR "Magnificent Seven"'),
-    ('us_soft', 'US Software & AI', 'United States', ['IGV'], 'USD',
+    ('us_soft', 'US Software & AI', 'United States', 'AI & Tech', ['IGV'], 'USD',
      'iShares Expanded Tech-Software Sector ETF (IGV), price in USD', '"software stocks" OR "software sector" AI'),
-    ('us_ind', 'US Industrials', 'United States', ['XLI'], 'USD',
+    ('us_bank', 'US Banks', 'United States', 'Banks', ['^BKX'], 'USD',
+     'KBW Nasdaq Bank Index (^BKX), 24 large US banks', '"bank stocks" OR "US banks" OR JPMorgan OR "Wells Fargo" OR "Bank of America"'),
+    ('us_disc', 'US Consumer Discretionary', 'United States', 'Consumer', ['XLY'], 'USD',
+     'Consumer Discretionary Select Sector SPDR ETF (XLY), the S&P 500 consumer discretionary sector', '"consumer discretionary" OR "retail stocks" OR "consumer spending" US'),
+    ('us_stap', 'US Consumer Staples', 'United States', 'Consumer', ['XLP'], 'USD',
+     'Consumer Staples Select Sector SPDR ETF (XLP), the S&P 500 consumer staples sector', '"consumer staples" OR Walmart OR Procter OR "Coca-Cola" stocks'),
+    ('us_ind', 'US Industrials', 'United States', 'Industrials', ['XLI'], 'USD',
      'Industrial Select Sector SPDR ETF (XLI), the S&P 500 industrials sector', '"industrial stocks" OR "industrials sector" OR "S&P 500 industrials"'),
-    ('us_hc', 'US Hospitals & Care', 'United States', ['IHF'], 'USD',
+    ('us_hc', 'US Hospitals & Care', 'United States', 'Healthcare', ['IHF'], 'USD',
      'iShares US Healthcare Providers ETF (IHF): hospitals, health insurers and care providers', '"hospital stocks" OR "health insurers" OR UnitedHealth OR "HCA Healthcare"'),
-    ('cn_cons', 'China Consumer', 'China', ['CHIQ'], 'USD',
-     'Global X MSCI China Consumer Discretionary ETF (CHIQ), price in USD', '"China consumer" OR "Chinese consumers" OR "China retail sales" OR "China consumption"'),
-    ('cn_tech', 'China Internet & AI', 'China', ['KWEB'], 'USD',
+    ('us_esg', 'US ESG Leaders', 'United States', 'ESG & Clean Energy', ['ESGU'], 'USD',
+     'iShares ESG Aware MSCI USA ETF (ESGU), US large caps tilted to higher MSCI ESG ratings', '"ESG investing" OR "ESG funds" OR "sustainable investing"'),
+    # ---- China
+    ('cn_tech', 'China Internet & AI', 'China', 'AI & Tech', ['KWEB'], 'USD',
      'KraneShares CSI China Internet ETF (KWEB), price in USD', '"Chinese tech stocks" OR "China tech stocks" OR Alibaba OR Tencent OR "Hang Seng Tech"'),
-    ('in_cons', 'India Consumer', 'India', ['^CNXFMCG'], 'INR',
-     'Nifty FMCG index (^CNXFMCG)', '"Nifty FMCG" OR "FMCG stocks" OR "consumer stocks" India'),
-    ('in_it', 'India IT', 'India', ['^CNXIT'], 'INR',
+    ('cn_cons', 'China Consumer', 'China', 'Consumer', ['CHIQ'], 'USD',
+     'Global X MSCI China Consumer Discretionary ETF (CHIQ), price in USD', '"China consumer" OR "Chinese consumers" OR "China retail sales" OR "China consumption"'),
+    ('cn_bank', 'China Big Banks', 'China', 'Banks', ['1398.HK', '0939.HK', '3988.HK', '1288.HK'], 'HKD',
+     'Equal-weight basket of the Big Four state banks\' Hong Kong shares: ICBC, CCB, Bank of China, Agricultural Bank (HKD), rebased to 100',
+     '"Chinese banks" OR "China banks" OR ICBC OR "Bank of China" OR "net interest margin" China'),
+    # ---- India
+    ('in_it', 'India IT', 'India', 'AI & Tech', ['^CNXIT'], 'INR',
      'Nifty IT index (^CNXIT)', '"Nifty IT" OR Infosys OR TCS OR "IT stocks" India'),
-    ('in_bank', 'India Banks', 'India', ['^NSEBANK'], 'INR',
+    ('in_bank', 'India Banks', 'India', 'Banks', ['^NSEBANK'], 'INR',
      'Nifty Bank index (^NSEBANK)', '"Nifty Bank" OR "bank stocks" India OR HDFC Bank'),
-    ('in_pharma', 'India Pharma', 'India', ['^CNXPHARMA'], 'INR',
+    ('in_cons', 'India Consumer', 'India', 'Consumer', ['^CNXFMCG'], 'INR',
+     'Nifty FMCG index (^CNXFMCG), fast-moving consumer goods', '"Nifty FMCG" OR "FMCG stocks" OR "consumer stocks" India'),
+    ('in_pharma', 'India Pharma', 'India', 'Healthcare', ['^CNXPHARMA'], 'INR',
      'Nifty Pharma index (^CNXPHARMA)', '"Nifty Pharma" OR "pharma stocks" India OR "hospital stocks" India'),
-    ('eu_lux', 'Europe Luxury', 'Europe', ['MC.PA', 'RMS.PA', 'CFR.SW', 'KER.PA', 'MONC.MI'], 'Local',
+    # ---- Japan
+    ('jp_ai', 'Japan Chips & AI', 'Japan', 'AI & Tech', ['8035.T', '6857.T', '6146.T', '9984.T'], 'JPY',
+     'Equal-weight basket of Tokyo Electron, Advantest, Disco and SoftBank Group (JPY), rebased to 100',
+     '"Tokyo Electron" OR Advantest OR "SoftBank Group" OR "Japan chip stocks" OR Nikkei tech'),
+    ('jp_bank', 'Japan Megabanks', 'Japan', 'Banks', ['8306.T', '8316.T', '8411.T'], 'JPY',
+     'Equal-weight basket of MUFG, SMFG and Mizuho (JPY), rebased to 100', 'MUFG OR Mizuho OR "Sumitomo Mitsui" OR "Japanese banks" OR "Japan bank stocks"'),
+    # ---- Korea & Taiwan
+    ('kr_chips', 'Korea AI Memory', 'Korea & Taiwan', 'AI & Tech', ['005930.KS', '000660.KS'], 'KRW',
+     'Equal-weight basket of Samsung Electronics and SK hynix (KRW), rebased to 100; together about a third of the KOSPI',
+     'Samsung Electronics OR "SK hynix" OR "memory chips" OR HBM'),
+    ('tw_ai', 'Taiwan AI Supply Chain', 'Korea & Taiwan', 'AI & Tech', ['2330.TW', '2317.TW', '2454.TW', '2382.TW'], 'TWD',
+     'Equal-weight basket of TSMC, Hon Hai (Foxconn), MediaTek and Quanta (TWD), rebased to 100',
+     'TSMC OR Foxconn OR "Hon Hai" OR MediaTek OR "Quanta Computer" OR "Taiwan stocks"'),
+    # ---- ASEAN
+    ('sg_bank', 'Singapore Banks', 'ASEAN', 'Banks', ['D05.SI', 'O39.SI', 'U11.SI'], 'SGD',
+     'Equal-weight basket of DBS, OCBC and UOB (SGD), rebased to 100', 'DBS OR OCBC OR UOB OR "Singapore banks"'),
+    ('asean', 'ASEAN Equities', 'ASEAN', 'Broad Market', ['ASEA'], 'USD',
+     'Global X FTSE Southeast Asia ETF (ASEA), large caps in Singapore, Indonesia, Malaysia, Thailand and the Philippines, price in USD',
+     '"Southeast Asian stocks" OR "ASEAN stocks" OR "Southeast Asia markets"'),
+    # ---- Europe
+    ('eu_bank', 'Europe Banks', 'Europe', 'Banks', ['EUFN'], 'USD',
+     'iShares MSCI Europe Financials ETF (EUFN), price in USD', '"European banks" OR "euro zone banks" stocks'),
+    ('eu_lux', 'Europe Luxury', 'Europe', 'Consumer', ['MC.PA', 'RMS.PA', 'CFR.SW', 'KER.PA', 'MONC.MI'], 'Local',
      'Equal-weight basket of LVMH, Hermès, Richemont, Kering and Moncler (local-currency prices), rebased to 100; no free luxury index exists',
      '"luxury stocks" OR LVMH OR Hermes OR Kering OR Richemont'),
-    ('eu_def', 'Europe Defence', 'Europe', ['EUAD'], 'USD',
+    ('eu_def', 'Europe Defence', 'Europe', 'Industrials', ['EUAD'], 'USD',
      'Select STOXX Europe Aerospace & Defense ETF (EUAD), price in USD', '"European defence stocks" OR "European defense stocks" OR Rheinmetall OR "BAE Systems" OR Thales OR Leonardo OR Saab'),
-    ('eu_bank', 'Europe Banks', 'Europe', ['EUFN'], 'USD',
-     'iShares MSCI Europe Financials ETF (EUFN), price in USD', '"European banks" OR "euro zone banks" stocks'),
+    # ---- Global
+    ('gl_clean', 'Global Clean Energy', 'Global', 'ESG & Clean Energy', ['ICLN'], 'USD',
+     'iShares Global Clean Energy ETF (ICLN), price in USD', '"clean energy stocks" OR "renewable energy stocks" OR "solar stocks" OR "wind power" stocks'),
 ]
 
 
@@ -282,7 +319,7 @@ def update_themes():
     old = {r['key']: r for r in (load('themes.json', {}) or {}).get('rows', [])}
     old_hist = (load('theme_hist.json', {}) or {}).get('series', {})
     rows, hist = [], {}
-    for i, (key, name, region, syms, ccy, what, _) in enumerate(THEMES):
+    for i, (key, name, region, cat, syms, ccy, what, _) in enumerate(THEMES):
         try:
             parts = [yahoo_series(sym) for sym in syms]
             for sym, p in zip(syms, parts):
@@ -291,7 +328,7 @@ def update_themes():
             s = parts[0] if len(parts) == 1 else basket([[x for x in p if x[0] >= p[-1][0] - timedelta(days=760)] for p in parts])
             spec = (key, name, region, ccy, region, ' + '.join(syms), None, None)
             r = index_row(i, spec, s)
-            r.update(name=name, region=region, what=what, symbols=syms, is_basket=len(syms) > 1)
+            r.update(name=name, region=region, cat=cat, what=what, symbols=syms, is_basket=len(syms) > 1)
             rows.append(r)
             cut = s[-1][0] - timedelta(days=366)
             hist[key] = [[dt.isoformat(), c] for dt, c in s if dt >= cut]
@@ -598,6 +635,18 @@ MUST = {
     'th_eu_lux': ['luxury', 'lvmh', 'hermes', 'hermès', 'kering', 'richemont', 'moncler', 'arnault', 'gucci'],
     'th_cn_cons': ['consum', 'retail', 'spending', 'shoppers', 'e-commerce', 'alibaba', 'jd.com', 'pdd'],
     'th_us_hc': ['hospital', 'health', 'insurer', 'unitedhealth', 'hca', 'medicare', 'medicaid'],
+    'th_us_bank': ['bank', 'jpmorgan', 'wells', 'citi', 'goldman', 'morgan stanley', 'lender'],
+    'th_cn_bank': ['bank', 'icbc', 'lender', 'interest margin'],
+    'th_jp_bank': ['bank', 'mufg', 'mizuho', 'sumitomo', 'smfg', 'lender'],
+    'th_sg_bank': ['dbs', 'ocbc', 'uob', 'bank'],
+    'th_us_esg': ['esg', 'sustainab', 'climate', 'green'],
+    'th_gl_clean': ['clean energy', 'renewable', 'solar', 'wind', 'green energy', 'battery', 'ev '],
+    'th_us_disc': ['retail', 'consum', 'spending', 'shoppers', 'holiday sales', 'amazon', 'tesla'],
+    'th_us_stap': ['staples', 'walmart', 'procter', 'coca-cola', 'pepsi', 'costco', 'consum'],
+    'th_kr_chips': ['samsung', 'hynix', 'memory', 'hbm', 'chip'],
+    'th_tw_ai': ['tsmc', 'foxconn', 'hon hai', 'mediatek', 'quanta', 'taiwan'],
+    'th_jp_ai': ['tokyo electron', 'advantest', 'softbank', 'disco', 'chip', 'semiconductor'],
+    'th_asean': ['southeast asia', 'asean', 'indonesia', 'malaysia', 'thailand', 'philippines', 'vietnam', 'singapore'],
     'th_us_ind': ['industrial', 'caterpillar', 'boeing', 'ge ', 'honeywell', 'manufactur', 'machinery'],
     'bonds': ['yield', 'bond', 'treasur', 'gilt', 'bund', 'jgb'],
     'credit': ['credit', 'bond', 'spread', 'junk', 'high-yield', 'debt'],
@@ -641,7 +690,7 @@ def update_headlines():
     old = (load('headlines.json', {}) or {}).get('items', {})
     out = {}
     queries = dict(NEWS_Q)
-    queries.update({'th_' + t[0]: t[6] for t in THEMES})
+    queries.update({'th_' + t[0]: t[7] for t in THEMES})
     for key, q in queries.items():
         try:
             out[key] = news(q, key=key)
