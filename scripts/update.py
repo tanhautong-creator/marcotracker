@@ -459,10 +459,10 @@ def update_ust_hist():
 
 # ---------- headlines ----------
 NEWS_Q = {
-    'spx': '"S&P 500" stocks', 'csi': '"CSI 300" OR "China stocks" OR "Shanghai Composite"',
-    'hsi': '"Hang Seng"', 'kospi': 'KOSPI', 'nifty': 'Nifty Sensex',
-    'sxxp': '"STOXX 600"', 'sx5e': '"Euro Stoxx 50" OR "euro zone stocks"', 'dax': 'DAX Frankfurt stocks',
-    'ftse': '"FTSE 100"', 'cac': '"CAC 40"', 'eem': '"emerging markets" stocks MSCI',
+    'spx': '"S&P 500" OR "Wall Street" stocks', 'csi': '"CSI 300" OR "China stocks" OR "Shanghai Composite"',
+    'hsi': '"Hang Seng" OR "Hong Kong stocks"', 'kospi': 'KOSPI', 'nifty': 'Nifty Sensex',
+    'sxxp': '"STOXX 600"', 'sx5e': '"Euro Stoxx 50" OR "euro zone stocks" OR "European shares" OR "European stocks"', 'dax': 'DAX Frankfurt stocks',
+    'ftse': '"FTSE 100"', 'cac': '"CAC 40" OR "French stocks" OR "Paris stocks" OR "Paris bourse"', 'eem': '"emerging markets" stocks MSCI',
     'rates': '"Federal Reserve" OR ECB OR "Bank of England" OR "Bank of Japan" rate decision',
     'credit': '"high-yield" OR "junk bond" OR "credit spreads"',
 }
@@ -475,7 +475,7 @@ REPUTABLE = {
     'reuters', 'bloomberg', 'bloomberg.com', 'associated press', 'ap news', 'afp', 'cnbc', 'financial times', 'ft.com',
     'the wall street journal', 'wall street journal', 'wsj', 'marketwatch', "barron's", 'barrons', 'the economist',
     'new york times', 'the new york times', 'washington post', 'the washington post', 'bbc', 'bbc news', 'the guardian',
-    'yahoo finance', 'fortune', 'cnn', 'cnn business', 'axios', 'politico', 'morningstar', 'the times', 'the telegraph',
+    'fortune', 'cnn', 'cnn business', 'axios', 'politico', 'morningstar', 'the times', 'the telegraph',
     'nikkei asia', 'nikkei', 'south china morning post', 'caixin global', 'caixin', 'the standard', 'rthk', 'the straits times',
     'business times', 'the business times', 'channel newsasia', 'cna', 'the edge singapore', 'the edge malaysia',
     'yonhap news agency', 'yonhap', 'korea joongang daily', 'the korea herald', 'korea herald', 'the korea times', 'korea times',
