@@ -464,7 +464,7 @@ NEWS_Q = {
     'sxxp': '"STOXX 600"', 'sx5e': '"Euro Stoxx 50" OR "euro zone stocks" OR "European shares" OR "European stocks"', 'dax': 'DAX Frankfurt stocks',
     'ftse': '"FTSE 100"', 'cac': '"CAC 40" OR "French stocks" OR "Paris stocks" OR "Paris bourse"', 'eem': '"emerging markets" stocks MSCI',
     'rates': '"Federal Reserve" OR ECB OR "Bank of England" OR "Bank of Japan" rate decision',
-    'credit': '"high-yield" OR "junk bond" OR "credit spreads"',
+    'credit': '"credit spreads" OR "junk bonds" OR "high-yield bonds" OR "corporate bond market"',
 }
 
 
@@ -487,6 +487,11 @@ REPUTABLE = {
 }
 
 
+# Headlines that are product listings, stock tips or clickbait rather than market news
+JUNK = ('stock chart', 'to buy', 'got $', 'should you buy', 'price prediction', 'is it a buy', 'think you can',
+        'dividend stocks', 'stocks to watch', 'etf |', 'ucits etf', 'quote |', 'price today', 'buy now')
+
+
 def reputable(src):
     s = (src or '').strip().lower()
     return s in REPUTABLE or s.startswith('reuters') or s.startswith('bloomberg')
@@ -503,7 +508,7 @@ def news(q, n=4):
             title = (it.findtext('title') or '').strip()
             src_el = it.find('source')
             src = (src_el.text or '').strip() if src_el is not None else ''
-            if not reputable(src):
+            if not reputable(src) or any(p in title.lower() for p in JUNK):
                 continue
             if src and title.endswith(' - ' + src):
                 title = title[: -len(' - ' + src)]

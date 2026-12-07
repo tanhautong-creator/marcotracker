@@ -36,5 +36,5 @@ jobs:
             echo "No data changes"
           else
             git commit -m "Data refresh $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git push
+            git pull --rebase --autostash origin main && git push
           fi
