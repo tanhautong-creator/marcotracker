@@ -27,13 +27,13 @@ NOW = datetime.now(timezone.utc)
 STATUS = {'run_at': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'sources': {}}
 
 
-def get(url, tries=3, accept='*/*'):
+def get(url, tries=2, accept='*/*', ua=None):
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': accept,
+            req = urllib.request.Request(url, headers={'User-Agent': ua or UA, 'Accept': accept,
                                                        'Accept-Language': 'en-US,en;q=0.9'})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001
             last = e
@@ -197,7 +197,8 @@ def update_indexes():
 
 # ---------- FRED ----------
 def fred(sid, start):
-    raw = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}').decode('utf-8')
+    # FRED's CDN rejects browser-like user agents from cloud hosts; a plain client UA works
+    raw = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}', ua='macro-tracker/1.0 (curl-compatible)').decode('utf-8')
     rows = []
     for rec in csv.reader(io.StringIO(raw)):
         if not rec or not rec[0][:1].isdigit():
