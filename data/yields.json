@@ -141,14 +141,14 @@
    "order": 9,
    "market": "UK Gilt",
    "tenor": "5Y",
-   "yld": 4.9034,
-   "as_of": "2026-12-02",
-   "base_1w": 4.7549,
-   "base_1w_date": "2026-11-25",
-   "base_1m": 4.8165,
-   "base_1m_date": "2026-11-02",
-   "base_1y": 3.8737,
-   "base_1y_date": "2025-12-02",
+   "yld": 4.9085,
+   "as_of": "2026-12-03",
+   "base_1w": 4.7953,
+   "base_1w_date": "2026-11-26",
+   "base_1m": 4.8554,
+   "base_1m_date": "2026-11-03",
+   "base_1y": 3.8558,
+   "base_1y_date": "2025-12-03",
    "source": "Bank of England (IUDSNPY, nominal par yield)",
    "url": "https://www.bankofengland.co.uk/boeapps/database/",
    "note": "BoE does not publish a 2Y par yield in this series"
@@ -158,14 +158,14 @@
    "order": 10,
    "market": "UK Gilt",
    "tenor": "10Y",
-   "yld": 5.2248,
-   "as_of": "2026-12-02",
-   "base_1w": 5.0986,
-   "base_1w_date": "2026-11-25",
-   "base_1m": 5.1677,
-   "base_1m_date": "2026-11-02",
-   "base_1y": 4.4985,
-   "base_1y_date": "2025-12-02",
+   "yld": 5.2402,
+   "as_of": "2026-12-03",
+   "base_1w": 5.1242,
+   "base_1w_date": "2026-11-26",
+   "base_1m": 5.2098,
+   "base_1m_date": "2026-11-03",
+   "base_1y": 4.4598,
+   "base_1y_date": "2025-12-03",
    "source": "Bank of England (IUDMNPY, nominal par yield)",
    "url": "https://www.bankofengland.co.uk/boeapps/database/",
    "note": ""
@@ -205,5 +205,5 @@
    "note": ""
   }
  ],
- "updated": "2026-12-07T09:01:47Z"
+ "updated": "2026-12-07T09:54:04Z"
 }

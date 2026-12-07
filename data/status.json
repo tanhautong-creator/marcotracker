@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T09:01:47Z",
+ "run_at": "2026-12-07T09:54:04Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Tencent sh000300 close 3994.11 on 2026-12-07"
+   "detail": "Eastmoney 000300 close 3994.11 on 2026-12-07"
   },
   "index:hsi": {
    "ok": true,
@@ -45,6 +45,62 @@
    "ok": true,
    "detail": "Yahoo EEM close 59.13 on 2026-12-04"
   },
+  "theme:us_semis": {
+   "ok": true,
+   "detail": "^SOX 9362.48 on 2026-12-04"
+  },
+  "theme:us_tech": {
+   "ok": true,
+   "detail": "^NDX 26895.39 on 2026-12-04"
+  },
+  "theme:us_soft": {
+   "ok": true,
+   "detail": "IGV 100.92 on 2026-12-04"
+  },
+  "theme:us_ind": {
+   "ok": true,
+   "detail": "XLI 170.65 on 2026-12-04"
+  },
+  "theme:us_hc": {
+   "ok": true,
+   "detail": "IHF 57.2 on 2026-12-04"
+  },
+  "theme:cn_cons": {
+   "ok": true,
+   "detail": "CHIQ 15.03 on 2026-12-04"
+  },
+  "theme:cn_tech": {
+   "ok": true,
+   "detail": "KWEB 21.05 on 2026-12-04"
+  },
+  "theme:in_cons": {
+   "ok": true,
+   "detail": "^CNXFMCG 49210.1 on 2026-12-04"
+  },
+  "theme:in_it": {
+   "ok": true,
+   "detail": "^CNXIT 32923.9 on 2026-12-04"
+  },
+  "theme:in_bank": {
+   "ok": true,
+   "detail": "^NSEBANK 64118.75 on 2026-12-04"
+  },
+  "theme:in_pharma": {
+   "ok": true,
+   "detail": "^CNXPHARMA 29840.55 on 2026-12-04"
+  },
+  "theme:eu_lux": {
+   "ok": true,
+   "detail": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI 79.57 on 2026-12-04"
+  },
+  "theme:eu_def": {
+   "ok": true,
+   "detail": "EUAD 40.34 on 2026-12-04"
+  },
+  "theme:eu_bank": {
+   "ok": true,
+   "detail": "EUFN 37.25 on 2026-12-04"
+  },
   "yield:ust3m": {
    "ok": true,
    "detail": "4.34 on 2026-12-03"
@@ -79,11 +135,11 @@
   },
   "yield:gilt5": {
    "ok": true,
-   "detail": "4.9034 on 2026-12-02"
+   "detail": "4.9085 on 2026-12-03"
   },
   "yield:gilt10": {
    "ok": true,
-   "detail": "5.2248 on 2026-12-02"
+   "detail": "5.2402 on 2026-12-03"
   },
   "yield:jgb2": {
    "ok": true,
@@ -159,11 +215,11 @@
   },
   "news:cac": {
    "ok": true,
-   "detail": "0 headlines"
+   "detail": "1 headlines"
   },
   "news:eem": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:rates": {
    "ok": true,
@@ -172,10 +228,99 @@
   "news:credit": {
    "ok": true,
    "detail": "4 headlines"
+  },
+  "news:bonds": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_fed": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_ecb": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_boe": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_boj": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_pboc": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:cb_rbi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_bok": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_mas": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_semis": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_tech": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_us_soft": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_us_ind": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_us_hc": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_cn_cons": {
+   "ok": true,
+   "detail": "0 headlines"
+  },
+  "news:th_cn_tech": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_cons": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_it": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_pharma": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_eu_lux": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_eu_def": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:th_eu_bank": {
+   "ok": true,
+   "detail": "2 headlines"
   }
  },
- "notes": [
-  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
- ],
  "failed": []
 }

@@ -21,7 +21,9 @@
    "base_6m": 7584.31,
    "base_6m_date": "2026-06-04",
    "base_ytd": 6845.5,
-   "base_ytd_date": "2025-12-31"
+   "base_ytd_date": "2025-12-31",
+   "base_1y": 6857.12,
+   "base_1y_date": "2025-12-04"
   },
   {
    "key": "csi",
@@ -30,7 +32,7 @@
    "market": "China",
    "currency": "CNY",
    "group": "Asia",
-   "feed": "Tencent sh000300",
+   "feed": "Eastmoney 000300",
    "as_of": "2026-12-07",
    "close": 3994.11,
    "base_1d": 4005.79,
@@ -44,7 +46,9 @@
    "base_6m": 4816.92,
    "base_6m_date": "2026-06-05",
    "base_ytd": 4629.94,
-   "base_ytd_date": "2025-12-31"
+   "base_ytd_date": "2025-12-31",
+   "base_1y": 4584.54,
+   "base_1y_date": "2025-12-05"
   },
   {
    "key": "hsi",
@@ -67,7 +71,9 @@
    "base_6m": 24961.95,
    "base_6m_date": "2026-06-05",
    "base_ytd": 25630.54,
-   "base_ytd_date": "2025-12-31"
+   "base_ytd_date": "2025-12-31",
+   "base_1y": 26085.08,
+   "base_1y_date": "2025-12-05"
   },
   {
    "key": "kospi",
@@ -90,7 +96,9 @@
    "base_6m": 8160.59,
    "base_6m_date": "2026-06-05",
    "base_ytd": 4214.17,
-   "base_ytd_date": "2025-12-30"
+   "base_ytd_date": "2025-12-30",
+   "base_1y": 4100.05,
+   "base_1y_date": "2025-12-05"
   },
   {
    "key": "nifty",
@@ -113,7 +121,9 @@
    "base_6m": 23416.55,
    "base_6m_date": "2026-06-04",
    "base_ytd": 26129.6,
-   "base_ytd_date": "2025-12-31"
+   "base_ytd_date": "2025-12-31",
+   "base_1y": 26033.75,
+   "base_1y_date": "2025-12-04"
   },
   {
    "key": "sxxp",
@@ -136,7 +146,9 @@
    "base_6m": 624.45,
    "base_6m_date": "2026-06-04",
    "base_ytd": 592.78,
-   "base_ytd_date": "2025-12-30"
+   "base_ytd_date": "2025-12-30",
+   "base_1y": 578.84,
+   "base_1y_date": "2025-12-04"
   },
   {
    "key": "sx5e",
@@ -159,7 +171,9 @@
    "base_6m": 6103.33,
    "base_6m_date": "2026-06-04",
    "base_ytd": 5796.22,
-   "base_ytd_date": "2025-12-30"
+   "base_ytd_date": "2025-12-30",
+   "base_1y": 5718.08,
+   "base_1y_date": "2025-12-04"
   },
   {
    "key": "dax",
@@ -182,7 +196,9 @@
    "base_6m": 24944.95,
    "base_6m_date": "2026-06-04",
    "base_ytd": 24490.41,
-   "base_ytd_date": "2025-12-30"
+   "base_ytd_date": "2025-12-30",
+   "base_1y": 23882.03,
+   "base_1y_date": "2025-12-04"
   },
   {
    "key": "ftse",
@@ -205,7 +221,9 @@
    "base_6m": 10360.3,
    "base_6m_date": "2026-06-04",
    "base_ytd": 9931.4,
-   "base_ytd_date": "2025-12-31"
+   "base_ytd_date": "2025-12-31",
+   "base_1y": 9710.9,
+   "base_1y_date": "2025-12-04"
   },
   {
    "key": "cac",
@@ -228,7 +246,9 @@
    "base_6m": 8244.29,
    "base_6m_date": "2026-06-04",
    "base_ytd": 8149.5,
-   "base_ytd_date": "2025-12-31"
+   "base_ytd_date": "2025-12-31",
+   "base_1y": 8122.03,
+   "base_1y_date": "2025-12-04"
   },
   {
    "key": "eem",
@@ -251,8 +271,10 @@
    "base_6m": 69.1,
    "base_6m_date": "2026-06-04",
    "base_ytd": 54.71,
-   "base_ytd_date": "2025-12-31"
+   "base_ytd_date": "2025-12-31",
+   "base_1y": 54.33,
+   "base_1y_date": "2025-12-04"
   }
  ],
- "updated": "2026-12-07T09:01:47Z"
+ "updated": "2026-12-07T09:54:04Z"
 }
