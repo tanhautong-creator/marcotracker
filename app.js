@@ -80,10 +80,10 @@
   // Eastmoney's public quote feed (delayed up to ~15 min; it allows this site via CORS). A quote is only used when the
   // feed's previous close matches our saved close, so a wrong or mismatched quote can never replace the saved figures.
   const IDX_LIVE = { spx: '100.SPX', csi: '1.000300', hsi: '100.HSI', kospi: '100.KS11', sxxp: '100.SXXP', sx5e: '100.SX5E', dax: '100.GDAXI', ftse: '100.FTSE', cac: '100.FCHI', eem: '107.EEM' };
-  const TZ_OF = { SPX: 'America/New_York', '000300': 'Asia/Shanghai', HSI: 'Asia/Hong_Kong', KS11: 'Asia/Seoul', SXXP: 'Europe/Berlin', SX5E: 'Europe/Berlin', GDAXI: 'Europe/Berlin', FTSE: 'Europe/London', FCHI: 'Europe/Paris', SOX: 'America/New_York', NDX: 'America/New_York' };
+  const TZ_OF = { SPX: 'America/New_York', '000300': 'Asia/Shanghai', HSI: 'Asia/Hong_Kong', KS11: 'Asia/Seoul', SXXP: 'Europe/Berlin', SX5E: 'Europe/Berlin', GDAXI: 'Europe/Berlin', FTSE: 'Europe/London', FCHI: 'Europe/Paris', SOX: 'America/New_York', NDX100: 'America/New_York' };
   const MKT_TZ = { 105: 'America/New_York', 107: 'America/New_York', 116: 'Asia/Hong_Kong', 176: 'Asia/Tokyo', 177: 'Asia/Seoul', 178: 'Asia/Taipei' };
   const secids = (sym) => { // Yahoo symbol -> Eastmoney secids to ask for
-    if (sym === '^SOX') return ['251.SOX']; if (sym === '^NDX') return ['100.NDX'];
+    if (sym === '^SOX') return ['251.SOX']; if (sym === '^NDX') return ['100.NDX100'];
     let m;
     if ((m = sym.match(/^(\d+)\.HK$/))) return ['116.' + m[1].padStart(5, '0')];
     if ((m = sym.match(/^(\w+)\.T$/))) return ['176.' + m[1]];
