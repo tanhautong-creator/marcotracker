@@ -27,12 +27,13 @@ NOW = datetime.now(timezone.utc)
 STATUS = {'run_at': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'sources': {}}
 
 
-def get(url, tries=3, accept='*/*', ua=None):
+def get(url, tries=3, accept='*/*', ua=None, headers=None):
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': ua or UA, 'Accept': accept,
-                                                       'Accept-Language': 'en-US,en;q=0.9'})
+            h = {'User-Agent': ua or UA, 'Accept': accept, 'Accept-Language': 'en-US,en;q=0.9'}
+            h.update(headers or {})
+            req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001
@@ -139,14 +140,28 @@ def yahoo_series(sym):
 
 
 def eastmoney_series(secid):
-    beg = (NOW.date() - timedelta(days=800)).strftime('%Y%m%d')
-    url = ('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=' + secid +
-           '&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&beg=' + beg + '&end=20500101')
-    j = json.loads(get(url, tries=5))
+    """CSI 300 daily closes: Eastmoney first, Tencent quotes as a fallback."""
+    beg = (NOW.date() - timedelta(days=800))
+    errs = []
     rows = []
-    for k in j['data']['klines']:
-        ds, c = k.split(',')[:2]
-        rows.append((d(ds), round(float(c), 2)))
+    try:
+        url = ('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=' + secid +
+               '&ut=fa5fd1943c7b386f172d6893dbfba10b&fields1=f1&fields2=f51,f53&klt=101&fqt=0&beg=' +
+               beg.strftime('%Y%m%d') + '&end=20500101')
+        j = json.loads(get(url, tries=4, headers={'Referer': 'https://quote.eastmoney.com/'}))
+        rows = [(d(k.split(',')[0]), round(float(k.split(',')[1]), 2)) for k in j['data']['klines']]
+    except Exception as e:  # noqa: BLE001
+        errs.append(f'Eastmoney: {e}')
+        try:
+            code = ('sh' if secid.startswith('1.') else 'sz') + secid.split('.')[1]
+            url = f'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,{beg.isoformat()},,640,'
+            j = json.loads(get(url, headers={'Referer': 'https://gu.qq.com/'}))
+            k = j['data'][code]
+            rows = [(d(x[0]), round(float(x[2]), 2)) for x in (k.get('day') or k.get('qfqday') or [])]
+            STATUS.setdefault('notes', []).append('CSI 300 from Tencent quotes (Eastmoney unavailable)')
+        except Exception as e2:  # noqa: BLE001
+            errs.append(f'Tencent: {e2}')
+            raise RuntimeError('; '.join(errs))
     rows.sort()
     # Shanghai closes 07:00 UTC; drop today's bar if run before then
     cn_now = NOW + timedelta(hours=8)
