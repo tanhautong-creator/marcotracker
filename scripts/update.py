@@ -1,0 +1,495 @@
+#!/usr/bin/env python3
+"""Daily data refresh for the Macro Tracker site.
+
+Fetches public data and rewrites the JSON files in data/. Each source is
+fetched on its own: if one fails, its old file is kept and the failure is
+recorded in data/status.json, which the page shows.
+
+Sources
+  Equity indexes  Yahoo Finance chart API (CSI 300 from Eastmoney)
+  US yields, OAS  FRED (St. Louis Fed) fredgraph.csv
+  Euro yields     ECB Data Portal, AAA govt yield curve
+  UK yields       Bank of England database (nominal par yields)
+  JGB yields      Japan Ministry of Finance JGB curve CSV
+  Headlines       Google News RSS search (links go to each publisher)
+"""
+import csv, io, json, os, statistics, sys, time, traceback
+import urllib.request, urllib.parse
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'data')
+UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+      '(KHTML, like Gecko) Chrome/131.0 Safari/537.36')
+NOW = datetime.now(timezone.utc)
+STATUS = {'run_at': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'sources': {}}
+
+
+def get(url, tries=3, accept='*/*'):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': accept,
+                                                       'Accept-Language': 'en-US,en;q=0.9'})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(3 * (i + 1))
+    raise RuntimeError(f'{url}: {last}')
+
+
+def load(name, default=None):
+    try:
+        with open(os.path.join(DATA, name), encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def save(name, obj):
+    with open(os.path.join(DATA, name), 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+
+
+def ok(src, detail=''):
+    STATUS['sources'][src] = {'ok': True, 'detail': detail}
+
+
+def fail(src, err):
+    STATUS['sources'][src] = {'ok': False, 'detail': str(err)[:300]}
+    print(f'[warn] {src}: {err}', file=sys.stderr)
+
+
+# ---------- date helpers ----------
+def d(s):
+    return date.fromisoformat(s)
+
+
+def minus_months(x, n):
+    y, m = x.year, x.month - n
+    while m <= 0:
+        m += 12
+        y -= 1
+    import calendar
+    return date(y, m, min(x.day, calendar.monthrange(y, m)[1]))
+
+
+def on_or_before(series, target):
+    """series: sorted list of (date, value). Last point with date <= target."""
+    best = None
+    for dt, v in series:
+        if dt <= target:
+            best = (dt, v)
+        else:
+            break
+    return best
+
+
+# ---------- equity indexes ----------
+INDEXES = [
+    # key, name, market, currency, group, feed label, fetcher, symbol
+    ('spx', 'S&P 500', 'US', 'USD', 'Americas', 'Yahoo ^GSPC', 'yahoo', '^GSPC'),
+    ('csi', 'CSI 300', 'China', 'CNY', 'Asia', 'Eastmoney 000300', 'eastmoney', '1.000300'),
+    ('hsi', 'Hang Seng', 'Hong Kong', 'HKD', 'Asia', 'Yahoo ^HSI', 'yahoo', '^HSI'),
+    ('kospi', 'KOSPI', 'Korea', 'KRW', 'Asia', 'Yahoo ^KS11', 'yahoo', '^KS11'),
+    ('nifty', 'NIFTY 50', 'India', 'INR', 'Asia', 'Yahoo ^NSEI', 'yahoo', '^NSEI'),
+    ('sxxp', 'STOXX Europe 600', 'Europe', 'EUR', 'Europe', 'Yahoo ^STOXX', 'yahoo', '^STOXX'),
+    ('sx5e', 'Euro Stoxx 50', 'Eurozone', 'EUR', 'Europe', 'Yahoo ^STOXX50E', 'yahoo', '^STOXX50E'),
+    ('dax', 'DAX', 'Germany', 'EUR', 'Europe', 'Yahoo ^GDAXI', 'yahoo', '^GDAXI'),
+    ('ftse', 'FTSE 100', 'UK', 'GBP', 'Europe', 'Yahoo ^FTSE', 'yahoo', '^FTSE'),
+    ('cac', 'CAC 40', 'France', 'EUR', 'Europe', 'Yahoo ^FCHI', 'yahoo', '^FCHI'),
+    ('eem', 'MSCI Emerging Markets (EEM ETF)', 'EM proxy', 'USD', 'Emerging markets', 'Yahoo EEM', 'yahoo', 'EEM'),
+]
+
+
+def yahoo_series(sym):
+    q = urllib.parse.quote(sym)
+    last = None
+    for host in ('query1', 'query2'):
+        try:
+            raw = get(f'https://{host}.finance.yahoo.com/v8/finance/chart/{q}?range=2y&interval=1d&includePrePost=false')
+            j = json.loads(raw)['chart']['result'][0]
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+    else:
+        raise RuntimeError(last)
+    meta = j['meta']
+    off = meta.get('gmtoffset', 0)
+    closes = j['indicators']['quote'][0]['close']
+    out = {}
+    for ts, c in zip(j['timestamp'], closes):
+        if c is None:
+            continue
+        dt = datetime.fromtimestamp(ts + off, tz=timezone.utc).date()
+        out[dt] = round(c, 2)
+    s = sorted(out.items())
+    # drop a bar for a session that is still trading (only matters on manual runs)
+    reg = (meta.get('currentTradingPeriod') or {}).get('regular') or {}
+    now = NOW.timestamp()
+    if reg and reg.get('start', 0) <= now < reg.get('end', 0) and s:
+        today_local = datetime.fromtimestamp(now + off, tz=timezone.utc).date()
+        if s[-1][0] == today_local:
+            s = s[:-1]
+    return s
+
+
+def eastmoney_series(secid):
+    beg = (NOW.date() - timedelta(days=800)).strftime('%Y%m%d')
+    url = ('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=' + secid +
+           '&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&beg=' + beg + '&end=20500101')
+    j = json.loads(get(url))
+    rows = []
+    for k in j['data']['klines']:
+        ds, c = k.split(',')[:2]
+        rows.append((d(ds), round(float(c), 2)))
+    rows.sort()
+    # Shanghai closes 07:00 UTC; drop today's bar if run before then
+    cn_now = NOW + timedelta(hours=8)
+    if rows and rows[-1][0] == cn_now.date() and cn_now.hour < 15:
+        rows = rows[:-1]
+    return rows
+
+
+def index_row(i, spec, s):
+    key, name, market, ccy, group, feed, _, _ = spec
+    last_dt, close = s[-1]
+    r = dict(key=key, order=i, index=name, market=market, currency=ccy, group=group, feed=feed,
+             as_of=last_dt.isoformat(), close=close)
+    prev = s[-2]
+    r['base_1d'], r['base_1d_date'] = prev[1], prev[0].isoformat()
+    for p, tgt in (('1w', last_dt - timedelta(days=7)), ('1m', minus_months(last_dt, 1)),
+                   ('3m', minus_months(last_dt, 3)), ('6m', minus_months(last_dt, 6))):
+        b = on_or_before(s, tgt)
+        r['base_' + p], r['base_' + p + '_date'] = (b[1], b[0].isoformat()) if b else (None, None)
+    b = on_or_before(s, date(last_dt.year - 1, 12, 31))
+    r['base_ytd'], r['base_ytd_date'] = (b[1], b[0].isoformat()) if b else (None, None)
+    return r
+
+
+def update_indexes():
+    old = {r['key']: r for r in (load('indexes.json', {}) or {}).get('rows', [])}
+    rows = []
+    for i, spec in enumerate(INDEXES):
+        key, fetcher, sym = spec[0], spec[6], spec[7]
+        try:
+            s = yahoo_series(sym) if fetcher == 'yahoo' else eastmoney_series(sym)
+            if len(s) < 200:
+                raise RuntimeError(f'only {len(s)} daily closes returned')
+            r = index_row(i, spec, s)
+            o = old.get(key)
+            if o and o.get('as_of', '') > r['as_of']:
+                raise RuntimeError(f"feed returned older data ({r['as_of']}) than stored ({o['as_of']})")
+            rows.append(r)
+            ok('index:' + key, f"{spec[5]} close {r['close']} on {r['as_of']}")
+        except Exception as e:  # noqa: BLE001
+            fail('index:' + key, e)
+            if key in old:
+                o = dict(old[key]); o['order'] = i; o['stale'] = True
+                rows.append(o)
+    if rows:
+        save('indexes.json', {'rows': rows, 'updated': STATUS['run_at']})
+
+
+# ---------- FRED ----------
+def fred(sid, start):
+    raw = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}').decode('utf-8')
+    rows = []
+    for rec in csv.reader(io.StringIO(raw)):
+        if not rec or not rec[0][:1].isdigit():
+            continue
+        try:
+            rows.append((d(rec[0]), float(rec[1])))
+        except ValueError:
+            pass
+    if not rows:
+        raise RuntimeError(f'FRED {sid}: no data')
+    return rows
+
+
+def change_bases(s):
+    last_dt, v = s[-1]
+    out = {'yld': v, 'as_of': last_dt.isoformat()}
+    for p, tgt in (('1w', last_dt - timedelta(days=7)), ('1m', minus_months(last_dt, 1)),
+                   ('1y', minus_months(last_dt, 12))):
+        b = on_or_before(s, tgt)
+        out['base_' + p], out['base_' + p + '_date'] = (b[1], b[0].isoformat()) if b else (None, None)
+    return out
+
+
+# ---------- other yield sources ----------
+def ecb(tenor, start):
+    key = f'B.U2.EUR.4F.G_N_A.SV_C_YM.SR_{tenor}'
+    raw = get(f'https://data-api.ecb.europa.eu/service/data/YC/{key}?startPeriod={start}&format=csvdata').decode('utf-8')
+    rows = []
+    for rec in csv.DictReader(io.StringIO(raw)):
+        try:
+            rows.append((d(rec['TIME_PERIOD']), round(float(rec['OBS_VALUE']), 3)))
+        except (ValueError, KeyError):
+            pass
+    rows.sort()
+    if not rows:
+        raise RuntimeError('ECB: no data')
+    return rows
+
+
+def boe(codes, start):
+    url = ('https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes'
+           f"&Datefrom={start.strftime('%d/%b/%Y')}&Dateto=now&SeriesCodes={','.join(codes)}"
+           '&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N')
+    raw = get(url).decode('utf-8', 'replace')
+    out = {c: [] for c in codes}
+    rd = csv.reader(io.StringIO(raw))
+    head = None
+    for rec in rd:
+        if not rec:
+            continue
+        if head is None:
+            if rec[0].strip().upper() == 'DATE':
+                head = [h.strip() for h in rec]
+            continue
+        try:
+            dt = datetime.strptime(rec[0].strip(), '%d %b %Y').date()
+        except ValueError:
+            continue
+        for c in codes:
+            if c in head:
+                try:
+                    out[c].append((dt, round(float(rec[head.index(c)]), 4)))
+                except ValueError:
+                    pass
+    for c in codes:
+        out[c].sort()
+        if not out[c]:
+            raise RuntimeError(f'BoE {c}: no data (response began: {raw[:120]!r})')
+    return out
+
+
+def mof():
+    base = 'https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/'
+    out = {'2Y': {}, '10Y': {}}
+    for path in ('historical/jgbcme_all.csv', 'jgbcme.csv'):
+        raw = get(base + path)
+        txt = raw.decode('utf-8', 'replace') if raw[:3] != b'\xef\xbb\xbf' else raw[3:].decode('utf-8')
+        head = None
+        for rec in csv.reader(io.StringIO(txt)):
+            if not rec:
+                continue
+            if head is None:
+                if rec[0].strip().lower() == 'date':
+                    head = [h.strip() for h in rec]
+                continue
+            try:
+                y, m, dd = (int(x) for x in rec[0].strip().split('/'))
+                dt = date(y, m, dd)
+            except ValueError:
+                continue
+            for t in out:
+                if t in head:
+                    try:
+                        out[t][dt] = float(rec[head.index(t)])
+                    except ValueError:
+                        pass
+    res = {t: sorted(v.items()) for t, v in out.items()}
+    for t in res:
+        if not res[t]:
+            raise RuntimeError('MOF: no data for ' + t)
+    return res
+
+
+def update_yields():
+    old = {r['key']: r for r in (load('yields.json', {}) or {}).get('rows', [])}
+    start = NOW.date() - timedelta(days=430)
+    F = 'https://fred.stlouisfed.org/series/'
+    ECBU = 'https://data.ecb.europa.eu/data/datasets/YC'
+    BOEU = 'https://www.bankofengland.co.uk/boeapps/database/'
+    MOFU = 'https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm'
+    ecb_note = 'ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself'
+    specs = [
+        ('ust3m', 'US Treasury', '3M', 'fred', 'DGS3MO', 'FRED (US Treasury constant maturity)', F + 'DGS3MO', ''),
+        ('ust2', 'US Treasury', '2Y', 'fred', 'DGS2', 'FRED (US Treasury constant maturity)', F + 'DGS2', ''),
+        ('ust5', 'US Treasury', '5Y', 'fred', 'DGS5', 'FRED (US Treasury constant maturity)', F + 'DGS5', ''),
+        ('ust10', 'US Treasury', '10Y', 'fred', 'DGS10', 'FRED (US Treasury constant maturity)', F + 'DGS10', ''),
+        ('ust30', 'US Treasury', '30Y', 'fred', 'DGS30', 'FRED (US Treasury constant maturity)', F + 'DGS30', ''),
+        ('tips10', 'US TIPS (real)', '10Y', 'fred', 'DFII10', 'FRED (DFII10)', F + 'DFII10', 'Inflation-adjusted yield'),
+        ('eu2', 'Euro area AAA govt', '2Y', 'ecb', '2Y', 'ECB yield curve (AAA-rated, spot)', ECBU, ecb_note),
+        ('eu10', 'Euro area AAA govt', '10Y', 'ecb', '10Y', 'ECB yield curve (AAA-rated, spot)', ECBU, ecb_note),
+        ('gilt5', 'UK Gilt', '5Y', 'boe', 'IUDSNPY', 'Bank of England (IUDSNPY, nominal par yield)', BOEU, 'BoE does not publish a 2Y par yield in this series'),
+        ('gilt10', 'UK Gilt', '10Y', 'boe', 'IUDMNPY', 'Bank of England (IUDMNPY, nominal par yield)', BOEU, ''),
+        ('jgb2', 'Japan JGB', '2Y', 'mof', '2Y', 'Japan Ministry of Finance (JGB curve)', MOFU, ''),
+        ('jgb10', 'Japan JGB', '10Y', 'mof', '10Y', 'Japan Ministry of Finance (JGB curve)', MOFU, ''),
+    ]
+    cache = {}
+
+    def series(kind, sid):
+        if kind == 'fred':
+            return fred(sid, start.isoformat())
+        if kind == 'ecb':
+            return ecb(sid, start.isoformat())
+        if kind == 'boe':
+            if 'boe' not in cache:
+                cache['boe'] = boe(['IUDSNPY', 'IUDMNPY'], start)
+            return cache['boe'][sid]
+        if kind == 'mof':
+            if 'mof' not in cache:
+                cache['mof'] = mof()
+            return cache['mof'][sid]
+
+    rows = []
+    for i, (key, market, tenor, kind, sid, src, url, note) in enumerate(specs, 1):
+        try:
+            s = series(kind, sid)
+            r = dict(key=key, order=i, market=market, tenor=tenor, **change_bases(s), source=src, url=url, note=note)
+            rows.append(r)
+            ok('yield:' + key, f"{r['yld']} on {r['as_of']}")
+        except Exception as e:  # noqa: BLE001
+            fail('yield:' + key, e)
+            if key in old:
+                o = dict(old[key]); o['stale'] = True; rows.append(o)
+    save('yields.json', {'rows': rows, 'updated': STATUS['run_at']})
+
+
+# ---------- credit spreads + history ----------
+def weekly_last(series):
+    wk = {}
+    for dt, v in series:
+        iso = dt.isocalendar()
+        wk[(iso[0], iso[1])] = (dt, v)
+    return [wk[k] for k in sorted(wk)]
+
+
+def update_spreads():
+    old = {r['key']: r for r in (load('spreads.json', {}) or {}).get('rows', [])}
+    F = 'https://fred.stlouisfed.org/series/'
+    specs = [
+        ('hy', 'US High Yield (all)', 'High yield', 'BAMLH0A0HYM2', ''),
+        ('bb', 'US High Yield BB', 'High yield', 'BAMLH0A1HYBB', ''),
+        ('ccc', 'US High Yield CCC & lower', 'High yield', 'BAMLH0A3HYC', ''),
+        ('ig', 'US Investment Grade (all)', 'Investment grade', 'BAMLC0A0CM', ''),
+        ('bbb', 'US Investment Grade BBB', 'Investment grade', 'BAMLC0A4CBBB', ''),
+        ('baa', "Moody's Baa yield minus 10Y Treasury", 'Long-run check', 'BAA10Y', 'Not an OAS; a simple yield spread with 40 years of history'),
+    ]
+    got = {}
+    rows = []
+    for i, (key, name, grp, sid, note) in enumerate(specs, 1):
+        try:
+            s = fred(sid, '1986-01-01' if key == 'baa' else '2000-01-01')
+            got[key] = s
+            vals = [v for _, v in s]
+            last_dt, v = s[-1]
+            cb = change_bases(s)
+            mn = min(s, key=lambda x: x[1]); mx = max(s, key=lambda x: x[1])
+            r = dict(key=key, order=i, name=name, group=grp, oas=v, as_of=last_dt.isoformat(),
+                     base_1w=cb['base_1w'], base_1w_date=cb['base_1w_date'],
+                     base_1m=cb['base_1m'], base_1m_date=cb['base_1m_date'],
+                     base_1y=cb['base_1y'], base_1y_date=cb['base_1y_date'],
+                     win_min=mn[1], win_min_date=mn[0].isoformat(), win_max=mx[1], win_max_date=mx[0].isoformat(),
+                     win_median=round(statistics.median(vals), 2),
+                     win_pctile=round(sum(1 for x in vals if x < v) / len(vals) * 100),
+                     window_start=s[0][0].isoformat(), source='FRED ' + sid, url=F + sid, note=note)
+            rows.append(r)
+            ok('spread:' + key, f'{v} on {last_dt}')
+        except Exception as e:  # noqa: BLE001
+            fail('spread:' + key, e)
+            if key in old:
+                o = dict(old[key]); o['stale'] = True; rows.append(o)
+    save('spreads.json', {'rows': rows, 'updated': STATUS['run_at']})
+
+    # weekly OAS history
+    if all(k in got for k in ('hy', 'ig', 'bbb', 'bb', 'ccc')):
+        maps = {k: dict(weekly_last(got[k])) for k in ('hy', 'ig', 'bbb', 'bb', 'ccc')}
+        dates = sorted(set().union(*[set(m) for m in maps.values()]))
+        hist = [{'date': dt.isoformat(), **{k: maps[k].get(dt) for k in maps}} for dt in dates]
+        save('spread_hist.json', {'rows': hist, 'updated': STATUS['run_at']})
+    # monthly Baa-10Y average
+    if 'baa' in got:
+        mon = {}
+        for dt, v in got['baa']:
+            mon.setdefault(dt.strftime('%Y-%m'), []).append(v)
+        save('baa_hist.json', {'rows': [{'month': m, 'spread': round(sum(v) / len(v), 2)} for m, v in sorted(mon.items())],
+                               'updated': STATUS['run_at']})
+
+
+def update_ust_hist():
+    try:
+        start = (NOW.date() - timedelta(days=3 * 366)).isoformat()
+        cols = {'y3m': 'DGS3MO', 'y2': 'DGS2', 'y10': 'DGS10'}
+        maps = {k: dict(weekly_last(fred(sid, start))) for k, sid in cols.items()}
+        dates = sorted(set().union(*[set(m) for m in maps.values()]))
+        save('ust_hist.json', {'rows': [{'date': dt.isoformat(), **{k: maps[k].get(dt) for k in maps}} for dt in dates],
+                               'updated': STATUS['run_at']})
+        ok('ust_hist', f'{len(dates)} weeks')
+    except Exception as e:  # noqa: BLE001
+        fail('ust_hist', e)
+
+
+# ---------- headlines ----------
+NEWS_Q = {
+    'spx': '"S&P 500" stocks', 'csi': '"CSI 300" OR "China stocks" OR "Shanghai Composite"',
+    'hsi': '"Hang Seng"', 'kospi': 'KOSPI', 'nifty': 'Nifty Sensex',
+    'sxxp': '"STOXX 600"', 'sx5e': '"Euro Stoxx 50" OR "euro zone stocks"', 'dax': 'DAX Frankfurt stocks',
+    'ftse': '"FTSE 100"', 'cac': '"CAC 40"', 'eem': '"emerging markets" stocks MSCI',
+    'rates': '"Federal Reserve" OR ECB OR "Bank of England" OR "Bank of Japan" rate decision',
+    'credit': '"high-yield" OR "junk bond" OR "credit spreads"',
+}
+
+
+def news(q, n=4):
+    url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode(
+        {'q': q + ' when:3d', 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
+    root = ET.fromstring(get(url))
+    items = []
+    seen = set()
+    for it in root.iter('item'):
+        title = (it.findtext('title') or '').strip()
+        src_el = it.find('source')
+        src = (src_el.text or '').strip() if src_el is not None else ''
+        if src and title.endswith(' - ' + src):
+            title = title[: -len(' - ' + src)]
+        k = title.lower()[:80]
+        if not title or k in seen:
+            continue
+        seen.add(k)
+        try:
+            pub = parsedate_to_datetime(it.findtext('pubDate')).astimezone(timezone.utc)
+        except Exception:  # noqa: BLE001
+            continue
+        items.append({'title': title, 'source': src, 'url': (it.findtext('link') or '').strip(),
+                      'published': pub.strftime('%Y-%m-%dT%H:%M:%SZ')})
+    items.sort(key=lambda x: x['published'], reverse=True)
+    return items[:n]
+
+
+def update_headlines():
+    old = (load('headlines.json', {}) or {}).get('items', {})
+    out = {}
+    for key, q in NEWS_Q.items():
+        try:
+            out[key] = news(q)
+            ok('news:' + key, f'{len(out[key])} headlines')
+        except Exception as e:  # noqa: BLE001
+            fail('news:' + key, e)
+            out[key] = old.get(key, [])
+        time.sleep(1)
+    save('headlines.json', {'items': out, 'updated': STATUS['run_at'],
+                            'source': 'Google News RSS search, last 3 days'})
+
+
+def main():
+    for fn in (update_indexes, update_yields, update_spreads, update_ust_hist, update_headlines):
+        try:
+            fn()
+        except Exception as e:  # noqa: BLE001
+            fail(fn.__name__, traceback.format_exc(limit=2))
+    bad = [k for k, v in STATUS['sources'].items() if not v['ok']]
+    STATUS['failed'] = bad
+    save('status.json', STATUS)
+    print(f"done: {len(STATUS['sources']) - len(bad)} ok, {len(bad)} failed {bad}")
+
+
+if __name__ == '__main__':
+    main()

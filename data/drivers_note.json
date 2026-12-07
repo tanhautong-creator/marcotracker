@@ -1,0 +1,14 @@
+{
+ "headline": "AI-trade jitters hit Asia's tech-heavy markets; Europe and India held up",
+ "figures_asof": "2026-12-04",
+ "researched": "2026-12-06",
+ "lede": "The week ended with a reversal. On Thursday and Friday, a Wall Street Journal report that OpenAI was behind its Q4 revenue targets, then a report that Nvidia was delaying its quarterly filing, reopened doubts about AI spending. Chip-heavy Korea, Hong Kong and the Nasdaq sold off hardest. Defensive-heavy Europe, led by a record FTSE 100, and India, buoyed by a November inflow surge, held their ground.",
+ "backdrop": [
+  {"title": "Rates still rising", "text": "A Fed hike at the 8–9 Dec meeting is seen as near-certain; the ECB is expected to hike 25 bp next week; the RBI surprised with 50 bp on 4 Dec.",
+   "sources": [{"label": "Reuters via Euronext, 4 Dec", "url": "https://live.euronext.com/en/financial-news/stocks-slip-nvidia-filing-delay"}, {"label": "Reuters via Business Recorder, 4 Dec", "url": "https://www.brecorder.com/news/40452043/europes-stoxx-600-ends-slightly-higher"}]},
+  {"title": "Weak US jobs", "text": "November payrolls fell 6,000 against +90,000 expected. Yields dipped, and odds of a further January Fed hike eased to 63% from 70%.",
+   "sources": [{"label": "Reuters via Euronext, 4 Dec", "url": "https://live.euronext.com/en/financial-news/stocks-slip-nvidia-filing-delay"}]},
+  {"title": "AI-spending doubts", "text": "OpenAI's annualised revenue was about $50bn at end-November, flat over two months and about 20% below its internal Q4 target (WSJ, as reported).",
+   "sources": [{"label": "Seoul Economic Daily, 4 Dec", "url": "https://en.sedaily.com/market/2026/12/04/kospi-plunges-on-openai-shock-samsung-sk-hynix-swing-to-3"}]}
+ ]
+}
