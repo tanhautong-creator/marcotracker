@@ -96,12 +96,12 @@
     <header class="rb-head">
       <h1>Rates &amp; bond spreads</h1>
       <p class="rb-lede" id="rb-lede"></p>
-      <p class="rb-sub">Every figure carries its source and as-of date. Yields come from FRED (US Treasury), the ECB, the Bank of England and Japan's Ministry of Finance, and credit spreads from ICE BofA indexes on FRED, all refreshed automatically each morning. Policy rates and the calendar are typed from central bank sites and dated; expectations are labelled by type.</p>
+      <p class="rb-sub">Every figure carries its source and as-of date. Yields come from FRED (US Treasury), the ECB, the Bank of England and Japan's Ministry of Finance, and credit spreads from ICE BofA indexes on FRED, all refreshed automatically several times a day. Policy rates and the calendar are typed from central bank sites and dated; expectations are labelled by type.</p>
     </header>
     <div class="rb-grid">
       <section class="rb-card">
         <div><h2>1 · Credit spreads (option-adjusted, over Treasuries)</h2><p class="rb-k">The extra yield a corporate bond pays over a Treasury, in percentage points. Wider spreads mean more pay for credit risk, and usually more stress.</p></div>
-        <div class="rb-wrap"><table class="rb-t"><thead><tr><th>Index</th><th class="n">Spread</th><th class="n">1M</th><th class="n">1Y</th><th>Range in window</th><th class="n">Pctile</th></tr></thead><tbody id="spread-rows"></tbody></table></div>
+        <div class="rb-wrap"><table class="rb-t"><thead><tr><th>Index</th><th class="n">Spread</th><th class="n">1M</th><th class="n">1Y</th><th class="hide-sm">Range in window</th><th class="n">Pctile</th></tr></thead><tbody id="spread-rows"></tbody></table></div>
         <p class="rb-note">Range shows low, median (tick) and high over the window, with today as the dot. Percentile = share of daily closes in the window below today's spread. FRED only publishes about the last 3 years of ICE BofA data, so the 40-year Baa row is the long-run check.</p>
         <div class="rb-two">
           <div><h3>High yield spread (weekly)</h3><div class="rb-chart sm" id="hy-chart"></div></div>

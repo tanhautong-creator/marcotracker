@@ -199,3 +199,10 @@ th.sp-h{text-align:center!important}
 .dv-old{margin-top:12px;font-size:var(--cap)}
 .dv-old summary{cursor:pointer;color:var(--muted)}
 .dv-old p,.dv-old ul{font-size:14px}
+@media(max-width:560px){
+  .ov-t th,.ov-t td{padding:6px 3px;font-size:12.5px}
+  .ov-t td.nm{min-width:84px}
+  td.sp{width:46px}
+  .mt-status{font-size:12px}
+}
+@media(max-width:560px){.rb-t td.nm{white-space:normal;min-width:120px}}

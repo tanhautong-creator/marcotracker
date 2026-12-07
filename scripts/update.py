@@ -489,7 +489,7 @@ REPUTABLE = {
 
 # Headlines that are product listings, stock tips or clickbait rather than market news
 JUNK = ('stock chart', 'to buy', 'got $', 'should you buy', 'price prediction', 'is it a buy', 'think you can',
-        'dividend stocks', 'stocks to watch', 'etf |', 'ucits etf', 'quote |', 'price today', 'buy now')
+        'dividend stocks', 'stocks to watch', 'overview (', 'etf tdr', ' overview |', 'etf |', 'ucits etf', 'quote |', 'price today', 'buy now')
 
 
 def reputable(src):

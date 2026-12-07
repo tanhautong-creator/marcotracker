@@ -24,12 +24,13 @@
     td.style.setProperty('--a', Math.min(22, Math.abs(v) / cap * 22).toFixed(1) + '%');
   };
   const GROUPS = ['Americas', 'Asia', 'Europe', 'Emerging markets'];
+  const FALLBACK = { cac: ['sxxp', 'Europe-wide'], dax: ['sxxp', 'Europe-wide'], sx5e: ['sxxp', 'Europe-wide'], ftse: ['sxxp', 'Europe-wide'], hsi: ['csi', 'China markets'], csi: ['hsi', 'Hong Kong'] };
   // tiny 1Y line: pts = [[date, value], ...]; upGood decides colour (green when it went the 'good' way)
   const spark = (pts, upGood, fmtv) => {
     const td = document.createElement('td'); td.className = 'sp';
     pts = (pts || []).filter((p) => isnum(p[1]));
     if (pts.length < 2) { td.textContent = '—'; return td; }
-    const W = 64, H = 18, vs = pts.map((p) => +p[1]), lo = Math.min(...vs), hi = Math.max(...vs);
+    const W = innerWidth < 560 ? 44 : 64, H = 18, vs = pts.map((p) => +p[1]), lo = Math.min(...vs), hi = Math.max(...vs);
     const X = (i) => (i / (pts.length - 1) * (W - 2) + 1).toFixed(1), Y = (val) => (H - 2 - (val - lo) / (hi - lo || 1) * (H - 4)).toFixed(1);
     const first = vs[0], last = vs[vs.length - 1], up = last >= first;
     const col = up === upGood ? 'var(--ok)' : 'var(--bad)';
@@ -88,9 +89,10 @@
   (() => {
     const s = D.status, st = $('status'); st.replaceChildren();
     const when = (s && s.run_at) || (D.indexes && D.indexes.updated);
-    st.append(T('Data updated ' + (when ? sgt(when) + ' (' + ago(when) + ')' : '—') + '. Updates automatically about 3 times each trading day (around 6:47 AM, 4:47 PM and 12:47 AM SGT). '));
-    st.append(link('https://github.com/tanhautong-creator/marcotracker/actions/workflows/update-data.yml', 'Pull fresh data now'));
-    st.append(T(' (GitHub sign-in, then "Run workflow"; about 3 minutes, then tap Refresh).'));
+    st.append(T('Updated ' + (when ? sgt(when) + ' (' + ago(when) + ')' : '—') + ' · auto 3× per trading day · '));
+    const a = link('https://github.com/tanhautong-creator/marcotracker/actions/workflows/update-data.yml', 'pull fresh data');
+    a.title = 'Opens GitHub: sign in, press "Run workflow", wait about 3 minutes, then tap Refresh here. Automatic updates run around 6:47 AM, 4:47 PM and 12:47 AM SGT on trading days.';
+    st.append(a);
     const bad = s && s.failed && s.failed.length ? s.failed : [];
     if (bad.length) {
       const det = el('details'); det.append(el('summary', null, bad.length + ' source' + (bad.length > 1 ? 's' : '') + ' failed; older figures kept'));
@@ -147,7 +149,7 @@
     for (const r of big) {
       const li = el('li'); const top = el('div', 'ov-mv-top'); top.append(el('strong', null, r.index));
       for (const [l, p] of [['1D', '1d'], ['1W', '1w']]) { const x = RET.get(r.key)[p]; const s = el('span', 'pill'); s.append(el('small', null, l), el('span', x > 0 ? 'pos' : x < 0 ? 'neg' : '', pct(x))); top.append(s); }
-      li.append(top); li.append(headlineList(NEWS[r.key], 2)); ul.append(li);
+      li.append(top); li.append(headlineList((NEWS[r.key] || []).length || !FALLBACK[r.key] ? NEWS[r.key] : NEWS[FALLBACK[r.key][0]], 2)); ul.append(li);
     }
   })();
 
@@ -203,7 +205,9 @@
         const chips = el('div', 'dv-chips');
         for (const [l, p] of [['1D', '1d'], ['1W', '1w'], ['1M', '1m'], ['YTD', 'ytd']]) { const val = RET.get(r.key)[p]; const ch = el('span', 'pill'); ch.append(el('small', null, l), el('span', val > 0 ? 'pos' : val < 0 ? 'neg' : '', pct(val))); chips.append(ch); }
         c.append(chips);
-        c.append(el('div', 'dv-sec', 'Latest headlines')); c.append(headlineList(NEWS[r.key], 4));
+        const own = NEWS[r.key] || [];
+        if (own.length || !FALLBACK[r.key]) { c.append(el('div', 'dv-sec', 'Latest headlines')); c.append(headlineList(own, 4)); }
+        else { c.append(el('div', 'dv-sec', 'Latest headlines · ' + FALLBACK[r.key][1] + ' (none specific to this index)')); c.append(headlineList(NEWS[FALLBACK[r.key][0]], 3)); }
         const d = DRV.get(r.key);
         if (d) {
           const det = el('details', 'dv-old'); det.append(el('summary', null, 'Earlier analysis, as of ' + dShort(asof) + ' (sourced)'));
@@ -289,7 +293,7 @@
         const c = bpc(r.oas, r['base_' + p]); const td = tr.insertCell(); td.className = 'n ' + (c > 0 ? 'up' : c < 0 ? 'dn' : '');
         td.textContent = sbp(c); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
       }
-      const rg = tr.insertCell(); const lo = +r.win_min, hi = +r.win_max, f = (x) => ((x - lo) / (hi - lo) * 100).toFixed(1) + '%';
+      const rg = tr.insertCell(); rg.className = 'hide-sm'; const lo = +r.win_min, hi = +r.win_max, f = (x) => ((x - lo) / (hi - lo) * 100).toFixed(1) + '%';
       const bx = el('div', 'rb-range'); bx.append(el('div', 'bar')); const md = el('div', 'md'); md.style.left = f(+r.win_median); bx.append(md);
       const dot = el('div', 'dot'); dot.style.left = f(+r.oas); bx.append(dot); rg.append(bx);
       rg.append(el('small', null, pc(lo) + ' – ' + pc(hi) + ' · median ' + pc(r.win_median) + ' · since ' + fmt(r.window_start, { month: 'short', year: 'numeric' })));
