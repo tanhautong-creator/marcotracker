@@ -128,6 +128,12 @@ def yahoo_series(sym):
             continue
         dt = datetime.fromtimestamp(ts + off, tz=timezone.utc).date()
         out[dt] = round(c, 2)
+    # Yahoo's daily bars sometimes lag a session behind its own last quote: add the finished session from meta
+    rmt, rmp = meta.get('regularMarketTime'), meta.get('regularMarketPrice')
+    if rmt and rmp:
+        rd = datetime.fromtimestamp(rmt + off, tz=timezone.utc).date()
+        if out and rd > max(out):
+            out[rd] = round(rmp, 2)
     s = sorted(out.items())
     # drop a bar for a session that is still trading (only matters on manual runs)
     reg = (meta.get('currentTradingPeriod') or {}).get('regular') or {}
@@ -339,6 +345,8 @@ def update_themes():
                     members.append({'sym': sym, 'close': lc[1], 'date': lc[0].isoformat(), 'base': on_or_before(p, start)[1]})
             spec = (key, name, region, ccy, region, ' + '.join(syms), None, None)
             r = index_row(i, spec, s)
+            if key in old and old[key].get('as_of', '') > r['as_of'] and not old[key].get('stale'):
+                raise RuntimeError(f"feed returned older data ({r['as_of']}) than stored ({old[key]['as_of']})")
             r.update(name=name, region=region, cat=cat, what=what, symbols=syms, is_basket=len(syms) > 1)
             if members:
                 r['members'] = members
