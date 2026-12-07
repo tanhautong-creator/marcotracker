@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T09:59:05Z",
+ "run_at": "2026-12-07T10:04:56Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -19,7 +19,7 @@
   },
   "index:nifty": {
    "ok": true,
-   "detail": "Yahoo ^NSEI close 25698.9 on 2026-12-04"
+   "detail": "Yahoo ^NSEI close 25848.1 on 2026-12-07"
   },
   "index:sxxp": {
    "ok": true,
@@ -75,19 +75,19 @@
   },
   "theme:in_cons": {
    "ok": true,
-   "detail": "^CNXFMCG 49210.1 on 2026-12-04"
+   "detail": "^CNXFMCG 49508.3 on 2026-12-07"
   },
   "theme:in_it": {
    "ok": true,
-   "detail": "^CNXIT 32923.9 on 2026-12-04"
+   "detail": "^CNXIT 34403.9 on 2026-12-07"
   },
   "theme:in_bank": {
    "ok": true,
-   "detail": "^NSEBANK 64118.75 on 2026-12-04"
+   "detail": "^NSEBANK 64067.05 on 2026-12-07"
   },
   "theme:in_pharma": {
    "ok": true,
-   "detail": "^CNXPHARMA 29840.55 on 2026-12-04"
+   "detail": "^CNXPHARMA 30298.25 on 2026-12-07"
   },
   "theme:eu_lux": {
    "ok": true,
@@ -183,7 +183,7 @@
   },
   "news:csi": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:hsi": {
    "ok": true,
@@ -215,7 +215,7 @@
   },
   "news:cac": {
    "ok": true,
-   "detail": "1 headlines"
+   "detail": "0 headlines"
   },
   "news:eem": {
    "ok": true,
@@ -251,7 +251,7 @@
   },
   "news:cb_pboc": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:cb_rbi": {
    "ok": true,
@@ -263,7 +263,7 @@
   },
   "news:cb_mas": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:th_us_semis": {
    "ok": true,
@@ -271,7 +271,7 @@
   },
   "news:th_us_tech": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_us_soft": {
    "ok": true,
@@ -287,7 +287,7 @@
   },
   "news:th_cn_cons": {
    "ok": true,
-   "detail": "0 headlines"
+   "detail": "4 headlines"
   },
   "news:th_cn_tech": {
    "ok": true,
@@ -310,8 +310,8 @@
    "detail": "2 headlines"
   },
   "news:th_eu_lux": {
-   "ok": false,
-   "detail": "https://news.google.com/rss/search?q=%22luxury+stocks%22+OR+LVMH+OR+Hermes+OR+Kering+OR+Richemont+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "detail": "4 headlines"
   },
   "news:th_eu_def": {
    "ok": true,
@@ -325,7 +325,5 @@
  "notes": [
   "CSI 300 from Tencent quotes (Eastmoney unavailable)"
  ],
- "failed": [
-  "news:th_eu_lux"
- ]
+ "failed": []
 }
