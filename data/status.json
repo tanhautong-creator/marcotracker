@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T10:37:51Z",
+ "run_at": "2026-12-07T10:54:59Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -287,7 +287,7 @@
   },
   "news:cb_ecb": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:cb_boe": {
    "ok": true,
@@ -299,7 +299,7 @@
   },
   "news:cb_pboc": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:cb_rbi": {
    "ok": true,
