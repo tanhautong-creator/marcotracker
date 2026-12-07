@@ -229,34 +229,34 @@ def update_indexes():
 # ---------- thematic trackers ----------
 # key, name, region, symbols, currency, what the tracker is (shown on the page), news query
 THEMES = [
-    ('us_semis', 'US Semiconductors (AI Hardware)', 'United States', ['^SOX'], 'USD',
+    ('us_semis', 'US Semis (AI Chips)', 'United States', ['^SOX'], 'USD',
      'PHLX Semiconductor Index (^SOX), the 30 largest US-listed chip companies', '"semiconductor stocks" OR "chip stocks" OR Nvidia'),
     ('us_tech', 'US Big Tech', 'United States', ['^NDX'], 'USD',
      'Nasdaq-100 index (^NDX)', '"Nasdaq 100" OR "megacap tech" OR "Magnificent Seven"'),
-    ('us_soft', 'US Software & AI Apps', 'United States', ['IGV'], 'USD',
+    ('us_soft', 'US Software & AI', 'United States', ['IGV'], 'USD',
      'iShares Expanded Tech-Software Sector ETF (IGV), price in USD', '"software stocks" OR "software sector" AI'),
     ('us_ind', 'US Industrials', 'United States', ['XLI'], 'USD',
      'Industrial Select Sector SPDR ETF (XLI), the S&P 500 industrials sector', '"industrial stocks" OR "industrials sector" OR "S&P 500 industrials"'),
-    ('us_hc', 'US Hospitals & Health Providers', 'United States', ['IHF'], 'USD',
+    ('us_hc', 'US Hospitals & Care', 'United States', ['IHF'], 'USD',
      'iShares US Healthcare Providers ETF (IHF): hospitals, health insurers and care providers', '"hospital stocks" OR "health insurers" OR UnitedHealth OR "HCA Healthcare"'),
     ('cn_cons', 'China Consumer', 'China', ['CHIQ'], 'USD',
      'Global X MSCI China Consumer Discretionary ETF (CHIQ), price in USD', '"China consumer" OR "Chinese consumers" OR "China retail sales" stocks'),
     ('cn_tech', 'China Internet & AI', 'China', ['KWEB'], 'USD',
      'KraneShares CSI China Internet ETF (KWEB), price in USD', '"Chinese tech stocks" OR "China tech stocks" OR Alibaba OR Tencent OR "Hang Seng Tech"'),
-    ('in_cons', 'India Consumer (FMCG)', 'India', ['^CNXFMCG'], 'INR',
+    ('in_cons', 'India Consumer', 'India', ['^CNXFMCG'], 'INR',
      'Nifty FMCG index (^CNXFMCG)', '"Nifty FMCG" OR "FMCG stocks" OR "consumer stocks" India'),
-    ('in_it', 'India IT Services', 'India', ['^CNXIT'], 'INR',
+    ('in_it', 'India IT', 'India', ['^CNXIT'], 'INR',
      'Nifty IT index (^CNXIT)', '"Nifty IT" OR Infosys OR TCS OR "IT stocks" India'),
     ('in_bank', 'India Banks', 'India', ['^NSEBANK'], 'INR',
      'Nifty Bank index (^NSEBANK)', '"Nifty Bank" OR "bank stocks" India OR HDFC Bank'),
-    ('in_pharma', 'India Pharma & Healthcare', 'India', ['^CNXPHARMA'], 'INR',
+    ('in_pharma', 'India Pharma', 'India', ['^CNXPHARMA'], 'INR',
      'Nifty Pharma index (^CNXPHARMA)', '"Nifty Pharma" OR "pharma stocks" India OR "hospital stocks" India'),
-    ('eu_lux', 'European Luxury', 'Europe', ['MC.PA', 'RMS.PA', 'CFR.SW', 'KER.PA', 'MONC.MI'], 'Local',
+    ('eu_lux', 'Europe Luxury', 'Europe', ['MC.PA', 'RMS.PA', 'CFR.SW', 'KER.PA', 'MONC.MI'], 'Local',
      'Equal-weight basket of LVMH, Hermès, Richemont, Kering and Moncler (local-currency prices), rebased to 100; no free luxury index exists',
      '"luxury stocks" OR LVMH OR Hermes OR Kering OR Richemont'),
-    ('eu_def', 'European Defence', 'Europe', ['EUAD'], 'USD',
+    ('eu_def', 'Europe Defence', 'Europe', ['EUAD'], 'USD',
      'Select STOXX Europe Aerospace & Defense ETF (EUAD), price in USD', '"European defence stocks" OR "European defense stocks" OR Rheinmetall'),
-    ('eu_bank', 'European Banks', 'Europe', ['EUFN'], 'USD',
+    ('eu_bank', 'Europe Banks', 'Europe', ['EUFN'], 'USD',
      'iShares MSCI Europe Financials ETF (EUFN), price in USD', '"European banks" OR "euro zone banks" stocks'),
 ]
 
@@ -574,13 +574,13 @@ REPUTABLE = {
     'the hindu businessline', 'hindu businessline', 'moneycontrol', 'ndtv profit', 'the hindu', 'hindustan times',
     'business recorder', 'the star', 'japan times', 'the japan times', 'kyodo news', 'dw', 'deutsche welle', 'france 24',
     'euronews', 'les echos', 'le monde', 'handelsblatt', 'frankfurter allgemeine', 'politico europe', 'the irish times',
-    'abc news', 'cbs news', 'nbc news', 'npr', 'sky news', 'the australian financial review', 'afr', 'the globe and mail',
+    'abc news', 'cbs news', 'nbc news', 'npr', 'sky news', 'the australian financial review', 'afr',
 }
 
 
 # Headlines that are product listings, stock tips or clickbait rather than market news
 JUNK = ('stock chart', 'to buy', 'got $', 'should you buy', 'price prediction', 'is it a buy', 'think you can',
-        'dividend stocks', 'stocks to watch', 'overview (', 'etf tdr', ' overview |', 'etf |', 'ucits etf', 'quote |', 'price today', 'buy now')
+        'dividend stocks', 'stocks to watch', 'prediction:', 'once-in-a-generation', 'likely to double', 'should you', 'is this a', 'motley fool', 'millionaire', 'forever stock', 'no-brainer', 'to own for', 'overview (', 'etf tdr', ' overview |', 'etf |', 'ucits etf', 'quote |', 'price today', 'buy now')
 
 
 def reputable(src):

@@ -1,6 +1,6 @@
 'use strict';
 (async function () {
-  // ---------- helpers ----------
+  // ================= helpers =================
   const $ = (id) => document.getElementById(id);
   const el = (tag, c, txt) => { const e = document.createElement(tag); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
   const T = (s) => document.createTextNode(s);
@@ -18,341 +18,157 @@
   const sgt = (iso) => new Date(iso).toLocaleString('en-GB', { timeZone: 'Asia/Singapore', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) + ' SGT';
   const ago = (iso) => { const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? Math.max(1, Math.round(h * 60)) + 'm ago' : h < 48 ? Math.round(h) + 'h ago' : Math.round(h / 24) + 'd ago'; };
   const ord = (pv) => pv + ((pv % 100 >= 11 && pv % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[pv % 10] || 'th'));
-  const shade = (td, v, cap, goodWhenUp) => {
+  const bpc = (a, b) => isnum(a) && isnum(b) ? Math.round((a - b) * 100) : null;
+  const median = (a) => { const s = a.filter(isnum).map(Number).sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
+  // positive = green, negative = red, everywhere
+  const shade = (td, v, cap) => {
     if (!isnum(v) || v === 0) return;
-    td.classList.add((v > 0) === goodWhenUp ? 'good' : 'bad');
+    td.classList.add(v > 0 ? 'good' : 'bad');
     td.style.setProperty('--a', Math.min(22, Math.abs(v) / cap * 22).toFixed(1) + '%');
   };
-  const GROUPS = ['Americas', 'Asia', 'Europe', 'Emerging markets'];
-  const FALLBACK = { cac: ['sxxp', 'Europe-wide'], dax: ['sxxp', 'Europe-wide'], sx5e: ['sxxp', 'Europe-wide'], ftse: ['sxxp', 'Europe-wide'], hsi: ['csi', 'China markets'], csi: ['hsi', 'Hong Kong'] };
-  // tiny 1Y line: pts = [[date, value], ...]; upGood decides colour (green when it went the 'good' way)
-  const spark = (pts, upGood, fmtv) => {
-    const td = document.createElement('td'); td.className = 'sp';
-    pts = (pts || []).filter((p) => isnum(p[1]));
-    if (pts.length < 2) { td.textContent = '—'; return td; }
-    const W = innerWidth < 560 ? 44 : 64, H = 18, vs = pts.map((p) => +p[1]), lo = Math.min(...vs), hi = Math.max(...vs);
-    const X = (i) => (i / (pts.length - 1) * (W - 2) + 1).toFixed(1), Y = (val) => (H - 2 - (val - lo) / (hi - lo || 1) * (H - 4)).toFixed(1);
-    const first = vs[0], last = vs[vs.length - 1], up = last >= first;
-    const col = up === upGood ? 'var(--ok)' : 'var(--bad)';
-    td.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><path fill="none" stroke-width="1.4" stroke-linejoin="round" style="stroke:' + col + '" d="' +
-      vs.map((val, i) => (i ? 'L' : 'M') + X(i) + ',' + Y(val)).join('') + '"/><circle r="1.8" cx="' + X(vs.length - 1) + '" cy="' + Y(last) + '" style="fill:' + col + '"/></svg>';
-    tip(td, '1Y: ' + fmtv(first) + ' on ' + dLong(pts[0][0]) + ' → ' + fmtv(last) + ' on ' + dLong(pts[pts.length - 1][0]) + ' · low ' + fmtv(lo) + ', high ' + fmtv(hi));
-    return td;
-  };
-  const median = (a) => { const s = a.filter(isnum).map(Number).sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
+  const pill = (label, v, f = pct) => { const p = el('span', 'pill'); p.append(el('small', null, label), el('span', v > 0 ? 'pos' : v < 0 ? 'neg' : '', f(v))); return p; };
 
-  // tap-or-hover tooltip for anything with data-tip
-  const pop = el('div', 'tip-pop'); pop.hidden = true; document.body.append(pop);
+  // tap-or-hover tooltip
+  const pop = $('tip');
   const showTip = (t, x, y) => { pop.textContent = t; pop.hidden = false; const w = pop.offsetWidth; pop.style.left = Math.min(Math.max(6, x - w / 2), innerWidth - w - 6) + 'px'; pop.style.top = Math.max(6, y - pop.offsetHeight - 10) + 'px'; };
-  document.addEventListener('pointerover', (e) => { const t = e.target.closest('[data-tip]'); if (t && e.pointerType === 'mouse') { const r = t.getBoundingClientRect(); showTip(t.dataset.tip, r.left + r.width / 2, r.top); } });
-  document.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse' && e.target.closest('[data-tip]')) pop.hidden = true; });
+  document.addEventListener('pointerover', (e) => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t && e.pointerType === 'mouse') { const r = t.getBoundingClientRect(); showTip(t.dataset.tip, r.left + r.width / 2, r.top); } });
+  document.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse' && e.target.closest && e.target.closest('[data-tip]')) pop.hidden = true; });
   document.addEventListener('click', (e) => { const t = e.target.closest('[data-tip]'); if (t) { const r = t.getBoundingClientRect(); showTip(t.dataset.tip, r.left + r.width / 2, r.top); } else pop.hidden = true; });
   addEventListener('scroll', () => { pop.hidden = true; }, { passive: true });
   const tip = (e, t) => { if (t) e.dataset.tip = t; return e; };
 
-  // ---------- tabs ----------
-  const TABS = ['overview', 'indexes', 'drivers', 'rates'];
-  const charts = [];
-  const show = (t) => {
-    if (!TABS.includes(t)) t = 'overview';
-    document.querySelectorAll('.mt-panel').forEach((p) => { p.hidden = p.id !== t; });
-    document.querySelectorAll('.mt-tab').forEach((b) => { const on = b.dataset.tab === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-    if (t === 'rates' || t === 'overview') charts.forEach((f) => f());
-  };
-  const go = (t) => { show(t); history.replaceState(null, '', '#' + t); };
-  document.querySelectorAll('.mt-tab').forEach((b) => b.addEventListener('click', () => go(b.dataset.tab)));
-  document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', () => { go(b.dataset.goto); scrollTo(0, 0); }));
-  show(location.hash.slice(1));
+  // ================= navigation =================
+  const SUBS = { equities: ['global', 'themes'], income: ['credit', 'rates', 'calendar', 'policy', 'news'] };
+  const cur = { tab: 'overview', equities: 'global', income: 'credit' };
+  const redraws = [];
+  const redrawVisible = () => redraws.forEach(([box, fn]) => { if (box.offsetParent !== null) fn(); });
+  function nav(path, opts = {}) {
+    const [tab, sub] = (path || '').split('/');
+    cur.tab = ['overview', 'equities', 'income'].includes(tab) ? tab : 'overview';
+    if (sub && SUBS[cur.tab] && SUBS[cur.tab].includes(sub)) cur[cur.tab] = sub;
+    document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== cur.tab; });
+    document.querySelectorAll('.tab').forEach((b) => { const on = b.dataset.tab === cur.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    for (const t of Object.keys(SUBS)) {
+      document.querySelectorAll('#' + t + ' .subpanel').forEach((p) => { p.hidden = p.id !== t + '-' + cur[t]; });
+      document.querySelectorAll('#' + t + ' .sub').forEach((b) => b.classList.toggle('on', b.dataset.sub === cur[t]));
+    }
+    const h = cur.tab + (SUBS[cur.tab] ? '/' + cur[cur.tab] : '');
+    history.replaceState(null, '', '#' + h);
+    if (!opts.keepScroll) scrollTo(0, 0);
+    redrawVisible();
+  }
+  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => nav(b.dataset.tab)));
+  document.querySelectorAll('.sub').forEach((b) => b.addEventListener('click', () => nav(b.closest('.panel').id + '/' + b.dataset.sub)));
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => nav(b.dataset.go)));
+  $('refresh').addEventListener('click', () => { $('refresh').disabled = true; $('refresh').textContent = 'Refreshing…'; location.reload(); });
 
-  // ---------- load ----------
+  // ================= load =================
   const v = Date.now();
-  const files = ['index_hist', 'indexes', 'drivers', 'drivers_note', 'headlines', 'policy', 'outlook', 'yields', 'spreads', 'spread_hist', 'ust_hist', 'baa_hist', 'status'];
+  const files = ['indexes', 'index_hist', 'themes', 'theme_hist', 'drivers', 'headlines', 'policy', 'outlook', 'yields', 'spreads', 'spread_hist', 'ust_hist', 'baa_hist', 'status'];
   const D = {};
   await Promise.all(files.map(async (f) => {
     try { const r = await fetch('data/' + f + '.json?v=' + v, { cache: 'no-store' }); D[f] = r.ok ? await r.json() : null; } catch (e) { D[f] = null; }
   }));
   const rows = (f) => (D[f] && (Array.isArray(D[f]) ? D[f] : D[f].rows)) || [];
-  const IH = (D.index_hist && D.index_hist.series) || {};
-  const ixSpark = (r) => spark(IH[r.key], true, num);
-  const IDX = rows('indexes').slice().sort((a, b) => a.order - b.order);
   const NEWS = (D.headlines && D.headlines.items) || {};
   const DRV = new Map(rows('drivers').map((r) => [r.key, r]));
-  const NOTE = D.drivers_note || {};
+  const DRV_ASOF = D.drivers && D.drivers.asof;
+  const P = ['1d', '1w', '1m', '3m', '6m', 'ytd', '1y'];
+  const withRet = (r, hist) => {
+    const ret = {};
+    for (const p of P) { const b = +r['base_' + p]; ret[p] = b ? Math.round((r.close / b - 1) * 10000) / 100 : null; }
+    if (!isnum(ret['1y']) && hist && hist.length > 200) { const b = hist[0][1]; ret['1y'] = Math.round((r.close / b - 1) * 10000) / 100; }
+    return Object.assign({}, r, { ret, hist: hist || [] });
+  };
+  const IH = (D.index_hist && D.index_hist.series) || {};
+  const TH = (D.theme_hist && D.theme_hist.series) || {};
+  const IDX = rows('indexes').slice().sort((a, b) => a.order - b.order).map((r) => withRet(Object.assign({ name: r.index, sub: r.market + ' · ' + r.currency, src: r.feed }, r), IH[r.key]));
+  const THM = rows('themes').slice().sort((a, b) => a.order - b.order).map((r) => withRet(Object.assign({ group: r.region, sub: r.is_basket ? 'Basket of ' + r.symbols.length + ' stocks' : r.symbols.join(', ') + ' · ' + r.currency, src: r.what }, r), TH[r.key]));
+  const latestOf = (a) => a.reduce((m, r) => r.as_of > m ? r.as_of : m, '');
+  const oldestOf = (a) => a.reduce((m, r) => !m || r.as_of < m ? r.as_of : m, '');
+  const latest = latestOf(IDX);
+  const GROUPS = ['Americas', 'Asia', 'Europe', 'Emerging markets'];
+  const TGROUPS = ['United States', 'China', 'India', 'Europe'];
+  const FALLBACK = { cac: ['sxxp', 'Europe-wide'], dax: ['sxxp', 'Europe-wide'], sx5e: ['sxxp', 'Europe-wide'], ftse: ['sxxp', 'Europe-wide'], hsi: ['csi', 'China markets'], csi: ['hsi', 'Hong Kong'] };
+  const newsFor = (key) => { const own = NEWS[key] || []; if (own.length || !FALLBACK[key]) return [own, null]; return [NEWS[FALLBACK[key][0]] || [], FALLBACK[key][1]]; };
 
-  // returns
-  const P = ['1d', '1w', '1m', '3m', '6m', 'ytd'];
-  const RET = new Map(IDX.map((r) => { const o = {}; for (const p of P) { const b = +r['base_' + p]; o[p] = b ? Math.round((r.close / b - 1) * 10000) / 100 : null; } return [r.key, o]; }));
-  const latest = IDX.reduce((m, r) => r.as_of > m ? r.as_of : m, '');
-
-  $('refresh').addEventListener('click', () => { $('refresh').disabled = true; $('refresh').textContent = 'Refreshing…'; location.reload(); });
-  // ---------- status line ----------
+  // ================= status =================
   (() => {
     const s = D.status, st = $('status'); st.replaceChildren();
     const when = (s && s.run_at) || (D.indexes && D.indexes.updated);
     st.append(T('Updated ' + (when ? sgt(when) + ' (' + ago(when) + ')' : '—') + ' · auto 3× per trading day · '));
     const a = link('https://github.com/tanhautong-creator/marcotracker/actions/workflows/update-data.yml', 'pull fresh data');
-    a.title = 'Opens GitHub: sign in, press "Run workflow", wait about 3 minutes, then tap Refresh here. Automatic updates run around 6:47 AM, 4:47 PM and 12:47 AM SGT on trading days.';
+    a.title = 'Opens GitHub: sign in, press "Run workflow", wait about 3 minutes, then tap Refresh. Automatic updates run around 6:47 AM, 4:47 PM and 12:47 AM SGT on trading days.';
     st.append(a);
     const bad = s && s.failed && s.failed.length ? s.failed : [];
     if (bad.length) {
-      const det = el('details'); det.append(el('summary', null, bad.length + ' source' + (bad.length > 1 ? 's' : '') + ' failed; older figures kept'));
+      st.append(T(' · '));
+      const det = el('details'); det.append(el('summary', null, bad.length + ' source' + (bad.length > 1 ? 's' : '') + ' failed, older figures kept'));
       const ul = el('ul'); bad.forEach((k) => ul.append(el('li', null, k + ': ' + s.sources[k].detail))); det.append(ul); st.append(det);
     }
   })();
 
-  // ---------- OVERVIEW ----------
-  (() => {
-    const S = new Map(rows('spreads').map((r) => [r.key, r]));
-    const oldest = IDX.reduce((m, r) => !m || r.as_of < m ? r.as_of : m, '');
-    const sAsof = rows('spreads').reduce((m, r) => r.as_of > m ? r.as_of : m, '');
-    $('ov-dates').replaceChildren(T('Index closes to '), el('b', null, latest ? dDay(latest) : '—'),
-      T(oldest && oldest !== latest ? ' (some markets last closed ' + dDay(oldest) + '; each row shows its date)' : ''),
-      T(' · credit spreads as of '), el('b', null, sAsof ? dDay(sAsof) : '—'));
-    const tb = $('ov-eq');
-    for (const g of GROUPS) {
-      const gr = IDX.filter((r) => r.group === g); if (!gr.length) continue;
-      const h = tb.insertRow(); h.className = 'grp'; const hc = h.insertCell(); hc.colSpan = 6; hc.textContent = g;
-      for (const r of gr) {
-        const tr = tb.insertRow();
-        const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.index));
-        if (r.stale) n.append(el('span', 'stale-tag', 'stale'));
-        n.append(el('small', null, num(r.close) + ' · ' + dShort(r.as_of)));
-        [['1d', 3], ['1w', 3], ['1m', 10], ['ytd', 25]].forEach(([p, cap]) => {
-          const val = RET.get(r.key)[p]; const td = tr.insertCell(); td.textContent = pct(val); shade(td, val, cap, true);
-          tip(td, r['base_' + p + '_date'] && 'vs ' + num(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
-        });
-        tr.append(ixSpark(r));
-      }
-    }
-    const SH1 = rows('spread_hist'); const SHcut = SH1.length ? SH1.slice(-53) : [];
-    const cr = $('ov-cr'); let grp = null; let asof = '';
-    for (const r of rows('spreads').filter((x) => ['hy', 'bb', 'ccc', 'ig', 'bbb'].includes(x.key)).sort((a, b) => a.order - b.order)) {
-      if (r.group !== grp) { grp = r.group; const g = cr.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 7; gc.textContent = grp; }
-      if (r.as_of > asof) asof = r.as_of;
-      const tr = cr.insertRow();
-      const nm = tr.insertCell(); nm.className = 'nm'; nm.textContent = r.name.replace(/^US /, ''); if (r.stale) nm.append(el('span', 'stale-tag', 'stale'));
-      const s = tr.insertCell(); s.className = 'big'; s.textContent = pc(r.oas);
-      [['1w', 30, ''], ['1m', 60, ''], ['1y', 150, 'hide-sm']].forEach(([p, cap, hc]) => {
-        const c = isnum(r['base_' + p]) ? Math.round((r.oas - r['base_' + p]) * 100) : null;
-        const td = tr.insertCell(); if (hc) td.classList.add(hc); td.textContent = sbp(c); shade(td, c, cap, true);
-        tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
-      });
-      tip(tr.insertCell(), 'Share of daily closes since ' + dLong(r.window_start) + ' below today').textContent = ord(+r.win_pctile);
-      tr.append(spark(SHcut.map((w) => [w.date, w[r.key]]), true, (x) => pc(x)));
-    }
-    $('ov-cr-asof').textContent = asof ? 'As of ' + dDay(asof) + ' (FRED publishes ICE BofA data with a one-day lag). Percentile = where today sits among daily closes since ' + dLong((S.get('hy') || {}).window_start) + '. Source: FRED.' : '—';
+  // ================= sparkline =================
+  const spark = (pts, fmtv) => {
+    const td = el('td', 'sp');
+    pts = (pts || []).filter((p) => isnum(p[1]));
+    if (pts.length < 2) { td.textContent = '—'; return td; }
+    const W = innerWidth < 560 ? 46 : 64, H = 18, vs = pts.map((p) => +p[1]), lo = Math.min(...vs), hi = Math.max(...vs);
+    const X = (i) => (i / (pts.length - 1) * (W - 3) + 1).toFixed(1), Y = (val) => (H - 2 - (val - lo) / (hi - lo || 1) * (H - 4)).toFixed(1);
+    const first = vs[0], last = vs[vs.length - 1];
+    const col = last >= first ? 'var(--ok)' : 'var(--bad)';
+    td.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><path fill="none" stroke-width="1.4" stroke-linejoin="round" style="stroke:' + col + '" d="' +
+      vs.map((val, i) => (i ? 'L' : 'M') + X(i) + ',' + Y(val)).join('') + '"/><circle r="1.8" cx="' + X(vs.length - 1) + '" cy="' + Y(last) + '" style="fill:' + col + '"/></svg>';
+    tip(td, '1Y: ' + fmtv(first) + ' (' + dShort(pts[0][0]) + ') → ' + fmtv(last) + ' (' + dShort(pts[pts.length - 1][0]) + ') · low ' + fmtv(lo) + ', high ' + fmtv(hi));
+    return td;
+  };
 
-    const ul = $('ov-moves');
-    const big = IDX.filter((r) => { const x = RET.get(r.key); return Math.abs(x['1d'] || 0) >= 1 || Math.abs(x['1w'] || 0) >= 2; })
-      .sort((a, b) => Math.abs(RET.get(b.key)['1d'] || 0) - Math.abs(RET.get(a.key)['1d'] || 0));
-    if (!big.length) ul.append(el('li', 'src', 'No index moved 1% on the day or 2% on the week.'));
-    for (const r of big) {
-      const li = el('li'); const top = el('div', 'ov-mv-top'); top.append(el('strong', null, r.index));
-      for (const [l, p] of [['1D', '1d'], ['1W', '1w']]) { const x = RET.get(r.key)[p]; const s = el('span', 'pill'); s.append(el('small', null, l), el('span', x > 0 ? 'pos' : x < 0 ? 'neg' : '', pct(x))); top.append(s); }
-      li.append(top); li.append(headlineList((NEWS[r.key] || []).length || !FALLBACK[r.key] ? NEWS[r.key] : NEWS[FALLBACK[r.key][0]], 2)); ul.append(li);
-    }
-  })();
-
-  function headlineList(items, n) {
-    const ul = el('ul', 'hl-list');
-    if (!items || !items.length) { ul.append(el('li', 'src', 'No headlines from established outlets in the last 7 days.')); return ul; }
-    for (const h of items.slice(0, n)) {
-      const li = el('li'); li.append(link(h.url, h.title), T(' '), el('span', 'src', '· ' + (h.source || 'unknown source') + ', ' + ago(h.published))); ul.append(li);
-    }
-    return ul;
-  }
-
-  // ---------- INDEX TRACKER ----------
-  (() => {
-    const tb = $('idx-rows');
-    for (const g of GROUPS) {
-      const gr = IDX.filter((r) => r.group === g); if (!gr.length) continue;
-      const h = tb.insertRow(); h.className = 'grp'; const hc = h.insertCell(); hc.colSpan = 10; hc.textContent = g;
-      for (const r of gr) {
-        const tr = tb.insertRow();
-        const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.index)); if (r.stale) n.append(el('span', 'stale-tag', 'stale'));
-        n.append(el('small', null, r.market + ' · ' + r.currency + ' · ' + r.feed));
-        tr.insertCell().textContent = num(r.close);
-        const d = tr.insertCell(); d.className = 'dt' + (r.as_of < latest ? ' old' : ''); d.textContent = dShort(r.as_of); tip(d, 'Close on ' + dDay(r.as_of));
-        P.forEach((p, i) => {
-          const val = RET.get(r.key)[p]; const td = tr.insertCell(); if (!i) td.classList.add('sep');
-          td.textContent = pct(val); shade(td, val, i < 2 ? 3 : i < 4 ? 10 : 25, true);
-          tip(td, r['base_' + p + '_date'] && 'vs ' + num(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
-        });
-        tr.append(ixSpark(r));
-      }
-    }
-    const by = (p) => IDX.filter((r) => r.key !== 'eem' && isnum(RET.get(r.key)[p])).sort((a, b) => RET.get(b.key)[p] - RET.get(a.key)[p]);
-    const y = by('ytd'), m = by('1m');
-    if (y.length) {
-      const b = (r, p) => el('b', null, pct(RET.get(r.key)[p]));
-      $('idx-lede').replaceChildren(T(y[0].index + ' leads this year at '), b(y[0], 'ytd'), T(', while ' + y[y.length - 1].index + ' trails at '), b(y[y.length - 1], 'ytd'),
-        T('. Over the past month ' + m[0].index + ' did best ('), b(m[0], '1m'), T(') and ' + m[m.length - 1].index + ' worst ('), b(m[m.length - 1], '1m'), T(').'));
-    }
-  })();
-
-  // ---------- DRIVERS ----------
-  (() => {
-    const asof = (D.drivers && D.drivers.asof) || NOTE.figures_asof;
-    // cards
-    const wrap = $('dv-cards');
-    for (const g of GROUPS) {
-      const gr = IDX.filter((r) => r.group === g); if (!gr.length) continue;
-      const sec = el('section', 'dv-region'); sec.append(el('h2', null, g)); const cards = el('div', 'dv-cards');
-      for (const r of gr) {
-        const c = el('article', 'dv-card'); const top = el('div', 'dv-top'); top.append(el('h3', null, r.index));
-        top.append(el('span', 'dv-close', 'Close ' + (r.currency === 'USD' && r.key === 'eem' ? '$' : '') + num(r.close) + ' · ' + dShort(r.as_of))); c.append(top);
-        const chips = el('div', 'dv-chips');
-        for (const [l, p] of [['1D', '1d'], ['1W', '1w'], ['1M', '1m'], ['YTD', 'ytd']]) { const val = RET.get(r.key)[p]; const ch = el('span', 'pill'); ch.append(el('small', null, l), el('span', val > 0 ? 'pos' : val < 0 ? 'neg' : '', pct(val))); chips.append(ch); }
-        c.append(chips);
-        const own = NEWS[r.key] || [];
-        if (own.length || !FALLBACK[r.key]) { c.append(el('div', 'dv-sec', 'Latest headlines')); c.append(headlineList(own, 4)); }
-        else { c.append(el('div', 'dv-sec', 'Latest headlines · ' + FALLBACK[r.key][1] + ' (none specific to this index)')); c.append(headlineList(NEWS[FALLBACK[r.key][0]], 3)); }
-        const d = DRV.get(r.key);
-        if (d) {
-          const det = el('details', 'dv-old'); det.append(el('summary', null, 'Earlier analysis, as of ' + dShort(asof) + ' (sourced)'));
-          det.append(el('p', null, d.what));
-          const ul = el('ul');
-          for (const w of d.why || []) {
-            const li = el('li'); li.append(T(w.text + ' '));
-            if (w.unverified) li.append(el('span', 'dv-flag', 'unverified'), T(' '));
-            const s = el('span', 'src'); s.append(T('('), link(w.url, w.source), T(')')); li.append(s); ul.append(li);
-          }
-          if (d.yflag) { const li = el('li', 'src'); li.append(T(d.yflag + ' '), el('span', 'dv-flag', 'unverified')); ul.append(li); }
-          det.append(ul); c.append(det);
-        }
-        cards.append(c);
-      }
-      sec.append(cards); wrap.append(sec);
-    }
-  })();
-
-  // ---------- RATES ----------
-  const reviewed = (f) => { const m = (D[f] && D[f].meta) || []; const b = m.find((x) => x.label === 'Built' || x.label === 'Reviewed'); return b ? b.value.replace(' by Claude', '') : ''; };
-  $('policy-rev').textContent = reviewed('policy') ? 'Typed from each bank\'s own release; last reviewed ' + dLong(reviewed('policy').slice(0, 10)) + '.' : '';
-  $('outlook-rev').textContent = reviewed('outlook') ? 'Last reviewed ' + dLong(reviewed('outlook').slice(0, 10)) + '.' : '';
-  const srcLine = (text, url, asof) => { const s = el('span', 'rb-src'); s.append(T('Source: '), link(url, text)); if (asof) s.append(T(' · as of ' + dLong(asof))); return s; };
-  (() => {
-    const box = $('policy-rows');
-    for (const r of rows('policy').sort((a, b) => a.order - b.order)) {
-      const it = el('div', 'rb-item'); const top = el('div', 'rb-item-top');
-      const a = el('div'); a.append(el('div', 'rb-exp', r.bank), el('small', null, r.econ + ' · ' + r.instrument));
-      const b = el('div', 'rb-val'); b.append(el('b', null, r.rate), el('small', null, r.last_move + (r.last_move_date ? ', ' + dLong(r.last_move_date) : '')));
-      top.append(a, b); it.append(top);
-      const d = el('div', 'rb-body'); d.append(el('b', null, r.last_decision + ' · ' + dLong(r.last_decision_date) + '. '), T(r.headline), srcLine(r.source, r.url));
-      it.append(d); box.append(it);
-    }
-  })();
-  (() => {
-    const box = $('outlook-rows'); const today = new Date(); today.setUTCHours(0, 0, 0, 0);
-    const rs = rows('outlook').slice().sort((a, b) => (a.date || a.key.slice(-7) + '-31').localeCompare(b.date || b.key.slice(-7) + '-31'));
-    for (const r of rs) {
-      const it = el('div', 'rb-item'); const top = el('div', 'rb-item-top');
-      const a = el('div'); a.append(el('div', 'rb-exp', r.bank), el('small', null, r.event));
-      const dt = el('div', 'rb-val rb-date');
-      if (r.date) {
-        const days = Math.round((pd(r.date) - today) / 864e5);
-        if (days < 0) it.classList.add('past');
-        dt.append(el('b', null, (r.start && r.start !== r.date ? fmt(r.start, { day: 'numeric' }) + '–' : '') + dShort(r.date) + ' ' + r.date.slice(0, 4)));
-        dt.append(el('small', null, days > 0 ? 'in ' + days + (days === 1 ? ' day' : ' days') : days === 0 ? 'today' : 'past · see panel 4'));
-      } else { dt.append(el('b', null, 'TBC'), el('small', null, 'date not confirmed')); }
-      top.append(a, dt); it.append(top);
-      const c = el('div', 'rb-body');
-      const ex = el('div'); ex.append(el('span', 'chip' + (r.basis === 'Market pricing' ? ' mkt' : r.basis === 'Press report' ? ' press' : ''), r.basis), el('span', 'rb-exp', r.expects)); c.append(ex);
-      if (r.detail) c.append(el('div', null, r.detail));
-      if (r.why && r.why !== '—') { const w = el('div'); w.append(el('b', null, 'Why: '), T(r.why)); c.append(w); }
-      if (r.exp_source) c.append(srcLine(r.exp_source, r.exp_url, r.exp_asof));
-      c.append(el('small', 'rb-src', 'Date: ' + r.date_source));
-      it.append(c); box.append(it);
-    }
-  })();
-  const bpc = (a, b) => isnum(a) && isnum(b) ? Math.round((a - b) * 100) : null;
-  (() => {
-    const tb = $('yield-rows'); let grp = null;
-    for (const r of rows('yields').sort((a, b) => a.order - b.order)) {
-      if (r.market !== grp) { grp = r.market; const g = tb.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 6; gc.append(T(r.market + ' · '), link(r.url, r.source)); if (r.note) gc.append(el('small', null, r.note)); }
-      const tr = tb.insertRow();
-      const a = tr.insertCell(); a.className = 'nm'; a.textContent = r.market + ' ' + r.tenor; if (r.stale) a.append(el('span', 'stale-tag', 'stale')); a.append(el('small', 'show-sm', 'as of ' + dShort(r.as_of)));
-      const b = tr.insertCell(); b.className = 'n big'; b.textContent = pc(r.yld);
-      for (const p of ['1w', '1m', '1y']) {
-        const c = bpc(r.yld, r['base_' + p]); const td = tr.insertCell(); td.className = 'n ' + (c > 0 ? 'up' : c < 0 ? 'dn' : '');
-        td.textContent = sbp(c); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
-      }
-      const d = tr.insertCell(); d.className = 'n hide-sm'; d.textContent = dShort(r.as_of);
-    }
-  })();
-  (() => {
-    const tb = $('spread-rows'); let grp = null;
-    for (const r of rows('spreads').sort((a, b) => a.order - b.order)) {
-      if (r.group !== grp) { grp = r.group; const g = tb.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 6; gc.textContent = grp; }
-      const tr = tb.insertRow();
-      const a = tr.insertCell(); a.className = 'nm'; a.append(T(r.name)); if (r.stale) a.append(el('span', 'stale-tag', 'stale'));
-      const sm = el('small'); sm.append(link(r.url, r.source), T(' · as of ' + dLong(r.as_of))); a.append(sm);
-      const b = tr.insertCell(); b.className = 'n big'; b.textContent = pc(r.oas);
-      for (const p of ['1m', '1y']) {
-        const c = bpc(r.oas, r['base_' + p]); const td = tr.insertCell(); td.className = 'n ' + (c > 0 ? 'up' : c < 0 ? 'dn' : '');
-        td.textContent = sbp(c); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
-      }
-      const rg = tr.insertCell(); rg.className = 'hide-sm'; const lo = +r.win_min, hi = +r.win_max, f = (x) => ((x - lo) / (hi - lo) * 100).toFixed(1) + '%';
-      const bx = el('div', 'rb-range'); bx.append(el('div', 'bar')); const md = el('div', 'md'); md.style.left = f(+r.win_median); bx.append(md);
-      const dot = el('div', 'dot'); dot.style.left = f(+r.oas); bx.append(dot); rg.append(bx);
-      rg.append(el('small', null, pc(lo) + ' – ' + pc(hi) + ' · median ' + pc(r.win_median) + ' · since ' + fmt(r.window_start, { month: 'short', year: 'numeric' })));
-      tip(rg, 'Low ' + pc(lo) + ' on ' + dLong(r.win_min_date) + '; high ' + pc(hi) + ' on ' + dLong(r.win_max_date));
-      const p = tr.insertCell(); p.className = 'n'; p.textContent = ord(+r.win_pctile);
-    }
-  })();
-
-  // context numbers + lede
-  (() => {
-    const y = Object.fromEntries(rows('yields').map((r) => [r.key, +r.yld]));
-    const s = Object.fromEntries(rows('spreads').map((r) => [r.key, r]));
-    const t10 = rows('ust_hist').map((r) => r.y10).filter(isnum);
-    const cx = {
-      ust10: pc(y.ust10), tips10: pc(y.tips10), ust10_pct: t10.length ? Math.round(t10.filter((x) => x < y.ust10).length / t10.length * 100) + '%' : '—',
-      curve_bp: sbp(bpc(y.ust10, y.ust2)), hy: s.hy && pc(s.hy.oas), hy_pct: s.hy && s.hy.win_pctile + '%', ccc: s.ccc && pc(s.ccc.oas), ccc_pct: s.ccc && s.ccc.win_pctile + '%',
-      bb: s.bb && pc(s.bb.oas), baa: s.baa && pc(s.baa.oas), baa_tighter: s.baa && (100 - s.baa.win_pctile) + '%',
-    };
-    document.querySelectorAll('[data-ctx]').forEach((e) => { e.textContent = cx[e.dataset.ctx] || '—'; });
-    const fed = rows('policy').find((r) => r.key === 'fed');
-    const today = new Date().toISOString().slice(0, 10);
-    const next = rows('outlook').filter((r) => r.date && r.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
-    const L = $('rb-lede');
-    if (fed) L.append(T('The Fed funds target is '), el('b', null, fed.rate), T(' (as of ' + dLong(fed.last_decision_date) + '). '));
-    if (next) L.append(T('Next up is the ' + next.bank + ' on ' + dDay(next.date) + ', where the expectation was '), el('b', null, next.expects.toLowerCase()), T(' (' + next.basis.toLowerCase() + (next.exp_asof ? ', ' + dShort(next.exp_asof) : '') + '). '));
-    L.append(T('The 10-year Treasury yields '), el('b', null, cx.ust10), T(' and the high-yield spread is '), el('b', null, cx.hy || '—'), T('.'));
-  })();
-
-  // ---------- line charts (plain SVG) ----------
+  // ================= line chart =================
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-  const COL = ['var(--c0)', 'var(--c1)', 'var(--c2)'];
+  const COL = ['var(--c0)', 'var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function niceTicks(lo, hi, n) {
-    const span = hi - lo || 1; const raw = span / n; const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const span = hi - lo || Math.abs(hi) || 1; const raw = span / n; const mag = Math.pow(10, Math.floor(Math.log10(raw)));
     const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= n) || 10 * mag;
-    const out = []; for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) out.push(+t.toFixed(10)); return { ticks: out, lo: Math.floor(lo / step) * step, hi: Math.ceil(hi / step) * step };
+    const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step;
+    const out = []; for (let t = a; t <= b + 1e-9; t += step) out.push(+t.toFixed(10)); return { ticks: out, lo: a, hi: b };
   }
-  function lineChart(box, { data, x, series, yfmt, med }) {
+  function lineChart(box, { data, x, series, yfmt, med, height }) {
     box.replaceChildren();
-    if (!data.length) { box.textContent = 'No data.'; return; }
-    const W = Math.max(260, box.clientWidth || 600), H = box.classList.contains('sm') ? 170 : 220, m = { t: 10, r: 12, b: 24, l: 42 };
+    const pts0 = data.filter((r) => series.some((s) => isnum(r[s.k])));
+    if (pts0.length < 2) { box.textContent = 'No data.'; return; }
+    data = pts0;
+    const W = Math.max(260, box.clientWidth || 600), H = height || (W < 500 ? 190 : 230), m = { t: 10, r: 10, b: 22, l: 40 };
     const xs0 = x(data[0]), xs1 = x(data[data.length - 1]);
     const X = (d) => m.l + (d - xs0) / (xs1 - xs0 || 1) * (W - m.l - m.r);
     const vals = data.flatMap((r) => series.map((s) => r[s.k])).filter(isnum).map(Number); if (isnum(med)) vals.push(med);
     const nt = niceTicks(Math.min(...vals), Math.max(...vals), 4);
     const Y = (val) => H - m.b - (val - nt.lo) / (nt.hi - nt.lo || 1) * (H - m.t - m.b);
     const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': series.map((s) => s.label).join(', ') + ' over time' });
-    for (const t of nt.ticks) { svg.append(sv('line', { class: 'gl', x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) })); const tx = sv('text', { x: m.l - 6, y: Y(t) + 4, 'text-anchor': 'end' }); tx.textContent = yfmt(t); svg.append(tx); }
+    for (const t of nt.ticks) { svg.append(sv('line', { class: 'gl', x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) })); const tx = sv('text', { x: m.l - 6, y: Y(t) + 3.5, 'text-anchor': 'end' }); tx.textContent = yfmt(t); svg.append(tx); }
     svg.append(sv('line', { class: 'ax', x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b }));
-    const y0 = new Date(xs0).getUTCFullYear(), y1 = new Date(xs1).getUTCFullYear(); const yStep = Math.max(1, Math.ceil((y1 - y0 + 1) / Math.max(2, Math.floor(W / 90))));
-    for (let yr = y0 + 1; yr <= y1; yr += yStep) { const d = Date.UTC(yr, 0, 1); const tx = sv('text', { x: X(d), y: H - 6, 'text-anchor': 'middle' }); tx.textContent = yr; svg.append(tx); svg.append(sv('line', { class: 'ax', x1: X(d), x2: X(d), y1: H - m.b, y2: H - m.b + 4 })); }
-    if (isnum(med)) { svg.append(sv('line', { class: 'med', x1: m.l, x2: W - m.r, y1: Y(med), y2: Y(med) })); const tx = sv('text', { x: W - m.r - 4, y: Y(med) + 14, 'text-anchor': 'end' }); tx.textContent = 'median ' + yfmt(med); svg.append(tx); }
+    // x ticks: years for long spans, months otherwise
+    const spanDays = (xs1 - xs0) / 864e5, maxTicks = Math.max(2, Math.floor((W - m.l - m.r) / 58));
+    const d0 = new Date(xs0), d1 = new Date(xs1); const ticks = [];
+    if (spanDays > 900) {
+      const yStep = Math.max(1, Math.ceil((d1.getUTCFullYear() - d0.getUTCFullYear() + 1) / maxTicks));
+      for (let y = d0.getUTCFullYear() + 1; y <= d1.getUTCFullYear(); y += yStep) ticks.push([Date.UTC(y, 0, 1), String(y)]);
+    } else {
+      const months = Math.round(spanDays / 30.4); const mStep = [1, 2, 3, 6, 12].find((s) => months / s <= maxTicks) || 12;
+      let y = d0.getUTCFullYear(), mo = d0.getUTCMonth() + 1; if (mo > 11) { mo = 0; y++; }
+      while (Date.UTC(y, mo, 1) <= xs1) { if (mo % mStep === 0) ticks.push([Date.UTC(y, mo, 1), mo === 0 ? String(y) : MON[mo]]); mo++; if (mo > 11) { mo = 0; y++; } }
+    }
+    for (const [t, lbl] of ticks) { const tx = sv('text', { x: X(t), y: H - 6, 'text-anchor': 'middle' }); tx.textContent = lbl; svg.append(tx); svg.append(sv('line', { class: 'ax', x1: X(t), x2: X(t), y1: H - m.b, y2: H - m.b + 4 })); }
+    if (isnum(med)) { svg.append(sv('line', { class: 'med', x1: m.l, x2: W - m.r, y1: Y(med), y2: Y(med) })); const tx = sv('text', { x: m.l + 4, y: Y(med) - 4 }); tx.textContent = 'median ' + yfmt(med); svg.append(tx); }
     series.forEach((s, i) => {
       const pts = data.filter((r) => isnum(r[s.k])); if (!pts.length) return;
-      svg.append(sv('path', { fill: 'none', 'stroke-width': 1.75, style: 'stroke:' + COL[s.c ?? i], d: pts.map((r, j) => (j ? 'L' : 'M') + X(x(r)).toFixed(1) + ',' + Y(+r[s.k]).toFixed(1)).join('') }));
-      const l = pts[pts.length - 1]; svg.append(sv('circle', { r: 3, cx: X(x(l)), cy: Y(+l[s.k]), style: 'fill:' + COL[s.c ?? i] }));
+      const c = s.color || COL[i % COL.length];
+      svg.append(sv('path', { fill: 'none', 'stroke-width': 1.8, 'stroke-linejoin': 'round', style: 'stroke:' + c, d: pts.map((r, j) => (j ? 'L' : 'M') + X(x(r)).toFixed(1) + ',' + Y(+r[s.k]).toFixed(1)).join('') }));
+      const l = pts[pts.length - 1]; svg.append(sv('circle', { r: 3, cx: X(x(l)), cy: Y(+l[s.k]), style: 'fill:' + c }));
     });
     const guide = sv('line', { y1: m.t, y2: H - m.b, style: 'stroke:var(--ref);display:none' }); svg.append(guide);
-    const tp = el('div', 'rb-tip'); tp.style.display = 'none';
+    const tp = el('div', 'ctip'); tp.style.display = 'none';
     const hit = sv('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' });
     const move = (ev) => {
       const rc = svg.getBoundingClientRect(); const px = (ev.clientX - rc.left) / rc.width * W;
@@ -361,30 +177,321 @@
       const gx = X(x(r)); guide.setAttribute('x1', gx); guide.setAttribute('x2', gx); guide.style.display = '';
       tp.replaceChildren(el('div', 'd', r.date ? dLong(r.date) : fmt(r.month + '-01', { month: 'short', year: 'numeric' })));
       series.forEach((s) => tp.append(el('div', null, s.label + ': ' + (isnum(r[s.k]) ? yfmt(+r[s.k]) : '—'))));
-      tp.style.display = ''; const bw = box.clientWidth, tw = tp.offsetWidth; tp.style.left = Math.min(Math.max(0, gx / W * bw + 10), bw - tw) + 'px'; tp.style.top = '4px';
+      tp.style.display = ''; const bw = box.clientWidth, tw = tp.offsetWidth; tp.style.left = Math.min(Math.max(0, gx / W * bw + 10), bw - tw) + 'px'; tp.style.top = '2px';
     };
     hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
     hit.addEventListener('pointerleave', () => { tp.style.display = 'none'; guide.style.display = 'none'; });
     svg.append(hit); box.append(svg, tp);
   }
   const ms = (s) => pd(s).getTime();
-  const draw = () => {
-    const U = rows('ust_hist'), SH = rows('spread_hist'), B = rows('baa_hist');
-    const onRates = !$('rates').hidden;
-    if (onRates) lineChart($('ust-chart'), { data: U, x: (r) => ms(r.date), yfmt: (v) => v.toFixed(1) + '%', series: [{ k: 'y3m', label: '3-month' }, { k: 'y2', label: '2-year' }, { k: 'y10', label: '10-year' }] });
-    for (const [hy, ig] of [['hy-chart', 'ig-chart'], ['ov-hy-chart', 'ov-ig-chart']]) {
-      const box = $(hy); if (box.closest('.mt-panel').hidden) continue;
-      lineChart(box, { data: SH, x: (r) => ms(r.date), yfmt: (v) => v.toFixed(1) + '%', med: median(SH.map((r) => r.hy)), series: [{ k: 'hy', label: 'High yield OAS', c: 0 }] });
-      lineChart($(ig), { data: SH, x: (r) => ms(r.date), yfmt: (v) => v.toFixed(2) + '%', med: median(SH.map((r) => r.ig)), series: [{ k: 'ig', label: 'Investment grade OAS', c: 1 }] });
-    }
-    if (onRates) lineChart($('baa-chart'), { data: B, x: (r) => ms(r.month + '-01'), yfmt: (v) => v.toFixed(1) + '%', med: median(B.map((r) => r.spread)), series: [{ k: 'spread', label: 'Baa − 10Y', c: 2 }] });
-  };
-  charts.push(draw);
-  draw();
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
+  const sinceDays = (data, xf, days) => { if (!days || !data.length) return data; const end = xf(data[data.length - 1]); return data.filter((r) => xf(r) >= end - days * 864e5); };
+  // chip control: [{id,label,color?}], single or multi select
+  function chips(ctl, label, items, sel, multi, onChange) {
+    const wrap = el('span'); wrap.style.display = 'contents';
+    if (label) ctl.append(el('span', null, label));
+    const btns = items.map((it) => {
+      const b = el('button', 'chip'); b.type = 'button';
+      if (it.color) { const i = el('i'); i.style.background = it.color; b.append(i); }
+      b.append(T(it.label));
+      b.addEventListener('click', () => {
+        if (multi) { if (sel.has(it.id)) { if (sel.size > 1) sel.delete(it.id); } else sel.add(it.id); } else { sel.clear(); sel.add(it.id); }
+        btns.forEach((x, j) => x.classList.toggle('on', sel.has(items[j].id))); onChange();
+      });
+      b.classList.toggle('on', sel.has(it.id)); ctl.append(b); return b;
+    });
+  }
 
-  // ---------- footer ----------
+  // ================= returns table (global + themes) =================
+  const SORTS = [['default', 'Default'], ['1d', '1D'], ['1w', '1W'], ['1m', '1M'], ['ytd', 'YTD'], ['1y', '1Y']];
+  function returnTable(tbl, items, o) {
+    let sortBy = 'default';
+    const seg = o.seg;
+    if (seg) {
+      seg.replaceChildren(el('span', null, 'Sort'));
+      SORTS.forEach(([k, l]) => { const b = el('button', 'chip' + (k === sortBy ? ' on' : ''), l); b.type = 'button'; b.dataset.k = k; b.addEventListener('click', () => { sortBy = k; draw(); }); seg.append(b); });
+    }
+    const cols = [['1d', '1D', 3], ['1w', '1W', 3], ['1m', '1M', 10], ['ytd', 'YTD', 25]];
+    function draw(openKey) {
+      if (seg) seg.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b.dataset.k === sortBy));
+      tbl.replaceChildren();
+      const th = tbl.createTHead().insertRow();
+      th.append(el('th', null, o.nameHead || 'Index'));
+      cols.forEach(([k, l]) => { const h = el('th', 'srt' + (sortBy === k ? ' on' : ''), l + (sortBy === k ? ' ↓' : '')); h.addEventListener('click', () => { sortBy = sortBy === k ? 'default' : k; draw(); }); th.append(h); });
+      const h1 = el('th', 'srt' + (sortBy === '1y' ? ' on' : ''), '1Y' + (sortBy === '1y' ? ' ↓' : '')); h1.style.textAlign = 'right'; h1.addEventListener('click', () => { sortBy = sortBy === '1y' ? 'default' : '1y'; draw(); }); th.append(h1);
+      const tb = tbl.createTBody();
+      const addRow = (r) => {
+        const tr = tb.insertRow(); tr.className = 'row'; tr.dataset.key = r.key;
+        const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.name)); if (r.stale) n.append(el('span', 'stale-tag', 'stale'));
+        n.append(el('small', null, (o.compact ? '' : r.sub + ' · ') + num(r.close) + ' · ' + dShort(r.as_of)));
+        cols.forEach(([p, , cap]) => { const val = r.ret[p]; const td = tr.insertCell(); td.textContent = pct(val); shade(td, val, cap); });
+        tr.append(spark(r.hist, num));
+        tr.addEventListener('click', (e) => { if (e.target.closest('td.sp')) return; o.onRow ? o.onRow(r) : toggle(tr, r); });
+        return tr;
+      };
+      if (sortBy === 'default') {
+        for (const g of o.groups) {
+          const gr = items.filter((r) => r.group === g); if (!gr.length) continue;
+          const h = tb.insertRow(); h.className = 'grp'; const hc = h.insertCell(); hc.colSpan = 6; hc.textContent = g;
+          gr.forEach(addRow);
+        }
+      } else {
+        items.slice().sort((a, b) => (isnum(b.ret[sortBy]) ? b.ret[sortBy] : -1e9) - (isnum(a.ret[sortBy]) ? a.ret[sortBy] : -1e9)).forEach(addRow);
+      }
+      if (openKey) { const tr = tb.querySelector('tr.row[data-key="' + openKey + '"]'); if (tr) { toggle(tr, items.find((x) => x.key === openKey)); setTimeout(() => tr.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50); } }
+    }
+    function toggle(tr, r) {
+      const was = tr.classList.contains('open');
+      tbl.querySelectorAll('tr.det').forEach((x) => x.remove()); tbl.querySelectorAll('tr.row.open').forEach((x) => x.classList.remove('open'));
+      if (was) return;
+      tr.classList.add('open');
+      const dr = el('tr', 'det'); const td = el('td'); td.colSpan = 6; dr.append(td); tr.after(dr);
+      const box = el('div', 'det-box'); td.append(box);
+      const stats = el('div', 'stats');
+      const st = (l, val, cls, t) => { const s = el('div', 'stat'); s.append(el('small', null, l), el('b', cls || '', val)); tip(s, t); stats.append(s); };
+      st('Close · ' + dShort(r.as_of), num(r.close));
+      for (const [p, l] of [['3m', '3M'], ['6m', '6M'], ['1y', '1Y']]) st(l, pct(r.ret[p]), r.ret[p] > 0 ? 'pos' : r.ret[p] < 0 ? 'neg' : '', r['base_' + p + '_date'] && 'vs ' + num(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
+      const hv = r.hist.map((x) => x[1]);
+      if (hv.length) { const hiI = hv.indexOf(Math.max(...hv)), loI = hv.indexOf(Math.min(...hv)); st('1Y High', num(hv[hiI]), '', 'on ' + dLong(r.hist[hiI][0])); st('1Y Low', num(hv[loI]), '', 'on ' + dLong(r.hist[loI][0])); }
+      box.append(stats);
+      const ctl = el('div', 'chart-ctl'); const ch = el('div', 'chart'); box.append(ctl, ch);
+      const data = r.hist.map(([d, c]) => ({ date: d, c }));
+      const rng = new Set(['365']);
+      const drawC = () => lineChart(ch, { data: sinceDays(data, (q) => ms(q.date), +[...rng][0]), x: (q) => ms(q.date), yfmt: (val) => val >= 1000 ? Math.round(val).toLocaleString('en-US') : val.toFixed(val < 10 ? 2 : 1), series: [{ k: 'c', label: r.name, color: r.ret['1y'] >= 0 ? 'var(--ok)' : 'var(--bad)' }], height: 170 });
+      chips(ctl, 'Range', [{ id: '30', label: '1M' }, { id: '91', label: '3M' }, { id: '182', label: '6M' }, { id: '365', label: '1Y' }], rng, false, drawC);
+      drawC();
+      const src = el('div', 'det-src'); src.append(T('Tracks: ' + r.src + (r.feed && r.src !== r.feed ? ' · data: ' + r.feed : '') + '. Tap the chart for values.')); box.append(src);
+      const lk = el('div', 'det-links'); const b = el('button', 'link-btn', 'Headlines & drivers ↓'); b.type = 'button';
+      b.addEventListener('click', () => { const c = $(o.cardPrefix + r.key); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } });
+      lk.append(b); box.append(lk);
+    }
+    draw();
+    return { draw, open: (k) => draw(k) };
+  }
+
+  // ================= news cards =================
+  function headlineList(items, n) {
+    const ul = el('ul', 'hl');
+    if (!items || !items.length) { ul.append(el('li', 'src', 'No headlines from established outlets in the last 7 days.')); return ul; }
+    for (const h of items.slice(0, n)) { const li = el('li'); li.append(link(h.url, h.title), T(' '), el('span', 'src', '· ' + (h.source || '?') + ', ' + ago(h.published))); ul.append(li); }
+    return ul;
+  }
+  function driverCards(box, items, groups, newsKey, prefix) {
+    for (const g of groups) {
+      const gr = items.filter((r) => r.group === g); if (!gr.length) continue;
+      box.append(el('h3', 'reg-h', g));
+      const grid = el('div', 'cards');
+      for (const r of gr) {
+        const c = el('article', 'card ncard'); c.id = prefix + r.key;
+        const top = el('div', 'top2'); top.append(el('h3', null, r.name), el('span', 'src', num(r.close) + ' · ' + dShort(r.as_of))); c.append(top);
+        const cp = el('div', 'chips'); [['1D', '1d'], ['1W', '1w'], ['1M', '1m'], ['YTD', 'ytd']].forEach(([l, p]) => cp.append(pill(l, r.ret[p]))); c.append(cp);
+        const [items2, fb] = newsFor(newsKey(r));
+        if (fb) c.append(el('div', 'k', 'No headlines specific to this index; showing ' + fb + ' news.'));
+        c.append(headlineList(items2, 4));
+        const d = DRV.get(r.key);
+        if (d && prefix === 'gl-card-') {
+          const det = el('details', 'old'); det.append(el('summary', null, 'Earlier analysis, as of ' + dShort(DRV_ASOF) + ' (sourced)'));
+          det.append(el('p', null, d.what)); const ul = el('ul');
+          for (const w of d.why || []) { const li = el('li'); li.append(T(w.text + ' ')); if (w.unverified) li.append(el('span', 'flag', 'unverified'), T(' ')); const s = el('span', 'src'); s.append(T('('), link(w.url, w.source), T(')')); li.append(s); ul.append(li); }
+          det.append(ul); c.append(det);
+        }
+        grid.append(c);
+      }
+      box.append(grid);
+    }
+  }
+
+  // ================= EQUITIES =================
+  const oldest = oldestOf(IDX);
+  $('gl-dates').replaceChildren(T('Closes to '), el('b', null, latest ? dDay(latest) : '—'), T(oldest && oldest !== latest ? ' · some markets last closed ' + dDay(oldest) : ''));
+  const GL = returnTable($('gl-table'), IDX, { groups: GROUPS, seg: $('gl-sort'), cardPrefix: 'gl-card-' });
+  driverCards($('gl-drivers'), IDX, GROUPS, (r) => r.key, 'gl-card-');
+
+  const tl = latestOf(THM), to = oldestOf(THM);
+  $('th-dates').replaceChildren(T('Closes to '), el('b', null, tl ? dDay(tl) : '—'), T(to && to !== tl ? ' · some last closed ' + dDay(to) : ''), T(' · ' + THM.length + ' themes'));
+  const TT = returnTable($('th-table'), THM, { groups: TGROUPS, seg: $('th-sort'), cardPrefix: 'th-card-', nameHead: 'Theme' });
+  driverCards($('th-drivers'), THM, TGROUPS, (r) => 'th_' + r.key, 'th-card-');
+  THM.forEach((r) => { const li = el('li'); li.append(el('b', null, r.name + ': '), T(r.src + '.')); $('th-notes').append(li); });
+  $('th-notes').append(el('li', null, 'Returns are price returns in the currency shown; ETF prices exclude dividends and include a small fee drag. Theme news comes from a Google News search for the theme, kept only from established news organisations.'));
+
+  // ================= INCOME: credit =================
+  const SP = rows('spreads').slice().sort((a, b) => a.order - b.order);
+  const SH = rows('spread_hist');
+  const spAsof = SP.reduce((m, r) => r.as_of > m ? r.as_of : m, '');
+  $('cr-dates').replaceChildren(T('As of '), el('b', null, spAsof ? dDay(spAsof) : '—'), T(' (FRED publishes ICE BofA data with a one-day lag)'));
+  const OAS = { hy: 'High Yield', bb: 'BB', ccc: 'CCC & Lower', ig: 'Investment Grade', bbb: 'BBB' };
+  const oasCol = { hy: 'var(--c0)', bb: 'var(--c2)', ccc: 'var(--c4)', ig: 'var(--c1)', bbb: 'var(--c3)' };
+  const spSpark = (key) => spark(SH.slice(-53).map((w) => [w.date, w[key]]), (x) => pc(x));
+  function creditTable(tbl, compact, onRow) {
+    tbl.replaceChildren();
+    const th = tbl.createTHead().insertRow();
+    (compact ? ['Index', 'Spread', '1W', '1M', 'Pctile', '1Y'] : ['Index', 'Spread', '1W', '1M', '1Y Chg', '1Y']).forEach((h, i) => { const c = el('th', null, h); if (i === 5) c.style.textAlign = 'right'; th.append(c); });
+    const tb = tbl.createTBody(); let grp = null;
+    for (const r of SP.filter((x) => !compact || OAS[x.key])) {
+      if (r.group !== grp) { grp = r.group; const g = tb.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 6; gc.textContent = grp; }
+      const tr = tb.insertRow(); tr.className = 'row'; tr.dataset.key = r.key;
+      const n = tr.insertCell(); n.className = 'nm'; n.append(T(OAS[r.key] || 'Baa − 10Y Treasury')); if (r.stale) n.append(el('span', 'stale-tag', 'stale'));
+      if (!compact) n.append(el('small', null, r.source));
+      const s = tr.insertCell(); s.className = 'big'; s.textContent = pc(r.oas);
+      const chg = (p) => bpc(r.oas, r['base_' + p]);
+      [['1w', 30], ['1m', 60]].forEach(([p, cap]) => { const td = tr.insertCell(); td.textContent = sbp(chg(p)); shade(td, chg(p), cap); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date'])); });
+      if (compact) tr.insertCell().textContent = ord(+r.win_pctile);
+      else { const td = tr.insertCell(); td.textContent = sbp(chg('1y')); shade(td, chg('1y'), 150); tip(td, 'vs ' + pc(r.base_1y) + ' on ' + dLong(r.base_1y_date)); }
+      tr.append(OAS[r.key] ? spSpark(r.key) : (() => { const B = rows('baa_hist').slice(-13).map((x) => [x.month + '-01', x.spread]); return spark(B, (x) => pc(x)); })());
+      tr.addEventListener('click', () => onRow(tr, r));
+    }
+  }
+  function creditDetail(tbl, tr, r) {
+    const was = tr.classList.contains('open');
+    tbl.querySelectorAll('tr.det').forEach((x) => x.remove()); tbl.querySelectorAll('tr.row.open').forEach((x) => x.classList.remove('open'));
+    if (was) return;
+    tr.classList.add('open');
+    const dr = el('tr', 'det'); const td = el('td'); td.colSpan = 6; dr.append(td); tr.after(dr);
+    const box = el('div', 'det-box'); td.append(box);
+    const stats = el('div', 'stats');
+    const st = (l, val, t) => { const s = el('div', 'stat'); s.append(el('small', null, l), el('b', null, val)); tip(s, t); stats.append(s); };
+    st('Percentile', ord(+r.win_pctile), 'Share of daily closes since ' + dLong(r.window_start) + ' below today');
+    st('Median', pc(r.win_median), 'Since ' + dLong(r.window_start));
+    st('Low', pc(r.win_min), 'on ' + dLong(r.win_min_date)); st('High', pc(r.win_max), 'on ' + dLong(r.win_max_date));
+    st('1Y Ago', pc(r.base_1y), 'on ' + dLong(r.base_1y_date));
+    box.append(stats);
+    const src = el('div', 'det-src'); src.append(T('Window since ' + dLong(r.window_start) + '. Low on ' + dLong(r.win_min_date) + ', high on ' + dLong(r.win_max_date) + '. Source: '), link(r.url, r.source), T(r.note ? '. ' + r.note + '.' : '.')); box.append(src);
+  }
+  creditTable($('cr-table'), false, (tr, r) => creditDetail($('cr-table'), tr, r));
+  creditTable($('ov-cr'), true, (tr, r) => { nav('income/credit'); const t2 = $('cr-table').querySelector('tr.row[data-key="' + r.key + '"]'); if (t2) { creditDetail($('cr-table'), t2, r); t2.scrollIntoView({ block: 'center' }); } });
+  $('ov-cr-asof').textContent = spAsof ? 'As of ' + dDay(spAsof) + '. Pctile = where today sits among daily closes since ' + dLong((SP[0] || {}).window_start) + '. Positive changes in green.' : '';
+  // credit charts
+  const crSel = new Set(['hy', 'bb']), crRng = new Set(['365']);
+  const drawCr = () => lineChart($('cr-chart'), { data: sinceDays(SH, (r) => ms(r.date), +[...crRng][0]), x: (r) => ms(r.date), yfmt: (v2) => v2.toFixed(v2 < 3 ? 2 : 1) + '%', series: [...crSel].map((k) => ({ k, label: OAS[k], color: oasCol[k] })), med: crSel.size === 1 ? median(sinceDays(SH, (r) => ms(r.date), +[...crRng][0]).map((r) => r[[...crSel][0]])) : null });
+  chips($('cr-ctl'), 'Show', Object.keys(OAS).map((k) => ({ id: k, label: OAS[k], color: oasCol[k] })), crSel, true, drawCr);
+  $('cr-ctl').append(el('span', 'gap'));
+  chips($('cr-ctl'), 'Range', [{ id: '182', label: '6M' }, { id: '365', label: '1Y' }, { id: '0', label: 'Max' }], crRng, false, drawCr);
+  redraws.push([$('cr-chart'), drawCr]);
+  const B = rows('baa_hist');
+  const drawBaa = () => lineChart($('baa-chart'), { data: B, x: (r) => ms(r.month + '-01'), yfmt: (v2) => v2.toFixed(1) + '%', med: median(B.map((r) => r.spread)), series: [{ k: 'spread', label: 'Baa − 10Y', color: 'var(--c2)' }] });
+  redraws.push([$('baa-chart'), drawBaa]);
+  // overview OAS chart
+  const ovSel = new Set(['hy']), ovRng = new Set(['365']);
+  const drawOv = () => { const k = [...ovSel][0]; const d = sinceDays(SH, (r) => ms(r.date), +[...ovRng][0]); lineChart($('ov-oas-chart'), { data: d, x: (r) => ms(r.date), yfmt: (v2) => v2.toFixed(v2 < 3 ? 2 : 1) + '%', med: median(d.map((r) => r[k])), series: [{ k, label: OAS[k] + ' OAS', color: oasCol[k] }], height: 170 }); };
+  chips($('ov-oas-ctl'), null, [{ id: 'hy', label: 'High Yield' }, { id: 'ig', label: 'Inv. Grade' }, { id: 'ccc', label: 'CCC' }], ovSel, false, drawOv);
+  $('ov-oas-ctl').append(el('span', 'gap'));
+  chips($('ov-oas-ctl'), null, [{ id: '365', label: '1Y' }, { id: '0', label: '3Y' }], ovRng, false, drawOv);
+  redraws.push([$('ov-oas-chart'), drawOv]);
+
+  // ================= INCOME: risk-free =================
+  const Y = rows('yields').slice().sort((a, b) => a.order - b.order);
+  const yAsof = Y.reduce((m, r) => r.as_of > m ? r.as_of : m, '');
+  $('rf-dates').replaceChildren(T('Latest '), el('b', null, yAsof ? dDay(yAsof) : '—'), T(' · each row shows its own date'));
+  (() => {
+    const tbl = $('rf-table'); const th = tbl.createTHead().insertRow();
+    ['Bond', 'Yield', '1W', '1M', '1Y'].forEach((h) => th.append(el('th', null, h)));
+    const tb = tbl.createTBody(); let grp = null;
+    for (const r of Y) {
+      if (r.market !== grp) { grp = r.market; const g = tb.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 5; gc.append(T(r.market + ' · ')); const a = link(r.url, 'source'); gc.append(a); tip(gc, r.source + (r.note ? ' · ' + r.note : '')); }
+      const tr = tb.insertRow();
+      const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.tenor)); if (r.stale) n.append(el('span', 'stale-tag', 'stale')); n.append(el('small', null, 'as of ' + dShort(r.as_of)));
+      const b = tr.insertCell(); b.className = 'big'; b.textContent = pc(r.yld);
+      [['1w', 25], ['1m', 50], ['1y', 150]].forEach(([p, cap]) => { const c = bpc(r.yld, r['base_' + p]); const td = tr.insertCell(); td.textContent = sbp(c); shade(td, c, cap); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date'])); });
+    }
+  })();
+  const U = rows('ust_hist');
+  const ustSel = new Set(['y3m', 'y2', 'y10']), ustRng = new Set(['365']);
+  const UL = { y3m: ['3-Month', 'var(--c0)'], y2: ['2-Year', 'var(--c1)'], y10: ['10-Year', 'var(--c2)'] };
+  const drawUst = () => lineChart($('ust-chart'), { data: sinceDays(U, (r) => ms(r.date), +[...ustRng][0]), x: (r) => ms(r.date), yfmt: (v2) => v2.toFixed(1) + '%', series: [...ustSel].map((k) => ({ k, label: UL[k][0], color: UL[k][1] })) });
+  chips($('ust-ctl'), 'Show', Object.keys(UL).map((k) => ({ id: k, label: UL[k][0], color: UL[k][1] })), ustSel, true, drawUst);
+  $('ust-ctl').append(el('span', 'gap'));
+  chips($('ust-ctl'), 'Range', [{ id: '182', label: '6M' }, { id: '365', label: '1Y' }, { id: '0', label: '3Y' }], ustRng, false, drawUst);
+  redraws.push([$('ust-chart'), drawUst]);
+
+  // ================= INCOME: calendar + policy =================
+  const reviewed = (f) => { const m = (D[f] && D[f].meta) || []; const b = m.find((x) => x.label === 'Built' || x.label === 'Reviewed'); return b ? b.value.slice(0, 10) : ''; };
+  const srcLine = (text, url, asof) => { const s = el('span', 'rsrc'); s.append(T('Source: '), link(url, text)); if (asof) s.append(T(' · as of ' + dLong(asof))); return s; };
+  (() => {
+    $('cal-dates').textContent = reviewed('outlook') ? 'Last reviewed ' + dLong(reviewed('outlook')) + '. Tap a bank to filter.' : '';
+    const O = rows('outlook').slice().sort((a, b) => (a.date || a.key.slice(-7) + '-31').localeCompare(b.date || b.key.slice(-7) + '-31'));
+    const banks = [...new Set(O.map((r) => r.bank))];
+    const short = (b) => ({ 'Federal Reserve': 'Fed', 'European Central Bank': 'ECB', 'Bank of England': 'BoE', 'Bank of Japan': 'BoJ', "People's Bank of China": 'PBoC', 'Reserve Bank of India': 'RBI', 'Bank of Korea': 'BoK', 'Monetary Authority of Singapore': 'MAS' }[b] || b);
+    const sel = new Set(['all']);
+    const box = $('cal-list');
+    const f = el('div', 'filter'); box.before(f);
+    const draw = () => {
+      box.replaceChildren(); const today = new Date(); today.setUTCHours(0, 0, 0, 0);
+      for (const r of O.filter((x) => sel.has('all') || sel.has(x.bank))) {
+        const it = el('div', 'item'); const top = el('div', 'item-top');
+        const a = el('div'); a.append(el('h3', null, r.bank), el('small', null, r.event));
+        const dt = el('div', 'val');
+        if (r.date) {
+          const days = Math.round((pd(r.date) - today) / 864e5); if (days < 0) it.classList.add('past');
+          dt.append(el('b', null, (r.start && r.start !== r.date ? fmt(r.start, { day: 'numeric' }) + '–' : '') + dShort(r.date) + ' ' + r.date.slice(0, 4)));
+          dt.append(el('small', null, days > 0 ? 'in ' + days + (days === 1 ? ' day' : ' days') : days === 0 ? 'today' : 'past · see Policy Rates'));
+        } else dt.append(el('b', null, 'TBC'), el('small', null, 'date not confirmed'));
+        top.append(a, dt); it.append(top);
+        const c = el('div', 'body');
+        const ex = el('div'); ex.append(el('span', 'badge' + (r.basis === 'Market pricing' ? ' mkt' : r.basis === 'Press report' ? ' press' : ''), r.basis), el('b', null, r.expects)); c.append(ex);
+        if (r.detail) c.append(el('div', null, r.detail));
+        if (r.why && r.why !== '—') { const w = el('div'); w.append(el('b', null, 'Why: '), T(r.why)); c.append(w); }
+        if (r.exp_source) c.append(srcLine(r.exp_source, r.exp_url, r.exp_asof));
+        c.append(el('span', 'rsrc', 'Date: ' + r.date_source));
+        it.append(c); box.append(it);
+      }
+    };
+    chips(f, null, [{ id: 'all', label: 'All' }].concat(banks.map((b) => ({ id: b, label: short(b) }))), sel, false, draw);
+    draw();
+  })();
+  (() => {
+    $('pol-dates').textContent = reviewed('policy') ? 'Typed from each central bank\'s own release; last reviewed ' + dLong(reviewed('policy')) + '.' : '';
+    const box = $('pol-list');
+    for (const r of rows('policy').sort((a, b) => a.order - b.order)) {
+      const it = el('div', 'item'); const top = el('div', 'item-top');
+      const a = el('div'); a.append(el('h3', null, r.bank), el('small', null, r.econ + ' · ' + r.instrument));
+      const b = el('div', 'val'); b.append(el('b', null, r.rate), el('small', null, r.last_move + (r.last_move_date ? ', ' + dLong(r.last_move_date) : '')));
+      top.append(a, b); it.append(top);
+      const d = el('div', 'body'); const p = el('div'); p.append(el('b', null, r.last_decision + ' · ' + dLong(r.last_decision_date) + '. '), T(r.headline)); d.append(p, srcLine(r.source, r.url));
+      it.append(d); box.append(it);
+    }
+  })();
+
+  // ================= INCOME: news =================
+  (() => {
+    const topics = [['bonds', 'Bond Markets'], ['credit', 'Credit Markets'], ['cb_fed', 'Federal Reserve'], ['cb_ecb', 'European Central Bank'], ['cb_boe', 'Bank of England'], ['cb_boj', 'Bank of Japan'],
+      ['cb_pboc', "People's Bank of China"], ['cb_rbi', 'Reserve Bank of India'], ['cb_bok', 'Bank of Korea'], ['cb_mas', 'Monetary Authority of Singapore']];
+    for (const [k, l] of topics) {
+      const c = el('article', 'card ncard'); c.append(el('h3', null, l)); c.append(headlineList(NEWS[k] || (k === 'bonds' ? NEWS.rates : []), 4)); $('rn-cards').append(c);
+    }
+  })();
+
+  // ================= OVERVIEW =================
+  $('ov-dates').replaceChildren(T('Index closes to '), el('b', null, latest ? dDay(latest) : '—'), T(' · credit spreads as of '), el('b', null, spAsof ? dDay(spAsof) : '—'));
+  returnTable($('ov-eq'), IDX, { groups: GROUPS, compact: true, onRow: (r) => { nav('equities/global'); GL.open(r.key); } });
+  (() => {
+    const box = $('ov-themes'); const s = THM.filter((r) => isnum(r.ret['1w'])).sort((a, b) => b.ret['1w'] - a.ret['1w']);
+    if (!s.length) { box.textContent = 'Theme data not available yet.'; return; }
+    const col = (title, list) => { const d = el('div'); d.append(el('h3', null, title)); list.forEach((r) => { const m = el('div', 'mv'); m.append(el('span', null, r.name), el('b', r.ret['1w'] > 0 ? 'pos' : 'neg', pct(r.ret['1w']))); m.addEventListener('click', () => { nav('equities/themes'); TT.open(r.key); }); d.append(m); }); return d; };
+    box.append(col('Best', s.slice(0, 3)), col('Worst', s.slice(-3).reverse()));
+  })();
+  (() => {
+    const box = $('ov-rates'); const yk = Object.fromEntries(Y.map((r) => [r.key, r])); const pk = Object.fromEntries(rows('policy').map((r) => [r.key, r]));
+    const k = (label, val, chg, t) => { const d = el('div', 'kpi'); d.append(el('small', null, label)); const b = el('b', null, val); d.append(b); if (chg != null) d.append(el('em', chg > 0 ? 'pos' : chg < 0 ? 'neg' : '', sbp(chg) + ' 1W')); tip(d, t); box.append(d); };
+    for (const [key, l] of [['ust10', 'US 10Y'], ['ust2', 'US 2Y'], ['eu10', 'Euro AAA 10Y'], ['gilt10', 'UK 10Y'], ['jgb10', 'Japan 10Y']]) { const r = yk[key]; if (r) k(l, pc(r.yld), bpc(r.yld, r.base_1w), r.source + ', as of ' + dLong(r.as_of)); }
+    for (const [key, l] of [['fed', 'Fed Funds'], ['ecb', 'ECB Deposit']]) { const r = pk[key]; if (r) k(l, r.rate, null, r.source); }
+  })();
+  (() => {
+    const ul = $('ov-moves');
+    const big = IDX.map((r) => [r, r.key]).concat(THM.map((r) => [r, 'th_' + r.key]))
+      .filter(([r]) => Math.abs(r.ret['1d'] || 0) >= 1 || Math.abs(r.ret['1w'] || 0) >= 2)
+      .sort((a, b) => Math.abs(b[0].ret['1d'] || 0) - Math.abs(a[0].ret['1d'] || 0)).slice(0, 8);
+    if (!big.length) ul.append(el('li', 'src', 'Nothing moved 1% on the day or 2% on the week.'));
+    for (const [r, nk] of big) {
+      const li = el('li'); const top = el('div', 'mv-top'); top.append(el('strong', null, r.name));
+      if (nk.startsWith('th_')) top.append(el('span', 'tag', 'Theme'));
+      top.append(pill('1D', r.ret['1d']), pill('1W', r.ret['1w'])); li.append(top);
+      const [items] = newsFor(nk); const hl = headlineList(items, 2); hl.style.marginTop = '6px'; li.append(hl); ul.append(li);
+    }
+  })();
+
+  // ================= footer + start =================
   const f = $('foot');
-  f.append(el('p', null, 'Data updates automatically about three times each trading day (after the US, Asian and European closes). Sources: Yahoo Finance, Eastmoney, FRED (St. Louis Fed; ICE BofA and Moody\'s series), ECB Data Portal, Bank of England, Japan Ministry of Finance, Google News (established outlets only); policy rates and calendar from central bank websites.'));
+  f.append(el('p', null, 'Data updates automatically about three times each trading day. Sources: Yahoo Finance, Eastmoney/Tencent (CSI 300), FRED (St. Louis Fed: Treasury yields, ICE BofA and Moody\'s series), ECB Data Portal, Bank of England, Japan Ministry of Finance, and Google News limited to established news organisations. Policy rates and the calendar are typed from central bank websites, with dates.'));
   f.append(el('p', null, 'For information only, not investment advice. Figures may be delayed or revised by their sources.'));
+  nav(location.hash.slice(1), { keepScroll: true });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redrawVisible, 200); });
 })();
