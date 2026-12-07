@@ -1,0 +1,181 @@
+{
+ "run_at": "2026-12-07T08:16:38Z",
+ "sources": {
+  "index:spx": {
+   "ok": true,
+   "detail": "Yahoo ^GSPC close 7297.07 on 2026-12-04"
+  },
+  "index:csi": {
+   "ok": false,
+   "detail": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&beg=20240928&end=20500101: Remote end closed connection without response"
+  },
+  "index:hsi": {
+   "ok": true,
+   "detail": "Yahoo ^HSI close 22348.61 on 2026-12-07"
+  },
+  "index:kospi": {
+   "ok": true,
+   "detail": "Yahoo ^KS11 close 5223.94 on 2026-12-07"
+  },
+  "index:nifty": {
+   "ok": true,
+   "detail": "Yahoo ^NSEI close 25698.9 on 2026-12-04"
+  },
+  "index:sxxp": {
+   "ok": true,
+   "detail": "Yahoo ^STOXX close 656.6 on 2026-12-04"
+  },
+  "index:sx5e": {
+   "ok": true,
+   "detail": "Yahoo ^STOXX50E close 6201.54 on 2026-12-04"
+  },
+  "index:dax": {
+   "ok": true,
+   "detail": "Yahoo ^GDAXI close 25917.05 on 2026-12-04"
+  },
+  "index:ftse": {
+   "ok": true,
+   "detail": "Yahoo ^FTSE close 10976.3 on 2026-12-04"
+  },
+  "index:cac": {
+   "ok": true,
+   "detail": "Yahoo ^FCHI close 8347.4 on 2026-12-04"
+  },
+  "index:eem": {
+   "ok": true,
+   "detail": "Yahoo EEM close 59.13 on 2026-12-04"
+  },
+  "yield:ust3m": {
+   "ok": true,
+   "detail": "4.34 on 2026-12-03"
+  },
+  "yield:ust2": {
+   "ok": true,
+   "detail": "4.86 on 2026-12-03"
+  },
+  "yield:ust5": {
+   "ok": true,
+   "detail": "4.92 on 2026-12-03"
+  },
+  "yield:ust10": {
+   "ok": true,
+   "detail": "5.08 on 2026-12-03"
+  },
+  "yield:ust30": {
+   "ok": true,
+   "detail": "5.42 on 2026-12-03"
+  },
+  "yield:tips10": {
+   "ok": true,
+   "detail": "2.95 on 2026-12-03"
+  },
+  "yield:eu2": {
+   "ok": false,
+   "detail": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?startPeriod=2025-10-03&format=csvdata: HTTP Error 503: Service Temporarily Unavailable"
+  },
+  "yield:eu10": {
+   "ok": true,
+   "detail": "3.309 on 2026-12-03"
+  },
+  "yield:gilt5": {
+   "ok": true,
+   "detail": "4.9034 on 2026-12-02"
+  },
+  "yield:gilt10": {
+   "ok": true,
+   "detail": "5.2248 on 2026-12-02"
+  },
+  "yield:jgb2": {
+   "ok": true,
+   "detail": "1.852 on 2026-12-04"
+  },
+  "yield:jgb10": {
+   "ok": true,
+   "detail": "2.783 on 2026-12-04"
+  },
+  "spread:hy": {
+   "ok": true,
+   "detail": "3.48 on 2026-12-03"
+  },
+  "spread:bb": {
+   "ok": true,
+   "detail": "2.04 on 2026-12-03"
+  },
+  "spread:ccc": {
+   "ok": true,
+   "detail": "13.5 on 2026-12-03"
+  },
+  "spread:ig": {
+   "ok": true,
+   "detail": "0.93 on 2026-12-03"
+  },
+  "spread:bbb": {
+   "ok": true,
+   "detail": "1.17 on 2026-12-03"
+  },
+  "spread:baa": {
+   "ok": true,
+   "detail": "1.52 on 2026-12-03"
+  },
+  "ust_hist": {
+   "ok": true,
+   "detail": "157 weeks"
+  },
+  "news:spx": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:csi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:hsi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:kospi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:nifty": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:sxxp": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:sx5e": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:dax": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:ftse": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cac": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:eem": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:rates": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:credit": {
+   "ok": true,
+   "detail": "4 headlines"
+  }
+ },
+ "failed": [
+  "index:csi",
+  "yield:eu2"
+ ]
+}
