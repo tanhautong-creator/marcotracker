@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T16:38:31Z",
+ "run_at": "2026-12-07T17:41:34Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Tencent sh000300 close 3994.11 on 2026-12-07"
+   "detail": "Eastmoney 000300 close 3994.11 on 2026-12-07"
   },
   "index:hsi": {
    "ok": true,
@@ -23,23 +23,23 @@
   },
   "index:sxxp": {
    "ok": true,
-   "detail": "Yahoo ^STOXX close 655.24 on 2026-12-07"
+   "detail": "Yahoo ^STOXX close 654.99 on 2026-12-07"
   },
   "index:sx5e": {
    "ok": true,
-   "detail": "Yahoo ^STOXX50E close 6191.99 on 2026-12-07"
+   "detail": "Yahoo ^STOXX50E close 6188.39 on 2026-12-07"
   },
   "index:dax": {
    "ok": true,
-   "detail": "Yahoo ^GDAXI close 25809.32 on 2026-12-07"
+   "detail": "Yahoo ^GDAXI close 25799.36 on 2026-12-07"
   },
   "index:ftse": {
    "ok": true,
-   "detail": "Yahoo ^FTSE close 10986.34 on 2026-12-07"
+   "detail": "Yahoo ^FTSE close 10976.93 on 2026-12-07"
   },
   "index:cac": {
    "ok": true,
-   "detail": "Yahoo ^FCHI close 8349.42 on 2026-12-07"
+   "detail": "Yahoo ^FCHI close 8346.75 on 2026-12-07"
   },
   "index:eem": {
    "ok": true,
@@ -139,7 +139,7 @@
   },
   "theme:eu_lux": {
    "ok": true,
-   "detail": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI 78.32 on 2026-12-07"
+   "detail": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI 78.27 on 2026-12-07"
   },
   "theme:eu_def": {
    "ok": true,
@@ -418,8 +418,5 @@
    "detail": "4 headlines"
   }
  },
- "notes": [
-  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
- ],
  "failed": []
 }
