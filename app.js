@@ -75,6 +75,46 @@
   const DRV = new Map(rows('drivers').map((r) => [r.key, r]));
   const DRV_ASOF = D.drivers && D.drivers.asof;
   const P = ['1d', '1w', '1m', '3m', '6m', 'ytd', '1y'];
+
+  // ================= live index quotes =================
+  // Eastmoney's public quote feed (delayed up to ~15 min, allows this site via CORS). Only used when its previous
+  // close matches our saved close, so a wrong or mismatched quote can never replace the saved figures.
+  const LIVE_SRC = { spx: ['100.SPX', 'America/New_York'], csi: ['1.000300', 'Asia/Shanghai'], hsi: ['100.HSI', 'Asia/Hong_Kong'],
+    kospi: ['100.KS11', 'Asia/Seoul'], sxxp: ['100.SXXP', 'Europe/Berlin'], sx5e: ['100.SX5E', 'Europe/Berlin'], dax: ['100.GDAXI', 'Europe/Berlin'],
+    ftse: ['100.FTSE', 'Europe/London'], cac: ['100.FCHI', 'Europe/Paris'], eem: ['107.EEM', 'America/New_York'] };
+  const LIVE = { at: null, n: 0, err: null };
+  const isoIn = (t, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
+  const minusMonths = (iso, n) => { const [y0, m0, d0] = iso.split('-').map(Number); let y = y0, m = m0 - n; while (m <= 0) { m += 12; y -= 1; }
+    const dim = new Date(Date.UTC(y, m, 0)).getUTCDate(); return y + '-' + String(m).padStart(2, '0') + '-' + String(Math.min(d0, dim)).padStart(2, '0'); };
+  const minusDays = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') - n * 864e5).toISOString().slice(0, 10);
+  const onOrBefore = (h, iso) => { let b = null; for (const x of h) { if (x[0] <= iso) b = x; else break; } return b; };
+  try {
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 7000);
+    const url = 'https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f2,f18,f124&ut=bd1d9ddb04089700cf9c27f6f7426281&secids=' + Object.values(LIVE_SRC).map((x) => x[0]).join(',');
+    const j = await (await fetch(url, { signal: ctl.signal, cache: 'no-store' })).json(); clearTimeout(to);
+    const q = new Map(((j.data && j.data.diff) || []).map((x) => [x.f12, x]));
+    const hist = (D.index_hist && D.index_hist.series) || {};
+    for (const r of rows('indexes')) {
+      const src = LIVE_SRC[r.key]; if (!src) continue;
+      const x = q.get(src[0].split('.')[1]); if (!x || !isnum(x.f2) || !isnum(x.f18) || !x.f124) continue;
+      const qd = isoIn(x.f124 * 1000, src[1]);
+      const h = (hist[r.key] || []).slice();
+      if (qd > r.as_of) {
+        if (Math.abs(x.f18 / r.close - 1) > 0.002) continue; // feed's previous close must match our last saved close
+        h.push([qd, x.f2]);
+        r.base_1d = r.close; r.base_1d_date = r.as_of;
+        for (const [p, tgt] of [['1w', minusDays(qd, 7)], ['1m', minusMonths(qd, 1)], ['3m', minusMonths(qd, 3)], ['6m', minusMonths(qd, 6)], ['1y', minusMonths(qd, 12)]]) {
+          const b = onOrBefore(h, tgt); if (b) { r['base_' + p] = b[1]; r['base_' + p + '_date'] = b[0]; }
+        }
+        if (qd.slice(0, 4) > r.as_of.slice(0, 4)) { r.base_ytd = r.close; r.base_ytd_date = r.as_of; }
+        r.as_of = qd; r.close = x.f2;
+      } else if (qd === r.as_of && Math.abs(x.f2 / r.close - 1) < 0.002) {
+        // same session already saved: keep saved close
+      } else continue;
+      r.live = x.f124 * 1000; if (h.length) hist[r.key] = h; LIVE.n++;
+      LIVE.at = Math.max(LIVE.at || 0, r.live);
+    }
+  } catch (e) { LIVE.err = String(e && e.name === 'AbortError' ? 'timed out' : e); }
   const withRet = (r, hist) => {
     const ret = {};
     for (const p of P) { const b = +r['base_' + p]; ret[p] = b ? Math.round((r.close / b - 1) * 10000) / 100 : null; }
@@ -103,6 +143,8 @@
     const a = link('https://github.com/tanhautong-creator/marcotracker/actions/workflows/update-data.yml', 'pull fresh data');
     a.title = 'Opens GitHub: sign in, press "Run workflow", wait about 3 minutes, then tap Refresh. Automatic updates run around 6:47 AM, 4:47 PM and 12:47 AM SGT on trading days.';
     st.append(a);
+    if (LIVE.n) st.append(T(' · index prices live as of ' + sgt(new Date(LIVE.at).toISOString()) + ' (Eastmoney, up to 15 min delay)'));
+    else if (LIVE.err) st.append(T(' · live index prices unavailable, showing saved closes'));
     const failed = s && s.failed && s.failed.length ? s.failed : [];
     const bad = failed.filter((k) => !k.startsWith('news:'));
     const newsBad = failed.filter((k) => k.startsWith('news:'));
@@ -233,7 +275,7 @@
       const tb = tbl.createTBody();
       const addRow = (r) => {
         const tr = tb.insertRow(); tr.className = 'row'; tr.dataset.key = r.key;
-        const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.name)); if (r.stale) n.append(el('span', 'stale-tag', 'stale'));
+        const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.name)); if (r.stale && !r.live) n.append(el('span', 'stale-tag', 'stale')); if (r.live && Date.now() - r.live < 40 * 60e3) { const lt = el('span', 'live-tag', 'LIVE'); lt.title = 'Eastmoney quote at ' + sgt(new Date(r.live).toISOString()) + ' (delayed up to 15 min)'; n.append(lt); }
         n.append(el('small', null, (o.compact ? '' : r.sub + ' · ') + num(r.close) + ' · ' + dShort(r.as_of)));
         cols.forEach(([p, , cap]) => { const val = r.ret[p]; const td = tr.insertCell(); td.textContent = isnum(val) ? (Math.abs(val) < 0.05 ? '0.0' : (val > 0 ? '+' : '') + val.toFixed(1)) : '—'; td.title = pct(val); shade(td, val, cap); });
         tr.append(spark(r.hist, num));
@@ -314,7 +356,7 @@
 
   // ================= EQUITIES =================
   const oldest = oldestOf(IDX);
-  $('gl-dates').replaceChildren(T('Closes to '), el('b', null, latest ? dDay(latest) : '—'), T(oldest && oldest !== latest ? ' · some markets last closed ' + dDay(oldest) : ''));
+  $('gl-dates').replaceChildren(T(LIVE.n ? 'Prices to ' : 'Closes to '), el('b', null, latest ? dDay(latest) : '—'), T(oldest && oldest !== latest ? ' · some markets last priced ' + dDay(oldest) : ''), T(LIVE.n ? ' · rows marked LIVE are intraday, delayed up to 15 min' : ''));
   const GL = returnTable($('gl-table'), IDX, { groups: GROUPS, seg: $('gl-sort'), cardPrefix: 'gl-card-' });
   driverCards($('gl-drivers'), IDX, GROUPS, (r) => r.key, 'gl-card-');
 

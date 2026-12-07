@@ -201,3 +201,4 @@ tr.det td{padding:0 0 12px!important;background:var(--soft);text-align:left;whit
 .hl li.src{white-space:normal}
 #cr-table caption,#rf-table caption{caption-side:top;text-align:right;font-size:11px;color:var(--muted);padding:0 2px 4px}
 @media(max-width:560px){#cr-table td:not(.nm):not(.sp),#rf-table td:not(.nm){font-size:11.5px;padding-left:1px;padding-right:1px}#cr-table th,#rf-table th{padding-left:1px;padding-right:1px;font-size:11px}#cr-table td.nm{max-width:96px;overflow-wrap:break-word}}
+.live-tag{color:var(--ok);font-size:10px;font-weight:700;margin-left:5px;letter-spacing:.4px}
