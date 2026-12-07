@@ -139,6 +139,9 @@ def yahoo_series(sym):
     return s
 
 
+FEED_OVERRIDE = {}
+
+
 def eastmoney_series(secid):
     """CSI 300 daily closes: Eastmoney first, Tencent quotes as a fallback."""
     beg = (NOW.date() - timedelta(days=800))
@@ -159,6 +162,7 @@ def eastmoney_series(secid):
             k = j['data'][code]
             rows = [(d(x[0]), round(float(x[2]), 2)) for x in (k.get('day') or k.get('qfqday') or [])]
             STATUS.setdefault('notes', []).append('CSI 300 from Tencent quotes (Eastmoney unavailable)')
+            FEED_OVERRIDE[secid] = 'Tencent sh000300'
         except Exception as e2:  # noqa: BLE001
             errs.append(f'Tencent: {e2}')
             raise RuntimeError('; '.join(errs))
@@ -196,11 +200,12 @@ def update_indexes():
             if len(s) < 200:
                 raise RuntimeError(f'only {len(s)} daily closes returned')
             r = index_row(i, spec, s)
+            r['feed'] = FEED_OVERRIDE.get(sym, r['feed'])
             o = old.get(key)
             if o and o.get('as_of', '') > r['as_of']:
                 raise RuntimeError(f"feed returned older data ({r['as_of']}) than stored ({o['as_of']})")
             rows.append(r)
-            ok('index:' + key, f"{spec[5]} close {r['close']} on {r['as_of']}")
+            ok('index:' + key, f"{r['feed']} close {r['close']} on {r['as_of']}")
         except Exception as e:  # noqa: BLE001
             fail('index:' + key, e)
             if key in old:
