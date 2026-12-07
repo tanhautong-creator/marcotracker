@@ -83,12 +83,12 @@
   const IH = (D.index_hist && D.index_hist.series) || {};
   const TH = (D.theme_hist && D.theme_hist.series) || {};
   const IDX = rows('indexes').slice().sort((a, b) => a.order - b.order).map((r) => withRet(Object.assign({ name: r.index, sub: r.market + ' · ' + r.currency, src: r.feed }, r), IH[r.key]));
-  const THM = rows('themes').slice().sort((a, b) => a.order - b.order).map((r) => withRet(Object.assign({ group: r.region, sub: r.is_basket ? 'Basket of ' + r.symbols.length + ' stocks' : r.symbols.join(', ') + ' · ' + r.currency, src: r.what }, r), TH[r.key]));
+  const THM = rows('themes').slice().sort((a, b) => a.order - b.order).map((r) => withRet(Object.assign({ group: r.region, sub: (r.cat ? r.cat + ' · ' : '') + (r.is_basket ? r.symbols.length + '-stock basket' : r.symbols.join(', ')), src: r.what }, r), TH[r.key]));
   const latestOf = (a) => a.reduce((m, r) => r.as_of > m ? r.as_of : m, '');
   const oldestOf = (a) => a.reduce((m, r) => !m || r.as_of < m ? r.as_of : m, '');
   const latest = latestOf(IDX);
   const GROUPS = ['Americas', 'Asia', 'Europe', 'Emerging markets'];
-  const TGROUPS = ['United States', 'China', 'India', 'Europe'];
+  const TGROUPS = ['United States', 'China', 'India', 'Japan', 'Korea & Taiwan', 'ASEAN', 'Europe', 'Global'];
   const FALLBACK = { cac: ['sxxp', 'Europe-wide'], dax: ['sxxp', 'Europe-wide'], sx5e: ['sxxp', 'Europe-wide'], ftse: ['sxxp', 'Europe-wide'], hsi: ['csi', 'China markets'], csi: ['hsi', 'Hong Kong'] };
   const newsFor = (key) => { const own = NEWS[key] || []; if (own.length || !FALLBACK[key]) return [own, null]; return [NEWS[FALLBACK[key][0]] || [], FALLBACK[key][1]]; };
 
@@ -308,8 +308,19 @@
 
   const tl = latestOf(THM), to = oldestOf(THM);
   $('th-dates').replaceChildren(T('Closes to '), el('b', null, tl ? dDay(tl) : '—'), T(to && to !== tl ? ' · some last closed ' + dDay(to) : ''), T(' · ' + THM.length + ' themes'));
-  const TT = returnTable($('th-table'), THM, { groups: TGROUPS, seg: $('th-sort'), cardPrefix: 'th-card-', nameHead: 'Theme' });
-  driverCards($('th-drivers'), THM, TGROUPS, (r) => 'th_' + r.key, 'th-card-');
+  const CATS = ['AI & Tech', 'Banks', 'Consumer', 'Healthcare', 'Industrials', 'ESG & Clean Energy', 'Broad Market'].filter((c) => THM.some((r) => r.cat === c));
+  const catSel = new Set(['all']);
+  const catBox = el('div', 'seg'); $('th-sort').before(catBox);
+  let TT;
+  const drawThemes = (openKey) => {
+    const list = THM.filter((r) => catSel.has('all') || catSel.has(r.cat));
+    TT = returnTable($('th-table'), list, { groups: TGROUPS, seg: $('th-sort'), cardPrefix: 'th-card-', nameHead: 'Theme' });
+    $('th-drivers').replaceChildren(); driverCards($('th-drivers'), list, TGROUPS, (r) => 'th_' + r.key, 'th-card-');
+    if (openKey) TT.open(openKey);
+  };
+  chips(catBox, 'Show', [{ id: 'all', label: 'All' }].concat(CATS.map((c) => ({ id: c, label: c }))), catSel, false, () => drawThemes());
+  drawThemes();
+  const openTheme = (k) => { if (!catSel.has('all')) { catSel.clear(); catSel.add('all'); catBox.querySelectorAll('.chip').forEach((b, i) => b.classList.toggle('on', i === 0)); drawThemes(k); } else TT.open(k); };
   THM.forEach((r) => { const li = el('li'); li.append(el('b', null, r.name + ': '), T(r.src + '.')); $('th-notes').append(li); });
   $('th-notes').append(el('li', null, 'Returns are price returns in the currency shown; ETF prices exclude dividends and include a small fee drag. Theme news comes from a Google News search for the theme, kept only from established news organisations.'));
 
@@ -465,7 +476,7 @@
   (() => {
     const box = $('ov-themes'); const s = THM.filter((r) => isnum(r.ret['1w'])).sort((a, b) => b.ret['1w'] - a.ret['1w']);
     if (!s.length) { box.textContent = 'Theme data not available yet.'; return; }
-    const col = (title, list) => { const d = el('div'); d.append(el('h3', null, title)); list.forEach((r) => { const m = el('div', 'mv'); m.append(el('span', null, r.name), el('b', r.ret['1w'] > 0 ? 'pos' : 'neg', pct(r.ret['1w']))); m.addEventListener('click', () => { nav('equities/themes'); TT.open(r.key); }); d.append(m); }); return d; };
+    const col = (title, list) => { const d = el('div'); d.append(el('h3', null, title)); list.forEach((r) => { const m = el('div', 'mv'); m.append(el('span', null, r.name), el('b', r.ret['1w'] > 0 ? 'pos' : 'neg', pct(r.ret['1w']))); m.addEventListener('click', () => { nav('equities/themes'); openTheme(r.key); }); d.append(m); }); return d; };
     box.append(col('Best', s.slice(0, 3)), col('Worst', s.slice(-3).reverse()));
   })();
   (() => {

@@ -659,7 +659,7 @@ def news(q, n=4, key=None):
     for window in ('3d', '7d'):
         url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode(
             {'q': q + ' when:' + window, 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
-        root = ET.fromstring(get(url))
+        root = ET.fromstring(get(url, tries=2))
         for it in root.iter('item'):
             title = (it.findtext('title') or '').strip()
             src_el = it.find('source')
@@ -691,14 +691,21 @@ def update_headlines():
     out = {}
     queries = dict(NEWS_Q)
     queries.update({'th_' + t[0]: t[7] for t in THEMES})
+    misses = 0
     for key, q in queries.items():
+        if misses >= 3:  # Google News is rate-limiting us: keep earlier headlines rather than hammer it
+            out[key] = old.get(key, [])
+            fail('news:' + key, 'skipped: news search unavailable this run, earlier headlines kept')
+            continue
         try:
             out[key] = news(q, key=key)
             ok('news:' + key, f'{len(out[key])} headlines')
+            misses = 0
         except Exception as e:  # noqa: BLE001
+            misses += 1
             fail('news:' + key, e)
             out[key] = old.get(key, [])
-        time.sleep(1)
+        time.sleep(1.5)
     save('headlines.json', {'items': out, 'updated': STATUS['run_at'],
                             'source': 'Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)'})
 
