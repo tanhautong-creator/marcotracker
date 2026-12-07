@@ -198,7 +198,7 @@ def update_indexes():
 # ---------- FRED ----------
 def fred(sid, start):
     # FRED's CDN rejects browser-like user agents from cloud hosts; a plain client UA works
-    raw = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}', ua='macro-tracker/1.0 (curl-compatible)').decode('utf-8')
+    raw = get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}', ua='curl/8.5.0').decode('utf-8')
     rows = []
     for rec in csv.reader(io.StringIO(raw)):
         if not rec or not rec[0][:1].isdigit():
