@@ -76,43 +76,80 @@
   const DRV_ASOF = D.drivers && D.drivers.asof;
   const P = ['1d', '1w', '1m', '3m', '6m', 'ytd', '1y'];
 
-  // ================= live index quotes =================
-  // Eastmoney's public quote feed (delayed up to ~15 min, allows this site via CORS). Only used when its previous
-  // close matches our saved close, so a wrong or mismatched quote can never replace the saved figures.
-  const LIVE_SRC = { spx: ['100.SPX', 'America/New_York'], csi: ['1.000300', 'Asia/Shanghai'], hsi: ['100.HSI', 'Asia/Hong_Kong'],
-    kospi: ['100.KS11', 'Asia/Seoul'], sxxp: ['100.SXXP', 'Europe/Berlin'], sx5e: ['100.SX5E', 'Europe/Berlin'], dax: ['100.GDAXI', 'Europe/Berlin'],
-    ftse: ['100.FTSE', 'Europe/London'], cac: ['100.FCHI', 'Europe/Paris'], eem: ['107.EEM', 'America/New_York'] };
+  // ================= live quotes =================
+  // Eastmoney's public quote feed (delayed up to ~15 min; it allows this site via CORS). A quote is only used when the
+  // feed's previous close matches our saved close, so a wrong or mismatched quote can never replace the saved figures.
+  const IDX_LIVE = { spx: '100.SPX', csi: '1.000300', hsi: '100.HSI', kospi: '100.KS11', sxxp: '100.SXXP', sx5e: '100.SX5E', dax: '100.GDAXI', ftse: '100.FTSE', cac: '100.FCHI', eem: '107.EEM' };
+  const TZ_OF = { SPX: 'America/New_York', '000300': 'Asia/Shanghai', HSI: 'Asia/Hong_Kong', KS11: 'Asia/Seoul', SXXP: 'Europe/Berlin', SX5E: 'Europe/Berlin', GDAXI: 'Europe/Berlin', FTSE: 'Europe/London', FCHI: 'Europe/Paris', SOX: 'America/New_York', NDX: 'America/New_York' };
+  const MKT_TZ = { 105: 'America/New_York', 107: 'America/New_York', 116: 'Asia/Hong_Kong', 176: 'Asia/Tokyo', 177: 'Asia/Seoul', 178: 'Asia/Taipei' };
+  const secids = (sym) => { // Yahoo symbol -> Eastmoney secids to ask for
+    if (sym === '^SOX') return ['251.SOX']; if (sym === '^NDX') return ['100.NDX'];
+    let m;
+    if ((m = sym.match(/^(\d+)\.HK$/))) return ['116.' + m[1].padStart(5, '0')];
+    if ((m = sym.match(/^(\w+)\.T$/))) return ['176.' + m[1]];
+    if ((m = sym.match(/^(\w+)\.KS$/))) return ['177.' + m[1]];
+    if ((m = sym.match(/^(\w+)\.TW$/))) return ['178.' + m[1]];
+    if (/^[A-Z]{2,5}$/.test(sym)) return ['105.' + sym, '107.' + sym]; // US-listed ETF: Nasdaq or NYSE/Arca
+    return []; };
   const LIVE = { at: null, n: 0, err: null };
   const isoIn = (t, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
   const minusMonths = (iso, n) => { const [y0, m0, d0] = iso.split('-').map(Number); let y = y0, m = m0 - n; while (m <= 0) { m += 12; y -= 1; }
     const dim = new Date(Date.UTC(y, m, 0)).getUTCDate(); return y + '-' + String(m).padStart(2, '0') + '-' + String(Math.min(d0, dim)).padStart(2, '0'); };
   const minusDays = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') - n * 864e5).toISOString().slice(0, 10);
   const onOrBefore = (h, iso) => { let b = null; for (const x of h) { if (x[0] <= iso) b = x; else break; } return b; };
+  const near = (a, b) => isnum(a) && isnum(b) && b !== 0 && Math.abs(a / b - 1) < 0.002;
+  // one quote against one saved close: 'new' (newer session, prev close matches), 'same' (same session as saved), or null (unusable)
+  const judge = (x, close, asof) => {
+    if (!x || !isnum(x.f2) || !isnum(x.f18) || !x.f124 || x.f2 <= 0) return null;
+    const qd = isoIn(x.f124 * 1000, x.tz);
+    if (qd > asof) return near(x.f18, close) ? { kind: 'new', qd, px: x.f2, t: x.f124 * 1000 } : null;
+    if (qd === asof) return { kind: 'same', qd, px: close, t: x.f124 * 1000 };
+    return null; };
+  const roll = (r, h, qd, px) => { // move a saved row forward to a new session's price and recompute its bases from history
+    h.push([qd, px]);
+    r.base_1d = r.close; r.base_1d_date = r.as_of;
+    for (const [p, tgt] of [['1w', minusDays(qd, 7)], ['1m', minusMonths(qd, 1)], ['3m', minusMonths(qd, 3)], ['6m', minusMonths(qd, 6)], ['1y', minusMonths(qd, 12)]]) {
+      const b = onOrBefore(h, tgt); if (b) { r['base_' + p] = b[1]; r['base_' + p + '_date'] = b[0]; } }
+    if (qd.slice(0, 4) > r.as_of.slice(0, 4)) { r.base_ytd = r.close; r.base_ytd_date = r.as_of; }
+    r.as_of = qd; r.close = px; };
   try {
-    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 7000);
-    const url = 'https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f2,f18,f124&ut=bd1d9ddb04089700cf9c27f6f7426281&secids=' + Object.values(LIVE_SRC).map((x) => x[0]).join(',');
-    const j = await (await fetch(url, { signal: ctl.signal, cache: 'no-store' })).json(); clearTimeout(to);
-    const q = new Map(((j.data && j.data.diff) || []).map((x) => [x.f12, x]));
-    const hist = (D.index_hist && D.index_hist.series) || {};
+    const want = new Set(Object.values(IDX_LIVE));
+    for (const r of rows('themes')) (r.members ? r.members.map((m) => m.sym) : r.symbols || []).forEach((sym) => secids(sym).forEach((x) => want.add(x)));
+    const all = [...want], got = new Map();
+    await Promise.all(Array.from({ length: Math.ceil(all.length / 40) }, (_, k) => all.slice(k * 40, k * 40 + 40)).map(async (chunk) => {
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 7000);
+      const url = 'https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f13,f2,f18,f124&ut=bd1d9ddb04089700cf9c27f6f7426281&secids=' + chunk.join(',');
+      const j = await (await fetch(url, { signal: ctl.signal, cache: 'no-store' })).json(); clearTimeout(to);
+      for (const x of (j.data && j.data.diff) || []) { x.tz = TZ_OF[x.f12] || MKT_TZ[x.f13] || 'America/New_York'; got.set(x.f13 + '.' + x.f12, x); }
+    }));
+    const q = (ids) => { for (const id of ids) if (got.has(id)) return got.get(id); return null; };
+    const mark = (r, t) => { r.live = t; LIVE.n++; LIVE.at = Math.max(LIVE.at || 0, t); };
+    // indexes
+    const ih = (D.index_hist && D.index_hist.series) || {};
     for (const r of rows('indexes')) {
-      const src = LIVE_SRC[r.key]; if (!src) continue;
-      const x = q.get(src[0].split('.')[1]); if (!x || !isnum(x.f2) || !isnum(x.f18) || !x.f124) continue;
-      const qd = isoIn(x.f124 * 1000, src[1]);
-      const h = (hist[r.key] || []).slice();
-      if (qd > r.as_of) {
-        if (Math.abs(x.f18 / r.close - 1) > 0.002) continue; // feed's previous close must match our last saved close
-        h.push([qd, x.f2]);
-        r.base_1d = r.close; r.base_1d_date = r.as_of;
-        for (const [p, tgt] of [['1w', minusDays(qd, 7)], ['1m', minusMonths(qd, 1)], ['3m', minusMonths(qd, 3)], ['6m', minusMonths(qd, 6)], ['1y', minusMonths(qd, 12)]]) {
-          const b = onOrBefore(h, tgt); if (b) { r['base_' + p] = b[1]; r['base_' + p + '_date'] = b[0]; }
-        }
-        if (qd.slice(0, 4) > r.as_of.slice(0, 4)) { r.base_ytd = r.close; r.base_ytd_date = r.as_of; }
-        r.as_of = qd; r.close = x.f2;
-      } else if (qd === r.as_of && Math.abs(x.f2 / r.close - 1) < 0.002) {
-        // same session already saved: keep saved close
-      } else continue;
-      r.live = x.f124 * 1000; if (h.length) hist[r.key] = h; LIVE.n++;
-      LIVE.at = Math.max(LIVE.at || 0, r.live);
+      if (!IDX_LIVE[r.key]) continue;
+      const v = judge(q([IDX_LIVE[r.key]]), r.close, r.as_of); if (!v) continue;
+      if (v.kind === 'new') { const h = (ih[r.key] || []).slice(); roll(r, h, v.qd, v.px); ih[r.key] = h; }
+      mark(r, v.t);
+    }
+    // themes: single index/ETF, or an equal-weight basket repriced stock by stock (same formula as the saved series)
+    const th = (D.theme_hist && D.theme_hist.series) || {};
+    for (const r of rows('themes')) {
+      if (r.stale) continue;
+      if (!r.members) {
+        const v = judge(q(secids((r.symbols || [])[0] || '')), r.close, r.as_of); if (!v) continue;
+        if (v.kind === 'new') { const h = (th[r.key] || []).slice(); roll(r, h, v.qd, v.px); th[r.key] = h; }
+        mark(r, v.t); continue;
+      }
+      const vs = r.members.map((m) => judge(q(secids(m.sym)), m.close, m.date));
+      if (vs.some((v) => !v)) continue; // every stock must have a usable quote
+      const news = vs.filter((v) => v.kind === 'new'); const t = Math.max(...vs.map((v) => v.t));
+      if (news.length) {
+        const qd = news.map((v) => v.qd).sort().pop(); if (qd <= r.as_of) continue;
+        const px = Math.round(r.members.reduce((a, m, i2) => a + vs[i2].px / m.base * 100, 0) / r.members.length * 100) / 100;
+        const h = (th[r.key] || []).slice(); roll(r, h, qd, px); th[r.key] = h;
+      }
+      mark(r, t);
     }
   } catch (e) { LIVE.err = String(e && e.name === 'AbortError' ? 'timed out' : e); }
   const withRet = (r, hist) => {
@@ -143,8 +180,8 @@
     const a = link('https://github.com/tanhautong-creator/marcotracker/actions/workflows/update-data.yml', 'pull fresh data');
     a.title = 'Opens GitHub: sign in, press "Run workflow", wait about 3 minutes, then tap Refresh. Automatic updates run around 6:47 AM, 4:47 PM and 12:47 AM SGT on trading days.';
     st.append(a);
-    if (LIVE.n) st.append(T(' · index prices live as of ' + sgt(new Date(LIVE.at).toISOString()) + ' (Eastmoney, up to 15 min delay)'));
-    else if (LIVE.err) st.append(T(' · live index prices unavailable, showing saved closes'));
+    if (LIVE.n) st.append(T(' · prices live as of ' + sgt(new Date(LIVE.at).toISOString()) + ' (Eastmoney, up to 15 min delay)'));
+    else if (LIVE.err) st.append(T(' · live prices unavailable, showing saved closes'));
     const failed = s && s.failed && s.failed.length ? s.failed : [];
     const bad = failed.filter((k) => !k.startsWith('news:'));
     const newsBad = failed.filter((k) => k.startsWith('news:'));
@@ -361,7 +398,7 @@
   driverCards($('gl-drivers'), IDX, GROUPS, (r) => r.key, 'gl-card-');
 
   const tl = latestOf(THM), to = oldestOf(THM);
-  $('th-dates').replaceChildren(T('Closes to '), el('b', null, tl ? dDay(tl) : '—'), T(to && to !== tl ? ' · some last closed ' + dDay(to) : ''), T(' · ' + THM.length + ' themes'));
+  $('th-dates').replaceChildren(T(LIVE.n ? 'Prices to ' : 'Closes to '), el('b', null, tl ? dDay(tl) : '—'), T(to && to !== tl ? ' · some last priced ' + dDay(to) : ''), T(' · ' + THM.length + ' themes'));
   const CATS = ['AI & Tech', 'Banks', 'Consumer', 'Healthcare', 'Industrials', 'ESG & Clean Energy', 'Broad Market'].filter((c) => THM.some((r) => r.cat === c));
   const catSel = new Set(['all']);
   const catBox = el('div', 'seg'); $('th-sort').before(catBox);

@@ -325,10 +325,23 @@ def update_themes():
             for sym, p in zip(syms, parts):
                 if len(p) < 200:
                     raise RuntimeError(f'{sym}: only {len(p)} daily closes')
-            s = parts[0] if len(parts) == 1 else basket([[x for x in p if x[0] >= p[-1][0] - timedelta(days=760)] for p in parts])
+            members = None
+            if len(parts) == 1:
+                s = parts[0]
+            else:
+                cutp = [[x for x in p if x[0] >= p[-1][0] - timedelta(days=760)] for p in parts]
+                s = basket(cutp)
+                start = max(p[0][0] for p in cutp)
+                # per-stock last close and rebasing price, so the page can reprice the basket from live quotes
+                members = []
+                for sym, p in zip(syms, cutp):
+                    lc = on_or_before(p, s[-1][0])
+                    members.append({'sym': sym, 'close': lc[1], 'date': lc[0].isoformat(), 'base': on_or_before(p, start)[1]})
             spec = (key, name, region, ccy, region, ' + '.join(syms), None, None)
             r = index_row(i, spec, s)
             r.update(name=name, region=region, cat=cat, what=what, symbols=syms, is_basket=len(syms) > 1)
+            if members:
+                r['members'] = members
             rows.append(r)
             cut = s[-1][0] - timedelta(days=366)
             hist[key] = [[dt.isoformat(), c] for dt, c in s if dt >= cut]
