@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T09:54:04Z",
+ "run_at": "2026-12-07T09:59:05Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3994.11 on 2026-12-07"
+   "detail": "Tencent sh000300 close 3994.11 on 2026-12-07"
   },
   "index:hsi": {
    "ok": true,
@@ -183,7 +183,7 @@
   },
   "news:csi": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:hsi": {
    "ok": true,
@@ -251,7 +251,7 @@
   },
   "news:cb_pboc": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:cb_rbi": {
    "ok": true,
@@ -310,8 +310,8 @@
    "detail": "2 headlines"
   },
   "news:th_eu_lux": {
-   "ok": true,
-   "detail": "4 headlines"
+   "ok": false,
+   "detail": "https://news.google.com/rss/search?q=%22luxury+stocks%22+OR+LVMH+OR+Hermes+OR+Kering+OR+Richemont+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen: HTTP Error 429: Too Many Requests"
   },
   "news:th_eu_def": {
    "ok": true,
@@ -322,5 +322,10 @@
    "detail": "2 headlines"
   }
  },
- "failed": []
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
+ "failed": [
+  "news:th_eu_lux"
+ ]
 }

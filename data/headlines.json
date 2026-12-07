@@ -44,12 +44,6 @@
     "source": "South China Morning Post",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYk5ZSk9xX2lvMGNQeDZ0Qkc1b054S1BmbVZTNlN2cHpGc29qdV9UUWZ1UUxBdk9oQ0JSRElfcnE1QWVmd18xZzJPZlA4elNXclhGalJKTDBkaTNSTE03eEN3NGVxazRaNUNNZmJjdXVVb0VaV0VqXzVKTTJhSTN4NFo5RE1XbnBQYzVHN0oxWUdSblp5Uy1tNFoxamY4NVNDNm5HNEtRYllaLWQ3TkdYdU9sMNIBswFBVV95cUxPbzNwLXlZR0FJMXhqbjlGbFNicjdHZUdTb011ZWwza1FlQ25PVE1CSHNVNmZEbjhHMWxMOXc5bExjZEI3RjYzdFFmc01SRDVIOG1TV2lXXzE2a3VENkxoQzFiMTh6TEhXT3lxLXZHalh1NVI1R1l5TkZxVWo5RjJkbk5FSThNbnFLNDlwUHk2UXBGQ0N5c3hiMmRCWUxzMVdKUlZxd0hrS0NBUGZuV1ZZeDY4UQ?oc=5",
     "published": "2026-12-05T08:30:09Z"
-   },
-   {
-    "title": "China’s policy-driven rally fades; gains in cybersecurity stocks limit losses",
-    "source": "Business Recorder",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1VaDlmNVF5OG1QS29kd3BZZURCSXMyWGlxMUtOTUV3cG92RVJHc2FKMGJuR1oyRWgya3RlYWtBSzFxWkRjaTllOXlLczQzZ1A1Q3czR2pn0gFWQVVfeXFMTVVoOWY1UXk4bVBLb2R3cFllREJJczJYaXExS05NRXdwb3ZFUkdzYUowYm5HWjJFaDJrdGVha0FLMXFaRGNpOWU5eUtzNDNnUDVDdzNHamc?oc=5",
-    "published": "2026-12-05T00:10:48Z"
    }
   ],
   "hsi": [
@@ -251,7 +245,7 @@
    },
    {
     "title": "Emerging Market Stocks Slide as AI Doubts Grow Ahead of US Data",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNc041NElsdWlFRWNOUE4wZV9Fb0piZWFaUC1rUXVLYm4yWXE0YTV4ZVpFbGRUc2dSTTNDWkgwcjZJTmRlVFRQV1hGVnJTZ3pSczhRWUw3dXdvTGI0Q21XaE9TV1htcy0xWTJYMkV3d1lWQkhyb09lWXU4aDJsNkxyT0pGbEZOMElvREw3UUJRNm1jWXhibjR0bllkNVRBamlmWS1nUGxSRm1RYzdVTjJvaUczV0c?oc=5",
     "published": "2026-12-04T21:55:20Z"
    }
@@ -310,6 +304,12 @@
   ],
   "bonds": [
    {
+    "title": "Treasury yields hold steady ahead of Fed decision and $119 billion in auctions",
+    "source": "CNBC",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBMRUNILUd0TXpubExuNk1yS01PVTNSczlZWW51dW9NclBzdmV1UEZnTFVfaTFVeTRIZVU1SjBqZEk1NnVqQzMwNGlDR0dRdWh5Q1M2V3lVa2FscXMzdmppamQyckZHVDMzV2RGSzJ6TdIBdEFVX3lxTE9lUDRqZVlzWGVYdUZYc3Y4ell5MXpPVmFkRmJKcG45c2pfMjFINnNzaFBMSi1QN1lYV2R6WEZvT1FHNzg2cnBiWkxxS0ZPbW1GRkJtWEktNVV2dU9FbW1WQjItX1ZMYjBBZWlKczY3enNjMEEy?oc=5",
+    "published": "2026-12-07T09:54:29Z"
+   },
+   {
     "title": "Eurozone Bond Yields Search for Direction, But French Yields Fall",
     "source": "WSJ",
     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQc1ZrMXlSWjBqdTJmMlhPdjVsTHUxNmtuQnJnYTVUYkx5cWdWQzVidTZLWkFvazRTcmZOb21SblNGcnNmMWlKUFk0Z1dmOGtEd2pqdnRqVFlRNnFQN1o0N3JzdE5iNE9sRWJKQVJGREZOc0RWSFZienJHY25jRzFRWXRPeHNfUmhZWlNRazRCQmlBMWQ2Sk1Ic1JqRzVOeFU?oc=5",
@@ -326,12 +326,6 @@
     "source": "Business Standard",
     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNRF8yOUxieVAzTWxGN1lXQWlhU1pfN0ZGTkpxYXZ5c0FYc3FvdFhDT0NCYmNwV1hnU3ZyeTFEQ3JLTmk0WE1Yenk4LWNjVGhINTl3bjZJVzh3ZV90azJPMUFHZkdwbHNuaEpkcFNaNHE0ZFplNFlFMVVsaThjM0pseFZnSG5yeG9zRWlPdGtlSTc1VWRySkJmWnhKQ1FUamxFRF9UekJhcjFTVXNtT3gyNXc4TERSSTdlaEtQYkk2U01zbHY2LXdpanVzNUNCYnNXSUZHLTA0M0RoeWtlZXpKQXptT3pVQXNfSHRV0gHwAUFVX3lxTFBxMkNpTEEtVHlzb1VjeUZfNVozZXMzdjgtcnoxNk5ROUpwTGp5eGJ5TVR0OTVKYnZQM2dQZmxpRDRkb3h6YnNKN0laeDdyaGdveHVYUTdzMjQ2VGduS05JREdjc2t0RG9FeUNlN2s0bEg5cHhvYkt6V0s1RlVqU3g1NjRCZFJpTzczMFpsYmRrSWlyWllWLW9ZcnhUSjZ0b2h2T3RzSDFST2pIQ3pyZG9VUUNORS1qd1dwSTlocVZGdXZodmU1NUcyY3dIcDlyazYzd1JBeWEwaEs0d1ptMDRtVmVYWGt3SlpuYWpKUmRCZQ?oc=5",
     "published": "2026-12-07T06:30:15Z"
-   },
-   {
-    "title": "Japanese bond yields fall as weak US jobs data, equity market volatility boost safe-haven demand",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOZmF2NFdKSEpXXzQ3eERsc3dzM3JJNmp2bVhsQU5YZmZHT1pLSzlNWnNBSEJleUowaUNyWlRLR19hUERLNndxbDJsTGRrUkVxX1ppa1pmcGJ1YW9iZXlfdW9zemRwNlJMNDZxUFB2SlVDc3g5cWpMQWd1YVVvMWFMdjJEVWZzY2kwQm5XRi1yNTZkejh3X3V5ZmpHNGdvZUNXX2YwUW1RUEYwcTBUbDhqYkEzTUktWVllWmMweUpHVUNqS2RtQndkNVpYeTZGMWN2ZzJjVENmRlA1T1kyTjhYZzI5Rkt0a0prTWFzejFiOUlwWTVBU0RaUVNfdUZLc09scXfSAYcCQVVfeXFMTjREZ0wxTmVNSkF4MUFnVTlzUE5QX19ydXRQLWEydlVSaWFRVy1pc1Y4OWNYMXR5b05DaGFfQWVtS0R0VTBnbl9RRTZwUlFTTk0wZ2JKUmpHZnV3aHJaaDcwaTIyamNOc1g2dTh5Y0xTaEEwbXJXZjh6RW9VN2hOdVl2U0w2VGdzbUJpZWd3eGd5Ymtsa3M2dFYxR0RORTRMSkgwdmhrRjJJb1gzVGcyc2E5YWlkSUJTT2Y4cWJ4WHhYakVqM0tSclV1RldZUUU0TEM5NnRZSTZOdFlDd3d1Um5HY1ZKQl9wX3dDM0xtYnJrTlZSV1pXX1pVb3oxeGNkaTNsU0VaYjg?oc=5",
-    "published": "2026-12-07T04:26:35Z"
    }
   ],
   "cb_fed": [
@@ -427,9 +421,9 @@
    },
    {
     "title": "BOJ has told Japan government it plans to raise rate to 1.5% next week, Kyodo reports",
-    "source": "Business Recorder",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPQTVBNWx4TnZaTlpGbFNHbDhtdmVQckxCQXJmV0g3RDVXSlFVT2FxbkpuaGFHUTRWWmI3SjB0TVdFdExrN0JwTmdfSkpNeV9uV05iY3pQVzR2YmFmMmpmcC1RN1MxLXhaSkU2ZW1yd2ktekRpTmZDT0hyT2tYU1BpdEZzaURMQnYtLTZ1X2lvQnktNUthVmZnNzBwY09XckVWZy01ckhMZEFwZjV4NjkyN1JTVjF0WDAzbW1nVmVta9IBVkFVX3lxTE1jM2RvZ1ZYMlYxV2JjcUVQSHBHWFQ2djNvQ01vcHp1NnhObGsweVkxRlIzZ3Z4U2d2UUs4Vk93b25KdzhmMWp0SFpiVkplR1VEeExKTTlB?oc=5",
-    "published": "2026-12-06T09:06:25Z"
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPVmVJdUlPdENtcjJxWHJSajhmemxhRTBEeVA0VGRLN0lQQXk5LVhHV2FkWnJ4OXRJck5LX21uU3FzS0ZFc1YweWhvNlR6S0Rlcm9LRFE5cVZjeEtrQ3RuT0Rua3F5ZnZxQWlKQWpiek95aFQybU5Zcno4bldYYmxoY0dEY2V2cUlhbFc2WUNaMWNJcmc1SWtUbzAxeWR6TXJELWhBdXBYZmRCMHNfV1dBZHpETWZ5VVpxc3c?oc=5",
+    "published": "2026-12-06T09:20:07Z"
    },
    {
     "title": "Bank of Japan tells Japan government it plans to raise rate to 1.5% next week: Kyodo",
@@ -446,13 +440,31 @@
     "published": "2026-12-07T08:40:45Z"
    },
    {
-    "title": "Yuan slips ahead of Fed decision, China's policy-setting meeting",
-    "source": "Business Recorder",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1nU3docW1ZeGtjZWpQbFFtV3M0SVVOYmZFVXZrQ3JCUy1Ra29aTk1SRlEzc0xnbW9nREZMSEFSRFowZTFyZUdVWDZWbU9JYWNLVXV6Yndn0gFWQVVfeXFMTWdTd2hxbVl4a2NlalBsUW1XczRJVU5iZkVVdmtDckJTLVFrb1pOTVJGUTNzTGdtb2dERkxIQVJEWjBlMXJlR1VYNlZtT0lhY0tVdXpid2c?oc=5",
-    "published": "2026-12-07T06:34:51Z"
+    "title": "China central bank official says trade imbalance debate too focused on surpluses",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNmZIZzljXy1DZ1FtM1EzN2I1cHRKREdpYVRvNElpbHp0Tm02VE5xdHhmQ3BhczhsVXhBaVFZQ3NnVENZR2hKR1FGRHlLa2syejBxMnZQNjNyVDI2QV9sSGFMbThLR0V5OVhCN253cGFSTTRlWnRIY1U3N3lJcERHT3FlNnBtT2diMVVXMnduVXI1RGNxdDFHYlo1ZWk0V0paWmlPdzJnS0hsT05keTZaajlXOTJaek9MLXRaaHpwcHRVa0Vu?oc=5",
+    "published": "2026-12-04T09:35:02Z"
+   },
+   {
+    "title": "Yuan weakens against dollar despite Chinese central bank's strongest midpoint in over four years",
+    "source": "The Economic Times",
+    "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPQXFndzVzTlNkekJNM18tcXR6VkZmc2t6RVpYLVJVc0M5S0NNbWRtWFM4dm9LWXNBekdQX053WlJNMG9kOEd4OG9ha2Z1ZXdiMzZ0OGtpUm9ZRmJxaDFhSzFMakdjNVNETGw0LWpxQy1PVi1VdkNmSThOc3UxVmxIRDZ0QVFlTnJMRlNCRVZmU3JteFdKWWRwdnF6bjhsbjR3R1RYdWJVVDVfQndlaDF3WGFRNEhZdGVHUEpaMmg2ZjRJWDVxYzhiWVpLdV84d3V2WmpzN1JOM2o5UEdmcTJLaXVJR3ZmTnF6WnpJTG4wOUV0SlNINXN5YzNLUDFfZmhIV1HSAYcCQVVfeXFMUE5Gb0hkeXF0N01oZmRzeWtPYV9nXzZHU2k3cGhRS3NPU05iUGF2MTFhaThIOHpRT0hmVFJRcUtfSnNnd1RKUFZEZ1FpeS1JbFRqemRZNUFSdmJFeU9PWHFWeFdveXhydE9tT2NTcFg0eEhBS2k2b3duQ3A3aThyeXJUMFN3ZFVUeXpncV8wNjFGTEFKa1BNWG9DZ2pkWmVGaDNyMW1uUkZSTXdJcVdESDBxbGkzMm5HZ3Y1TEVlUlQydzNuMGZMU0ZJejJzclZMMGdTTjNxLU5RQnZfN2d1SVVlWmpqd0lIRl81bEpKb1FSOXNMU1hFclhQLTlrRzdtSkdRcFhmeXc?oc=5",
+    "published": "2026-12-04T06:04:53Z"
+   },
+   {
+    "title": "China's central bank to assess AI impact, keep policy supportive",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPbENLOWRXU1NkRUpHZGxDUjF3Qi11V25SeVljd0pFVS0xdVBocnZwaWpRcnNZMVRRZkRKekh4eGlPTmVUY0JncENKRG5xZnE0X2VQR2QzbXJSR29fbldybmhPTTl3eGFqR3p6SkRIWjhEUmVsdFZTcy12RTBDb1p6TnByX2Rmbl9pRElKZDUtZjFBM0RPblA4dkxiRnZuTXZ1TzdQeW9pbVktVVIwUnVySlRuLUNxbDd3Q1Rkdm5R?oc=5",
+    "published": "2026-12-03T18:15:57Z"
    }
   ],
   "cb_rbi": [
+   {
+    "title": "RBI may raise repo rate to 6.25% in February after recent hike: Poll",
+    "source": "Business Standard",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPeTlJQmxDQkhBd3pTTHhwVERnLTNNWXlPdjA3OTFWdHRPbktkR0draFBfa3RUMkstVlhCSXZ6aEpmdTRvWEg2aW1KNXJuZGZsZ1pPRWhxZlI0dV9RYllfU1ppSEQ2d0lPNW9aYkdCVUd2N1RNX2tvcnkxNzl6WmhSSDAzdWRycFZhcjBRdS1XRWluRUZ6S2toNW5fYXhaeGQtay14TWtYcy1BWm1ZVi0wMHptR25oNU1XQ3Z4SmkxYWN0TVZDRlZNUFBDZi0tQdIB0wFBVV95cUxOc3h4ZUFScC1HYkdyeUxjbUVjQk5Vb1VZd2VCYUw4LVNvYjVleTlvc2xENVh2bXZDYk0yUXQwVGRvbE91WXYySWtGMUp1NVoyanJVYk1lcWdKZWxMNmdYcUNJQ05waVZ5SXR2QUNtVmZScFZzd2hibzYtcWpFUC12QUF5YTBLOWpnd2FQaV91ZUNSNUNCQ3ZMSmpEeUdvLWZDbW1EOXdTWlVPNGhOeHVmM2FFZE9NWUtnaUU5dW5weE9FRUdjMjlGQ3k4TktLbDgwQXdZ?oc=5",
+    "published": "2026-12-07T09:44:02Z"
+   },
    {
     "title": "BofA India's trading head Vikas Jain urges RBI to ease banks' dollar burden",
     "source": "Business Standard",
@@ -460,22 +472,16 @@
     "published": "2026-12-07T09:06:07Z"
    },
    {
-    "title": "Nomura sees funding cost relief for Indian banks from proposed bonds",
-    "source": "Business Standard",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNdG1pOWc1UDl3dGlQQjNMS2ticm13c0dtUjdFcFhVbGhmYTNFMXMzcldBTkhjd2x4eF9ubFU1N1JyY19DQzlIR3FxU1l6V2xWck9DaDBzLXhTMWkxYXVKSE5vZWRpWDJMZko4NXo1UG9MMGY3TndieUFSWjY2TzduYUVVdVVlSFE5aE5xelhyQnZUdS1tYzRZc0dJTjJDb3NfdlcyMXc0eGs5WXdFT09yRDkyekJvLVI4LUx5d2xycEloZk53WjUyc1pMQXlvNEQ30gHWAUFVX3lxTE51TFNmN05BaF9UZ1VnY1Z4anVSVFQyWEpIRnJ1bVB3WkRHTTBzQVl2WjBTajJIb1RRWTMxTVM0azhuLU5Mdk5MdVpESEo0dEJmRnQ2eTBJTHRJYUFjU0pwU0YxdUNiVUhFNDVldUNxVXFHVko0MEhxekxsSXVxa2dLVGU0ODRRS0c2eUxjUnNXejloUXM1eUM3a05XSUZ3blRNRTNaRHB6WktpLXBTNGJVakFCakE1QVA5MFF1djJKRmg1Y3phNHNuUnQ5S2V6SWxnbFhLM2c?oc=5",
-    "published": "2026-12-07T06:47:32Z"
+    "title": "Home loan interest rates rise after RBI repo rate hike: HDFC Bank, PNB, Canara Bank and 3 other banks revi",
+    "source": "The Economic Times",
+    "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQNUFMMl9IYl95ZjFZRjV0RndrZFE4MUc5anpLQXJMNXBJRzhlelZhcEx3cUJmczFEQk5EQmpvN0szZmVWUTA2RmtGdGJOWDR3TVhUdG1EZkQwbFA5bVNkVXlNMmJYMnpSMnJWNE5WNURWTXRGaUpndVNsLTVfSmJ2V1otWGdpZDZNck5JVlFOS0FKMy1ZSURIcjR5VHFXTjczZHFvbTNOVHNackZJUWU2WU04OVBjNEVuRjFxcW4ySjhXYzZmcmVwQUVfblFHT2FhTmRqYWh4UkstaXNkUUlxWXlCSXhwQkYzb3BsYTg3RTRHTkxlQVcycDJyOXZHb003ek4wVHp2d1F5dElqVWpxaklmRVZYZ9IBmwJBVV95cUxONE5WeWVjZGFySzVtWWJOQmdhd1lOUzItbWlWQU5fcjQxeTNOYVZjNWVvQnpIQU5WVTFsbmlXMVUzWG8xcE1IVElPRmljUGpQeDdWMUIxdVlCZ2hndDVuT2RTbnA2ajRvMkRHNUJQSnFIQjVDZEdIN09aTTZOcFNRWHRSTVNZT3R3Q2tIa1V6NXlwZzZXNkNwcUszWnhwcTBsak1qOVZ5VTZLVVliODFHRER0dEtmYWxudlVlZkYwcGNJVHFjZ2taS2IwNHVpVmhQVEZWQVVTUUU0S1BOeDlDTjg5X2d5T3FKNUlXOTNiQ3YwdWlwVnRaY3dWdzc0RFFJeFVxQVh3Y3dmeXc4YTdMNzlXMzlPM1gyZmI4?oc=5",
+    "published": "2026-12-07T08:13:07Z"
    },
    {
-    "title": "RBI's rate hike: How will your EMIs, loans and savings be affected?",
-    "source": "Business Standard",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNdXRUeHVxbm1ZZWpqOTJxdE5NN1NvNmplVDJ6VGxuSHN6RzY2dGNqdzFwam5FRXJUbFhCSTdTZTJEVjlKdlJ3cE5jQURYNWIySXZCM2JUakRFVkZqR1ZIX3gtSFY3LXJ0aG1Sa25aQzY1S0MzcF9GRG13cWRaUXJIM2xmOTFWQ212Wm0tQ09uNmVXc0E5ZlNudVB0azdrV1MtZ3JlOFVYZGpUUnYtOHQtMzI5bXdqSjY4c1V6VE5nTXVSMm52WDRYZVotUdIB0AFBVV95cUxQbHFuVXpyRmpheXdwcWVrYkxXNnZxQzBNSmpJSzlXSFdTazE4UUt2TDJSVGdNaEtYQnJXQVhBUnM2ZW5EM29JWE5faDQzVTE1Z2J5M1piSFhVcVk3SGFJQTFERU5iY1hTdGxnUEVraXN4UzhZMlhTY3dabG9SeWtES0taZDVwc1dKM0k1TC00dTE2VV9KcU1aS2lEeU04bEdvZExzVGlvczdweE1FMk5LNVpvRVVYT053a0hyeVhpTExBQmJzNXIxVktqdGVpZDVF?oc=5",
-    "published": "2026-12-07T05:34:05Z"
-   },
-   {
-    "title": "Rupee rises 14 paise to 92.89 against US dollar during early trade",
-    "source": "Business Standard",
-    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPS25zRWV2Y2pBLXl6eVBzWlNySUwxSDdVWUZGWVJ3UnhFRWxkR0ltZnY0V28zdnVRTkQyVkcyZkFQY1dON1lPMG1MbzBlSTFwNGZpQzVHUVhoOWZ0MjFaMjJkR194T2ZDRGFBMEJOaGdvMDRKTFRaNElZaE5XS01HWGRMY2kzeE9KSDd0LVdqTmtTZ1R2NFZVVFFRclowaUM5TlhHMHZ4bTRxaE5KeVprQV9wQmEyeE5EUlFfam1DWHN2UVltMjF4Vm5jVThyd9IB0wFBVV95cUxQVGo2ZUI1YTNVNnBKanlVN3I5NnFjM2VQa2RGQzZ4anUtQnVHeTVjWEdmaWY2aWp0YVd5UGg5alRaMTgwQmk0T2ZXN29VNS0xbGIxRHFPZldZV1lhb3BxUUdUOEFQdXpYYTI2Mkd2MWVnLTBoZFluSF80a1JiNDBfU2MtRVBWUnRnZS14V3FqQkVudHNJZWR1OWw0ekRRQjNZeWs4ZV91emlyOUdsSzFyWDlKMVNYel9PSERmcjJXay1oMDM5SzIyYjZPZjIzZmxoR1R3?oc=5",
-    "published": "2026-12-07T04:27:22Z"
+    "title": "Bernstein calls RBI rate action 'too aggressive', sounds caution over slowdown risk for India",
+    "source": "The Economic Times",
+    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNUGpDVFczY25vSUlydjNHTS1rZVBvZlg5OUFxTFlaX2M3aDhGaWd1T1JYS0pTTXJiVGpMQS1BbHJXWDFYOExDN3hrbHdGQ3ByVXhRTUdpYXA3a1dtTS1BQzA1UlNrRS1fdFVCbkFWc3NzeHhvMUVjaGdXU2x2WWNfZTNWSDhVaXNwSkZJQ3RPMVFQbGNabG9ZdnRBdDAxcWZNZHpMNlBFVDNsMmtNT3EtQ3ZfSXE4SG1ZOVBiS2lGRlhXUndJVTdDTUR4TDgyUklQTkNKR2hfTThiMEV6RGd2dGVjM0xTamt4VHRfM1pIbkpIVjRPaGZV0gH8AUFVX3lxTE92bTBRVlBSTy0xejRIV3pTMkdNa3A4c0l6M3g0bzVvLUtMR1V3M01wcngzYnQyYmVvNUhlYjR1NFEzdHJIRFUxa3UwX0pYTGFHTHp0NC1IX2I5YTVvS2lDLUhINVM3RDMzVnNpWWFyUVlDaVRMQ2h3YVNXNWNnV2R0dXI2eDVsTGZyQTlJMm85b3lBdEI2U3dCVHBNMVU1QUxaY3dvUVZzbzFfemdpUURVNmVPU3BLbzdXMFFDbmRrUTlHOFRJZm0xRVJOUGF3ZWFTcXNYcWxLcGNrSjBVMXJhODVkS29HRGFISmxxLWxXZkdCT0VzeF9LLUtHeg?oc=5",
+    "published": "2026-12-07T07:29:07Z"
    }
   ],
   "cb_bok": [
@@ -498,10 +504,10 @@
     "published": "2026-12-06T07:34:03Z"
    },
    {
-    "title": "OECD revises up S. Korea's economic growth outlook for 2026 to 3.8 pct",
-    "source": "Yonhap News Agency",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9nc0FfYXUyOTFaUVFsRGJJeTUwUDlIUHNEZzZBVUxSTm44Tk1lclluUlZ5TTlFLW9WUk9zaXFaZ1FLT0pBOEFqNTA1b2hxQ0QzWEJEay1WTGhHZw?oc=5",
-    "published": "2026-12-04T10:00:01Z"
+    "title": "Global banks split on Korea's 2027 growth outlook as doubts linger over spillover from chip boom",
+    "source": "The Korea Times",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNUHJ6dk82RnQ1SHp4WEk1ejNyVVBQQnhMVFd3OG5IT1VvNUptbVgyUjBiY2xyc3Y5dFBodldhM09vX0l2M3ZETjFXYmJfUmpDN2l1Z18xV0h4NU5NeTdsTUhkcUd6RlJWNUpyZTYyYkVIQWxTSXJNb1dFam8yVWZvazdZNlp5OWpPaFZEc0tZNk5CX3hPckVMYzNtWC1nNkhXQ2RJMDIwTkpTNmttUmRUTldKQ3lmeHM0Mlh3dnZZU2JQdUoxajcyTWpqeHh3WXZRUjU5LWt5WW02RVhxS1HSAd4BQVVfeXFMTVByenZPNkZ0NUh6eFhJNXozclVQUEJ4TFRXdzhuSE9VbzVKbW1YMlIwYmNscnN2OXRQaHZXYTNPb19JdjN2RE4xV2JiX1JqQzdpdWdfMVdIeDVOTXk3bE1IZHFHekZSVjVKcmU2MmJFSEFsU0lyTW9XRWpvMlVmb2s3WTZaeTlqT2hWRHNLWTZOQl94T3JFTGMzbVgtZzZIV0NkSTAyME5KUzZrbVJkVE5XSkN5ZnhzNDJYd3Z2WVNiUHVKMWo3Mk1qanh4d1l2UVI1OS1reVltNkVYcUtR?oc=5",
+    "published": "2026-12-06T06:33:02Z"
    }
   ],
   "cb_mas": [
@@ -532,12 +538,6 @@
   ],
   "th_us_semis": [
    {
-    "title": "Prediction: Dec. 17 Will Be a Crucial Moment for Nvidia Stock",
-    "source": "The Globe and Mail",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUm1fb0xDUE5YdVRfTmg5cldBaUFXQjRCMGN1VEV2R3RwbFl1NzV6XzVHeTdKeHVKNWtMWllKeVN0a01DYUdzRmR5OFRySTM5MWJzOEdkMHRjdEZWbWZXUlpOQzI3RmYyNW1JTjJWa0YwVmtUZFEwV2Eyc3JRSXNjZWhWWUV2LUVQV0pVSWFBLUk2UzRmbUxHM2tVSG11UUF6RVFEeEYyeVpkdjVsYWE5Y3NGa2JRTFJRUkR3QkFOelpsT0V6OVR0QUV2T3lHeXVhcVc5eQ?oc=5",
-    "published": "2026-12-07T09:45:32Z"
-   },
-   {
     "title": "Nvidia CEO faces hearing with House Intelligence Committee",
     "source": "NPR",
     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNR1RQZzBZLTk4VFdmQ0FwUi10ZFdZa0RkZlFicEUtdThUYmUtN0swZUJHVTR4aTBRclZMeWRTTFFKZk5pN1RIc1haNWVpUGJhTnIxMHgtM1VidTZxNmtzbjZ2ZnJRS0EyWmgySlpaWUk4b3B4SUMtRTZpVGxwVlRYWUZnc3diUWtfaW1xZDZJRTFKZnBDNERHOGlOXy1vNE9xeV9yYnJn?oc=5",
@@ -554,6 +554,12 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQRjl1dU1ObkZRWVdHZ1VuZkNpU3NJeW5JS1BtSU95X3lXS01yXzY0MHBNWGZWbzItZTYwYUZBNzY2ZHMxUlMtWm5yUGUwMTduMjFkVWhCd2Y2QmhpaThLNG9hUVRXQ3ZyZnE4WGNPQUw4bko2eGFrdl8xeG14REJkdExaOA?oc=5",
     "published": "2026-12-07T09:24:20Z"
+   },
+   {
+    "title": "Why Jensen Huang’s Affair Is Now an Accounting Nightmare for Nvidia",
+    "source": "WSJ",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdXdpMU1SdkVPS3pBOUNCVkpqajRiWEZrQnlaUDgwaGdXNDRwcDVERjJwN1ZsVTlxQTRYMU84ME9xdnVkNlYzaTZsdEM1bmxqXzZSWVNKenVCT2lJWnBFU1I5VUx6ZWJRcWF2YUl0MWRudnJ3Y0pJcXpNbzg5eUNNV0FtOXdsaDltQUZoc2s5Zk5GVTV1dkZjd3lQRkpHTnZfSmNsdHFPdw?oc=5",
+    "published": "2026-12-07T09:00:51Z"
    }
   ],
   "th_us_tech": [
@@ -798,6 +804,6 @@
    }
   ]
  },
- "updated": "2026-12-07T09:54:04Z",
+ "updated": "2026-12-07T09:59:05Z",
  "source": "Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)"
 }
