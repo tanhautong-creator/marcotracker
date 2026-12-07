@@ -8,6 +8,7 @@
   const isnum = (v) => v != null && v !== '' && !isNaN(v);
   const pct = (v) => !isnum(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%';
   const pc = (v, d = 2) => !isnum(v) ? '—' : (+v).toFixed(d) + '%';
+  const sbn = (v) => !isnum(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v);
   const sbp = (v) => !isnum(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v) + 'bp';
   const num = (v) => !isnum(v) ? '—' : (+v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const pd = (s) => new Date(s + 'T00:00:00Z');
@@ -346,18 +347,19 @@
   function creditTable(tbl, compact, onRow) {
     tbl.replaceChildren();
     const th = tbl.createTHead().insertRow();
-    (compact ? ['Index', 'Spread', '1W', '1M', 'Pctile', '1Y'] : ['Index', 'Spread', '1W', '1M', '1Y Chg', '1Y']).forEach((h, i) => { const c = el('th', null, h); if (i === 5) c.style.textAlign = 'right'; th.append(c); });
+    const hd = compact ? ['Index', 'Spread', '1W', '1M', 'Pctile', '1Y'] : ['Index', 'Spread', '1W', '1M', '3M', '6M', '1Y', 'Trend']; hd.forEach((h, i) => { const c = el('th', null, h); if (i === hd.length - 1) c.style.textAlign = 'right'; th.append(c); });
+    if (!compact) { const cap = tbl.createCaption(); cap.textContent = 'Change, bp'; }
     const tb = tbl.createTBody(); let grp = null;
     for (const r of SP.filter((x) => !compact || OAS[x.key])) {
-      if (r.group !== grp) { grp = r.group; const g = tb.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 6; gc.textContent = grp; }
+      if (r.group !== grp) { grp = r.group; const g = tb.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = compact ? 6 : 8; gc.textContent = grp; }
       const tr = tb.insertRow(); tr.className = 'row'; tr.dataset.key = r.key;
       const n = tr.insertCell(); n.className = 'nm'; n.append(T(OAS[r.key] || 'Baa − 10Y Treasury')); if (r.stale) n.append(el('span', 'stale-tag', 'stale'));
       if (!compact) n.append(el('small', null, r.source));
       const s = tr.insertCell(); s.className = 'big'; s.textContent = pc(r.oas);
       const chg = (p) => bpc(r.oas, r['base_' + p]);
-      [['1w', 30], ['1m', 60]].forEach(([p, cap]) => { const td = tr.insertCell(); td.textContent = sbp(chg(p)); shade(td, chg(p), cap); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date'])); });
+      (compact ? [['1w', 30], ['1m', 60]] : [['1w', 30], ['1m', 60], ['3m', 90], ['6m', 120]]).forEach(([p, cap]) => { const td = tr.insertCell(); td.textContent = compact ? sbp(chg(p)) : sbn(chg(p)); shade(td, chg(p), cap); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date'])); });
       if (compact) tr.insertCell().textContent = ord(+r.win_pctile);
-      else { const td = tr.insertCell(); td.textContent = sbp(chg('1y')); shade(td, chg('1y'), 150); tip(td, 'vs ' + pc(r.base_1y) + ' on ' + dLong(r.base_1y_date)); }
+      else { const td = tr.insertCell(); td.textContent = sbn(chg('1y')); shade(td, chg('1y'), 150); tip(td, 'vs ' + pc(r.base_1y) + ' on ' + dLong(r.base_1y_date)); }
       tr.append(OAS[r.key] ? spSpark(r.key) : (() => { const B = rows('baa_hist').slice(-13).map((x) => [x.month + '-01', x.spread]); return spark(B, (x) => pc(x)); })());
       tr.addEventListener('click', () => onRow(tr, r));
     }
@@ -367,7 +369,7 @@
     tbl.querySelectorAll('tr.det').forEach((x) => x.remove()); tbl.querySelectorAll('tr.row.open').forEach((x) => x.classList.remove('open'));
     if (was) return;
     tr.classList.add('open');
-    const dr = el('tr', 'det'); const td = el('td'); td.colSpan = 6; dr.append(td); tr.after(dr);
+    const dr = el('tr', 'det'); const td = el('td'); td.colSpan = 8; dr.append(td); tr.after(dr);
     const box = el('div', 'det-box'); td.append(box);
     const stats = el('div', 'stats');
     const st = (l, val, t) => { const s = el('div', 'stat'); s.append(el('small', null, l), el('b', null, val)); tip(s, t); stats.append(s); };
@@ -404,15 +406,15 @@
   const yAsof = Y.reduce((m, r) => r.as_of > m ? r.as_of : m, '');
   $('rf-dates').replaceChildren(T('Latest '), el('b', null, yAsof ? dDay(yAsof) : '—'), T(' · each row shows its own date'));
   (() => {
-    const tbl = $('rf-table'); const th = tbl.createTHead().insertRow();
-    ['Bond', 'Yield', '1W', '1M', '1Y'].forEach((h) => th.append(el('th', null, h)));
+    const tbl = $('rf-table'); tbl.createCaption().textContent = 'Change, bp'; const th = tbl.createTHead().insertRow();
+    ['Bond', 'Yield', '1W', '1M', '3M', '6M', '1Y'].forEach((h) => th.append(el('th', null, h)));
     const tb = tbl.createTBody(); let grp = null;
     for (const r of Y) {
-      if (r.market !== grp) { grp = r.market; const g = tb.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 5; gc.append(T(r.market + ' · ')); const a = link(r.url, 'source'); gc.append(a); tip(gc, r.source + (r.note ? ' · ' + r.note : '')); }
+      if (r.market !== grp) { grp = r.market; const g = tb.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 7; gc.append(T(r.market + ' · ')); const a = link(r.url, 'source'); gc.append(a); tip(gc, r.source + (r.note ? ' · ' + r.note : '')); }
       const tr = tb.insertRow();
       const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.tenor)); if (r.stale) n.append(el('span', 'stale-tag', 'stale')); n.append(el('small', null, 'as of ' + dShort(r.as_of)));
       const b = tr.insertCell(); b.className = 'big'; b.textContent = pc(r.yld);
-      [['1w', 25], ['1m', 50], ['1y', 150]].forEach(([p, cap]) => { const c = bpc(r.yld, r['base_' + p]); const td = tr.insertCell(); td.textContent = sbp(c); shade(td, c, cap); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date'])); });
+      [['1w', 25], ['1m', 50], ['3m', 80], ['6m', 110], ['1y', 150]].forEach(([p, cap]) => { const c = bpc(r.yld, r['base_' + p]); const td = tr.insertCell(); td.textContent = sbn(c); shade(td, c, cap); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date'])); });
     }
   })();
   const U = rows('ust_hist');

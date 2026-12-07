@@ -364,6 +364,7 @@ def change_bases(s):
     last_dt, v = s[-1]
     out = {'yld': v, 'as_of': last_dt.isoformat()}
     for p, tgt in (('1w', last_dt - timedelta(days=7)), ('1m', minus_months(last_dt, 1)),
+                   ('3m', minus_months(last_dt, 3)), ('6m', minus_months(last_dt, 6)),
                    ('1y', minus_months(last_dt, 12))):
         b = on_or_before(s, tgt)
         out['base_' + p], out['base_' + p + '_date'] = (b[1], b[0].isoformat()) if b else (None, None)
@@ -535,6 +536,8 @@ def update_spreads():
             r = dict(key=key, order=i, name=name, group=grp, oas=v, as_of=last_dt.isoformat(),
                      base_1w=cb['base_1w'], base_1w_date=cb['base_1w_date'],
                      base_1m=cb['base_1m'], base_1m_date=cb['base_1m_date'],
+                     base_3m=cb['base_3m'], base_3m_date=cb['base_3m_date'],
+                     base_6m=cb['base_6m'], base_6m_date=cb['base_6m_date'],
                      base_1y=cb['base_1y'], base_1y_date=cb['base_1y_date'],
                      win_min=mn[1], win_min_date=mn[0].isoformat(), win_max=mx[1], win_max_date=mx[0].isoformat(),
                      win_median=round(statistics.median(vals), 2),
