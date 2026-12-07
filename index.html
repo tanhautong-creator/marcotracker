@@ -33,7 +33,7 @@
         <button type="button" class="ov-link" data-goto="indexes">Full table with 3M and 6M</button>
       </section>
       <section class="ov-card">
-        <div><h2>Credit spreads (OAS)</h2><p class="ov-k">Spread in percentage points and change in basis points. Wider spreads mean more stress, so widening shows in red.</p></div>
+        <div><h2>Credit spreads (OAS)</h2><p class="ov-k">Spread in percentage points and change in basis points. Positive changes (spreads widening) show in green, negative in red.</p></div>
         <div class="ov-wrap"><table class="ov-t"><thead><tr><th>Index</th><th>Spread</th><th>1W</th><th>1M</th><th class="hide-sm">1Y chg</th><th>Pctile</th><th class="sp-h">1Y</th></tr></thead><tbody id="ov-cr"></tbody></table></div>
         <p class="ov-note" id="ov-cr-asof">—</p>
         <div class="rb-two">
@@ -100,7 +100,7 @@
     </header>
     <div class="rb-grid">
       <section class="rb-card">
-        <div><h2>1 · Credit spreads (option-adjusted, over Treasuries)</h2><p class="rb-k">The extra yield a corporate bond pays over a Treasury, in percentage points. Wider spreads mean more pay for credit risk, and usually more stress.</p></div>
+        <div><h2>1 · Credit spreads (option-adjusted, over Treasuries)</h2><p class="rb-k">The extra yield a corporate bond pays over a Treasury, in percentage points. Wider spreads mean more pay for credit risk, and usually more stress. Positive changes show in green, negative in red.</p></div>
         <div class="rb-wrap"><table class="rb-t"><thead><tr><th>Index</th><th class="n">Spread</th><th class="n">1M</th><th class="n">1Y</th><th class="hide-sm">Range in window</th><th class="n">Pctile</th></tr></thead><tbody id="spread-rows"></tbody></table></div>
         <p class="rb-note">Range shows low, median (tick) and high over the window, with today as the dot. Percentile = share of daily closes in the window below today's spread. FRED only publishes about the last 3 years of ICE BofA data, so the 40-year Baa row is the long-run check.</p>
         <div class="rb-two">
@@ -114,8 +114,8 @@
         </div>
       </section>
       <section class="rb-card">
-        <div><h2>2 · Government bond yields</h2><p class="rb-k">Latest yield and change in basis points (1bp = 0.01%). Rising yields mean falling bond prices.</p></div>
-        <div class="rb-wrap"><table class="rb-t"><thead><tr><th>Bond</th><th class="n">Yield</th><th class="n">1W</th><th class="n">1M</th><th class="n">1Y</th><th class="n">As of</th></tr></thead><tbody id="yield-rows"></tbody></table></div>
+        <div><h2>2 · Government bond yields</h2><p class="rb-k">Latest yield and change in basis points (1bp = 0.01%). Rising yields mean falling bond prices. Positive changes show in green, negative in red.</p></div>
+        <div class="rb-wrap"><table class="rb-t"><thead><tr><th>Bond</th><th class="n">Yield</th><th class="n">1W</th><th class="n">1M</th><th class="n">1Y</th><th class="n hide-sm">As of</th></tr></thead><tbody id="yield-rows"></tbody></table></div>
         <div>
           <h3>US Treasury yields, last 3 years (weekly)</h3>
           <div class="rb-leg"><span><i class="c0"></i>3-month</span><span><i class="c1"></i>2-year</span><span><i class="c2"></i>10-year</span></div>

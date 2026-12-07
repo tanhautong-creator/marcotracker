@@ -206,3 +206,15 @@ th.sp-h{text-align:center!important}
   .mt-status{font-size:12px}
 }
 @media(max-width:560px){.rb-t td.nm{white-space:normal;min-width:120px}}
+/* positive = green everywhere (james's preference, 2026-12-07) */
+.rb .up{color:var(--ok)}.rb .dn{color:var(--bad)}
+.show-sm{display:none!important}
+@media(max-width:560px){
+  .show-sm{display:block!important}
+  #rates .rb-wrap{overflow-x:visible}
+  #rates .rb-t{table-layout:auto;width:100%}
+  #rates .rb-t th,#rates .rb-t td{padding:6px 3px;font-size:12.5px}
+  #rates .rb-t td.nm{white-space:normal;min-width:0;word-break:break-word}
+  #rates .rb-t td.big{font-size:16px}
+  #rates .rb-t tr.grp td small{display:block}
+}

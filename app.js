@@ -134,11 +134,11 @@
       const s = tr.insertCell(); s.className = 'big'; s.textContent = pc(r.oas);
       [['1w', 30, ''], ['1m', 60, ''], ['1y', 150, 'hide-sm']].forEach(([p, cap, hc]) => {
         const c = isnum(r['base_' + p]) ? Math.round((r.oas - r['base_' + p]) * 100) : null;
-        const td = tr.insertCell(); if (hc) td.classList.add(hc); td.textContent = sbp(c); shade(td, c, cap, false);
+        const td = tr.insertCell(); if (hc) td.classList.add(hc); td.textContent = sbp(c); shade(td, c, cap, true);
         tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
       });
       tip(tr.insertCell(), 'Share of daily closes since ' + dLong(r.window_start) + ' below today').textContent = ord(+r.win_pctile);
-      tr.append(spark(SHcut.map((w) => [w.date, w[r.key]]), false, (x) => pc(x)));
+      tr.append(spark(SHcut.map((w) => [w.date, w[r.key]]), true, (x) => pc(x)));
     }
     $('ov-cr-asof').textContent = asof ? 'As of ' + dDay(asof) + ' (FRED publishes ICE BofA data with a one-day lag). Percentile = where today sits among daily closes since ' + dLong((S.get('hy') || {}).window_start) + '. Source: FRED.' : '—';
 
@@ -272,13 +272,13 @@
     for (const r of rows('yields').sort((a, b) => a.order - b.order)) {
       if (r.market !== grp) { grp = r.market; const g = tb.insertRow(); g.className = 'grp'; const gc = g.insertCell(); gc.colSpan = 6; gc.append(T(r.market + ' · '), link(r.url, r.source)); if (r.note) gc.append(el('small', null, r.note)); }
       const tr = tb.insertRow();
-      const a = tr.insertCell(); a.className = 'nm'; a.textContent = r.market + ' ' + r.tenor; if (r.stale) a.append(el('span', 'stale-tag', 'stale'));
+      const a = tr.insertCell(); a.className = 'nm'; a.textContent = r.market + ' ' + r.tenor; if (r.stale) a.append(el('span', 'stale-tag', 'stale')); a.append(el('small', 'show-sm', 'as of ' + dShort(r.as_of)));
       const b = tr.insertCell(); b.className = 'n big'; b.textContent = pc(r.yld);
       for (const p of ['1w', '1m', '1y']) {
         const c = bpc(r.yld, r['base_' + p]); const td = tr.insertCell(); td.className = 'n ' + (c > 0 ? 'up' : c < 0 ? 'dn' : '');
         td.textContent = sbp(c); tip(td, 'vs ' + pc(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
       }
-      const d = tr.insertCell(); d.className = 'n'; d.textContent = dShort(r.as_of);
+      const d = tr.insertCell(); d.className = 'n hide-sm'; d.textContent = dShort(r.as_of);
     }
   })();
   (() => {
