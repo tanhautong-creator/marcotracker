@@ -83,7 +83,9 @@
   const IH = (D.index_hist && D.index_hist.series) || {};
   const TH = (D.theme_hist && D.theme_hist.series) || {};
   const IDX = rows('indexes').slice().sort((a, b) => a.order - b.order).map((r) => withRet(Object.assign({ name: r.index, sub: r.market + ' · ' + r.currency, src: r.feed }, r), IH[r.key]));
-  const THM = rows('themes').slice().sort((a, b) => a.order - b.order).map((r) => withRet(Object.assign({ group: r.region, sub: (r.cat ? r.cat + ' · ' : '') + (r.is_basket ? r.symbols.length + '-stock basket' : r.symbols.join(', ')), src: r.what }, r), TH[r.key]));
+  const themeRef = (r) => { const w = r.what || ''; const m = r.is_basket && w.match(/.*(?:basket of |: )(.+?) \(/);
+    return m ? 'Basket: ' + m[1].replace(/ and /g, ', ') : (w.split(' (')[0] || r.symbols.join(', ')); };
+  const THM = rows('themes').slice().sort((a, b) => a.order - b.order).map((r) => withRet(Object.assign({ group: r.region, sub: themeRef(r), src: r.what }, r), TH[r.key]));
   const latestOf = (a) => a.reduce((m, r) => r.as_of > m ? r.as_of : m, '');
   const oldestOf = (a) => a.reduce((m, r) => !m || r.as_of < m ? r.as_of : m, '');
   const latest = latestOf(IDX);
