@@ -706,6 +706,16 @@ def update_headlines():
             fail('news:' + key, e)
             out[key] = old.get(key, [])
         time.sleep(1.5)
+    retry = [k for k in queries if not STATUS['sources']['news:' + k]['ok']]
+    if retry and len(retry) <= 8:  # one-off rate limit: wait, then try those again once
+        time.sleep(45)
+        for key in retry:
+            try:
+                out[key] = news(queries[key], key=key)
+                ok('news:' + key, f'{len(out[key])} headlines (second try)')
+            except Exception as e:  # noqa: BLE001
+                fail('news:' + key, e)
+            time.sleep(5)
     save('headlines.json', {'items': out, 'updated': STATUS['run_at'],
                             'source': 'Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)'})
 

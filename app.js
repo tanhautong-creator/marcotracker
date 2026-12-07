@@ -100,7 +100,15 @@
     const a = link('https://github.com/tanhautong-creator/marcotracker/actions/workflows/update-data.yml', 'pull fresh data');
     a.title = 'Opens GitHub: sign in, press "Run workflow", wait about 3 minutes, then tap Refresh. Automatic updates run around 6:47 AM, 4:47 PM and 12:47 AM SGT on trading days.';
     st.append(a);
-    const bad = s && s.failed && s.failed.length ? s.failed : [];
+    const failed = s && s.failed && s.failed.length ? s.failed : [];
+    const bad = failed.filter((k) => !k.startsWith('news:'));
+    const newsBad = failed.filter((k) => k.startsWith('news:'));
+    if (newsBad.length) {
+      st.append(T(' · '));
+      const n = el('span', 'muted', 'headlines for ' + newsBad.length + ' item' + (newsBad.length > 1 ? 's' : '') + ' kept from the previous update');
+      n.title = 'Google News limited requests this run: ' + newsBad.map((k) => k.slice(5)).join(', ');
+      st.append(n);
+    }
     if (bad.length) {
       st.append(T(' · '));
       const det = el('details'); det.append(el('summary', null, bad.length + ' source' + (bad.length > 1 ? 's' : '') + ' failed, older figures kept'));
