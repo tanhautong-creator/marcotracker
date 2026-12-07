@@ -111,14 +111,13 @@
    "as_of": "2026-12-03",
    "base_1w": 3.031,
    "base_1w_date": "2026-11-26",
-   "base_1m": 2.998,
-   "base_1m_date": "2026-11-04",
-   "base_1y": 1.999,
-   "base_1y_date": "2025-11-27",
+   "base_1m": 2.987,
+   "base_1m_date": "2026-11-03",
+   "base_1y": 2.025,
+   "base_1y_date": "2025-12-03",
    "source": "ECB yield curve (AAA-rated, spot)",
    "url": "https://data.ecb.europa.eu/data/datasets/YC",
-   "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself",
-   "stale": true
+   "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself"
   },
   {
    "key": "eu10",
@@ -206,5 +205,5 @@
    "note": ""
   }
  ],
- "updated": "2026-12-07T08:16:38Z"
+ "updated": "2026-12-07T08:18:37Z"
 }

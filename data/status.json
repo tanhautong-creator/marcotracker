@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T08:16:38Z",
+ "run_at": "2026-12-07T08:18:37Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -70,8 +70,8 @@
    "detail": "2.95 on 2026-12-03"
   },
   "yield:eu2": {
-   "ok": false,
-   "detail": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?startPeriod=2025-10-03&format=csvdata: HTTP Error 503: Service Temporarily Unavailable"
+   "ok": true,
+   "detail": "3.044 on 2026-12-03"
   },
   "yield:eu10": {
    "ok": true,
@@ -175,7 +175,6 @@
   }
  },
  "failed": [
-  "index:csi",
-  "yield:eu2"
+  "index:csi"
  ]
 }
