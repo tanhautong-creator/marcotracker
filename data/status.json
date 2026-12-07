@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T10:04:56Z",
+ "run_at": "2026-12-07T10:07:40Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -243,11 +243,11 @@
   },
   "news:cb_boe": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:cb_boj": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:cb_pboc": {
    "ok": true,
@@ -263,7 +263,7 @@
   },
   "news:cb_mas": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "1 headlines"
   },
   "news:th_us_semis": {
    "ok": true,
@@ -283,11 +283,11 @@
   },
   "news:th_us_hc": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_cn_cons": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "0 headlines"
   },
   "news:th_cn_tech": {
    "ok": true,
@@ -315,7 +315,7 @@
   },
   "news:th_eu_def": {
    "ok": true,
-   "detail": "1 headlines"
+   "detail": "2 headlines"
   },
   "news:th_eu_bank": {
    "ok": true,
