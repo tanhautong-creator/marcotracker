@@ -187,6 +187,8 @@ def index_row(i, spec, s):
         r['base_' + p], r['base_' + p + '_date'] = (b[1], b[0].isoformat()) if b else (None, None)
     b = on_or_before(s, date(last_dt.year - 1, 12, 31))
     r['base_ytd'], r['base_ytd_date'] = (b[1], b[0].isoformat()) if b else (None, None)
+    b = on_or_before(s, minus_months(last_dt, 12))
+    r['base_1y'], r['base_1y_date'] = (b[1], b[0].isoformat()) if b else (None, None)
     return r
 
 
@@ -222,6 +224,86 @@ def update_indexes():
     if hist:
         save('index_hist.json', {'series': hist, 'updated': STATUS['run_at'],
                                  'note': 'Daily closes over the last year, same feeds as indexes.json'})
+
+
+# ---------- thematic trackers ----------
+# key, name, region, symbols, currency, what the tracker is (shown on the page), news query
+THEMES = [
+    ('us_semis', 'US Semiconductors (AI Hardware)', 'United States', ['^SOX'], 'USD',
+     'PHLX Semiconductor Index (^SOX), the 30 largest US-listed chip companies', '"semiconductor stocks" OR "chip stocks" OR Nvidia'),
+    ('us_tech', 'US Big Tech', 'United States', ['^NDX'], 'USD',
+     'Nasdaq-100 index (^NDX)', '"Nasdaq 100" OR "megacap tech" OR "Magnificent Seven"'),
+    ('us_soft', 'US Software & AI Apps', 'United States', ['IGV'], 'USD',
+     'iShares Expanded Tech-Software Sector ETF (IGV), price in USD', '"software stocks" OR "software sector" AI'),
+    ('us_ind', 'US Industrials', 'United States', ['XLI'], 'USD',
+     'Industrial Select Sector SPDR ETF (XLI), the S&P 500 industrials sector', '"industrial stocks" OR "industrials sector" OR "S&P 500 industrials"'),
+    ('us_hc', 'US Hospitals & Health Providers', 'United States', ['IHF'], 'USD',
+     'iShares US Healthcare Providers ETF (IHF): hospitals, health insurers and care providers', '"hospital stocks" OR "health insurers" OR UnitedHealth OR "HCA Healthcare"'),
+    ('cn_cons', 'China Consumer', 'China', ['CHIQ'], 'USD',
+     'Global X MSCI China Consumer Discretionary ETF (CHIQ), price in USD', '"China consumer" OR "Chinese consumers" OR "China retail sales" stocks'),
+    ('cn_tech', 'China Internet & AI', 'China', ['KWEB'], 'USD',
+     'KraneShares CSI China Internet ETF (KWEB), price in USD', '"Chinese tech stocks" OR "China tech stocks" OR Alibaba OR Tencent OR "Hang Seng Tech"'),
+    ('in_cons', 'India Consumer (FMCG)', 'India', ['^CNXFMCG'], 'INR',
+     'Nifty FMCG index (^CNXFMCG)', '"Nifty FMCG" OR "FMCG stocks" OR "consumer stocks" India'),
+    ('in_it', 'India IT Services', 'India', ['^CNXIT'], 'INR',
+     'Nifty IT index (^CNXIT)', '"Nifty IT" OR Infosys OR TCS OR "IT stocks" India'),
+    ('in_bank', 'India Banks', 'India', ['^NSEBANK'], 'INR',
+     'Nifty Bank index (^NSEBANK)', '"Nifty Bank" OR "bank stocks" India OR HDFC Bank'),
+    ('in_pharma', 'India Pharma & Healthcare', 'India', ['^CNXPHARMA'], 'INR',
+     'Nifty Pharma index (^CNXPHARMA)', '"Nifty Pharma" OR "pharma stocks" India OR "hospital stocks" India'),
+    ('eu_lux', 'European Luxury', 'Europe', ['MC.PA', 'RMS.PA', 'CFR.SW', 'KER.PA', 'MONC.MI'], 'Local',
+     'Equal-weight basket of LVMH, Hermès, Richemont, Kering and Moncler (local-currency prices), rebased to 100; no free luxury index exists',
+     '"luxury stocks" OR LVMH OR Hermes OR Kering OR Richemont'),
+    ('eu_def', 'European Defence', 'Europe', ['EUAD'], 'USD',
+     'Select STOXX Europe Aerospace & Defense ETF (EUAD), price in USD', '"European defence stocks" OR "European defense stocks" OR Rheinmetall'),
+    ('eu_bank', 'European Banks', 'Europe', ['EUFN'], 'USD',
+     'iShares MSCI Europe Financials ETF (EUFN), price in USD', '"European banks" OR "euro zone banks" stocks'),
+]
+
+
+def basket(series_list):
+    """Equal-weight basket of several daily series, each rebased to 100 on the first common date."""
+    start = max(s[0][0] for s in series_list)
+    maps = [dict(s) for s in series_list]
+    dates = sorted(set().union(*[set(d_ for d_ in m if d_ >= start) for m in maps]))
+    last = [None] * len(maps)
+    base = [on_or_before(s, start)[1] for s in series_list]
+    out = []
+    for dt in dates:
+        for i, m in enumerate(maps):
+            if dt in m:
+                last[i] = m[dt]
+        if all(v is not None for v in last):
+            out.append((dt, round(sum(v / b * 100 for v, b in zip(last, base)) / len(last), 2)))
+    return out
+
+
+def update_themes():
+    old = {r['key']: r for r in (load('themes.json', {}) or {}).get('rows', [])}
+    old_hist = (load('theme_hist.json', {}) or {}).get('series', {})
+    rows, hist = [], {}
+    for i, (key, name, region, syms, ccy, what, _) in enumerate(THEMES):
+        try:
+            parts = [yahoo_series(sym) for sym in syms]
+            for sym, p in zip(syms, parts):
+                if len(p) < 200:
+                    raise RuntimeError(f'{sym}: only {len(p)} daily closes')
+            s = parts[0] if len(parts) == 1 else basket([[x for x in p if x[0] >= p[-1][0] - timedelta(days=760)] for p in parts])
+            spec = (key, name, region, ccy, region, ' + '.join(syms), None, None)
+            r = index_row(i, spec, s)
+            r.update(name=name, region=region, what=what, symbols=syms, is_basket=len(syms) > 1)
+            rows.append(r)
+            cut = s[-1][0] - timedelta(days=366)
+            hist[key] = [[dt.isoformat(), c] for dt, c in s if dt >= cut]
+            ok('theme:' + key, f"{' + '.join(syms)} {r['close']} on {r['as_of']}")
+        except Exception as e:  # noqa: BLE001
+            fail('theme:' + key, e)
+            if key in old:
+                o = dict(old[key]); o['order'] = i; o['stale'] = True; rows.append(o)
+            if key in old_hist:
+                hist[key] = old_hist[key]
+    save('themes.json', {'rows': rows, 'updated': STATUS['run_at']})
+    save('theme_hist.json', {'series': hist, 'updated': STATUS['run_at']})
 
 
 # ---------- FRED ----------
@@ -465,6 +547,15 @@ NEWS_Q = {
     'ftse': '"FTSE 100"', 'cac': '"CAC 40" OR "French stocks" OR "Paris stocks" OR "Paris bourse"', 'eem': '"emerging markets" stocks MSCI',
     'rates': '"Federal Reserve" OR ECB OR "Bank of England" OR "Bank of Japan" rate decision',
     'credit': '"credit spreads" OR "junk bonds" OR "high-yield bonds" OR "corporate bond market"',
+    'bonds': '"Treasury yields" OR "bond yields" OR gilts OR bunds OR "JGB yields"',
+    'cb_fed': '"Federal Reserve" OR FOMC OR Powell rates',
+    'cb_ecb': '"European Central Bank" OR ECB OR Lagarde rates',
+    'cb_boe': '"Bank of England" rates',
+    'cb_boj': '"Bank of Japan" OR BOJ rates',
+    'cb_pboc': '"People\'s Bank of China" OR PBOC OR "loan prime rate"',
+    'cb_rbi': '"Reserve Bank of India" OR RBI "repo rate"',
+    'cb_bok': '"Bank of Korea" rate',
+    'cb_mas': '"Monetary Authority of Singapore" OR "MAS" monetary policy Singapore dollar',
 }
 
 
@@ -531,7 +622,9 @@ def news(q, n=4):
 def update_headlines():
     old = (load('headlines.json', {}) or {}).get('items', {})
     out = {}
-    for key, q in NEWS_Q.items():
+    queries = dict(NEWS_Q)
+    queries.update({'th_' + t[0]: t[6] for t in THEMES})
+    for key, q in queries.items():
         try:
             out[key] = news(q)
             ok('news:' + key, f'{len(out[key])} headlines')
@@ -544,7 +637,7 @@ def update_headlines():
 
 
 def main():
-    for fn in (update_indexes, update_yields, update_spreads, update_ust_hist, update_headlines):
+    for fn in (update_indexes, update_themes, update_yields, update_spreads, update_ust_hist, update_headlines):
         try:
             fn()
         except Exception as e:  # noqa: BLE001
