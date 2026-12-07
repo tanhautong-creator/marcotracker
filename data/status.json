@@ -1,13 +1,13 @@
 {
- "run_at": "2026-12-07T08:18:37Z",
+ "run_at": "2026-12-07T08:20:53Z",
  "sources": {
   "index:spx": {
    "ok": true,
    "detail": "Yahoo ^GSPC close 7297.07 on 2026-12-04"
   },
   "index:csi": {
-   "ok": false,
-   "detail": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&beg=20240928&end=20500101: Remote end closed connection without response"
+   "ok": true,
+   "detail": "Eastmoney 000300 close 3994.11 on 2026-12-07"
   },
   "index:hsi": {
    "ok": true,
@@ -174,7 +174,8 @@
    "detail": "4 headlines"
   }
  },
- "failed": [
-  "index:csi"
- ]
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
+ "failed": []
 }
