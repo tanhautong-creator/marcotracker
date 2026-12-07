@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T10:30:48Z",
+ "run_at": "2026-12-07T10:37:51Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -230,8 +230,8 @@
    "detail": "4 headlines"
   },
   "news:csi": {
-   "ok": false,
-   "detail": "https://news.google.com/rss/search?q=%22CSI+300%22+OR+%22China+stocks%22+OR+%22Shanghai+Composite%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "detail": "4 headlines"
   },
   "news:hsi": {
    "ok": true,
@@ -299,7 +299,7 @@
   },
   "news:cb_pboc": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:cb_rbi": {
    "ok": true,
@@ -421,7 +421,5 @@
  "notes": [
   "CSI 300 from Tencent quotes (Eastmoney unavailable)"
  ],
- "failed": [
-  "news:csi"
- ]
+ "failed": []
 }
