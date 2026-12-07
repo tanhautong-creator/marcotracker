@@ -27,7 +27,7 @@ NOW = datetime.now(timezone.utc)
 STATUS = {'run_at': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'sources': {}}
 
 
-def get(url, tries=2, accept='*/*', ua=None):
+def get(url, tries=3, accept='*/*', ua=None):
     last = None
     for i in range(tries):
         try:
@@ -142,7 +142,7 @@ def eastmoney_series(secid):
     beg = (NOW.date() - timedelta(days=800)).strftime('%Y%m%d')
     url = ('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=' + secid +
            '&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&beg=' + beg + '&end=20500101')
-    j = json.loads(get(url))
+    j = json.loads(get(url, tries=5))
     rows = []
     for k in j['data']['klines']:
         ds, c = k.split(',')[:2]
@@ -439,6 +439,13 @@ NEWS_Q = {
 }
 
 
+PREFERRED = ['reuters', 'bloomberg', 'associated press', 'ap news', 'cnbc', 'financial times', 'wall street journal', 'wsj',
+             'nikkei', 'south china morning post', 'scmp', 'yonhap', 'korea joongang', 'korea herald', 'korea times',
+             'economic times', 'business standard', 'mint', 'moneycontrol', 'business recorder', 'the star', 'marketwatch',
+             "barron's", 'barrons', 'investing.com', 'caixin', 'xinhua', 'the standard', 'rte', 'guardian', 'bbc', 'dw',
+             'le monde', 'les echos', 'handelsblatt', 'euronews', 'morningstar', 'fxstreet', 'kitco', 'the edge']
+
+
 def news(q, n=4):
     url = 'https://news.google.com/rss/search?' + urllib.parse.urlencode(
         {'q': q + ' when:3d', 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'})
@@ -461,7 +468,9 @@ def news(q, n=4):
             continue
         items.append({'title': title, 'source': src, 'url': (it.findtext('link') or '').strip(),
                       'published': pub.strftime('%Y-%m-%dT%H:%M:%SZ')})
+    # newest first, but outlets known for market reporting ahead of the rest
     items.sort(key=lambda x: x['published'], reverse=True)
+    items.sort(key=lambda x: 0 if any(p in x['source'].lower() for p in PREFERRED) else 1)
     return items[:n]
 
 
