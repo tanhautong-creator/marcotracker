@@ -212,7 +212,7 @@
   }
 
   // ================= returns table (global + themes) =================
-  const SORTS = [['default', 'Default'], ['1d', '1D'], ['1w', '1W'], ['1m', '1M'], ['ytd', 'YTD'], ['1y', '1Y']];
+  const SORTS = [['default', 'Default'], ['1d', '1D'], ['1w', '1W'], ['1m', '1M'], ['3m', '3M'], ['6m', '6M'], ['ytd', 'YTD'], ['1y', '1Y']];
   function returnTable(tbl, items, o) {
     let sortBy = 'default';
     const seg = o.seg;
@@ -220,10 +220,11 @@
       seg.replaceChildren(el('span', null, 'Sort'));
       SORTS.forEach(([k, l]) => { const b = el('button', 'chip' + (k === sortBy ? ' on' : ''), l); b.type = 'button'; b.dataset.k = k; b.addEventListener('click', () => { sortBy = k; draw(); }); seg.append(b); });
     }
-    const cols = [['1d', '1D', 3], ['1w', '1W', 3], ['1m', '1M', 10], ['ytd', 'YTD', 25]];
+    const cols = [['1d', '1D', 3], ['1w', '1W', 3], ['1m', '1M', 10], ['3m', '3M', 15], ['6m', '6M', 20], ['ytd', 'YTD', 25]];
     function draw(openKey) {
       if (seg) seg.querySelectorAll('.chip').forEach((b) => b.classList.toggle('on', b.dataset.k === sortBy));
       tbl.replaceChildren();
+      const cap = tbl.createCaption(); cap.textContent = 'Price change, %';
       const th = tbl.createTHead().insertRow();
       th.append(el('th', null, o.nameHead || 'Index'));
       cols.forEach(([k, l]) => { const h = el('th', 'srt' + (sortBy === k ? ' on' : ''), l + (sortBy === k ? ' ↓' : '')); h.addEventListener('click', () => { sortBy = sortBy === k ? 'default' : k; draw(); }); th.append(h); });
@@ -233,7 +234,7 @@
         const tr = tb.insertRow(); tr.className = 'row'; tr.dataset.key = r.key;
         const n = tr.insertCell(); n.className = 'nm'; n.append(T(r.name)); if (r.stale) n.append(el('span', 'stale-tag', 'stale'));
         n.append(el('small', null, (o.compact ? '' : r.sub + ' · ') + num(r.close) + ' · ' + dShort(r.as_of)));
-        cols.forEach(([p, , cap]) => { const val = r.ret[p]; const td = tr.insertCell(); td.textContent = pct(val); shade(td, val, cap); });
+        cols.forEach(([p, , cap]) => { const val = r.ret[p]; const td = tr.insertCell(); td.textContent = isnum(val) ? (val > 0 ? '+' : '') + val.toFixed(1) : '—'; td.title = pct(val); shade(td, val, cap); });
         tr.append(spark(r.hist, num));
         tr.addEventListener('click', (e) => { if (e.target.closest('td.sp')) return; o.onRow ? o.onRow(r) : toggle(tr, r); });
         return tr;
@@ -241,7 +242,7 @@
       if (sortBy === 'default') {
         for (const g of o.groups) {
           const gr = items.filter((r) => r.group === g); if (!gr.length) continue;
-          const h = tb.insertRow(); h.className = 'grp'; const hc = h.insertCell(); hc.colSpan = 6; hc.textContent = g;
+          const h = tb.insertRow(); h.className = 'grp'; const hc = h.insertCell(); hc.colSpan = 8; hc.textContent = g;
           gr.forEach(addRow);
         }
       } else {
@@ -254,12 +255,12 @@
       tbl.querySelectorAll('tr.det').forEach((x) => x.remove()); tbl.querySelectorAll('tr.row.open').forEach((x) => x.classList.remove('open'));
       if (was) return;
       tr.classList.add('open');
-      const dr = el('tr', 'det'); const td = el('td'); td.colSpan = 6; dr.append(td); tr.after(dr);
+      const dr = el('tr', 'det'); const td = el('td'); td.colSpan = 8; dr.append(td); tr.after(dr);
       const box = el('div', 'det-box'); td.append(box);
       const stats = el('div', 'stats');
       const st = (l, val, cls, t) => { const s = el('div', 'stat'); s.append(el('small', null, l), el('b', cls || '', val)); tip(s, t); stats.append(s); };
       st('Close · ' + dShort(r.as_of), num(r.close));
-      for (const [p, l] of [['3m', '3M'], ['6m', '6M'], ['1y', '1Y']]) st(l, pct(r.ret[p]), r.ret[p] > 0 ? 'pos' : r.ret[p] < 0 ? 'neg' : '', r['base_' + p + '_date'] && 'vs ' + num(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
+      for (const [p, l] of [['1y', '1Y']]) st(l, pct(r.ret[p]), r.ret[p] > 0 ? 'pos' : r.ret[p] < 0 ? 'neg' : '', r['base_' + p + '_date'] && 'vs ' + num(r['base_' + p]) + ' on ' + dLong(r['base_' + p + '_date']));
       const hv = r.hist.map((x) => x[1]);
       if (hv.length) { const hiI = hv.indexOf(Math.max(...hv)), loI = hv.indexOf(Math.min(...hv)); st('1Y High', num(hv[hiI]), '', 'on ' + dLong(r.hist[hiI][0])); st('1Y Low', num(hv[loI]), '', 'on ' + dLong(r.hist[loI][0])); }
       box.append(stats);

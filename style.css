@@ -189,7 +189,13 @@ tr.det td{padding:0 0 12px!important;background:var(--soft);text-align:left;whit
 @media print{.top{position:static}.tabs,.subtabs,.btn{display:none}.panel[hidden],.subpanel[hidden]{display:flex!important}}
 @media(max-width:560px){
   .t.rt td.nm,#ov-eq td.nm{overflow-wrap:break-word;max-width:104px}
-  .t.rt td:not(.nm):not(.sp),#ov-eq td:not(.nm):not(.sp){font-size:12px;padding-left:2px;padding-right:2px}
+  .t.rt td:not(.nm):not(.sp),#ov-eq td:not(.nm):not(.sp){font-size:11.5px;padding-left:1px;padding-right:1px;letter-spacing:-.2px}
+  .t.rt th,#ov-eq th{padding-left:1px;padding-right:1px;font-size:11px}
+  .t.rt td.nm,#ov-eq td.nm{max-width:92px}
+  .t.rt td.sp,#ov-eq td.sp{width:40px}
   #ov-eq td.nm small{display:none}
   .t.rt td.nm small{font-size:10.5px}
 }
+
+.t.rt caption,#ov-eq caption{caption-side:top;text-align:right;font-size:11px;color:var(--muted);padding:0 2px 4px}
+.hl li.src{white-space:normal}
