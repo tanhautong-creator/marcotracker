@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-07T23:40:19Z",
+ "run_at": "2026-12-08T09:50:56Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,15 +7,15 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Tencent sh000300 close 3994.11 on 2026-12-07"
+   "detail": "Tencent sh000300 close 4013.84 on 2026-12-08"
   },
   "index:hsi": {
    "ok": true,
-   "detail": "Yahoo ^HSI close 22351.86 on 2026-12-07"
+   "detail": "Yahoo ^HSI close 22552.78 on 2026-12-08"
   },
   "index:kospi": {
    "ok": true,
-   "detail": "Yahoo ^KS11 close 5223.94 on 2026-12-07"
+   "detail": "Yahoo ^KS11 close 5328.41 on 2026-12-08"
   },
   "index:nifty": {
    "ok": true,
@@ -35,7 +35,7 @@
   },
   "index:ftse": {
    "ok": true,
-   "detail": "Yahoo ^FTSE close 10976.93 on 2026-12-07"
+   "detail": "Yahoo ^FTSE close 10976.9 on 2026-12-07"
   },
   "index:cac": {
    "ok": true,
@@ -91,11 +91,11 @@
   },
   "theme:cn_bank": {
    "ok": true,
-   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 155.22 on 2026-12-07"
+   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 154.08 on 2026-12-08"
   },
   "theme:in_it": {
    "ok": true,
-   "detail": "^CNXIT 34443.95 on 2026-12-07"
+   "detail": "^CNXIT 34444.0 on 2026-12-07"
   },
   "theme:in_bank": {
    "ok": true,
@@ -111,23 +111,23 @@
   },
   "theme:jp_ai": {
    "ok": true,
-   "detail": "8035.T + 6857.T + 6146.T + 9984.T 188.31 on 2026-12-07"
+   "detail": "8035.T + 6857.T + 6146.T + 9984.T 195.51 on 2026-12-08"
   },
   "theme:jp_bank": {
    "ok": true,
-   "detail": "8306.T + 8316.T + 8411.T 180.77 on 2026-12-07"
+   "detail": "8306.T + 8316.T + 8411.T 183.66 on 2026-12-08"
   },
   "theme:kr_chips": {
    "ok": true,
-   "detail": "005930.KS + 000660.KS 538.99 on 2026-12-07"
+   "detail": "005930.KS + 000660.KS 551.06 on 2026-12-08"
   },
   "theme:tw_ai": {
    "ok": true,
-   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 169.61 on 2026-12-07"
+   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 171.09 on 2026-12-08"
   },
   "theme:sg_bank": {
    "ok": true,
-   "detail": "D05.SI + O39.SI + U11.SI 135.68 on 2026-12-07"
+   "detail": "D05.SI + O39.SI + U11.SI 135.12 on 2026-12-08"
   },
   "theme:asean": {
    "ok": true,
@@ -183,19 +183,19 @@
   },
   "yield:gilt5": {
    "ok": true,
-   "detail": "4.9085 on 2026-12-03"
+   "detail": "4.8622 on 2026-12-04"
   },
   "yield:gilt10": {
    "ok": true,
-   "detail": "5.2402 on 2026-12-03"
+   "detail": "5.1501 on 2026-12-04"
   },
   "yield:jgb2": {
    "ok": true,
-   "detail": "1.852 on 2026-12-04"
+   "detail": "1.858 on 2026-12-07"
   },
   "yield:jgb10": {
    "ok": true,
-   "detail": "2.783 on 2026-12-04"
+   "detail": "2.771 on 2026-12-07"
   },
   "spread:hy": {
    "ok": true,
@@ -219,7 +219,7 @@
   },
   "spread:baa": {
    "ok": true,
-   "detail": "1.52 on 2026-12-03"
+   "detail": "1.56 on 2026-12-04"
   },
   "ust_hist": {
    "ok": true,
@@ -231,11 +231,11 @@
   },
   "news:csi": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:hsi": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:kospi": {
    "ok": true,
@@ -255,11 +255,11 @@
   },
   "news:dax": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:ftse": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:cac": {
    "ok": true,
@@ -295,11 +295,11 @@
   },
   "news:cb_boj": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:cb_pboc": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:cb_rbi": {
    "ok": true,
@@ -331,7 +331,7 @@
   },
   "news:th_us_disc": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "0 headlines"
   },
   "news:th_us_stap": {
    "ok": true,
@@ -347,7 +347,7 @@
   },
   "news:th_us_esg": {
    "ok": true,
-   "detail": "1 headlines"
+   "detail": "0 headlines"
   },
   "news:th_cn_tech": {
    "ok": true,
@@ -375,15 +375,15 @@
   },
   "news:th_in_pharma": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_jp_ai": {
    "ok": true,
-   "detail": "1 headlines"
+   "detail": "0 headlines"
   },
   "news:th_jp_bank": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_kr_chips": {
    "ok": true,
@@ -403,7 +403,7 @@
   },
   "news:th_eu_bank": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_eu_lux": {
    "ok": true,
@@ -415,7 +415,7 @@
   },
   "news:th_gl_clean": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   }
  },
  "notes": [
