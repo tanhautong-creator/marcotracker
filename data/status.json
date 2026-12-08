@@ -1,9 +1,9 @@
 {
- "run_at": "2026-12-08T17:37:14Z",
+ "run_at": "2026-12-08T23:42:42Z",
  "sources": {
   "index:spx": {
    "ok": true,
-   "detail": "Yahoo ^GSPC close 7222.54 on 2026-12-07"
+   "detail": "Yahoo ^GSPC close 7257.08 on 2026-12-08"
   },
   "index:csi": {
    "ok": true,
@@ -43,51 +43,51 @@
   },
   "index:eem": {
    "ok": true,
-   "detail": "Yahoo EEM close 58.03 on 2026-12-07"
+   "detail": "Yahoo EEM close 58.42 on 2026-12-08"
   },
   "theme:us_semis": {
    "ok": true,
-   "detail": "^SOX 8991.85 on 2026-12-07"
+   "detail": "^SOX 8933.82 on 2026-12-08"
   },
   "theme:us_tech": {
    "ok": true,
-   "detail": "^NDX 26454.18 on 2026-12-07"
+   "detail": "^NDX 26691.38 on 2026-12-08"
   },
   "theme:us_soft": {
    "ok": true,
-   "detail": "IGV 98.76 on 2026-12-07"
+   "detail": "IGV 102.65 on 2026-12-08"
   },
   "theme:us_bank": {
    "ok": true,
-   "detail": "^BKX 159.06 on 2026-12-07"
+   "detail": "^BKX 159.08 on 2026-12-08"
   },
   "theme:us_disc": {
    "ok": true,
-   "detail": "XLY 117.33 on 2026-12-07"
+   "detail": "XLY 117.19 on 2026-12-08"
   },
   "theme:us_stap": {
    "ok": true,
-   "detail": "XLP 92.45 on 2026-12-07"
+   "detail": "XLP 91.98 on 2026-12-08"
   },
   "theme:us_ind": {
    "ok": true,
-   "detail": "XLI 166.91 on 2026-12-07"
+   "detail": "XLI 166.77 on 2026-12-08"
   },
   "theme:us_hc": {
    "ok": true,
-   "detail": "IHF 56.76 on 2026-12-07"
+   "detail": "IHF 56.67 on 2026-12-08"
   },
   "theme:us_esg": {
    "ok": true,
-   "detail": "ESGU 158.2 on 2026-12-07"
+   "detail": "ESGU 159.05 on 2026-12-08"
   },
   "theme:cn_tech": {
    "ok": true,
-   "detail": "KWEB 21.51 on 2026-12-07"
+   "detail": "KWEB 21.84 on 2026-12-08"
   },
   "theme:cn_cons": {
    "ok": true,
-   "detail": "CHIQ 15.34 on 2026-12-07"
+   "detail": "CHIQ 15.38 on 2026-12-08"
   },
   "theme:cn_bank": {
    "ok": true,
@@ -131,11 +131,11 @@
   },
   "theme:asean": {
    "ok": true,
-   "detail": "ASEA 18.78 on 2026-12-07"
+   "detail": "ASEA 18.77 on 2026-12-08"
   },
   "theme:eu_bank": {
    "ok": true,
-   "detail": "EUFN 37.68 on 2026-12-07"
+   "detail": "EUFN 37.74 on 2026-12-08"
   },
   "theme:eu_lux": {
    "ok": true,
@@ -143,35 +143,35 @@
   },
   "theme:eu_def": {
    "ok": true,
-   "detail": "EUAD 40.19 on 2026-12-07"
+   "detail": "EUAD 40.43 on 2026-12-08"
   },
   "theme:gl_clean": {
    "ok": true,
-   "detail": "ICLN 14.81 on 2026-12-07"
+   "detail": "ICLN 14.73 on 2026-12-08"
   },
   "yield:ust3m": {
    "ok": true,
-   "detail": "4.34 on 2026-12-04"
+   "detail": "4.37 on 2026-12-07"
   },
   "yield:ust2": {
    "ok": true,
-   "detail": "4.79 on 2026-12-04"
+   "detail": "4.79 on 2026-12-07"
   },
   "yield:ust5": {
    "ok": true,
-   "detail": "4.85 on 2026-12-04"
+   "detail": "4.84 on 2026-12-07"
   },
   "yield:ust10": {
    "ok": true,
-   "detail": "5.01 on 2026-12-04"
+   "detail": "5.01 on 2026-12-07"
   },
   "yield:ust30": {
    "ok": true,
-   "detail": "5.37 on 2026-12-04"
+   "detail": "5.37 on 2026-12-07"
   },
   "yield:tips10": {
    "ok": true,
-   "detail": "2.9 on 2026-12-04"
+   "detail": "2.89 on 2026-12-07"
   },
   "yield:eu2": {
    "ok": true,
@@ -219,11 +219,11 @@
   },
   "spread:baa": {
    "ok": true,
-   "detail": "1.56 on 2026-12-04"
+   "detail": "1.56 on 2026-12-07"
   },
   "ust_hist": {
    "ok": true,
-   "detail": "157 weeks"
+   "detail": "158 weeks"
   },
   "news:spx": {
    "ok": true,
@@ -267,7 +267,7 @@
   },
   "news:eem": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:rates": {
    "ok": true,
@@ -319,7 +319,7 @@
   },
   "news:th_us_tech": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_us_soft": {
    "ok": true,
@@ -335,7 +335,7 @@
   },
   "news:th_us_stap": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "1 headlines"
   },
   "news:th_us_ind": {
    "ok": true,
@@ -355,7 +355,7 @@
   },
   "news:th_cn_cons": {
    "ok": true,
-   "detail": "0 headlines"
+   "detail": "1 headlines"
   },
   "news:th_cn_bank": {
    "ok": true,
@@ -383,7 +383,7 @@
   },
   "news:th_jp_bank": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:th_kr_chips": {
    "ok": true,
@@ -391,7 +391,7 @@
   },
   "news:th_tw_ai": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:th_sg_bank": {
    "ok": true,
@@ -407,7 +407,7 @@
   },
   "news:th_eu_lux": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:th_eu_def": {
    "ok": true,
