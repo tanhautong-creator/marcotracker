@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-09T18:02:34Z",
+ "run_at": "2026-12-09T20:08:17Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3995.85 on 2026-12-09"
+   "detail": "Tencent sh000300 close 3995.85 on 2026-12-09"
   },
   "index:hsi": {
    "ok": true,
@@ -225,6 +225,30 @@
    "ok": true,
    "detail": "158 weeks"
   },
+  "policy:fed": {
+   "ok": true,
+   "detail": "4.00–4.25% (Hike (12–0) 2026-12-09)"
+  },
+  "policy:ecb": {
+   "ok": true,
+   "detail": "2.50% since 2026-09-16"
+  },
+  "policy:boe": {
+   "ok": true,
+   "detail": "4.00% since 2026-11-05"
+  },
+  "policy:boj": {
+   "ok": true,
+   "detail": "latest statement 2026-10-30"
+  },
+  "policy:pboc": {
+   "ok": true,
+   "detail": "3.00% / 3.50% (2026-11-20)"
+  },
+  "policy:rbi": {
+   "ok": true,
+   "detail": "6.00%"
+  },
   "news:spx": {
    "ok": true,
    "detail": "4 headlines"
@@ -331,11 +355,11 @@
   },
   "news:th_us_disc": {
    "ok": true,
-   "detail": "1 headlines"
+   "detail": "2 headlines"
   },
   "news:th_us_stap": {
    "ok": true,
-   "detail": "0 headlines"
+   "detail": "1 headlines"
   },
   "news:th_us_ind": {
    "ok": true,
@@ -418,5 +442,8 @@
    "detail": "1 headlines"
   }
  },
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
  "failed": []
 }
