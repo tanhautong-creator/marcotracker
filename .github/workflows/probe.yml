@@ -1,0 +1,17 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
+          echo "== fed rss"; curl -s -m 20 -A "$U" https://www.federalreserve.gov/feeds/press_monetary.xml | head -c 1500; echo
+          echo "== fed stmt"; curl -s -m 20 -A "$U" https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm | python3 -c "import sys,re,html;t=re.sub(r'<[^>]+>',' ',sys.stdin.read());t=re.sub(r'\s+',' ',html.unescape(t));i=t.find('target range');print(t[i-300:i+300]);j=t.find('Voting');print(t[j:j+400])"
+          echo "== ecb dfr"; curl -s -m 20 "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?lastNObservations=3&format=csvdata" | tail -3 | cut -c1-300
+          echo "== ecb table"; curl -s -m 20 -A "$U" https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html | python3 -c "import sys,re,html;t=re.sub(r'<[^>]+>',' ',sys.stdin.read());t=re.sub(r'\s+',' ',html.unescape(t));i=t.find('With effect from');print(t[i:i+600])"
+          echo "== lpr"; curl -s -m 20 -A "$U" "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/currency/bk-lpr.json" | head -c 800; echo
+          echo "== rbi"; curl -s -m 20 -A "$U" https://www.rbi.org.in/home.aspx | python3 -c "import sys,re,html;t=re.sub(r'<[^>]+>',' ',sys.stdin.read());t=re.sub(r'\s+',' ',html.unescape(t));i=t.find('Policy Repo Rate');print(t[i-100:i+400])"
+          echo "== bok"; curl -s -m 20 -A "$U" https://www.bok.or.kr/eng/main/main.do | python3 -c "import sys,re,html;t=re.sub(r'<[^>]+>',' ',sys.stdin.read());t=re.sub(r'\s+',' ',html.unescape(t));i=t.find('Base Rate');print(t[i-100:i+300])"
+          echo "== boj"; curl -s -m 20 -A "$U" https://www.boj.or.jp/en/mopo/mpmdeci/index.htm | python3 -c "import sys,re,html;t=re.sub(r'<[^>]+>',' ',sys.stdin.read());t=re.sub(r'\s+',' ',html.unescape(t));i=t.find('Statement on Monetary Policy');print(t[i-200:i+700])"
+          echo "== boj rss"; curl -s -m 20 -A "$U" https://www.boj.or.jp/en/rss/whatsnew.xml | head -c 1500; echo
