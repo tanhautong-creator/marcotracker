@@ -185,9 +185,9 @@
   (() => {
     const s = D.status, st = $('status'); st.replaceChildren();
     const when = (s && s.run_at) || (D.indexes && D.indexes.updated);
-    st.append(T('Updated ' + (when ? sgt(when) + ' (' + ago(when) + ')' : '—') + ' · auto 3× per trading day · '));
+    st.append(T('Updated ' + (when ? sgt(when) + ' (' + ago(when) + ')' : '—') + ' · auto every 30 min · '));
     const a = link('https://github.com/tanhautong-creator/marcotracker/actions/workflows/update-data.yml', 'pull fresh data');
-    a.title = 'Opens GitHub: sign in, press "Run workflow", wait about 3 minutes, then tap Refresh. Automatic updates run around 6:47 AM, 4:47 PM and 12:47 AM SGT on trading days.';
+    a.title = 'Opens GitHub: sign in, press "Run workflow", wait about 3 minutes, then tap Refresh. Automatic updates run every 30 minutes on weekdays and hourly at weekends; the page itself reloads every 5 minutes while open.';
     st.append(a);
     if (LIVE.n) st.append(T(' · prices live as of ' + sgt(new Date(LIVE.at).toISOString()) + ' (Eastmoney, up to 15 min delay)'));
     else if (LIVE.err) st.append(T(' · live prices unavailable, showing saved closes'));
@@ -553,7 +553,7 @@
     draw();
   })();
   (() => {
-    const autoBanks = POL.filter((r) => r.auto).map((r) => r.key.toUpperCase().replace('BOE', 'BoE').replace('PBOC', 'PBoC'));
+    const autoBanks = POL.filter((r) => r.auto).map((r) => ({ fed: 'Fed', ecb: 'ECB', boe: 'BoE', pboc: 'PBoC', rbi: 'RBI' }[r.key] || r.key.toUpperCase()));
     $('pol-dates').textContent = (autoBanks.length ? autoBanks.join(', ') + ' are checked against official sources about every 30 minutes; the others are entered by hand from their releases.' : '') + (reviewed('policy') ? ' Hand entries last reviewed ' + dLong(reviewed('policy')) + '.' : '');
     const box = $('pol-list');
     for (const r of rows('policy').sort((a, b) => a.order - b.order)) {
