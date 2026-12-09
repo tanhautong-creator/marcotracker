@@ -2,11 +2,9 @@ name: Update data
 
 on:
   schedule:
-    # Singapore times: 6:47 AM Tue-Sat (after the US close),
-    # 4:47 PM Mon-Fri (after Asia closes), 0:47 AM Tue-Sat (after Europe closes)
-    - cron: '47 22 * * 1-5'
-    - cron: '47 8 * * 1-5'
-    - cron: '47 16 * * 1-5'
+    # every 30 minutes on weekdays (UTC), hourly at weekends for policy-rate checks
+    - cron: '7,37 * * * 1-5'
+    - cron: '17 * * * 0,6'
   workflow_dispatch:
 
 permissions:

@@ -13,7 +13,7 @@ Sources
   JGB yields      Japan Ministry of Finance JGB curve CSV
   Headlines       Google News RSS search (links go to each publisher)
 """
-import csv, io, json, os, statistics, sys, time, traceback
+import csv, html, io, json, os, re, statistics, sys, time, traceback
 import urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
@@ -711,7 +711,14 @@ def news(q, n=4, key=None):
 
 
 def update_headlines():
-    old = (load('headlines.json', {}) or {}).get('items', {})
+    prev = load('headlines.json', {}) or {}
+    old = prev.get('items', {})
+    # prices run every 30 min; news search only every ~2 hours on scheduled runs, so Google News doesn't rate-limit us
+    if os.environ.get('GITHUB_EVENT_NAME') == 'schedule' and prev.get('updated'):
+        age = (NOW - datetime.fromisoformat(prev['updated'].replace('Z', '+00:00'))).total_seconds() / 60
+        if age < 110:
+            ok('news', f'kept headlines from {prev["updated"]} (news is searched every 2 hours)')
+            return
     out = {}
     queries = dict(NEWS_Q)
     queries.update({'th_' + t[0]: t[7] for t in THEMES})
@@ -744,8 +751,154 @@ def update_headlines():
                             'source': 'Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)'})
 
 
+
+# ---------- policy rates (official sources, checked every run) ----------
+FRAC = {'1/4': .25, '1/2': .5, '3/4': .75}
+
+
+def fed_num(x):
+    x = x.strip()
+    m = re.match(r'^(\d+)(?:-(\d/\d))?$', x)
+    if m:
+        return int(m[1]) + FRAC.get(m[2] or '', 0)
+    m = re.match(r'^(\d/\d)$', x)
+    return FRAC[m[1]] if m else float(x)
+
+
+def page_text(url):
+    t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', get(url).decode('utf-8', 'replace'), flags=re.S)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
+
+
+def bp(a, b):
+    v = round((a - b) * 100)
+    return ('+' if v > 0 else '−' if v < 0 else '±') + f'{abs(v)}bp'
+
+
+def last_change(series):
+    """(value, date it took effect, previous value) for a step series."""
+    v = series[-1][1]
+    i = len(series) - 1
+    while i > 0 and series[i - 1][1] == v:
+        i -= 1
+    return v, series[i][0], (series[i - 1][1] if i > 0 else None)
+
+
+def pol_fed(r):
+    root = ET.fromstring(get('https://www.federalreserve.gov/feeds/press_monetary.xml'))
+    it = next(i for i in root.iter('item') if 'FOMC statement' in (i.findtext('title') or ''))
+    url = it.findtext('link').strip()
+    dt = datetime.strptime(' '.join(it.findtext('pubDate').split()[1:4]), '%d %b %Y').date().isoformat()
+    t = page_text(url)
+    m = re.search(r'decided to (raise|lower|maintain) the target range for the federal funds rate(?: by ([\d/]+) percentage point)? (?:to|at) ([\d/-]+) to ([\d/-]+) percent', t)
+    if not m:
+        raise RuntimeError('FOMC statement: target range sentence not found')
+    lo, hi = fed_num(m[3]), fed_num(m[4])
+    vote = re.search(r'by an? (\d+-\d+) vote', t)
+    act = {'raise': 'Hike', 'lower': 'Cut', 'maintain': 'Hold'}[m[1]]
+    if dt >= (r.get('last_decision_date') or ''):
+        old_hi = r.get('rate_num')
+        r.update(rate=f'{lo:.2f}–{hi:.2f}%', rate_num=hi, last_decision=act + (f" ({vote[1].replace('-', '–')})" if vote else ''),
+                 last_decision_date=dt, url=url, source=f'Federal Reserve FOMC statement, {dt}', verified='Primary (read automatically)')
+        if act != 'Hold':
+            r.update(last_move=bp(hi, old_hi) if isinstance(old_hi, (int, float)) and old_hi != hi else (('+' if act == 'Hike' else '−') + m[2] + ' pt'),
+                     last_move_date=dt)
+        sent = re.search(r'(The Committee decided to .*?percent)', t)
+        r['headline'] = 'Statement: "' + (sent[1] if sent else '') + '."'
+    return f"{r['rate']} ({r['last_decision']} {dt})"
+
+
+def pol_step(r, series, label, src, url):
+    v, eff, prev = last_change(series)
+    r['checked_value'] = f'{v:.2f}% ({label}, {series[-1][0]})'
+    if r.get('rate_num') is None or abs(v - r['rate_num']) > 1e-6:
+        r.update(rate=f'{v:.2f}%', rate_num=v, last_move=bp(v, prev) if prev is not None else '', last_move_date=eff.isoformat(),
+                 last_decision=('Hike' if prev is not None and v > prev else 'Cut' if prev is not None and v < prev else 'Change'),
+                 last_decision_date=eff.isoformat(), source=src, url=url, verified='Primary (read automatically)',
+                 headline=f'{label} moved to {v:.2f}% from {prev:.2f}%, in effect from {eff.isoformat()}. Detail from the decision release to follow.')
+    return f'{v:.2f}% since {eff}'
+
+
+def pol_ecb(r):
+    raw = get('https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?startPeriod=2022-01-01&format=csvdata').decode()
+    s = [(d(x['TIME_PERIOD']), float(x['OBS_VALUE'])) for x in csv.DictReader(io.StringIO(raw)) if x.get('OBS_VALUE')]
+    return pol_step(r, s, 'Deposit facility rate', 'ECB key interest rates (data portal FM.D.U2.EUR.4F.KR.DFR.LEV)',
+                    'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html')
+
+
+def pol_boe(r):
+    s = boe(['IUDBEDR'], NOW.date() - timedelta(days=900))['IUDBEDR']
+    return pol_step(r, s, 'Bank Rate', 'Bank of England database, IUDBEDR', 'https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate')
+
+
+def pol_pboc(r):
+    j = json.loads(get('https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/currency/bk-lpr.json'))
+    dt = j['data']['showDateCN'][:10]
+    rt = {x['termCode']: float(x['shibor']) for x in j['records']}
+    if dt > (r.get('last_decision_date') or ''):
+        y1, y5 = rt['1Y'], rt['5Y']
+        changed = r.get('rate_num') is not None and abs(y1 - r['rate_num']) > 1e-6
+        r.update(rate=f'{y1:.2f}% / {y5:.2f}%', rate_num=y1, last_decision='Changed' if changed else 'Unchanged', last_decision_date=dt,
+                 source=f'CFETS / National Interbank Funding Center LPR fixing, {dt}', verified='Primary (read automatically)',
+                 headline=f'LPR fixing on {dt}: 1Y {y1:.2f}%, 5Y {y5:.2f}%.')
+        if changed:
+            r.update(last_move=bp(y1, r['rate_num']), last_move_date=dt)
+    return f"{r['rate']} ({dt})"
+
+
+def pol_rbi(r):
+    t = page_text('https://www.rbi.org.in/home.aspx')
+    m = re.search(r'Policy Repo Rate\s*:\s*([\d.]+)\s*%', t)
+    if not m:
+        raise RuntimeError('RBI home page: Policy Repo Rate not found')
+    v = float(m[1])
+    r['checked_value'] = f'{v:.2f}% (RBI home page)'
+    if r.get('rate_num') is not None and abs(v - r['rate_num']) > 1e-6:
+        today = NOW.date().isoformat()
+        r.update(rate=f'{v:.2f}%', last_move=bp(v, r['rate_num']), rate_num=v, last_move_date=today, last_decision='Change seen',
+                 last_decision_date=today, source='RBI home page, Current Rates', url='https://www.rbi.org.in/', verified='Primary (read automatically)',
+                 headline=f'RBI home page now shows the policy repo rate at {v:.2f}% (first seen {today}). Detail from the MPC resolution to follow.')
+    return f'{v:.2f}%'
+
+
+def pol_boj(r):
+    # The BoJ publishes decisions as PDFs only: flag a decision newer than the row so it is visible, never guess the rate
+    y = NOW.year % 100
+    t = get(f'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_{NOW.year}/index.htm').decode('utf-8', 'replace')
+    ds = sorted(set(re.findall(rf'k({y:02d}\d{{4}})a\.pdf', t)))
+    if not ds:
+        return 'no decision list found'
+    last = ds[-1]
+    dt = f'20{last[:2]}-{last[2:4]}-{last[4:]}'
+    if dt > (r.get('last_decision_date') or ''):
+        r['pending'] = {'date': dt, 'url': f'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_{NOW.year}/k{last}a.pdf'}
+    else:
+        r.pop('pending', None)
+    return 'latest statement ' + dt
+
+
+POLICY_AUTO = {'fed': pol_fed, 'ecb': pol_ecb, 'boe': pol_boe, 'pboc': pol_pboc, 'rbi': pol_rbi, 'boj': pol_boj}
+
+
+def update_policy():
+    doc = load('policy.json', {}) or {}
+    for r in doc.get('rows', []):
+        fn = POLICY_AUTO.get(r['key'])
+        if not fn:
+            r['auto'] = False
+            continue
+        try:
+            detail = fn(r)
+            r['auto'] = r['key'] != 'boj'
+            r['checked'] = STATUS['run_at']
+            ok('policy:' + r['key'], detail)
+        except Exception as e:  # noqa: BLE001
+            fail('policy:' + r['key'], e)
+    save('policy.json', doc)
+
+
 def main():
-    for fn in (update_indexes, update_themes, update_yields, update_spreads, update_ust_hist, update_headlines):
+    for fn in (update_indexes, update_themes, update_yields, update_spreads, update_ust_hist, update_policy, update_headlines):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

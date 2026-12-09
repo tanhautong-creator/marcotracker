@@ -62,6 +62,15 @@
   document.querySelectorAll('.sub').forEach((b) => b.addEventListener('click', () => nav(b.closest('.panel').id + '/' + b.dataset.sub)));
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => nav(b.dataset.go)));
   $('refresh').addEventListener('click', () => { $('refresh').disabled = true; $('refresh').textContent = 'Refreshing…'; location.reload(); });
+  // keep the page current while it is open: reload data every 5 minutes when visible and not mid-interaction
+  let lastTouch = Date.now();
+  ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((e) => addEventListener(e, () => { lastTouch = Date.now(); }, { passive: true }));
+  const y0 = +sessionStorage.getItem('mt-scroll'); if (y0) { sessionStorage.removeItem('mt-scroll'); setTimeout(() => scrollTo(0, y0), 600); }
+  setInterval(() => {
+    if (document.hidden || Date.now() - lastTouch < 60e3 || document.querySelector('tr.det')) return;
+    sessionStorage.setItem('mt-scroll', String(scrollY)); location.reload();
+  }, 5 * 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastTouch > 5 * 60e3) { lastTouch = Date.now(); sessionStorage.setItem('mt-scroll', String(scrollY)); location.reload(); } });
 
   // ================= load =================
   const v = Date.now();
@@ -506,6 +515,7 @@
   redraws.push([$('ust-chart'), drawUst]);
 
   // ================= INCOME: calendar + policy =================
+  const POL = rows('policy');
   const reviewed = (f) => { const m = (D[f] && D[f].meta) || []; const b = m.find((x) => x.label === 'Built' || x.label === 'Reviewed'); return b ? b.value.slice(0, 10) : ''; };
   const srcLine = (text, url, asof) => { const s = el('span', 'rsrc'); s.append(T('Source: '), link(url, text)); if (asof) s.append(T(' · as of ' + dLong(asof))); return s; };
   (() => {
@@ -525,7 +535,9 @@
         if (r.date) {
           const days = Math.round((pd(r.date) - today) / 864e5); if (days < 0) it.classList.add('past');
           dt.append(el('b', null, (r.start && r.start !== r.date ? fmt(r.start, { day: 'numeric' }) + '–' : '') + dShort(r.date) + ' ' + r.date.slice(0, 4)));
-          dt.append(el('small', null, days > 0 ? 'in ' + days + (days === 1 ? ' day' : ' days') : days === 0 ? 'today' : 'past · see Policy Rates'));
+          const pr = POL.find((x) => x.bank === r.bank); const done = pr && pr.last_decision_date && pr.last_decision_date >= (r.start || r.date) && days <= 0;
+          if (done) it.classList.add('past');
+          dt.append(el('small', null, done ? 'decided: ' + pr.last_decision + ' · now ' + pr.rate : days > 0 ? 'in ' + days + (days === 1 ? ' day' : ' days') : days === 0 ? 'today' : 'past · see Policy Rates'));
         } else dt.append(el('b', null, 'TBC'), el('small', null, 'date not confirmed'));
         top.append(a, dt); it.append(top);
         const c = el('div', 'body');
@@ -541,7 +553,8 @@
     draw();
   })();
   (() => {
-    $('pol-dates').textContent = reviewed('policy') ? 'Typed from each central bank\'s own release; last reviewed ' + dLong(reviewed('policy')) + '.' : '';
+    const autoBanks = POL.filter((r) => r.auto).map((r) => r.key.toUpperCase().replace('BOE', 'BoE').replace('PBOC', 'PBoC'));
+    $('pol-dates').textContent = (autoBanks.length ? autoBanks.join(', ') + ' are checked against official sources about every 30 minutes; the others are entered by hand from their releases.' : '') + (reviewed('policy') ? ' Hand entries last reviewed ' + dLong(reviewed('policy')) + '.' : '');
     const box = $('pol-list');
     for (const r of rows('policy').sort((a, b) => a.order - b.order)) {
       const it = el('div', 'item'); const top = el('div', 'item-top');
@@ -549,12 +562,15 @@
       const b = el('div', 'val'); b.append(el('b', null, r.rate), el('small', null, r.last_move + (r.last_move_date ? ', ' + dLong(r.last_move_date) : '')));
       top.append(a, b); it.append(top);
       const d = el('div', 'body'); const p = el('div'); p.append(el('b', null, r.last_decision + ' · ' + dLong(r.last_decision_date) + '. '), T(r.headline)); d.append(p, srcLine(r.source, r.url));
+      if (r.pending) { const w = el('div', 'pending'); w.append(T('New decision published ' + dLong(r.pending.date) + ', not yet reflected above: '), link(r.pending.url, 'read the statement')); d.prepend(w); }
+      d.append(el('span', 'rsrc', r.auto && r.checked ? 'Checked automatically ' + sgt(r.checked) : 'Entered by hand' + (reviewed('policy') ? ', last reviewed ' + dLong(reviewed('policy')) : '')));
       it.append(d); box.append(it);
     }
   })();
 
   // ================= INCOME: news =================
   (() => {
+    if (D.headlines && D.headlines.updated) $('rn-dates').textContent = 'Searched ' + sgt(D.headlines.updated) + ' (every ~2 hours). ';
     const topics = [['bonds', 'Bond Markets'], ['credit', 'Credit Markets'], ['cb_fed', 'Federal Reserve'], ['cb_ecb', 'European Central Bank'], ['cb_boe', 'Bank of England'], ['cb_boj', 'Bank of Japan'],
       ['cb_pboc', "People's Bank of China"], ['cb_rbi', 'Reserve Bank of India'], ['cb_bok', 'Bank of Korea'], ['cb_mas', 'Monetary Authority of Singapore']];
     for (const [k, l] of topics) {
