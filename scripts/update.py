@@ -803,8 +803,8 @@ def pol_fed(r):
         if act != 'Hold':
             r.update(last_move=bp(hi, old_hi) if isinstance(old_hi, (int, float)) and old_hi != hi else (('+' if act == 'Hike' else '−') + m[2] + ' pt'),
                      last_move_date=dt)
-        sent = re.search(r'(The Committee decided to .*?percent)', t)
-        r['headline'] = 'Statement: "' + (sent[1] if sent else '') + '."'
+        sent = re.search(r'(The Committee decided to .*? percent)[,.]', t)
+        r['headline'] = ('Statement: "' + sent[1] + '."') if sent else ''
     return f"{r['rate']} ({r['last_decision']} {dt})"
 
 
