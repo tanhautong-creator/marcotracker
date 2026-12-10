@@ -627,7 +627,7 @@
 
   // ================= footer + start =================
   const f = $('foot');
-  f.append(el('p', null, 'Data updates automatically about three times each trading day. Sources: Yahoo Finance, Eastmoney/Tencent (CSI 300), FRED (St. Louis Fed: Treasury yields, ICE BofA and Moody\'s series), ECB Data Portal, Bank of England, Japan Ministry of Finance, and Google News limited to established news organisations. Policy rates and the calendar are typed from central bank websites, with dates.'));
+  f.append(el('p', null, 'Data refreshes automatically every 30 to 120 minutes; index and theme prices load live (delayed up to 15 min) each time the page opens. Sources: Yahoo Finance, Eastmoney/Tencent (CSI 300), FRED (St. Louis Fed: Treasury yields, ICE BofA and Moody\'s series), ECB Data Portal, Bank of England, Japan Ministry of Finance, and Google News limited to established news organisations. Fed, ECB, BoE, PBoC and RBI policy rates are read from official sources; the other policy rows and the calendar are entered by hand from central bank websites, with dates.'));
   f.append(el('p', null, 'For information only, not investment advice. Figures may be delayed or revised by their sources.'));
   nav(location.hash.slice(1), { keepScroll: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redrawVisible, 200); });
