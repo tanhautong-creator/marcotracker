@@ -337,15 +337,11 @@
    "series": "CPIAUCSL",
    "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
    "latest": 3.7,
-   "period": "2026-09-01",
-   "prev": 3.4,
-   "prev_period": "2026-08-01",
-   "year_ago": 2.9,
+   "period": "2026-11-01",
+   "prev": 3.7,
+   "prev_period": "2026-09-01",
+   "year_ago": 3.0,
    "hist": [
-    [
-     "2023-08-01",
-     3.7
-    ],
     [
      "2023-09-01",
      3.7
@@ -489,6 +485,10 @@
     [
      "2026-09-01",
      3.7
+    ],
+    [
+     "2026-11-01",
+     3.7
     ]
    ]
   },
@@ -500,16 +500,12 @@
    "note": "Excluding food and energy, year over year (BLS)",
    "series": "CPILFESL",
    "url": "https://fred.stlouisfed.org/series/CPILFESL",
-   "latest": 2.6,
-   "period": "2026-09-01",
-   "prev": 2.4,
-   "prev_period": "2026-08-01",
-   "year_ago": 3.1,
+   "latest": 2.9,
+   "period": "2026-11-01",
+   "prev": 2.6,
+   "prev_period": "2026-09-01",
+   "year_ago": 3.0,
    "hist": [
-    [
-     "2023-08-01",
-     4.4
-    ],
     [
      "2023-09-01",
      4.1
@@ -653,6 +649,10 @@
     [
      "2026-09-01",
      2.6
+    ],
+    [
+     "2026-11-01",
+     2.9
     ]
    ]
   },
@@ -985,5 +985,5 @@
    ]
   }
  ],
- "updated": "2026-12-10T13:10:47Z"
+ "updated": "2026-12-10T15:24:32Z"
 }
