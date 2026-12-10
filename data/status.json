@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-10T06:51:30Z",
+ "run_at": "2026-12-10T07:04:15Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3995.85 on 2026-12-09"
+   "detail": "Tencent sh000300 close 4016.95 on 2026-12-10"
   },
   "index:hsi": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "index:kospi": {
    "ok": true,
-   "detail": "Yahoo ^KS11 close 5351.13 on 2026-12-10"
+   "detail": "Yahoo ^KS11 close 5351.09 on 2026-12-10"
   },
   "index:nifty": {
    "ok": true,
@@ -249,6 +249,10 @@
    "ok": true,
    "detail": "6.00%"
   },
+  "fed_odds": {
+   "ok": true,
+   "detail": "next 2027-01-26: hike 80.0% hold 20.0% cut 0%"
+  },
   "news:spx": {
    "ok": true,
    "detail": "4 headlines"
@@ -359,7 +363,7 @@
   },
   "news:th_us_stap": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "1 headlines"
   },
   "news:th_us_ind": {
    "ok": true,
@@ -415,7 +419,7 @@
   },
   "news:th_tw_ai": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:th_sg_bank": {
    "ok": true,
@@ -442,5 +446,8 @@
    "detail": "0 headlines"
   }
  },
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
  "failed": []
 }
