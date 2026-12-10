@@ -897,8 +897,113 @@ def update_policy():
     save('policy.json', doc)
 
 
+
+# ---------- Fed funds futures: market-implied FOMC odds ----------
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+ZQ_CODE = 'FGHJKMNQUVXZ'
+
+
+def fomc_meetings():
+    t = page_text('https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm')
+    out = []
+    for m in re.finditer(r'(20\d\d) FOMC Meetings(.*?)(?=20\d\d FOMC Meetings|Last Update|$)', t):
+        yr = int(m[1])
+        for mm in re.finditer(r'(' + '|'.join(MONTHS) + r')(?:/(' + '|'.join(MONTHS) + r'))? (\d{1,2})-(\d{1,2})(\*)?', m[2]):
+            mon2 = mm[2] or mm[1]
+            end = date(yr, MONTHS.index(mon2) + 1, int(mm[4]))
+            if mm[2] is None and int(mm[4]) < int(mm[3]):
+                continue
+            out.append(end)
+    return sorted(set(out))
+
+
+def zq_series(y, m):
+    sym = f'ZQ{ZQ_CODE[m - 1]}{y % 100:02d}.CBT'
+    return dict(yahoo_series(sym)), sym
+
+
+def fed_path(asof, lower, spread, meetings, px):
+    """FedWatch-style: expected rate after each meeting from 30-day fed funds futures (px[(y,m)] = price)."""
+    rate = lower + spread
+    start = rate
+    rows = []
+    for mt in [x for x in meetings if x >= asof][:8]:
+        y, m = mt.year, mt.month
+        nxt = (y + (m == 12), m % 12 + 1)
+        has_next_meeting = any((x.year, x.month) == nxt for x in meetings)
+        if not has_next_meeting and nxt in px:
+            post = 100 - px[nxt]
+        elif (y, m) in px:
+            import calendar
+            n = calendar.monthrange(y, m)[1]
+            d_ = mt.day  # decision effective the day after the meeting ends
+            if n - d_ < 1:
+                post = 100 - px[nxt] if nxt in px else rate
+            else:
+                post = ((100 - px[(y, m)]) - rate * d_ / n) * n / (n - d_)
+        else:
+            break
+        steps = (post - start) / 0.25
+        lo_ = int(steps // 1); fr = steps - lo_
+        probs = {}
+        for k, pr in ((lo_, 1 - fr), (lo_ + 1, fr)):
+            if pr > 0.005:
+                probs[k] = round(pr * 100, 1)
+        rows.append({'date': mt.isoformat(), 'implied': round(post, 3), 'chg_bp': round((post - rate) * 100, 1),
+                     'cum_bp': round((post - start) * 100, 1), 'probs': [{'steps': k, 'lower': round(lower + k * .25, 2), 'p': v} for k, v in sorted(probs.items())],
+                     'p_hike': round(sum(v for k, v in probs.items() if k > 0), 1), 'p_hold': round(probs.get(0, 0), 1), 'p_cut': round(sum(v for k, v in probs.items() if k < 0), 1)})
+        rate = post
+    return rows
+
+
+def update_fed_odds():
+    meetings = fomc_meetings()
+    if len(meetings) < 4:
+        raise RuntimeError(f'FOMC calendar: only {len(meetings)} meetings parsed')
+    ef = json.loads(get('https://markets.newyorkfed.org/api/rates/unsecured/effr/last/120.json'))['refRates']
+    ef = sorted((d(x['effectiveDate']), float(x['percentRate']), float(x['targetRateFrom'])) for x in ef)
+    # current target range from the latest FOMC statement (policy row), so a fresh decision counts at once
+    pol = {r['key']: r for r in (load('policy.json', {}) or {}).get('rows', [])}.get('fed', {})
+    m = re.match(r'([\d.]+)[–-]([\d.]+)', pol.get('rate', ''))
+    lower_now = float(m[1]) if m else ef[-1][2]
+    spreads = [r - lo for _, r, lo in ef[-20:]]
+    spread = round(statistics.median(spreads), 3)
+    today = NOW.date()
+    months = sorted({(today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1) for k in range(-3, 13)})
+    ser, syms = {}, []
+    for ym in months:
+        try:
+            ser[ym], sym = zq_series(*ym); syms.append(sym)
+        except Exception:  # noqa: BLE001
+            pass
+    if not ser:
+        raise RuntimeError('no fed funds futures prices')
+    last_day = max(max(v) for v in ser.values())
+    px_now = {ym: v[max(v)] for ym, v in ser.items() if max(v) >= last_day - timedelta(days=5)}
+    path = fed_path(today, lower_now, spread, meetings, px_now)
+    if not path:
+        raise RuntimeError('no meetings could be priced')
+    # daily history of the next-meeting odds, rebuilt from futures closes (the range in force each day from the NY Fed)
+    lower_on = lambda dt: next((lo for dd, _, lo in reversed(ef) if dd <= dt), ef[0][2])  # noqa: E731
+    hist = []
+    days = sorted({dd for v in ser.values() for dd in v if dd >= today - timedelta(days=92)})
+    target_on = lambda x: lower_on(x) if x <= ef[-1][0] else lower_now  # noqa: E731
+    for dd in days:
+        px = {ym: v[dd] for ym, v in ser.items() if dd in v}
+        asof = dd + timedelta(days=1) if dd in meetings else dd
+        pth = fed_path(asof, target_on(asof), spread, meetings, px)
+        lo = target_on(asof)
+        if pth:
+            h = pth[0]
+            hist.append([dd.isoformat(), h['date'], h['p_hike'], h['p_hold'], h['p_cut'], round(lo, 2)])
+    save('fed_odds.json', {'asof': last_day.isoformat(), 'run_at': STATUS['run_at'], 'lower': lower_now, 'upper': lower_now + .25,
+                           'effr': ef[-1][1], 'effr_date': ef[-1][0].isoformat(), 'spread': spread, 'meetings': path, 'hist': hist,
+                           'contracts': syms, 'source': 'CME 30-day Fed funds futures settlement prices (via Yahoo Finance), NY Fed EFFR, Federal Reserve FOMC calendar'})
+    ok('fed_odds', f"next {path[0]['date']}: hike {path[0]['p_hike']}% hold {path[0]['p_hold']}% cut {path[0]['p_cut']}%")
+
+
 def main():
-    for fn in (update_indexes, update_themes, update_yields, update_spreads, update_ust_hist, update_policy, update_headlines):
+    for fn in (update_indexes, update_themes, update_yields, update_spreads, update_ust_hist, update_policy, update_fed_odds, update_headlines):
         try:
             fn()
         except Exception as e:  # noqa: BLE001

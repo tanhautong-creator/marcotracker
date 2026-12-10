@@ -74,7 +74,7 @@
 
   // ================= load =================
   const v = Date.now();
-  const files = ['indexes', 'index_hist', 'themes', 'theme_hist', 'drivers', 'headlines', 'policy', 'outlook', 'yields', 'spreads', 'spread_hist', 'ust_hist', 'baa_hist', 'status'];
+  const files = ['indexes', 'index_hist', 'themes', 'theme_hist', 'drivers', 'headlines', 'policy', 'outlook', 'yields', 'spreads', 'spread_hist', 'ust_hist', 'baa_hist', 'status', 'fed_odds'];
   const D = {};
   await Promise.all(files.map(async (f) => {
     try { const r = await fetch('data/' + f + '.json?v=' + v, { cache: 'no-store' }); D[f] = r.ok ? await r.json() : null; } catch (e) { D[f] = null; }
@@ -585,6 +585,44 @@
       it.append(d); box.append(it);
     }
   })();
+
+
+  // ================= Fed odds (futures-implied) =================
+  const FO = D.fed_odds;
+  const rng = (lo) => lo.toFixed(2) + '–' + (lo + 0.25).toFixed(2) + '%';
+  const oddsBar = (m) => {
+    const w = el('div', 'odds');
+    const bar = el('div', 'odds-bar');
+    [['p_cut', 'cut', 'Cut'], ['p_hold', 'hold', 'Hold'], ['p_hike', 'hike', 'Hike']].forEach(([k, c, l]) => { if (m[k] > 0) { const s2 = el('span', c); s2.style.width = m[k] + '%'; s2.title = l + ' ' + m[k] + '%'; bar.append(s2); } });
+    const lg = el('div', 'odds-lg');
+    [['p_hike', 'hike', 'Hike'], ['p_hold', 'hold', 'Hold'], ['p_cut', 'cut', 'Cut']].forEach(([k, c, l]) => { const s2 = el('span', c); s2.append(el('i'), T(l + ' '), el('b', null, Math.round(m[k]) + '%')); lg.append(s2); });
+    w.append(bar, lg); return w;
+  };
+  const fedHead = (box) => {
+    const m = FO.meetings[0];
+    const h = el('div', 'fed-h'); h.append(el('b', null, 'FOMC ' + dLong(m.date)), el('small', null, 'Now ' + rng(FO.lower) + ' · implied after meeting ' + m.implied.toFixed(2) + '%'));
+    box.append(h, oddsBar(m));
+    const top = m.probs.slice().sort((a, b) => b.p - a.p)[0];
+    box.append(el('p', 'k', 'Most likely: ' + rng(top.lower) + ' (' + Math.round(top.p) + '%). Futures as of ' + dLong(FO.asof) + ', checked ' + sgt(FO.run_at) + '.'));
+  };
+  if (FO && FO.meetings && FO.meetings.length) {
+    fedHead($('ov-fed')); fedHead($('fed-next'));
+    const t = $('fed-table'); t.createCaption().textContent = 'vs today, bp';
+    const hr = t.createTHead().insertRow(); ['Meeting', 'Implied', 'Change', 'Most likely range'].forEach((x) => hr.append(el('th', null, x)));
+    const tb = t.createTBody();
+    for (const m of FO.meetings) {
+      const tr = tb.insertRow();
+      tr.insertCell().append(T(dShort(m.date) + ' ' + m.date.slice(2, 4)));
+      tr.insertCell().textContent = m.implied.toFixed(2) + '%';
+      const c = tr.insertCell(); c.textContent = (m.cum_bp > 0 ? '+' : '') + Math.round(m.cum_bp); shade(c, m.cum_bp, 75);
+      const top = m.probs.slice().sort((a, b) => b.p - a.p)[0]; tr.insertCell().textContent = rng(top.lower) + ' · ' + Math.round(top.p) + '%';
+    }
+    const H = (FO.hist || []).map((x) => ({ date: x[0], hike: x[2], hold: x[3], cut: x[4], next: x[1] }));
+    const drawFed = () => lineChart($('fed-chart'), { data: H, x: (r) => ms(r.date), yfmt: (v2) => Math.round(v2) + '%',
+      series: [{ k: 'hike', label: 'Hike', color: 'var(--ok)' }, { k: 'hold', label: 'Hold', color: 'var(--ref)' }, { k: 'cut', label: 'Cut', color: 'var(--bad)' }] });
+    redraws.push([$('fed-chart'), drawFed]);
+    $('fed-src').textContent = 'Each line is the odds for whichever FOMC meeting came next on that day. Method: CME FedWatch-style, from 30-day Fed funds futures prices (' + (FO.contracts || []).length + ' contracts, via Yahoo Finance), the New York Fed\'s effective fed funds rate (' + FO.effr.toFixed(2) + '% on ' + dLong(FO.effr_date) + ') and the Fed\'s meeting calendar. Market pricing, not a forecast; may differ slightly from CME\'s own figures.';
+  } else { $('ov-fed').append(el('p', 'k', 'Fed futures odds unavailable right now.')); $('fed-card').hidden = true; }
 
   // ================= INCOME: news =================
   (() => {

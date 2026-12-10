@@ -204,3 +204,8 @@ tr.det td{padding:0 0 12px!important;background:var(--soft);text-align:left;whit
 .live-tag{color:var(--ok);font-size:10px;font-weight:700;margin-left:5px;letter-spacing:.4px}
 .pending{background:color-mix(in srgb,var(--warn) 14%,transparent);border-radius:6px;padding:6px 8px;font-size:13px}
 .warn-note{color:var(--warn)}
+.odds{margin:8px 0 4px}.odds-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--soft)}
+.odds-bar span{display:block;height:100%}.odds .hike i,.odds-bar .hike{background:var(--ok)}.odds .hold i,.odds-bar .hold{background:var(--ref)}.odds .cut i,.odds-bar .cut{background:var(--bad)}
+.odds-lg{display:flex;gap:14px;margin-top:6px;font-size:13px;flex-wrap:wrap}.odds-lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.fed-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.fed-h small{color:var(--muted);font-size:12px}
+.sub-h{font-size:14px;margin:14px 0 6px}#fed-table caption{caption-side:top;text-align:right;font-size:11px;color:var(--muted)}
