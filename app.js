@@ -100,7 +100,7 @@
     if ((m = sym.match(/^(\w+)\.TW$/))) return ['178.' + m[1]];
     if (/^[A-Z]{2,5}$/.test(sym)) return ['105.' + sym, '107.' + sym]; // US-listed ETF: Nasdaq or NYSE/Arca
     return []; };
-  const LIVE = { at: null, n: 0, err: null };
+  const LIVE = { at: null, n: 0, err: null, src: '' };
   const isoIn = (t, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(t));
   const minusMonths = (iso, n) => { const [y0, m0, d0] = iso.split('-').map(Number); let y = y0, m = m0 - n; while (m <= 0) { m += 12; y -= 1; }
     const dim = new Date(Date.UTC(y, m, 0)).getUTCDate(); return y + '-' + String(m).padStart(2, '0') + '-' + String(Math.min(d0, dim)).padStart(2, '0'); };
@@ -110,7 +110,7 @@
   // one quote against one saved close: 'new' (newer session, prev close matches), 'same' (same session as saved), or null (unusable)
   const judge = (x, close, asof) => {
     if (!x || !isnum(x.f2) || !isnum(x.f18) || !x.f124 || x.f2 <= 0) return null;
-    const qd = isoIn(x.f124 * 1000, x.tz);
+    const qd = x.qd || isoIn(x.f124 * 1000, x.tz);
     if (qd > asof) return near(x.f18, close) ? { kind: 'new', qd, px: x.f2, t: x.f124 * 1000 } : null;
     if (qd === asof) return { kind: 'same', qd, px: close, t: x.f124 * 1000 };
     return null; };
@@ -125,12 +125,30 @@
     const want = new Set(Object.values(IDX_LIVE));
     for (const r of rows('themes')) (r.members ? r.members.map((m) => m.sym) : r.symbols || []).forEach((sym) => secids(sym).forEach((x) => want.add(x)));
     const all = [...want], got = new Map();
+    const addEm = (j) => { for (const x of (j.data && j.data.diff) || []) { x.tz = TZ_OF[x.f12] || MKT_TZ[x.f13] || 'America/New_York'; got.set(x.f13 + '.' + x.f12, x); } };
+    const getJson = async (url) => { const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 6000);
+      try { return await (await fetch(url, { signal: ctl.signal, cache: 'no-store' })).json(); } finally { clearTimeout(to); } };
     await Promise.all(Array.from({ length: Math.ceil(all.length / 40) }, (_, k) => all.slice(k * 40, k * 40 + 40)).map(async (chunk) => {
-      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 7000);
-      const url = 'https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f12,f13,f2,f18,f124&ut=bd1d9ddb04089700cf9c27f6f7426281&secids=' + chunk.join(',');
-      const j = await (await fetch(url, { signal: ctl.signal, cache: 'no-store' })).json(); clearTimeout(to);
-      for (const x of (j.data && j.data.diff) || []) { x.tz = TZ_OF[x.f12] || MKT_TZ[x.f13] || 'America/New_York'; got.set(x.f13 + '.' + x.f12, x); }
+      const qs = '/api/qt/ulist.np/get?fltt=2&fields=f12,f13,f2,f18,f124&ut=bd1d9ddb04089700cf9c27f6f7426281&secids=' + chunk.join(',');
+      for (const host of ['https://push2.eastmoney.com', 'https://push2delay.eastmoney.com']) {
+        try { addEm(await getJson(host + qs)); LIVE.src = 'Eastmoney'; return; } catch (e) { LIVE.err = 'Eastmoney: ' + (e && e.name === 'AbortError' ? 'timed out' : e); }
+      }
     }));
+    // fallback: Tencent quotes (loaded as a script, so no CORS needed) for anything Eastmoney didn't return
+    const TC = (id) => { const [mk, c] = id.split('.'); return { '1.000300': 'sh000300', '100.HSI': 'hkHSI', '100.SPX': 'usINX' }[id]
+      || (mk === '105' || mk === '107' ? 'us' + c : mk === '116' ? 'hk' + c : mk === '176' ? 'jp' + c : mk === '177' ? 'kr' + c : null); };
+    const miss = all.filter((id) => !got.has(id) && TC(id));
+    if (miss.length) {
+      const codes = [...new Set(miss.map(TC))];
+      await new Promise((res) => { const sc = document.createElement('script'); sc.charset = 'gbk'; sc.src = 'https://qt.gtimg.cn/q=' + codes.join(',') + '&_=' + Date.now();
+        sc.onload = sc.onerror = res; setTimeout(res, 6000); document.head.append(sc); });
+      for (const id of miss) {
+        const v = window['v_' + TC(id)]; if (!v) continue; const f = v.split('~'); const px = +f[3], prev = +f[4];
+        const m = (f[30] || '').match(/(\d{4})\D?(\d{2})\D?(\d{2})/); if (!m || !(px > 0) || !(prev > 0)) continue;
+        const [mk, c] = id.split('.'); got.set(id, { f2: px, f18: prev, f12: c, f13: +mk, f124: Math.floor(Date.now() / 1000), qd: m[1] + '-' + m[2] + '-' + m[3], tz: 'UTC' });
+        if (!/Tencent/.test(LIVE.src)) LIVE.src = LIVE.src ? LIVE.src + ' + Tencent' : 'Tencent';
+      }
+    }
     const q = (ids) => { for (const id of ids) if (got.has(id)) return got.get(id); return null; };
     const mark = (r, t) => { r.live = t; LIVE.n++; LIVE.at = Math.max(LIVE.at || 0, t); };
     // indexes
@@ -189,8 +207,8 @@
     const a = link('https://github.com/tanhautong-creator/marcotracker/actions/workflows/update-data.yml', 'pull fresh data');
     a.title = 'Opens GitHub: sign in, press "Run workflow", wait about 3 minutes, then tap Refresh. Automatic updates run every 30 minutes on weekdays and hourly at weekends; the page itself reloads every 5 minutes while open.';
     st.append(a);
-    if (LIVE.n) st.append(T(' · prices live as of ' + sgt(new Date(LIVE.at).toISOString()) + ' (Eastmoney, up to 15 min delay)'));
-    else if (LIVE.err) st.append(T(' · live prices unavailable, showing saved closes'));
+    if (LIVE.n) st.append(T(' · prices live as of ' + sgt(new Date(LIVE.at).toISOString()) + ' (' + (LIVE.src || 'Eastmoney') + ', up to 15 min delay)'));
+    else { const w = el('span', 'warn-note', ' · live prices could not load on this network (quote feeds blocked or down), showing saved closes'); w.title = LIVE.err || ''; st.append(w); }
     const failed = s && s.failed && s.failed.length ? s.failed : [];
     const bad = failed.filter((k) => !k.startsWith('news:'));
     const newsBad = failed.filter((k) => k.startsWith('news:'));
