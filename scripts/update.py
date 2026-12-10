@@ -906,7 +906,7 @@ ZQ_CODE = 'FGHJKMNQUVXZ'
 def fomc_meetings():
     t = page_text('https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm')
     out = []
-    for m in re.finditer(r'(20\d\d) FOMC Meetings(.*?)(?=20\d\d FOMC Meetings|Last Update|$)', t):
+    for m in re.finditer(r'(20\d\d) FOMC Meetings(.*?)(?=20\d\d FOMC Meetings|Note:|Last Update|$)', t):
         yr = int(m[1])
         for mm in re.finditer(r'(' + '|'.join(MONTHS) + r')(?:/(' + '|'.join(MONTHS) + r'))? (\d{1,2})-(\d{1,2})(\*)?', m[2]):
             mon2 = mm[2] or mm[1]
