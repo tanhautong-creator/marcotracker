@@ -74,7 +74,7 @@
 
   // ================= load =================
   const v = Date.now();
-  const files = ['indexes', 'index_hist', 'themes', 'theme_hist', 'drivers', 'headlines', 'policy', 'outlook', 'yields', 'spreads', 'spread_hist', 'ust_hist', 'baa_hist', 'status', 'fed_odds'];
+  const files = ['indexes', 'index_hist', 'themes', 'theme_hist', 'drivers', 'headlines', 'policy', 'outlook', 'yields', 'spreads', 'spread_hist', 'ust_hist', 'baa_hist', 'status', 'fed_odds', 'macro'];
   const D = {};
   await Promise.all(files.map(async (f) => {
     try { const r = await fetch('data/' + f + '.json?v=' + v, { cache: 'no-store' }); D[f] = r.ok ? await r.json() : null; } catch (e) { D[f] = null; }
@@ -623,6 +623,40 @@
     redraws.push([$('fed-chart'), drawFed]);
     $('fed-src').textContent = 'Each line is the odds for whichever FOMC meeting came next on that day. Method: CME FedWatch-style, from 30-day Fed funds futures prices (' + (FO.contracts || []).length + ' contracts, via Yahoo Finance), the New York Fed\'s effective fed funds rate (' + FO.effr.toFixed(2) + '% on ' + dLong(FO.effr_date) + ') and the Fed\'s meeting calendar. Market pricing, not a forecast; may differ slightly from CME\'s own figures.';
   } else { $('ov-fed').append(el('p', 'k', 'Fed futures odds unavailable right now.')); $('fed-card').hidden = true; }
+
+
+  // ================= US macro =================
+  const MAC = rows('macro').sort((a, b) => a.order - b.order);
+  const mfmt = (r, v) => !isnum(v) ? '—' : r.unit === 'k' ? (v > 0 ? '+' : '') + Math.round(v) + 'k' : v.toFixed(1) + '%';
+  const mchg = (r, a, b) => { if (!isnum(a) || !isnum(b)) return null; return r.unit === 'k' ? Math.round(a - b) : Math.round((a - b) * 10) / 10; };
+  const mchgTxt = (r, c) => c === null ? '—' : (c > 0 ? '+' : c < 0 ? '−' : '±') + (r.unit === 'k' ? Math.abs(c) + 'k' : Math.abs(c).toFixed(1) + 'pt');
+  const mon = (iso) => fmt(iso, { month: 'short', year: '2-digit' });
+  if (MAC.length) {
+    for (const r of MAC) {
+      const k = el('div', 'kpi'); const c = mchg(r, r.latest, r.prev);
+      k.append(el('small', null, r.name + ' · ' + mon(r.period)), el('b', null, mfmt(r, r.latest)), el('em', c > 0 ? 'pos' : c < 0 ? 'neg' : '', mchgTxt(r, c) + ' vs ' + mon(r.prev_period)));
+      $('ov-macro').append(k);
+    }
+    $('ov-macro-asof').textContent = 'Latest released month for each. Source: FRED (BLS, BEA); checked ' + sgt(D.macro.updated) + '.';
+    for (const r of MAC) {
+      const it = el('div', 'mac-it'); const c1 = mchg(r, r.latest, r.prev), c12 = mchg(r, r.latest, r.year_ago);
+      const top = el('div', 'item-top'); const a = el('div'); a.append(el('h3', null, r.name), el('small', null, r.note));
+      const b = el('div', 'val'); b.append(el('b', null, mfmt(r, r.latest)), el('small', null, mon(r.period) + (r.stale ? ' · stale' : '')));
+      top.append(a, b); it.append(top);
+      const st = el('div', 'chips');
+      st.append(el('span', 'pill', 'Prior ' + mfmt(r, r.prev) + ' (' + mon(r.prev_period) + ')'));
+      const p1 = el('span', 'pill ' + (c1 > 0 ? 'pos' : c1 < 0 ? 'neg' : ''), mchgTxt(r, c1) + ' m/m'); st.append(p1);
+      if (r.unit !== 'k') { const p2 = el('span', 'pill ' + (c12 > 0 ? 'pos' : c12 < 0 ? 'neg' : ''), mchgTxt(r, c12) + ' vs year ago'); st.append(p2); }
+      it.append(st);
+      const ch = el('div', 'chart mini'); it.append(ch);
+      const data = r.hist.map((x) => ({ date: x[0], v: x[1] }));
+      const draw = () => lineChart(ch, { data, x: (q) => ms(q.date), yfmt: (v2) => r.unit === 'k' ? Math.round(v2) + 'k' : v2.toFixed(1) + '%', series: [{ k: 'v', label: r.name, color: 'var(--c0)' }], height: 130 });
+      redraws.push([ch, draw]);
+      const src = el('span', 'rsrc'); src.append(T('Source: '), link(r.url, 'FRED ' + r.series)); it.append(src);
+      $('macro-list').append(it);
+    }
+    $('macro-src').textContent = 'Each figure is the latest month released; charts show 3 years. Checked automatically ' + sgt(D.macro.updated) + '. Green = higher, red = lower, as elsewhere on this page.';
+  } else { $('ov-macro').append(el('p', 'k', 'Indicators unavailable right now.')); $('macro-card').hidden = true; }
 
   // ================= INCOME: news =================
   (() => {

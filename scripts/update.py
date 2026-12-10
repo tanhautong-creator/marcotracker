@@ -1002,8 +1002,46 @@ def update_fed_odds():
     ok('fed_odds', f"next {path[0]['date']}: hike {path[0]['p_hike']}% hold {path[0]['p_hold']}% cut {path[0]['p_cut']}%")
 
 
+
+# ---------- US macro indicators (FRED) ----------
+MACRO = [  # key, name, FRED id, transform, unit, note
+    ('unrate', 'Unemployment Rate', 'UNRATE', 'level', '%', 'BLS household survey, seasonally adjusted'),
+    ('nfp', 'Nonfarm Payrolls', 'PAYEMS', 'diff', 'k', 'Monthly change in jobs, thousands (BLS establishment survey)'),
+    ('cpi', 'CPI Inflation', 'CPIAUCSL', 'yoy', '%', 'All items, year over year (BLS)'),
+    ('core_cpi', 'Core CPI', 'CPILFESL', 'yoy', '%', 'Excluding food and energy, year over year (BLS)'),
+    ('core_pce', 'Core PCE', 'PCEPILFE', 'yoy', '%', "Fed's preferred gauge, year over year (BEA)"),
+]
+
+
+def update_macro():
+    old = {r['key']: r for r in (load('macro.json', {}) or {}).get('rows', [])}
+    rows = []
+    F = 'https://fred.stlouisfed.org/series/'
+    start = (NOW.date() - timedelta(days=5 * 366)).isoformat()
+    for i, (key, name, sid, tf, unit, note) in enumerate(MACRO):
+        try:
+            s = fred(sid, start)
+            if tf == 'level':
+                v = [(dt, val) for dt, val in s]
+            elif tf == 'diff':
+                v = [(s[k][0], round(s[k][1] - s[k - 1][1])) for k in range(1, len(s))]
+            else:
+                mp = dict(s)
+                v = [(dt, round((val / mp[date(dt.year - 1, dt.month, 1)] - 1) * 100, 1)) for dt, val in s if date(dt.year - 1, dt.month, 1) in mp]
+            v = v[-37:]
+            rows.append(dict(key=key, order=i, name=name, unit=unit, note=note, series=sid, url=F + sid,
+                             latest=v[-1][1], period=v[-1][0].isoformat(), prev=v[-2][1], prev_period=v[-2][0].isoformat(),
+                             year_ago=v[-13][1] if len(v) >= 13 else None, hist=[[dt.isoformat(), x] for dt, x in v]))
+            ok('macro:' + key, f'{v[-1][1]}{unit} for {v[-1][0]:%b %Y}')
+        except Exception as e:  # noqa: BLE001
+            fail('macro:' + key, e)
+            if key in old:
+                o = dict(old[key]); o['stale'] = True; rows.append(o)
+    save('macro.json', {'rows': rows, 'updated': STATUS['run_at']})
+
+
 def main():
-    for fn in (update_indexes, update_themes, update_yields, update_spreads, update_ust_hist, update_policy, update_fed_odds, update_headlines):
+    for fn in (update_indexes, update_themes, update_yields, update_spreads, update_ust_hist, update_policy, update_fed_odds, update_macro, update_headlines):
         try:
             fn()
         except Exception as e:  # noqa: BLE001
