@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-10T07:04:15Z",
+ "run_at": "2026-12-10T07:09:45Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -251,7 +251,7 @@
   },
   "fed_odds": {
    "ok": true,
-   "detail": "next 2027-01-26: hike 80.0% hold 20.0% cut 0%"
+   "detail": "next 2027-01-27: hike 80.0% hold 20.0% cut 0%"
   },
   "news:spx": {
    "ok": true,
@@ -411,7 +411,7 @@
   },
   "news:th_jp_bank": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_kr_chips": {
    "ok": true,

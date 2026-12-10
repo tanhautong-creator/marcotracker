@@ -74,6 +74,12 @@
   ],
   "kospi": [
    {
+    "title": "Seoul stocks rise nearly 2% on eased uncertainties over AI trade, Fed",
+    "source": "The Korea Times",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMEtQVmIzZ3VXMVI5MmgwZFhWa0k2cTJneG14djhxc0Zhd3NENU1vTVFtdDFiZjVvOEdtMGR2bER6YjZHcmpxZV9iUGV3dUxCdFpNT1lBRUlVeElKS1FrRUsxTl81bVdMR2JTRmRHd3ZaTzZqSExqYjBlRFlSWVUyNzdrVmlZcHlvWEtMN0N2cVFmNnV6ZlRnaEtNMHZGRkNyS0hocDZjNlJSUmM2alB0OXdDd9IBuAFBVV95cUxOQ0ZMY2ZTZUdkT0diUDZ2OVNuZ2lfYjloMnllQzB1bC1NMFV4UXBfY1k1Q0dMbTljWlFQSzluQmRDcW13eHE0VEJYVm1Fb1VaTkFNNERLUmVETmpTWDJOMUNyMWZKUUVYYl80azFzSFE2dzZ2WnBzdGpVV2hxYnJ2WVlIV0hSZ2Jidm8zTE5XVlNsb3lSYTVDTExLU0RUeFIzN2ptRlh4aFVEZEFPRWMyLUlHWmxfbDZn?oc=5",
+    "published": "2026-12-10T06:54:07Z"
+   },
+   {
     "title": "(LEAD) Seoul stocks open sharply higher after Fed's rate hike",
     "source": "Yonhap News Agency",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1XS3pSRkdfWGs2MktmVnZMS01jcGNvSUlXNl9CY05OUHdjSmxOMkQ1RWlLNmVyUS1GekRmdjVNWVkzcGJRRjBnaTltcDRqcUl3YzR6Ym5OeTZidw?oc=5",
@@ -90,15 +96,15 @@
     "source": "Yonhap News Agency",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Vc2FxSzliSTVTa01HenVnTjlHb1JzQ205M0M3ekZqclc5azNwY1lBQmF0UmI4bjB2U2ZCYjgxOFp6Q0xVV3VTdmZFN2VDVHZPMkpqRkVaS0lmQQ?oc=5",
     "published": "2026-12-10T00:03:17Z"
-   },
-   {
-    "title": "Kospi dips over 1% ahead of Fed decision, Nvidia earnings",
-    "source": "Korea JoongAng Daily",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNT19zZ2ZVUU9pZFVpaFQ2Q2xVOVJZWE1oUEFUWGIwU3FNUUhmZ3VfTWJmS0NjXy1DRnhuUEZxeHlxWkc0ZHd5Z0pHR0NPelRUU2tIOXhXeXhxc1hzMUpOc3RjTF9PQ3dXdTd3SV9yMFd3cUlySDZndG9Jb3B6RzkxdDFmc09IS19NdkhRdk9zNWdCenpJa2RtMEJidEgxMWRXeTVYWWVPTlhBdElD?oc=5",
-    "published": "2026-12-09T08:02:27Z"
    }
   ],
   "nifty": [
+   {
+    "title": "Stock markets turn negative after initial gains; IT, metal stocks drag",
+    "source": "The Hindu",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPVHpOQU5rSktDS21wOHNCb3ltcEU3d1JiaHkwaG42M1lHdEdfT3FfdUNlYXVONjBCdjRuUHVtZVdUV3BQUzVKRFltc0NmV3BaQVV6dDZDanM0YlVqUU42NTFKeVhsbDAyUHpTbjBaclRtRmVjVnBtNm01RTR4cGMxSzhaZENGb0RHTk9jaU1VN1lnYjRvMlYyREZWUkFkYmhCNzl0NEMzMFBMeFVoY3B4T2VWU0prQ01SZW1JWVVEWmVnc0d2Z2ltM19ZelMzWFJZ0gHQAUFVX3lxTE9Uek5BTmtKS0NLbXA4c0JveW1wRTd3UmJoeTBobjYzWUd0R19PcV91Q2VhdU42MEJ2NG5QdW1lV1RXcFBTNUpEWW1zQ2ZXcFpBVXp0NkNqczRiVWpRTjY1MUp5WGxsMDJQelNuMFpyVG1GZWNWcG02bTVFNHhwYzFLOFpkQ0ZvREdOT2NpTVU3WWdiNG8yVjJERlZSQWRiaEI3OXQ0QzMwUEx4VWhjcHhPZVZTSmtDTVJlbUlZVURaZWdzR3ZnaW0zX1l6UzNYUlk?oc=5",
+    "published": "2026-12-10T05:36:43Z"
+   },
    {
     "title": "Defence index surges 2%; HAL, BDL, Paras, Data Patterns, Zen rally up to 5%",
     "source": "Business Standard",
@@ -116,12 +122,6 @@
     "source": "Business Standard",
     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPN0ZKTllZYTJRcjdSb1ZJSDk5QTNvRWVNYmlNZ0F5OWNzUDJTWXpVcVY1NjdONmRIdnNPLVNiNEZzaVJNamN2ME1uX2JaMFJlTXJwUm1jd2F4RHBhc2NETkdrYzBxRGUtcldTbEJhNXN0UGpJNldqV0pqTUhKNmpCVFRIVEdnWUV1RlNicEEyRF9mNkRydDdTaHdDQUg1LVhyWUpYR3hBYkdzX19oUENYNW1UdGRwdlVYV2QyWnpRT0xCNTJxcHBKVEhIeGE2WWlRQ2Foc1ZjSdIB3AFBVV95cUxPQUNScjVxR1FVd0ZXcGhqcHlCeVgwaDNlMHlIbTRGNzZIcE03bFNjTXg5MUU2aXY0N19MQmtENlhuNDZhOFBRM3pmZlRMQ29nTEZUV0NaOVBVeks5VXZTc3R3dVFRTkRlUy1HTmx4SG1xNlFyblY4aTdwTElvU3M4YlB3SnY4YmpPVzctdXhPYXBKRXVVSEZHMWFpVXpwMzNuWEVqTkxBVnlIRWpXUXJ4ck13SW9nSEdSUVBhb19JbzI4b0s2ek5OQUFJUjk0Vk00V3NXTE9jTXBOakRt?oc=5",
     "published": "2026-12-09T13:43:18Z"
-   },
-   {
-    "title": "Sensex gains 105 points, Nifty ends above 25,950 amid caution ahead of U.S. Fed decision",
-    "source": "The Hindu",
-    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQbmFoUm9GV09IeUZhbmtuM1BMMjFDU0NCaXJkWXMxNDh4TzBGNTloMElnQW5VMTFvekRNano3V3JNN0JmenpzOWxBc3FENkVCUXoyMmtrd3dGOVRTMTdtLU9hN1E0WFlMSUd3b2hPd2tQLWQyN1d1MTVTU05IbFgzSTd4VW4zSWtkd2NybnVtNXMyLTl2Rl9YXzlJNnJSV21UWm93RkdLX2I2djNWQ1NXYzd0M3l3cktuNEt0bzZUMXR6czh1djAtM2FKdG0wbDlWZFZXYWRMZFJXSF9oT3lB0gHmAUFVX3lxTE5fZFJSbXNZX0RFUTlvZFJkRWV4VmlxZTUyY2hSUUI4eUdZcFpzYjhqNmFkdTdPN3M2X0x4NE5YRkpuSzB2X3ZpZm1ZMHlSQnlxSTBHdlV0aFYtY05UYW5MdVBsU0VRUl9zNTF1ODYzZFRJRk1YT3lBOVlaT1RxTnVVVDd6b2Y5Q05yand1LTVVRUZ1dHVEaTRHOHZWZTNRcDJ6ZkkyN2xXR3l5bTIwRzFoVldRYUtwNVNqVXN3WExzdmowVXJZemZZaERnX3hlZDNDYXhxQVFpNkVHM3p4TTVlaEFMWDB3?oc=5",
-    "published": "2026-12-09T12:39:27Z"
    }
   ],
   "sxxp": [
@@ -164,16 +164,16 @@
     "published": "2026-12-09T11:20:00Z"
    },
    {
+    "title": "European shares open higher as defence, banking stocks gain; Fed decision in focus",
+    "source": "The Economic Times",
+    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNSzN4UzIySFNvN3VfTnRnRUI2aFRSZlhJalB5ZjFsU2U2WTZiMU1DZFZKOHJ0TVZPNEktVXpKUUVNWnZxTktOS0cydEVMS1I0WERBRVZtUnNtUE5taTl2dWNvQmF2Ny0zaTNQT2k4UU5DVldmaUZhZE05RjlFWEszMXN6VmZ2bVlvYzVBcGJKb3h3V2ZjaVhPZFZSR0c5VVFMRGdNRFlVWWVlMFl1UEdtdHBSUmpGVDVTd3BvdzBLOUdibDh0d3ZaWmhaYkRsRmpsbzhVRXFGWTA0VlJuWDV0RXVrMmVFWTVnN1F3dkdzRnJIa2JoVWk2c1BVVFQ3YTjSAYQCQVVfeXFMTXN6VnZGUUNmUzNtMVhPQmkzRnBKVF9Ua1VoWFFsRGhHaWZMY2ZMenhCV1N1VEg4cnpQQlpfZV9yV2dHdU5qSnZCZTBZbmMzTUdSZlZRR0lLWGltclo1c2ludGdjRDNoWV81SXg1TmVCbUlhVC1KUzBVVFAzMmJXeGdiNEprazVNdzFmazl1dTNxVE5FUncyV2pTN005VFNFZ0dxT1hNSFVMSTB3bFQ3T01KMUJvVU9CRWlMMG56Mk9sVWFWT3ZIb25aQi1fRFE5dXhWRktTLURITDRXdDhxN01aM0NjQXdmNmQ4N2VGZE1Ccy1GZHJiMmRWUW1UN0NOQXN5RVY?oc=5",
+    "published": "2026-12-09T10:32:54Z"
+   },
+   {
     "title": "European shares fall in late trading as investors eye Fed decision",
     "source": "The Irish Times",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObWo5TTJ2OEpiSVJLc0Nnd0Q3MlR2WHo4c0pjX0k0eWZKSUxHUGx2Nlh3NnRqMHVqNDlrNVUyYkFhVkFQTGtDQWtyZC1QU2VVbUpjWmVDWkd3U0lET3dlM0JrODhUbDRNeTY0OW1aSWg4dF91YklTSi02aGxDTjdIT1gwVk10SkZWeFg1elpnZWlDdk9ud29GUkRqSFJYOTFWWUp6MDN5OFRfUjdueWtEdFlSUXc?oc=5",
     "published": "2026-12-08T19:11:49Z"
-   },
-   {
-    "title": "European shares rise as lower oil supports sentiment; Thysenkrupp falls",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZHRrQmJIN1dqV2t4SHdseWRkNTNCSXFiQTVOZGhfQWNFVDdyNVhHQTQySmNxM3ZjUjhqM080MlA3V1NvaFNlVlp2bmlDdTAzNEUtd1Ytb1JzdHZfd2JGbENtRnlORjR6NzNwVXVZRDJnRUs5NDA5THZRMmh0a1JPWUVldVFKb0ZFSDUwa1JhWWMwOFpuaTlDUXpXUENrb0E3bm5SWmZCXzJKSjlDLW5TOW1QQ0tKeTV4aFE?oc=5",
-    "published": "2026-12-08T08:28:58Z"
    }
   ],
   "dax": [
@@ -809,6 +809,12 @@
   ],
   "th_jp_bank": [
    {
+    "title": "Sumitomo Mitsui Trust Sells ¥70 Billion of Riskiest Bank Bonds",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUEtEUk9zV0h6bUc0YXZ6UGF2R0tndU9FNzJIZk52Z01CNVp6cWkyWnJ0WDFtUUNWQ0RDbmpsaWFFRkp2RGh1YWNDbGJrRkJOWGxaa2xUSUpXbkMtMkdmWHRiWVVrVUt4WTNZeWlZdHk2Y2huTDJtdG9Jamx5Zk5wdjFnUkxJUjJfb0IwVEtmc00xTW5fd01wNWkzVHFoRGlsbjZ6cThFdzdPa2JLWEpuOFJR?oc=5",
+    "published": "2026-12-10T06:58:00Z"
+   },
+   {
     "title": "MUFG Targets Higher Asia Returns After Japan Business Rebounds",
     "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPblAzRjc1Tk1ZeXhDMm5tSzZQQ1ZJX0twN1FZc1lNOWlXeUt1R3RfdW9NaTg2cWIzYmJIZDFiajVmZmR6QjEyVXRPSE1vTFBSZmN3RUQ0d0tPelpISzU2M2lwMFNOeWJPZ183OW5ENE94aURiMldrOGZvR29hcVNKbFk5bF9ZaVpFMVBzeF9mRTNNdExfOHo0cUdSMWdRMk10QW5ybElHQ2FpT2lYM1hpdm1TYw?oc=5",
@@ -869,6 +875,12 @@
   ],
   "th_sg_bank": [
    {
+    "title": "DBS partners the Philippines’ EastWest, Metrobank to boost wealth management offerings",
+    "source": "The Business Times",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPSS1RYXpkWElwazc2RWFNTEJfUFB3TzhpbXlQZGZVcmdPRGpHQkdaTFBONHY2NWRnNlZkUVdoaEVFckZfMVp4a3NJNWR0cjdFRnlxdEhvbnhoWmtrNVI4RDVfZjRya1dGNHZuSEVzcHdwOHhhcEZBbVNrNFl4WWQwdlR6STgwUWJUS0tnNWpKMHhMOUpmSjdvR29ucHRFdnRVZS1oMWJ0T3EwTjY2N3dHbDNiX3hmeFdPTTVDaWVQb2dOQWtjLVVZ?oc=5",
+    "published": "2026-12-10T07:08:00Z"
+   },
+   {
     "title": "Market on the move: Singapore banks slip after Fed rate hike but close higher by noon",
     "source": "The Straits Times",
     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOdDR2QWRua25yWWFWbXgxaGNxbEN6ajdwT0xtYkJpcV9ObThhekVydHZCV3FpNGltbW5DdTJrb1IwUTd3OF9lWFJFZ00ySUM0c0hMSVNJQlFzRmZCUV9GeFNvM0doU2pYRGtwU1UydTFyd3N0LWpNanRqaW9qMDRSaHYtNWE2czJHeGVfRFZoNktuOUFsZmo4aU1TYTZOVndJMEJ0MWVQZUc0ekJQSTNuT0NaYno3WFJVVVI4aFBvM0FVcGJzZUxSUy1GanRDM2VpT3EzanIzdw?oc=5",
@@ -885,12 +897,6 @@
     "source": "The Business Times",
     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPT3lQbFF5Z3pYaEJTZjFERkdoNkh1OHdWaEluTDlZYUREYXZrTWNNRUo3NXZnZDhKeTduVjRHNlRUb2l3eWY2cGZqVzduNkxMTTFtYjdFcktwSEQyUkcxWTA3TE5wZzlUVWk2YjF5UktGLTFLN2dEVE4xMmFYRnZpMmc0VlJkN2JIUFN1cFJkTjFyMDVVNkt0cXR1UFFsa3BLc00zM2NNTW04dw?oc=5",
     "published": "2026-12-08T23:00:00Z"
-   },
-   {
-    "title": "DBS’ Tan Su Shan to investors: Stay invested, pick Hong Kong",
-    "source": "The Business Times",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbi1FNzRFS2QzcFVfUE9OTnBsWHBLd2cwdkdNRnUtSC1iNXV1UUJObXZMUDNqSTdtMkxlaGJnTGxSd1draEowejN1QlF0QkxlMExZSTZaVGhfeGx3N2xzYUIxN0xHMEFDNGUzZUFPWk1xcUM2X0NVU1pLNXlpVi16TWFrNHhvNlRlM3ZtMGkwazNUa3ZFempMTW5ieUtwZw?oc=5",
-    "published": "2026-12-08T08:41:00Z"
    }
   ],
   "th_asean": [
@@ -951,6 +957,6 @@
   ],
   "th_gl_clean": []
  },
- "updated": "2026-12-10T07:04:15Z",
+ "updated": "2026-12-10T07:09:45Z",
  "source": "Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)"
 }
