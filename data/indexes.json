@@ -98,8 +98,7 @@
    "base_ytd": 4214.17,
    "base_ytd_date": "2025-12-30",
    "base_1y": 4143.55,
-   "base_1y_date": "2025-12-09",
-   "stale": true
+   "base_1y_date": "2025-12-09"
   },
   {
    "key": "nifty",
@@ -210,7 +209,7 @@
    "group": "Europe",
    "feed": "Yahoo ^FTSE",
    "as_of": "2026-12-09",
-   "close": 10978.17,
+   "close": 10978.2,
    "base_1d": 10951.7,
    "base_1d_date": "2026-12-08",
    "base_1w": 10924.1,
@@ -277,5 +276,5 @@
    "base_1y_date": "2025-12-09"
   }
  ],
- "updated": "2026-12-10T00:42:38Z"
+ "updated": "2026-12-10T02:57:56Z"
 }
