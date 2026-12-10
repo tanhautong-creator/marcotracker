@@ -4,12 +4,18 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          U="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
-          for s in ZQZ26.CBT ZQF27.CBT ZQG27.CBT ZQH27.CBT ZQJ27.CBT ZQK27.CBT ZQM27.CBT ZQN27.CBT ZQU27.CBT ZQZ27.CBT ZQ=F; do
-            echo "== $s"; curl -s -m 20 -A "$U" "https://query1.finance.yahoo.com/v8/finance/chart/$s?range=5d&interval=1d" | python3 -c "import json,sys;d=json.load(sys.stdin)['chart'];r=(d.get('result') or [None])[0];print(d.get('error') if not r else (r['meta'].get('regularMarketPrice'),r['meta'].get('regularMarketTime'),r['meta'].get('shortName'),r['indicators']['quote'][0]['close'][-3:]))"
-          done
-          echo "== cal"; curl -s -m 20 -A "$U" https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm | python3 -c "
-          import sys,re,html;t=re.sub(r'<[^>]+>',' ',sys.stdin.read());t=re.sub(r'\s+',' ',html.unescape(t));i=t.find('2027 FOMC Meetings');print(t[i:i+700])"
-          echo "== effr"; curl -s -m 20 -A curl/8.5.0 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EFFR&cosd=2026-12-01" | tail -4
-          echo "== nyfed"; curl -s -m 20 "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json" | head -c 600
+          cd scripts && python3 - <<'PY' || true
+          import json, update as u, re, html
+          for s in ['ZQZ26.CBT','ZQF27.CBT','ZQG27.CBT','ZQH27.CBT','ZQJ27.CBT','ZQK27.CBT','ZQM27.CBT','ZQN27.CBT','ZQU27.CBT','ZQZ27.CBT','ZQ=F']:
+              for host in ('query1','query2'):
+                  try:
+                      j=json.loads(u.get(f'https://{host}.finance.yahoo.com/v8/finance/chart/{s}?range=5d&interval=1d'))['chart']['result'][0]
+                      m=j['meta'];print(s,m.get('regularMarketPrice'),m.get('regularMarketTime'),m.get('shortName'),j['indicators']['quote'][0]['close'][-3:]);break
+                  except Exception as e: print(s,host,'ERR',str(e)[:100])
+          t=u.page_text('https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm')
+          i=t.find('2027 FOMC Meetings');print('CAL',t[i:i+700])
+          i=t.find('2026 FOMC Meetings');print('CAL26',t[i:i+500])
+          print('EFFR',u.get('https://markets.newyorkfed.org/api/rates/unsecured/effr/last/3.json')[:500])
+          PY
