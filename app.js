@@ -501,7 +501,7 @@
   redraws.push([$('baa-chart'), drawBaa]);
   // overview OAS chart
   const ovSel = new Set(['hy']), ovRng = new Set(['365']);
-  const drawOv = () => { const k = [...ovSel][0]; const d = sinceDays(SH, (r) => ms(r.date), +[...ovRng][0]); lineChart($('ov-oas-chart'), { data: d, x: (r) => ms(r.date), yfmt: (v2) => v2.toFixed(v2 < 3 ? 2 : 1) + '%', med: median(d.map((r) => r[k])), series: [{ k, label: OAS[k] + ' OAS', color: oasCol[k] }], height: 170 }); };
+  const drawOv = () => { const k = [...ovSel][0]; const bx = $('ov-oas-chart'); bx.replaceChildren(); const fh = Math.max(170, Math.min(420, bx.clientHeight - 4)); const d = sinceDays(SH, (r) => ms(r.date), +[...ovRng][0]); lineChart($('ov-oas-chart'), { data: d, x: (r) => ms(r.date), yfmt: (v2) => v2.toFixed(v2 < 3 ? 2 : 1) + '%', med: median(d.map((r) => r[k])), series: [{ k, label: OAS[k] + ' OAS', color: oasCol[k] }], height: fh }); };
   chips($('ov-oas-ctl'), null, [{ id: 'hy', label: 'High Yield' }, { id: 'ig', label: 'Inv. Grade' }, { id: 'ccc', label: 'CCC' }], ovSel, false, drawOv);
   $('ov-oas-ctl').append(el('span', 'gap'));
   chips($('ov-oas-ctl'), null, [{ id: '365', label: '1Y' }, { id: '0', label: '3Y' }], ovRng, false, drawOv);
@@ -607,6 +607,9 @@
   };
   if (FO && FO.meetings && FO.meetings.length) {
     fedHead($('ov-fed')); fedHead($('fed-next'));
+    { const g = el('div', 'fed-mini'); g.append(el('span', null, 'Meeting'), el('span', null, 'Most likely range'), el('span', null, 'Implied'));
+      for (const m of FO.meetings.slice(0, 4)) { const tp = m.probs.slice().sort((a, b) => b.p - a.p)[0]; g.append(el('span', null, dShort(m.date) + ' ' + m.date.slice(2, 4)), el('span', null, rng(tp.lower) + ' · ' + Math.round(tp.p) + '%'), el('span', null, m.implied.toFixed(2) + '%')); }
+      $('ov-fed').append(g); }
     const t = $('fed-table'); t.createCaption().textContent = 'vs today, bp';
     const hr = t.createTHead().insertRow(); ['Meeting', 'Implied', 'Change', 'Most likely range'].forEach((x) => hr.append(el('th', null, x)));
     const tb = t.createTBody();
@@ -675,13 +678,13 @@
     const box = $('ov-themes'); const s = THM.filter((r) => isnum(r.ret['1w'])).sort((a, b) => b.ret['1w'] - a.ret['1w']);
     if (!s.length) { box.textContent = 'Theme data not available yet.'; return; }
     const col = (title, list) => { const d = el('div'); d.append(el('h3', null, title)); list.forEach((r) => { const m = el('div', 'mv'); m.append(el('span', null, r.name), el('b', r.ret['1w'] > 0 ? 'pos' : 'neg', pct(r.ret['1w']))); m.addEventListener('click', () => { nav('equities/themes'); openTheme(r.key); }); d.append(m); }); return d; };
-    box.append(col('Best', s.slice(0, 3)), col('Worst', s.slice(-3).reverse()));
+    box.append(col('Best', s.slice(0, 5)), col('Worst', s.slice(-5).reverse()));
   })();
   (() => {
     const box = $('ov-rates'); const yk = Object.fromEntries(Y.map((r) => [r.key, r])); const pk = Object.fromEntries(rows('policy').map((r) => [r.key, r]));
     const k = (label, val, chg, t) => { const d = el('div', 'kpi'); d.append(el('small', null, label)); const b = el('b', null, val); d.append(b); if (chg != null) d.append(el('em', chg > 0 ? 'pos' : chg < 0 ? 'neg' : '', sbp(chg) + ' 1W')); tip(d, t); box.append(d); };
     for (const [key, l] of [['ust10', 'US 10Y'], ['ust2', 'US 2Y'], ['eu10', 'Euro AAA 10Y'], ['gilt10', 'UK 10Y'], ['jgb10', 'Japan 10Y']]) { const r = yk[key]; if (r) k(l, pc(r.yld), bpc(r.yld, r.base_1w), r.source + ', as of ' + dLong(r.as_of)); }
-    for (const [key, l] of [['fed', 'Fed Funds'], ['ecb', 'ECB Deposit']]) { const r = pk[key]; if (r) k(l, r.rate, null, r.source); }
+    for (const [key, l] of [['fed', 'Fed Funds'], ['ecb', 'ECB Deposit'], ['boe', 'BoE Bank Rate'], ['boj', 'BoJ Policy Rate']]) { const r = pk[key]; if (r) k(l, r.rate, null, r.source); }
   })();
   (() => {
     const ul = $('ov-moves');

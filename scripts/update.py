@@ -1010,6 +1010,7 @@ MACRO = [  # key, name, FRED id, transform, unit, note
     ('cpi', 'CPI Inflation', 'CPIAUCSL', 'yoy', '%', 'All items, year over year (BLS)'),
     ('core_cpi', 'Core CPI', 'CPILFESL', 'yoy', '%', 'Excluding food and energy, year over year (BLS)'),
     ('core_pce', 'Core PCE', 'PCEPILFE', 'yoy', '%', "Fed's preferred gauge, year over year (BEA)"),
+    ('wages', 'Wage Growth', 'CES0500000003', 'yoy', '%', 'Average hourly earnings, private sector, year over year (BLS)'),
 ]
 
 
