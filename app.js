@@ -645,7 +645,7 @@
       top.append(a, b); it.append(top);
       const st = el('div', 'chips');
       st.append(el('span', 'pill', 'Prior ' + mfmt(r, r.prev) + ' (' + mon(r.prev_period) + ')'));
-      const p1 = el('span', 'pill ' + (c1 > 0 ? 'pos' : c1 < 0 ? 'neg' : ''), mchgTxt(r, c1) + ' m/m'); st.append(p1);
+      const p1 = el('span', 'pill ' + (c1 > 0 ? 'pos' : c1 < 0 ? 'neg' : ''), mchgTxt(r, c1) + ' vs prior'); st.append(p1);
       if (r.unit !== 'k') { const p2 = el('span', 'pill ' + (c12 > 0 ? 'pos' : c12 < 0 ? 'neg' : ''), mchgTxt(r, c12) + ' vs year ago'); st.append(p2); }
       it.append(st);
       const ch = el('div', 'chart mini'); it.append(ch);
