@@ -17,7 +17,7 @@
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
    "verified": "Primary (read automatically)",
    "auto": true,
-   "checked": "2026-12-09T23:15:03Z"
+   "checked": "2026-12-10T00:42:38Z"
   },
   {
    "key": "ecb",
@@ -35,9 +35,9 @@
    "source": "ECB key interest rates table and press release, 29 Oct 2026",
    "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
    "verified": "Primary",
-   "checked_value": "2.50% (Deposit facility rate, 2026-12-09)",
+   "checked_value": "2.50% (Deposit facility rate, 2026-12-10)",
    "auto": true,
-   "checked": "2026-12-09T23:15:03Z"
+   "checked": "2026-12-10T00:42:38Z"
   },
   {
    "key": "boe",
@@ -57,7 +57,7 @@
    "verified": "Primary",
    "checked_value": "4.00% (Bank Rate, 2026-12-08)",
    "auto": true,
-   "checked": "2026-12-09T23:15:03Z"
+   "checked": "2026-12-10T00:42:38Z"
   },
   {
    "key": "boj",
@@ -76,7 +76,7 @@
    "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
    "verified": "Primary",
    "auto": false,
-   "checked": "2026-12-09T23:15:03Z"
+   "checked": "2026-12-10T00:42:38Z"
   },
   {
    "key": "pboc",
@@ -95,7 +95,7 @@
    "url": "https://www.chinamoney.com.cn/english/bmklpr/",
    "verified": "Primary (rate); press (streak)",
    "auto": true,
-   "checked": "2026-12-09T23:15:03Z"
+   "checked": "2026-12-10T00:42:38Z"
   },
   {
    "key": "rbi",
@@ -115,7 +115,7 @@
    "verified": "Primary",
    "checked_value": "6.00% (RBI home page)",
    "auto": true,
-   "checked": "2026-12-09T23:15:03Z"
+   "checked": "2026-12-10T00:42:38Z"
   },
   {
    "key": "bok",
