@@ -32,7 +32,7 @@
    "market": "China",
    "currency": "CNY",
    "group": "Asia",
-   "feed": "Tencent sh000300",
+   "feed": "Eastmoney 000300",
    "as_of": "2026-12-10",
    "close": 4016.95,
    "base_1d": 3995.85,
@@ -83,22 +83,22 @@
    "currency": "KRW",
    "group": "Asia",
    "feed": "Yahoo ^KS11",
-   "as_of": "2026-12-10",
-   "close": 5351.09,
-   "base_1d": 5260.88,
-   "base_1d_date": "2026-12-09",
-   "base_1w": 5518.27,
-   "base_1w_date": "2026-12-03",
-   "base_1m": 5239.13,
-   "base_1m_date": "2026-11-10",
-   "base_3m": 7033.92,
-   "base_3m_date": "2026-09-10",
-   "base_6m": 7730.82,
-   "base_6m_date": "2026-06-10",
+   "as_of": "2026-12-11",
+   "close": 5067.69,
+   "base_1d": 5351.09,
+   "base_1d_date": "2026-12-10",
+   "base_1w": 5241.55,
+   "base_1w_date": "2026-12-04",
+   "base_1m": 5375.36,
+   "base_1m_date": "2026-11-11",
+   "base_3m": 6909.91,
+   "base_3m_date": "2026-09-11",
+   "base_6m": 7763.95,
+   "base_6m_date": "2026-06-11",
    "base_ytd": 4214.17,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 4135.0,
-   "base_1y_date": "2025-12-10"
+   "base_1y": 4110.62,
+   "base_1y_date": "2025-12-11"
   },
   {
    "key": "nifty",
@@ -276,5 +276,5 @@
    "base_1y_date": "2025-12-10"
   }
  ],
- "updated": "2026-12-11T04:43:55Z"
+ "updated": "2026-12-11T06:42:58Z"
 }
