@@ -145,18 +145,18 @@
    "order": 6,
    "name": "Moody's Baa yield minus 10Y Treasury",
    "group": "Long-run check",
-   "oas": 1.57,
-   "as_of": "2026-12-09",
-   "base_1w": 1.55,
-   "base_1w_date": "2026-12-02",
+   "oas": 1.56,
+   "as_of": "2026-12-10",
+   "base_1w": 1.52,
+   "base_1w_date": "2026-12-03",
    "base_1m": 1.51,
-   "base_1m_date": "2026-11-09",
-   "base_3m": 1.55,
-   "base_3m_date": "2026-09-09",
+   "base_1m_date": "2026-11-10",
+   "base_3m": 1.51,
+   "base_3m_date": "2026-09-10",
    "base_6m": 1.53,
-   "base_6m_date": "2026-06-09",
-   "base_1y": 1.73,
-   "base_1y_date": "2025-12-09",
+   "base_6m_date": "2026-06-10",
+   "base_1y": 1.76,
+   "base_1y_date": "2025-12-10",
    "win_min": 1.16,
    "win_min_date": "1989-03-20",
    "win_max": 6.16,
@@ -169,5 +169,5 @@
    "note": "Not an OAS; a simple yield spread with 40 years of history"
   }
  ],
- "updated": "2026-12-11T20:49:56Z"
+ "updated": "2026-12-11T22:11:28Z"
 }
