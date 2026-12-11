@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-11T06:42:58Z",
+ "run_at": "2026-12-11T08:59:22Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,15 +7,15 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 4016.95 on 2026-12-10"
+   "detail": "Eastmoney 000300 close 3989.75 on 2026-12-11"
   },
   "index:hsi": {
    "ok": true,
-   "detail": "Yahoo ^HSI close 22424.43 on 2026-12-10"
+   "detail": "Yahoo ^HSI close 22227.41 on 2026-12-11"
   },
   "index:kospi": {
    "ok": true,
-   "detail": "Yahoo ^KS11 close 5067.69 on 2026-12-11"
+   "detail": "Yahoo ^KS11 close 5064.32 on 2026-12-11"
   },
   "index:nifty": {
    "ok": true,
@@ -91,7 +91,7 @@
   },
   "theme:cn_bank": {
    "ok": true,
-   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 155.58 on 2026-12-10"
+   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 155.04 on 2026-12-11"
   },
   "theme:in_it": {
    "ok": true,
@@ -111,15 +111,15 @@
   },
   "theme:jp_ai": {
    "ok": true,
-   "detail": "8035.T + 6857.T + 6146.T + 9984.T 178.23 on 2026-12-11"
+   "detail": "8035.T + 6857.T + 6146.T + 9984.T 177.84 on 2026-12-11"
   },
   "theme:jp_bank": {
    "ok": true,
-   "detail": "8306.T + 8316.T + 8411.T 169.67 on 2026-12-11"
+   "detail": "8306.T + 8316.T + 8411.T 170.25 on 2026-12-11"
   },
   "theme:kr_chips": {
    "ok": true,
-   "detail": "005930.KS + 000660.KS 502.39 on 2026-12-11"
+   "detail": "005930.KS + 000660.KS 501.93 on 2026-12-11"
   },
   "theme:tw_ai": {
    "ok": true,
@@ -139,7 +139,7 @@
   },
   "theme:eu_lux": {
    "ok": true,
-   "detail": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI 77.23 on 2026-12-10"
+   "detail": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI 76.76 on 2026-12-10"
   },
   "theme:eu_def": {
    "ok": true,
@@ -343,7 +343,7 @@
   },
   "news:cb_boe": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:cb_boj": {
    "ok": true,
@@ -387,7 +387,7 @@
   },
   "news:th_us_stap": {
    "ok": true,
-   "detail": "1 headlines"
+   "detail": "2 headlines"
   },
   "news:th_us_ind": {
    "ok": true,
@@ -407,7 +407,7 @@
   },
   "news:th_cn_cons": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_cn_bank": {
    "ok": true,
@@ -435,7 +435,7 @@
   },
   "news:th_jp_bank": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_kr_chips": {
    "ok": true,

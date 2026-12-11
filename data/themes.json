@@ -371,22 +371,22 @@
    "currency": "HKD",
    "group": "China",
    "feed": "1398.HK + 0939.HK + 3988.HK + 1288.HK",
-   "as_of": "2026-12-10",
-   "close": 155.58,
-   "base_1d": 154.57,
-   "base_1d_date": "2026-12-09",
-   "base_1w": 158.53,
-   "base_1w_date": "2026-12-03",
-   "base_1m": 167.78,
-   "base_1m_date": "2026-11-10",
-   "base_3m": 156.71,
-   "base_3m_date": "2026-09-10",
-   "base_6m": 142.31,
-   "base_6m_date": "2026-06-10",
+   "as_of": "2026-12-11",
+   "close": 155.04,
+   "base_1d": 155.58,
+   "base_1d_date": "2026-12-10",
+   "base_1w": 159.42,
+   "base_1w_date": "2026-12-04",
+   "base_1m": 165.53,
+   "base_1m_date": "2026-11-11",
+   "base_3m": 157.03,
+   "base_3m_date": "2026-09-11",
+   "base_6m": 142.13,
+   "base_6m_date": "2026-06-11",
    "base_ytd": 127.73,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 125.43,
-   "base_1y_date": "2025-12-10",
+   "base_1y": 125.75,
+   "base_1y_date": "2025-12-11",
    "name": "China Big Banks",
    "region": "China",
    "cat": "Banks",
@@ -401,26 +401,26 @@
    "members": [
     {
      "sym": "1398.HK",
-     "close": 7.51,
-     "date": "2026-12-10",
+     "close": 7.52,
+     "date": "2026-12-11",
      "base": 4.79
     },
     {
      "sym": "0939.HK",
-     "close": 9.83,
-     "date": "2026-12-10",
+     "close": 9.82,
+     "date": "2026-12-11",
      "base": 6.23
     },
     {
      "sym": "3988.HK",
-     "close": 5.72,
-     "date": "2026-12-10",
+     "close": 5.71,
+     "date": "2026-12-11",
      "base": 3.82
     },
     {
      "sym": "1288.HK",
-     "close": 6.51,
-     "date": "2026-12-10",
+     "close": 6.43,
+     "date": "2026-12-11",
      "base": 4.12
     }
    ]
@@ -566,7 +566,7 @@
    "group": "Japan",
    "feed": "8035.T + 6857.T + 6146.T + 9984.T",
    "as_of": "2026-12-11",
-   "close": 178.23,
+   "close": 177.84,
    "base_1d": 186.58,
    "base_1d_date": "2026-12-10",
    "base_1w": 189.31,
@@ -595,25 +595,25 @@
    "members": [
     {
      "sym": "8035.T",
-     "close": 7702.0,
+     "close": 7692.0,
      "date": "2026-12-11",
      "base": 4896.0
     },
     {
      "sym": "6857.T",
-     "close": 25615.0,
+     "close": 25500.0,
      "date": "2026-12-11",
      "base": 8435.0
     },
     {
      "sym": "6146.T",
-     "close": 43410.0,
+     "close": 43310.0,
      "date": "2026-12-11",
      "base": 40410.0
     },
     {
      "sym": "9984.T",
-     "close": 3312.0,
+     "close": 3318.0,
      "date": "2026-12-11",
      "base": 2291.75
     }
@@ -628,7 +628,7 @@
    "group": "Japan",
    "feed": "8306.T + 8316.T + 8411.T",
    "as_of": "2026-12-11",
-   "close": 169.67,
+   "close": 170.25,
    "base_1d": 178.12,
    "base_1d_date": "2026-12-10",
    "base_1w": 183.34,
@@ -656,19 +656,19 @@
    "members": [
     {
      "sym": "8306.T",
-     "close": 3057.0,
+     "close": 3059.0,
      "date": "2026-12-11",
      "base": 1842.0
     },
     {
      "sym": "8316.T",
-     "close": 2906.0,
+     "close": 2920.5,
      "date": "2026-12-11",
      "base": 1905.5
     },
     {
      "sym": "8411.T",
-     "close": 7313.0,
+     "close": 7347.0,
      "date": "2026-12-11",
      "base": 3838.0
     }
@@ -683,7 +683,7 @@
    "group": "Korea & Taiwan",
    "feed": "005930.KS + 000660.KS",
    "as_of": "2026-12-11",
-   "close": 502.39,
+   "close": 501.93,
    "base_1d": 542.09,
    "base_1d_date": "2026-12-10",
    "base_1w": 539.48,
@@ -710,7 +710,7 @@
    "members": [
     {
      "sym": "005930.KS",
-     "close": 176400.0,
+     "close": 175900.0,
      "date": "2026-12-11",
      "base": 54000.0
     },
@@ -914,20 +914,20 @@
    "group": "Europe",
    "feed": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI",
    "as_of": "2026-12-10",
-   "close": 77.23,
-   "base_1d": 78.53,
+   "close": 76.76,
+   "base_1d": 78.05,
    "base_1d_date": "2026-12-09",
-   "base_1w": 81.36,
+   "base_1w": 80.86,
    "base_1w_date": "2026-12-03",
-   "base_1m": 84.06,
+   "base_1m": 83.54,
    "base_1m_date": "2026-11-10",
-   "base_3m": 87.76,
+   "base_3m": 87.26,
    "base_3m_date": "2026-09-10",
-   "base_6m": 98.14,
+   "base_6m": 97.55,
    "base_6m_date": "2026-06-10",
-   "base_ytd": 111.46,
+   "base_ytd": 110.78,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 109.88,
+   "base_1y": 109.2,
    "base_1y_date": "2025-12-10",
    "name": "Europe Luxury",
    "region": "Europe",
@@ -946,31 +946,31 @@
      "sym": "MC.PA",
      "close": 386.7,
      "date": "2026-12-10",
-     "base": 636.0
+     "base": 643.8
     },
     {
      "sym": "RMS.PA",
      "close": 1234.5,
      "date": "2026-12-10",
-     "base": 2234.0
+     "base": 2257.0
     },
     {
      "sym": "CFR.SW",
      "close": 170.45,
      "date": "2026-12-10",
-     "base": 133.1
+     "base": 133.65
     },
     {
      "sym": "KER.PA",
      "close": 168.1,
      "date": "2026-12-10",
-     "base": 241.05
+     "base": 239.65
     },
     {
      "sym": "MONC.MI",
      "close": 37.19,
      "date": "2026-12-10",
-     "base": 51.44
+     "base": 52.12
     }
    ]
   },
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-11T06:42:58Z"
+ "updated": "2026-12-11T08:59:22Z"
 }
