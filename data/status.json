@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-11T00:42:35Z",
+ "run_at": "2026-12-11T02:54:10Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,15 +7,15 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Tencent sh000300 close 4016.95 on 2026-12-10"
+   "detail": "Eastmoney 000300 close 4016.95 on 2026-12-10"
   },
   "index:hsi": {
    "ok": true,
    "detail": "Yahoo ^HSI close 22424.43 on 2026-12-10"
   },
   "index:kospi": {
-   "ok": false,
-   "detail": "feed returned older data (2026-12-09) than stored (2026-12-10)"
+   "ok": true,
+   "detail": "Yahoo ^KS11 close 5351.09 on 2026-12-10"
   },
   "index:nifty": {
    "ok": true,
@@ -35,7 +35,7 @@
   },
   "index:ftse": {
    "ok": true,
-   "detail": "Yahoo ^FTSE close 10877.32 on 2026-12-10"
+   "detail": "Yahoo ^FTSE close 10877.3 on 2026-12-10"
   },
   "index:cac": {
    "ok": true,
@@ -91,7 +91,7 @@
   },
   "theme:cn_bank": {
    "ok": true,
-   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 154.35 on 2026-12-10"
+   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 155.58 on 2026-12-10"
   },
   "theme:in_it": {
    "ok": true,
@@ -123,11 +123,11 @@
   },
   "theme:tw_ai": {
    "ok": true,
-   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 170.41 on 2026-12-10"
+   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 172.28 on 2026-12-10"
   },
   "theme:sg_bank": {
    "ok": true,
-   "detail": "D05.SI + O39.SI + U11.SI 132.61 on 2026-12-10"
+   "detail": "D05.SI + O39.SI + U11.SI 133.32 on 2026-12-10"
   },
   "theme:asean": {
    "ok": true,
@@ -387,7 +387,7 @@
   },
   "news:th_us_stap": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "1 headlines"
   },
   "news:th_us_ind": {
    "ok": true,
@@ -435,19 +435,19 @@
   },
   "news:th_jp_bank": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_kr_chips": {
    "ok": true,
-   "detail": "4 headlines (second try)"
+   "detail": "4 headlines"
   },
   "news:th_tw_ai": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "4 headlines (second try)"
   },
   "news:th_sg_bank": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "4 headlines (second try)"
   },
   "news:th_asean": {
    "ok": true,
@@ -470,10 +470,5 @@
    "detail": "0 headlines"
   }
  },
- "notes": [
-  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
- ],
- "failed": [
-  "index:kospi"
- ]
+ "failed": []
 }
