@@ -32,7 +32,7 @@
    "market": "China",
    "currency": "CNY",
    "group": "Asia",
-   "feed": "Eastmoney 000300",
+   "feed": "Tencent sh000300",
    "as_of": "2026-12-11",
    "close": 3989.75,
    "base_1d": 4016.95,
@@ -48,6 +48,31 @@
    "base_ytd": 4629.94,
    "base_ytd_date": "2025-12-31",
    "base_1y": 4552.18,
+   "base_1y_date": "2025-12-11"
+  },
+  {
+   "key": "shcomp",
+   "order": 2,
+   "index": "Shanghai Composite",
+   "market": "China A-shares",
+   "currency": "CNY",
+   "group": "Asia",
+   "feed": "Tencent sh000001",
+   "as_of": "2026-12-11",
+   "close": 3629.1,
+   "base_1d": 3652.71,
+   "base_1d_date": "2026-12-10",
+   "base_1w": 3618.69,
+   "base_1w_date": "2026-12-04",
+   "base_1m": 3680.64,
+   "base_1m_date": "2026-11-11",
+   "base_3m": 3888.11,
+   "base_3m_date": "2026-09-11",
+   "base_6m": 3987.01,
+   "base_6m_date": "2026-06-11",
+   "base_ytd": 3968.84,
+   "base_ytd_date": "2025-12-31",
+   "base_1y": 3873.32,
    "base_1y_date": "2025-12-11"
   },
   {
@@ -276,5 +301,5 @@
    "base_1y_date": "2025-12-11"
   }
  ],
- "updated": "2026-12-12T07:49:31Z"
+ "updated": "2026-12-12T07:56:45Z"
 }
