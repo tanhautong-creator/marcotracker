@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-12T05:46:48Z",
+ "run_at": "2026-12-12T07:49:31Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -8,6 +8,10 @@
   "index:csi": {
    "ok": true,
    "detail": "Eastmoney 000300 close 3989.75 on 2026-12-11"
+  },
+  "index:shcomp": {
+   "ok": true,
+   "detail": "Eastmoney 000001 close 3629.1 on 2026-12-11"
   },
   "index:hsi": {
    "ok": true,
@@ -285,6 +289,10 @@
    "ok": true,
    "detail": "4 headlines"
   },
+  "news:shcomp": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
   "news:hsi": {
    "ok": true,
    "detail": "2 headlines"
@@ -327,7 +335,7 @@
   },
   "news:credit": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:bonds": {
    "ok": true,
@@ -431,7 +439,7 @@
   },
   "news:th_jp_ai": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_jp_bank": {
    "ok": true,
@@ -459,7 +467,7 @@
   },
   "news:th_eu_lux": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:th_eu_def": {
    "ok": true,
