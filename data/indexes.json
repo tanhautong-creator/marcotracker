@@ -32,7 +32,7 @@
    "market": "China",
    "currency": "CNY",
    "group": "Asia",
-   "feed": "Eastmoney 000300",
+   "feed": "Tencent sh000300",
    "as_of": "2026-12-11",
    "close": 3989.75,
    "base_1d": 4016.95,
@@ -209,7 +209,7 @@
    "group": "Europe",
    "feed": "Yahoo ^FTSE",
    "as_of": "2026-12-11",
-   "close": 10790.92,
+   "close": 10790.9,
    "base_1d": 10877.3,
    "base_1d_date": "2026-12-10",
    "base_1w": 10976.3,
@@ -276,5 +276,5 @@
    "base_1y_date": "2025-12-11"
   }
  ],
- "updated": "2026-12-12T01:55:26Z"
+ "updated": "2026-12-12T03:43:26Z"
 }
