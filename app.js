@@ -88,8 +88,8 @@
   // ================= live quotes =================
   // Eastmoney's public quote feed (delayed up to ~15 min; it allows this site via CORS). A quote is only used when the
   // feed's previous close matches our saved close, so a wrong or mismatched quote can never replace the saved figures.
-  const IDX_LIVE = { spx: '100.SPX', csi: '1.000300', shcomp: '1.000001', hsi: '100.HSI', kospi: '100.KS11', sxxp: '100.SXXP', sx5e: '100.SX5E', dax: '100.GDAXI', ftse: '100.FTSE', cac: '100.FCHI', eem: '107.EEM' };
-  const TZ_OF = { SPX: 'America/New_York', '000300': 'Asia/Shanghai', '000001': 'Asia/Shanghai', HSI: 'Asia/Hong_Kong', KS11: 'Asia/Seoul', SXXP: 'Europe/Berlin', SX5E: 'Europe/Berlin', GDAXI: 'Europe/Berlin', FTSE: 'Europe/London', FCHI: 'Europe/Paris', SOX: 'America/New_York', NDX100: 'America/New_York' };
+  const IDX_LIVE = { spx: '100.SPX', csi: '1.000300', hsi: '100.HSI', kospi: '100.KS11', sxxp: '100.SXXP', sx5e: '100.SX5E', dax: '100.GDAXI', ftse: '100.FTSE', cac: '100.FCHI', eem: '107.EEM' };
+  const TZ_OF = { SPX: 'America/New_York', '000300': 'Asia/Shanghai', HSI: 'Asia/Hong_Kong', KS11: 'Asia/Seoul', SXXP: 'Europe/Berlin', SX5E: 'Europe/Berlin', GDAXI: 'Europe/Berlin', FTSE: 'Europe/London', FCHI: 'Europe/Paris', SOX: 'America/New_York', NDX100: 'America/New_York' };
   const MKT_TZ = { 105: 'America/New_York', 107: 'America/New_York', 116: 'Asia/Hong_Kong', 176: 'Asia/Tokyo', 177: 'Asia/Seoul', 178: 'Asia/Taipei' };
   const secids = (sym) => { // Yahoo symbol -> Eastmoney secids to ask for
     if (sym === '^SOX') return ['251.SOX']; if (sym === '^NDX') return ['100.NDX100'];
@@ -135,7 +135,7 @@
       }
     }));
     // fallback: Tencent quotes (loaded as a script, so no CORS needed) for anything Eastmoney didn't return
-    const TC = (id) => { const [mk, c] = id.split('.'); return { '1.000300': 'sh000300', '1.000001': 'sh000001', '100.HSI': 'hkHSI', '100.SPX': 'usINX' }[id]
+    const TC = (id) => { const [mk, c] = id.split('.'); return { '1.000300': 'sh000300', '100.HSI': 'hkHSI', '100.SPX': 'usINX' }[id]
       || (mk === '105' || mk === '107' ? 'us' + c : mk === '116' ? 'hk' + c : mk === '176' ? 'jp' + c : mk === '177' ? 'kr' + c : null); };
     const miss = all.filter((id) => !got.has(id) && TC(id));
     if (miss.length) {
@@ -196,7 +196,7 @@
   const latest = latestOf(IDX);
   const GROUPS = ['Americas', 'Asia', 'Europe', 'Emerging markets'];
   const TGROUPS = ['United States', 'China', 'India', 'Japan', 'Korea & Taiwan', 'ASEAN', 'Europe', 'Global'];
-  const FALLBACK = { cac: ['sxxp', 'Europe-wide'], dax: ['sxxp', 'Europe-wide'], sx5e: ['sxxp', 'Europe-wide'], ftse: ['sxxp', 'Europe-wide'], hsi: ['csi', 'China markets'], csi: ['hsi', 'Hong Kong'], shcomp: ['csi', 'China markets'] };
+  const FALLBACK = { cac: ['sxxp', 'Europe-wide'], dax: ['sxxp', 'Europe-wide'], sx5e: ['sxxp', 'Europe-wide'], ftse: ['sxxp', 'Europe-wide'], hsi: ['csi', 'China markets'], csi: ['hsi', 'Hong Kong'] };
   const newsFor = (key) => { const own = NEWS[key] || []; if (own.length || !FALLBACK[key]) return [own, null]; return [NEWS[FALLBACK[key][0]] || [], FALLBACK[key][1]]; };
 
   // ================= status =================

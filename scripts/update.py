@@ -95,7 +95,6 @@ INDEXES = [
     # key, name, market, currency, group, feed label, fetcher, symbol
     ('spx', 'S&P 500', 'US', 'USD', 'Americas', 'Yahoo ^GSPC', 'yahoo', '^GSPC'),
     ('csi', 'CSI 300', 'China', 'CNY', 'Asia', 'Eastmoney 000300', 'eastmoney', '1.000300'),
-    ('shcomp', 'Shanghai Composite', 'China A-shares', 'CNY', 'Asia', 'Eastmoney 000001', 'eastmoney', '1.000001'),
     ('hsi', 'Hang Seng', 'Hong Kong', 'HKD', 'Asia', 'Yahoo ^HSI', 'yahoo', '^HSI'),
     ('kospi', 'KOSPI', 'Korea', 'KRW', 'Asia', 'Yahoo ^KS11', 'yahoo', '^KS11'),
     ('nifty', 'NIFTY 50', 'India', 'INR', 'Asia', 'Yahoo ^NSEI', 'yahoo', '^NSEI'),
@@ -168,8 +167,8 @@ def eastmoney_series(secid):
             j = json.loads(get(url, headers={'Referer': 'https://gu.qq.com/'}))
             k = j['data'][code]
             rows = [(d(x[0]), round(float(x[2]), 2)) for x in (k.get('day') or k.get('qfqday') or [])]
-            STATUS.setdefault('notes', []).append(f'{code} from Tencent quotes (Eastmoney unavailable)')
-            FEED_OVERRIDE[secid] = 'Tencent ' + code
+            STATUS.setdefault('notes', []).append('CSI 300 from Tencent quotes (Eastmoney unavailable)')
+            FEED_OVERRIDE[secid] = 'Tencent sh000300'
         except Exception as e2:  # noqa: BLE001
             errs.append(f'Tencent: {e2}')
             raise RuntimeError('; '.join(errs))
@@ -603,7 +602,7 @@ def update_ust_hist():
 
 # ---------- headlines ----------
 NEWS_Q = {
-    'spx': '"S&P 500" OR "Wall Street" stocks', 'csi': '"CSI 300" OR "China stocks" OR "Shanghai Composite"', 'shcomp': '"Shanghai Composite" OR "China stocks" OR "A-shares"',
+    'spx': '"S&P 500" OR "Wall Street" stocks', 'csi': '"CSI 300" OR "China stocks" OR "Shanghai Composite"',
     'hsi': '"Hang Seng" OR "Hong Kong stocks"', 'kospi': 'KOSPI', 'nifty': 'Nifty Sensex',
     'sxxp': '"STOXX 600"', 'sx5e': '"Euro Stoxx 50" OR "euro zone stocks" OR "European shares" OR "European stocks"', 'dax': 'DAX Frankfurt stocks',
     'ftse': '"FTSE 100"', 'cac': '"CAC 40" OR "French stocks" OR "Paris stocks" OR "Paris bourse"', 'eem': '"emerging markets" stocks MSCI',
