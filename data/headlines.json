@@ -8,12 +8,6 @@
     "published": "2026-12-12T13:17:00Z"
    },
    {
-    "title": "U.S. Stocks Slide on Inflation, Nvidia, AI Funding Fears",
-    "source": "WSJ",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOQVJUSE9rVWhfcGY5Ny1HMUNCYmZoNkhycVFlSHk2bDBEWFlqU0gzaUVoSmQ4dEpMbktwc203NF92bjNVUlY1cElZalRzeWpxczNnM0hRSHhFZDAwUWhTaDFOcVhCMFBJdjJnYmtMNkdyTm9taVVEcnA3ekN6dVJSQlRhcmpsbHV2dGtpZ244QnFhVDA4ZGQtSjFwdDI3cTBLQVE?oc=5",
-    "published": "2026-12-12T10:55:42Z"
-   },
-   {
     "title": "Wall Street’s ‘Less Hire, More Fire’ AI Strategy",
     "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbmh6MEZqcEVzX1p3MGFoVjdpX1c4YXNkZWhoekdNRmtDMWFFQ1prZGRpX2JKWHZGUkxQQTdJSXJlNk9yaUVSTUNhOW4ybzRma1F2VEgyai1MaXhVZ3d3dFRCUjlmUU91Qm5RRm1CWG5NOWZxN2JiMTJZOWxpZVNQWVVNU1dQMjNNUlRGT3g4N2ZMVC1KQnk2VDhyb09jZkRlZXVyS1VmR2pSVXB2b2o0M1l2VVFBTVJz?oc=5",
@@ -24,6 +18,12 @@
     "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOa2dTODBjOHJCRVd1Q3VVWE5RcThUbXRHT3R3TUtha3I3dElab3ZuOVI2cGlyY1d4ZXQ5ZWc2SXlNMmd2U3dfdlRqWThzV25sdFpZOF9zQTd5eXEzWWlkanV1bXJBLU5qTUtHbkNVUFlSZmdRNWpWR2Z3SnZWU1llSUZVNW1IcW13TXBRbldGbVVPUE1LdkxpVGl0STZmdnEwbVNaNVQ0OUdsaTJBUzR4Y3VhMHRYUXRmMXdxSFVrRQ?oc=5",
     "published": "2026-12-12T01:00:00Z"
+   },
+   {
+    "title": "U.S. Stocks Mixed as Major Indexes Slide for the Week",
+    "source": "WSJ",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQLVlld21lQ2g1NjNrRXgwRDY2dGFfazVDQ1huVll4S2VPY3hTUzFlN0VqWkwxcm1MSm5LTEtiRTBHdXFJYTFvTzdyMWRYNUItMFVXSUNjTHNCQmJYcVNOTmFQenZ3eGpTV013SDJwQ0VESExTd3NoN2wyX1Uyc0xiSG1Ba0NvdlRwRWxyOVJOV2NmWE1lck1nYW9hazU?oc=5",
+    "published": "2026-12-11T22:13:00Z"
    }
   ],
   "csi": [
@@ -147,7 +147,7 @@
   "sx5e": [
    {
     "title": "BlackRock, Pictet See European Stocks Trailing in AI Revival",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQd04tRXBsZDY1RG01Y1ZkV2N2UVZ0UktBN1NMbjMtU2g0T1JnSTBOUUZvcXFkS2RxcFhPLWRSVHd2MXZWbnlPWlZXUWdsOWdfdEJkRDdCdUxGM011OF9HQ2FyNWxTajNZWjlxLTlleExLSG11c2tPN01wLUVDc0xNYVlXcXlSRzhDM1R2NzFIR3ZOcTJ6QWhzMUgwMzg2N3IzX3ktR0lDcEoxbG5mZWZZ?oc=5",
     "published": "2026-12-12T09:00:00Z"
    },
@@ -159,7 +159,7 @@
    },
    {
     "title": "European Stocks Fall Most in Three Weeks on Mounting AI Fears",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaVZSaWM3TUlZWUVUOVVVeTlNeUtkNXFPbzI5TFlNRmE2UTNHcTZPMjR6UE1QTWN5Q3hrODk1cERYTkRRUlFNd0NhQm52VnRSdmNya2NvdGpOcVYyOHA2NWtCOVR6QTkzTzB3ZEVLMHVnRlcwcEdkUS1iTERua2VkUUlZdWpOZzRsTjJKb1Y4eFkwWVVZWVFIUFVCRjJFRXAzend0dllHNUtDbnVvYU9qNkpn?oc=5",
     "published": "2026-12-11T16:50:10Z"
    },
@@ -182,12 +182,6 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNM3RFa3BoOHR6VmZ1RVMybGFoYUFrcUh5bHlsdWgxQXR6Q0laeTRUbl9WczJLM3Q1V1VJU3RidFhTcWxCUG12Uy1OQi10MThTcG8zUWNKZnJRUTFuRUUtbXNHMWcyU0thdXJxdUdaS3hZZTBpMXVLTEdYNFl0eFdGcEFVV1VqYmJQTUJkUnhkN2ZNU0FLR3lPVGxwTGRCcUpOd2d1TktnZEhZQQ?oc=5",
     "published": "2026-12-10T17:25:34Z"
-   },
-   {
-    "title": "European shares end higher on defence boost ahead of Fed rate decision",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNckZldTZjaUNsVlo0bExITFhnU3ZZcnc0NXNHczFGX1Y3QmkwU1FKY3d4QTJHTGFISVAwTFBkSTVjTlgwa19vZmQ3WmJPdnVfenAwQzFZSmdienQ5aXJ0SWRnNTEtX1g2TzhWRW5veU02MUZ2YUNXSWRqemU3OE8wLUZWUTFwS2E0Y2wwZ01iN2pybXVxeGtNZ2hHTndpakpSdU5fWnhMVnJhTTF5b29MaQ?oc=5",
-    "published": "2026-12-09T17:38:08Z"
    }
   ],
   "ftse": [
@@ -272,13 +266,13 @@
   "credit": [
    {
     "title": "Global Credit Markets Are Bracing for Record Debt Supply in 2027",
-    "source": "Bloomberg",
+    "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUlhzZ3JLRUQtTU5IZmRZVHI2dVhoaTJ4VHduSTN5WGhoLXNwNi1CSVY4WGtpNUZ4dFRLSXJySm9jeEpuMWxxcTc5TE5vc0dmM09FM2R2SUdOMjVCMDBRcEV4TjQwd2hzNEJNSXdJb1kyclhRaEF5NU00Q08wcnFPMk1QZlZGcHdqU2pwQkt1UXdaa0J6UnZoU2NBRS1tQTR1aU5iMUhKd3luVmotNS1VWWVCYjRkZw?oc=5",
     "published": "2026-12-10T10:59:00Z"
    },
    {
     "title": "AI Build-Out Is Driving Credit Spreads Wider, HPS’ Puri Says",
-    "source": "Bloomberg",
+    "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZnowRk5lM08zcUQ1OS1mbVNxaXViNTh2cVhmUVV4aG84QUlGeG1hR0V2emdiOGdxUjlabUtOUEpKbkJXZUtGSjdxYk5mX0R6VXdiSHNCYjlxTV9aUW5GV2FPSG9ZTjl6NXdVbEVfakVnZUs0bGNucGNlNUlTWFlpSXI4dGp1ZC1NLTRBWkVtaldseXBULXRJY3o1NTJQUllFMTQ4c0xrSXM5ZmUtVXc?oc=5",
     "published": "2026-12-09T14:33:32Z"
    },
@@ -341,16 +335,16 @@
     "published": "2026-12-11T16:26:00Z"
    },
    {
-    "title": "WSJ Opinion: The Federal Reserve Raises Rates, Despite Donald Trump’s Objections",
+    "title": "Bitcoin Below $47,000 as Fed Rate Hike Sends Risk Assets Tumbling",
     "source": "WSJ",
-    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNeU81N2lWdU1NSU4xN3NBWVBUMHE1bFVyeVpnRTF0R3lZMl9mWDNSRzkzNUhzMmRoakpUYkM4YUdyX0RtVDQyc0FmWU9SSXpsVzFRNW94dmRRemxLNmZTbC1tV2NzR1VBZGt1ejJTcXljMzQtVVFaSzhHUE5yQzNiWHpnN2FYZUxtT2YxejVud2RpZTZaanNFblRyOXpYMkdBdVdwd1lHN0NxWEVxaktzdmhYOV9uUTlsTFMyS0FjbGtBUTV1S3hWb0l6dFVEd19FM295TzdWNW1OWVZlN3U5MDZZSmQ5QkNQdVlSVTFxUkxDLVE4V3VQa2xSWDQ2STg?oc=5",
-    "published": "2026-12-11T12:52:01Z"
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNTlVVTRNTE5hMVlROW50RDBpU0FPaS01SHVGREdFalF3U21vLXZ6US1pMFpQQ3hTYktudjFHVEdQNEx3ZTFFY1pxZkhKeDdxWlBVbjBUdWJWdjRLUGlORUQxMmxKMFlMTHJ2dXVUYnlWMkRmU0gzUlJIXzN3UjlhdnhDTnF4MjBTV2djRW9COUloRHJuZWw3d0RXQ0VjcF8tSmJlbVhTdWhrTDd3a09XMFF3?oc=5",
+    "published": "2026-12-11T08:16:00Z"
    }
   ],
   "cb_ecb": [
    {
     "title": "Economists Extend ECB Hike Predictions Into 2027 on Price Risks",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZ1o0TnNTNlVXcGhkRzR4Z3R6TVBqZno1QThxMUstYVBoa2syR2ZKTmNhelB2REx4VVJmOGNiN1ZsamlFeUNJQlRBcDh3Z0QtSWdrUFN3MFhlU2JKT3RMQ3l4dDc1b3J6a1dRWUVqbno3TW1lS1l3SXpaLUkxOHpGRzU2T3pBWlkyZGhaNlFJbWZPOXNyXzBSYzhFTVFRRFlLTFVGWkUxTVJjTUJURUNBa2lnb0M?oc=5",
     "published": "2026-12-11T05:15:00Z"
    },
@@ -362,6 +356,12 @@
    }
   ],
   "cb_boe": [
+   {
+    "title": "BoE to hike rates to 4.25% on December 17, majority view flips from hold",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPZ0kzVE8yY1BjS05ub0FWSWNyN2t5dTNJclFaTlhSb3JRSWYyM1hQWlBLVUdLWHNENVBTRnVZMWFDRk95dWtiUGllLXJudHFvN3pwd2RRSWxvbFZMNW5QUE1kSWhfSm1Bd19oN1dnXzI5dHUwWmZROEE1Y21DM2xrV19JLXRZekdCYUlpTk1wMWlMLUJEOXhpZGRCWnlZQQ?oc=5",
+    "published": "2026-12-11T17:06:58Z"
+   },
    {
     "title": "Healey Open to Diverse Views on New Bank of England Rate-Setters",
     "source": "Bloomberg.com",
@@ -378,13 +378,7 @@
     "title": "Standard Chartered says Bank of England to raise interest rates next week",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcngwQlFwTDB3aER4anZrMzd4cXlOYVRBSXZwdGhmT1daVEwtRFdQTVE5ZVNNR3gxWU1fNF9zOE44cl92aTlJSktyR0hDWkVPaGlpZWxTeUl1ckxBdlF3OUtjbGRLRGFwTXRoYjZRdzdNLXFtR2RjdmVqT0xhVVdTc0VmYTdmZUxqZ1JmelhBcHh5WFRUSno3NVZlUnJMcThia3ZGTkZlZGhiM1F3QTdobVp5UGdFUmRUaHc?oc=5",
-    "published": "2026-12-11T05:55:29Z"
-   },
-   {
-    "title": "BoE to hold rates at 4.00% on December 17, says narrow majority of economists: Reuters poll",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQREd4SGhUZXEzaWRiLU1ZX0lpRUx1NGF1aUlDVGU1YkhjMDdtVE1WUjluMEFCWmdtaDg5ckFCWHFGMmVlRmVoakJIZ2NCVW1XTGZTeE9rNEVQamJDR1FHaHM2SHl6Qkx0dXJHSldUVGdHeFhRMHRZTC1yUlR5aDVSa3ZsaGV6cktLeXFhNnF4bW9JNENsUkZyR3Zpa3ZPcS1maGJOMF8zMA?oc=5",
-    "published": "2026-12-10T14:48:51Z"
+    "published": "2026-12-11T05:52:00Z"
    }
   ],
   "cb_boj": [
@@ -447,10 +441,10 @@
     "published": "2026-12-11T05:15:01Z"
    },
    {
-    "title": "Repo hike may weigh on loans for consumption, not biz: SBI Chairman Setty",
-    "source": "Business Standard",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQUVpHTVBTQ0lEZVdKMWRRTEtZRGg3V1N5V2VIOFdwbTZpRXFGYUVBeEl4aHU3aHh2S2JFRkVQc3pxTkpOWnJ6WEZLRUhJSGNGMldYTDI1ZWwtWlNPa1VVc3NlN3RCMDF0RWg5X1FWNDU0clBNblFjV256Y0lkMWxiWnhCWVZvX21Od0kwYWY3UndqT2oyMEI1Q0ptaXBLai1fX3JtZDJMdmxMWVZsbzdqRVdnbm1fUVI4eXk2dTN2eGlqTzdXbUZZNHhGeWQyclR3dDZfd9IB2gFBVV95cUxPdzZQWWJjVV9uMUpaUW5vQXF1QTYteHV3aFpXSEhQajR3TFEzcGwzSHBITjRadnkzNVF0SnFralVoNkRCMFp4Szh0cFJ4ZmFlbnd6ZzhFc1pYOEZiVW9uTGZZa0JtdmtUa2haeEl3SFVNM3RRamRkWG9DM0RtWnZJbnZxdDNRWFNJbllkU05MYVZfbmQydndYOTlrZHpkeVdpUEI1b3lJMXJxOXNsWEFpbkFscF9LTFpaeUpKY1FRYTE2X3RVcG5CRHZKSVVsc3RmTVJGbkh6U003Zw?oc=5",
-    "published": "2026-12-09T17:32:29Z"
+    "title": "Can A 7.5% FD Interest Rate Beat Inflation After Tax As RBI Raises Repo Rate?",
+    "source": "NDTV Profit",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNTZ3bldBbGFnNmhrLUZkb1JhU1dpMk4ySmVWOVE2Z3liaFF4OE9oVnE1d1Y4Zk5RcFZpTkt5Q2dWT2wxWnBKaHZjdFlhTU1SSGlYZXVDUWg5VkYxLWpJMklfSTkydmh3ZGR1ZU1YeGRtNnA0LVpoRmdoUWptSFJWdzFhVlB5WjVYRkxWNENsQ3lUZlZtYjZvSnhMNXBqWnBHWlJkc1lmdXZGX1VPVXM4MzVGMjhvd3h2QU1OM1BGeGNTOGPSAcsBQVVfeXFMT2VQRjlGNnZEYndhdGI4Tm00UllsQ2loTHh1MHdndmpMbGR2YkhqM1NwOWlqdkJBR0VadTRMeDdwUk5FajJDdkpmekZOREN4aVRMaTVZcW5vLWJsSFNYVmhuQ0JINXBocjhncXBmNW9nblgyNFlOWFd1UUFGV1IzQW8zNXl2Ym1MYUJMeUZUa3h6bnFLOVlNY1cwci1iRndEbWF1MENRN3J0WE5IZ2pLQklnMjUtYy04RG5Ta2NiT2hla18wb0xqSVRoNVU?oc=5",
+    "published": "2026-12-10T06:03:12Z"
    }
   ],
   "cb_bok": [
@@ -477,8 +471,14 @@
    {
     "title": "Temasek’s Mapletree Investments said to have filed for Singapore IPO: Bloomberg",
     "source": "The Business Times",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPczhXTVNubHlVLWRYRFg0UUE4RjNfbGhTbGptcTVBSFN1UFBMS2tqekR1eEZrVlFoS2RfRG03aTRiV2FCYjZRekYwNnRHNXNpR2RndG95ZjBzTUNpemVkWFEtZXpfZk5OSU56ai1pWnJDUXlqaHJrRmJQaWhjVFBCQl9uNXdFcnBURVZBWXhhdWtWaVNoQlNiVVZkalFnMkN6X181OFFhbzlyVXp0TjlqTzZLYUdjeG9sNERjRXhn?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNU5fbDdnMHpHSnU0RWsxUjd4bjljRDhHR25MZ0NVbS1xSUhDdm9pSXRMMFhCZGtoZUs5Y3lQSHhZNnduOFpicFBINXBTUWJ0Um13MVRPUmJMQW1wcjJ2eG03anFyR2hFNUJiVjQ4dS02NGM2UlU5cVdsckxmU2NuWE9iZkVNMUxkWENBbXJvVkMxN3hNeVZtU2ZwalhWOEZtQjlsaFZET2xLTDRzak1OYU1R?oc=5",
     "published": "2026-12-11T12:37:00Z"
+   },
+   {
+    "title": "Temasek’s Mapletree said to have filed for Singapore IPO",
+    "source": "The Edge Singapore",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYnMxSGNCaXRsSGk0MXI0UGcwTU9mVjZnb3VyYzFVSHlyWFpDT3FJNXB2a25scVBIVjZZNEY3X2xIX2JXVHloWWgwczdSSWVMOVAwTEhVUTZXcXJGOUdLdmRnREJRbXV0ODM2N3pZOHNmbTg3SFhEZk1WLWhzVlV1NlF1QjBJaEhPdnlpdjh6YkxmNVVF?oc=5",
+    "published": "2026-12-11T10:30:16Z"
    },
    {
     "title": "Gold holds decline as stubborn US inflation fuels rate hike bets",
@@ -489,8 +489,14 @@
   ],
   "th_us_semis": [
    {
+    "title": "What did China get out of the Jensen Huang affair? The looming questions that need answers",
+    "source": "The Guardian",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMWMtcmVCTGhZVHBhZTFUMWpNOTEyZ1ZGTEFDTlp0Tl9ZZ3RLbllkaUpBNEtsNWhINGZSbW9wYi0yZl84WjQwVHhRcXhwWm5ZTy1MbTI3ZHEyOWZQRENsdWh4ejI0S2JUX0xRR2tKUUtldjlxY1VZaUxvZm9QUHQtZ09FdHljMzU3M3BNdA?oc=5",
+    "published": "2026-12-12T17:07:00Z"
+   },
+   {
     "title": "Watch Nvidia’s Business Model Faces Major Overhaul",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxORzZaTWtnMHRya2F3RnJSZllYa2NobzBvMlQxQmlhRkZTbmZDSEpBVjliWjhnMEFkbXBuRGZ2Rk5UanE2YWFSX3J6TVBTN1lDWXdBRi13bUFXcHlCTDNTR09LNnd2bG5DbnVDVkcwaVBici1iaVpnMzdHR1MwQUNuM2hoQ2o0OWhUeEZrQlRjb2dOc3FWWVNBVlZpRUpBa0Va?oc=5",
     "published": "2026-12-12T12:59:53Z"
    },
@@ -505,17 +511,11 @@
     "source": "NPR",
     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOV3Rkc25vTjVDQWpfN3RfZ2Jnb0lLVzd3SUk5S2daVGlfamR4S1hsRHptajlmdHVRaU9PWjlFbXNMZHhOZkJ2eGlGc0NzcVN4VkZUTHZyMDdXVUczMEJrN09PbkQ5SGk0MDk5elhhY05qd2hfUU1TZGl4d3BEeHUzS3RaQ05fbEsxcVB2SmpzbjVSUU14aThHZ2poY2IxX2JlSG1HbVpsUFZJbVZwM2RQU1hNSVhGa0lSZkRrTG45UnM?oc=5",
     "published": "2026-12-12T12:40:31Z"
-   },
-   {
-    "title": "Alice 'Boss Huang' ran a Megaspeed-linked Chinese firm for months after her official departure. It didn't end well.",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOMll2MWJrRUU5RTdaSjVsdUdjdzJiZU0xSmhXTGNLamNYdTZEUDBtZ0gzd2M0TWhqczlULWhVdXEyLWFHMjJGUmYzbXhwSzk5LWcyTHR2SjBHYWpKVFhTUS1YUkFlTmsxZGJWeFF0ejVaSmRrTXI2STlHS1hOZjNvT0ZhaXo3cVJRWFpjRGFTSk5ESXpKU2pBUkhIRVh4Y1VzM3FqQldOZ2RhN192NC1LbHlwb0p3YkNfU3dsVzJFaW5ocm10?oc=5",
-    "published": "2026-12-12T12:31:14Z"
    }
   ],
   "th_us_tech": [
    {
-    "title": "Anthropic and 4 Other Stocks Are Joining the Nasdaq 100—and These 5 Are Leaving",
+    "title": "Anthropic Is Joining the Nasdaq 100—and CoreWeave Is Getting the Boot",
     "source": "Barron's",
     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcmR5UzhTYkZjNXRkQmRzLURnRV95S1V0M2dTZDFFcEwwX1NnVl9BVU1PdzVNOW5XOEFCY1FHeWlJWDA0eUM1dEpCRGhYcU5GUVMxWlhxQjh5alFqNVBuNVhHQkpXNEV3YUMzaEljNzIwWm9oMkg5bmZQUDgydUtWOFYtN0k?oc=5",
     "published": "2026-12-12T16:18:00Z"
@@ -534,7 +534,7 @@
    },
    {
     "title": "Anthropic to Enter Nasdaq 100, CoreWeave Exit in Index Reshuffle",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMjZKWno2eHJod2Nyb290UGpkREg5WVM3TFFTNTFoZ2VUS3hpYjVNZ2VlQlBrTWpXdVJGRTdYNTVrMTg1bXg4UllLWGI0OVROd3BJeHpNSE1pbG9Vczhpelo0akxJd1VvV0NBeVlWVVFobmp6dUt6TzN4SEUxOWxWUnAzZzZxRzRtTWRHWm9QNjY4SkZ3MmhBMHJEa2lNZ2dGcUdHTkhmeHpyLVVkcy1SY0d5VTc?oc=5",
     "published": "2026-12-12T01:43:00Z"
    }
@@ -561,10 +561,10 @@
   ],
   "th_us_bank": [
    {
-    "title": "Plunging US Bank Stocks a Dangerous Sign for Market and Economy",
-    "source": "Bloomberg.com",
+    "title": "Plunging Bank Stocks Are a Dangerous Sign for Market and Economy",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbmloZUx5QWJsbHN0LXBSOFpNRktDTVcwQ093UVVKSTB5WVRSaGtwaFJOR3QwbFl5bV9pMDhVSkJpdjVRZ0wtcnowdlFZWGJ0VEdqTnJFRFZjS1dVY0JOYm1LVWFleWo0OF9Pc215NkEwOHV4VWMya2g4UWtESmltSjRiOEhqSlhWcVV0SW5RMVowSzdMN1NwdkRMSWZYUGFLeGVXbkFCUWRTQldwbHJwS0hraE8xQQ?oc=5",
-    "published": "2026-12-12T14:30:00Z"
+    "published": "2026-12-12T18:14:21Z"
    },
    {
     "title": "Scoop: Tecsys working with JPMorgan on sale",
@@ -633,18 +633,6 @@
     "source": "MarketWatch",
     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTzFxeXpYY3QyX0JNVWNtaV9rMGJ0SkREem04QUQ5NmRyZXcyUVd4STNhRElmTFZyT2hZVUtsdno2NjdHUDBWSXhiRWFIdlE0eUNUV0YxeVJNSmNqZ1hEM3RuX2hLWUNmM2M3LWprSlA4WHh6ZWtIVVdmYzQ5R1gwdGM2VFNwM21peGRnVHBkbEV5LW1kR2U5QW9DSU9HX3o3RE52am9DaW4yMVRGbkppT0ZHaS1PRUIwZHB1ejNRRUFxb0xtd2pRZm9n?oc=5",
     "published": "2026-12-09T21:40:00Z"
-   },
-   {
-    "title": "Ron Wyden Backs Medicare for All and Plans a Hearing on Health Insurers",
-    "source": "Barron's",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaEI0bC12Y0w0LV81enN2SzNwWnBNMUVtZExMbVFLeWZRX0tpYjVqNXd1czV4eXAtLWstZ3EteE4tdkF6aGx3cDNkUmdUTFctZk1BMnBQenhmNUN4dFJWMXVQYmpjMTBPLUFlRFp3M2FFcktLWFRlZHRSbHVzMmJtQ01yd0tURVdibzFfZ3BMY1AxVFl5T0hUOHRRUQ?oc=5",
-    "published": "2026-12-09T18:50:00Z"
-   },
-   {
-    "title": "General insurers post 14% premium growth in Nov",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNaEZTdnljanpMWWZON1JDbUNCLUNvc0Ywd21WQWw3QktPd0YwV1IzVUdycmxxLUxhODFJYnFIWjdqM0FLaDdVRTEydlZhdHJYbUNJNm9DVVdsUjM0cXNhejYyalBCZUZGTkFqUjUtUnAtaWRZeE9CdkFrdDZ3RlRCTXZFUUdXckJiMnZLaVZzc2FydjJCVVI4V191Z29nZmQ5UWdLZmpUN05rblZOOUZpTTZCNHYyOTFEdDBUb2s3Z2xzNmc1VkVjbk41aVfSAdIBQVVfeXFMUHNVN2dOa3hZMFY0RjR3Q0FreEEyR094eEVYVFVOV1B4SDBDNk5xOV81b2NuaV9IRjlZNlBYeFc5anh6eGU1YUpDRVdhdHNxYnd4U3RyRm8tcng1blFzX1g1UVZtQXVkdXBrc2tIeHYwYVJUZThGRm05eGo0bkdVck5YRzZLOE1RQ3MyVTBPbWZEc1c0d0JRYi13M2p3SUVWQXBkUlFSYW81Mk5DOS1McV9oamFrM0traXpzcW5RLXU1SHM1NnNTczZvZ3JNMS1QWjdB?oc=5",
-    "published": "2026-12-09T18:45:20Z"
    }
   ],
   "th_us_esg": [
@@ -977,6 +965,6 @@
   ],
   "th_gl_clean": []
  },
- "updated": "2026-12-12T17:22:09Z",
+ "updated": "2026-12-12T19:29:31Z",
  "source": "Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)"
 }

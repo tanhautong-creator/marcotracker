@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-12T17:22:09Z",
+ "run_at": "2026-12-12T19:29:31Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -307,7 +307,7 @@
   },
   "news:dax": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:ftse": {
    "ok": true,
@@ -363,7 +363,7 @@
   },
   "news:cb_mas": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_us_semis": {
    "ok": true,
@@ -395,7 +395,7 @@
   },
   "news:th_us_hc": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:th_us_esg": {
    "ok": true,
