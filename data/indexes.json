@@ -32,7 +32,7 @@
    "market": "China",
    "currency": "CNY",
    "group": "Asia",
-   "feed": "Tencent sh000300",
+   "feed": "Eastmoney 000300",
    "as_of": "2026-12-11",
    "close": 3989.75,
    "base_1d": 4016.95,
@@ -51,33 +51,8 @@
    "base_1y_date": "2025-12-11"
   },
   {
-   "key": "shcomp",
-   "order": 2,
-   "index": "Shanghai Composite",
-   "market": "China A-shares",
-   "currency": "CNY",
-   "group": "Asia",
-   "feed": "Tencent sh000001",
-   "as_of": "2026-12-11",
-   "close": 3629.1,
-   "base_1d": 3652.71,
-   "base_1d_date": "2026-12-10",
-   "base_1w": 3618.69,
-   "base_1w_date": "2026-12-04",
-   "base_1m": 3680.64,
-   "base_1m_date": "2026-11-11",
-   "base_3m": 3888.11,
-   "base_3m_date": "2026-09-11",
-   "base_6m": 3987.01,
-   "base_6m_date": "2026-06-11",
-   "base_ytd": 3968.84,
-   "base_ytd_date": "2025-12-31",
-   "base_1y": 3873.32,
-   "base_1y_date": "2025-12-11"
-  },
-  {
    "key": "hsi",
-   "order": 3,
+   "order": 2,
    "index": "Hang Seng",
    "market": "Hong Kong",
    "currency": "HKD",
@@ -102,7 +77,7 @@
   },
   {
    "key": "kospi",
-   "order": 4,
+   "order": 3,
    "index": "KOSPI",
    "market": "Korea",
    "currency": "KRW",
@@ -127,7 +102,7 @@
   },
   {
    "key": "nifty",
-   "order": 5,
+   "order": 4,
    "index": "NIFTY 50",
    "market": "India",
    "currency": "INR",
@@ -152,7 +127,7 @@
   },
   {
    "key": "sxxp",
-   "order": 6,
+   "order": 5,
    "index": "STOXX Europe 600",
    "market": "Europe",
    "currency": "EUR",
@@ -177,7 +152,7 @@
   },
   {
    "key": "sx5e",
-   "order": 7,
+   "order": 6,
    "index": "Euro Stoxx 50",
    "market": "Eurozone",
    "currency": "EUR",
@@ -202,7 +177,7 @@
   },
   {
    "key": "dax",
-   "order": 8,
+   "order": 7,
    "index": "DAX",
    "market": "Germany",
    "currency": "EUR",
@@ -227,7 +202,7 @@
   },
   {
    "key": "ftse",
-   "order": 9,
+   "order": 8,
    "index": "FTSE 100",
    "market": "UK",
    "currency": "GBP",
@@ -252,7 +227,7 @@
   },
   {
    "key": "cac",
-   "order": 10,
+   "order": 9,
    "index": "CAC 40",
    "market": "France",
    "currency": "EUR",
@@ -277,7 +252,7 @@
   },
   {
    "key": "eem",
-   "order": 11,
+   "order": 10,
    "index": "MSCI Emerging Markets (EEM ETF)",
    "market": "EM proxy",
    "currency": "USD",
@@ -301,5 +276,5 @@
    "base_1y_date": "2025-12-11"
   }
  ],
- "updated": "2026-12-12T07:56:45Z"
+ "updated": "2026-12-12T09:39:37Z"
 }
