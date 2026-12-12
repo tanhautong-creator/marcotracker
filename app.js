@@ -634,31 +634,51 @@
   const mchg = (r, a, b) => { if (!isnum(a) || !isnum(b)) return null; return r.unit === 'k' ? Math.round(a - b) : Math.round((a - b) * 10) / 10; };
   const mchgTxt = (r, c) => c === null ? '—' : (c > 0 ? '+' : c < 0 ? '−' : '±') + (r.unit === 'k' ? Math.abs(c) + 'k' : Math.abs(c).toFixed(1) + 'pt');
   const mon = (iso) => fmt(iso, { month: 'short', year: '2-digit' });
+  // what each reading means for the Fed: dir = +1 if a higher reading pushes rates up; thr = change treated as "little change"
+  const MINFO = {
+    unrate: { full: 'Unemployment Rate', dir: -1, thr: 0.05, what: 'Share of people who want a job but can\'t find one.', why: 'Rising unemployment means a cooling economy, giving the Fed room to cut; falling unemployment points to a hot job market and higher rates.' },
+    nfp: { full: 'Nonfarm Payrolls (NFP)', dir: 1, thr: 25, what: 'Jobs added or lost in the month, excluding farm workers (whose hiring is seasonal and noisy). Released the first Friday of each month.', why: 'Strong hiring keeps wages and spending up, so the Fed leans to higher rates; weak or negative numbers point to cuts.' },
+    cpi: { full: 'Consumer Price Index (CPI)', dir: 1, thr: 0.05, what: 'How much a basket of everyday goods and services costs versus a year ago: the headline inflation rate.', why: 'Inflation above the Fed\'s 2% goal pushes it to raise or hold rates; falling inflation makes room for cuts.' },
+    core_cpi: { full: 'Core CPI', dir: 1, thr: 0.05, what: 'CPI without food and energy. "Core" strips out these volatile prices to show the underlying trend.', why: 'The Fed watches core more than headline because it is stickier: rising core inflation is a strong signal for higher rates.' },
+    core_pce: { full: 'Core PCE Inflation', dir: 1, thr: 0.05, what: 'Personal Consumption Expenditures price index, excluding food and energy. A broader inflation measure from the Commerce Department (BEA).', why: 'This is the Fed\'s official 2% target measure, so it matters most for rate decisions: higher means more hikes.' },
+    wages: { full: 'Wage Growth', dir: 1, thr: 0.05, what: 'Average hourly earnings of private-sector workers versus a year ago.', why: 'Fast pay rises feed into prices (especially services), so higher wage growth pushes the Fed towards higher rates.' },
+  };
+  const msig = (r) => { const m = MINFO[r.key] || { dir: 1, thr: 0 }; const c = mchg(r, r.latest, r.prev); if (c === null) return 0; const x = m.dir * c; return x > m.thr ? 1 : x < -m.thr ? -1 : 0; };
+  const SIG = { 1: ['hawk', 'Points to higher rates'], 0: ['flat', 'Little change'], '-1': ['dove', 'Points to lower rates'] };
+  const legend = () => { const l = el('div', 'sig-lg'); l.append(T('Colour = what the latest change means for Fed rates: '));
+    [[1, 'higher rates (hawkish)'], [-1, 'lower rates (dovish)'], [0, 'little change']].forEach(([k, t]) => { const x = el('span', SIG[k][0]); x.append(el('i'), T(t)); l.append(x); });
+    l.append(T(' This differs from the green-is-up colours used elsewhere.')); return l; };
   if (MAC.length) {
     for (const r of MAC) {
-      const k = el('div', 'kpi'); const c = mchg(r, r.latest, r.prev);
-      k.append(el('small', null, r.name + ' · ' + mon(r.period)), el('b', null, mfmt(r, r.latest)), el('em', c > 0 ? 'pos' : c < 0 ? 'neg' : '', mchgTxt(r, c) + ' vs ' + mon(r.prev_period)));
+      const k = el('div', 'kpi sigk ' + SIG[msig(r)][0]); const c = mchg(r, r.latest, r.prev);
+      k.append(el('small', null, r.name + ' · ' + mon(r.period)), el('b', null, mfmt(r, r.latest)), el('em', null, mchgTxt(r, c) + ' vs ' + mon(r.prev_period)));
+      tip(k, (MINFO[r.key] || {}).what || r.note);
       $('ov-macro').append(k);
     }
-    $('ov-macro-asof').textContent = 'Latest released month for each. Source: FRED (BLS, BEA); checked ' + sgt(D.macro.updated) + '.';
+    $('ov-macro').after(legend());
+    $('ov-macro-asof').textContent = 'Latest released month for each; tap Details for what each one means. Source: FRED (BLS, BEA); checked ' + sgt(D.macro.updated) + '.';
+    $('macro-list').before(legend());
     for (const r of MAC) {
+      const m = MINFO[r.key] || {}; const sg = msig(r);
       const it = el('div', 'mac-it'); const c1 = mchg(r, r.latest, r.prev), c12 = mchg(r, r.latest, r.year_ago);
-      const top = el('div', 'item-top'); const a = el('div'); a.append(el('h3', null, r.name), el('small', null, r.note));
-      const b = el('div', 'val'); b.append(el('b', null, mfmt(r, r.latest)), el('small', null, mon(r.period) + (r.stale ? ' · stale' : '')));
+      const top = el('div', 'item-top'); const a = el('div'); a.append(el('h3', null, m.full || r.name), el('small', null, r.note));
+      const b = el('div', 'val'); b.append(el('b', SIG[sg][0] + '-t', mfmt(r, r.latest)), el('small', null, mon(r.period) + (r.stale ? ' · stale' : '')));
       top.append(a, b); it.append(top);
+      if (m.what) { const ex = el('div', 'mac-ex'); ex.append(el('p', null, m.what)); const w = el('p'); w.append(el('b', null, 'Rates: '), T(m.why)); ex.append(w); it.append(ex); }
       const st = el('div', 'chips');
-      st.append(el('span', 'pill', 'Prior ' + mfmt(r, r.prev) + ' (' + mon(r.prev_period) + ')'));
-      const p1 = el('span', 'pill ' + (c1 > 0 ? 'pos' : c1 < 0 ? 'neg' : ''), mchgTxt(r, c1) + ' vs prior'); st.append(p1);
-      if (r.unit !== 'k') { const p2 = el('span', 'pill ' + (c12 > 0 ? 'pos' : c12 < 0 ? 'neg' : ''), mchgTxt(r, c12) + ' vs year ago'); st.append(p2); }
+      st.append(el('span', 'pill sig ' + SIG[sg][0], SIG[sg][1]));
+      st.append(el('span', 'pill', 'Prior ' + mfmt(r, r.prev) + ' (' + mon(r.prev_period) + ') · ' + mchgTxt(r, c1)));
+      if (r.unit !== 'k') st.append(el('span', 'pill', mchgTxt(r, c12) + ' vs year ago'));
       it.append(st);
       const ch = el('div', 'chart mini'); it.append(ch);
       const data = r.hist.map((x) => ({ date: x[0], v: x[1] }));
-      const draw = () => lineChart(ch, { data, x: (q) => ms(q.date), yfmt: (v2) => r.unit === 'k' ? Math.round(v2) + 'k' : v2.toFixed(1) + '%', series: [{ k: 'v', label: r.name, color: 'var(--c0)' }], height: 130 });
+      const col = sg > 0 ? 'var(--bad)' : sg < 0 ? 'var(--ok)' : 'var(--ref)';
+      const draw = () => lineChart(ch, { data, x: (q) => ms(q.date), yfmt: (v2) => r.unit === 'k' ? Math.round(v2) + 'k' : v2.toFixed(1) + '%', series: [{ k: 'v', label: m.full || r.name, color: col }], height: 130 });
       redraws.push([ch, draw]);
       const src = el('span', 'rsrc'); src.append(T('Source: '), link(r.url, 'FRED ' + r.series)); it.append(src);
       $('macro-list').append(it);
     }
-    $('macro-src').textContent = 'Each figure is the latest month released; charts show 3 years. Checked automatically ' + sgt(D.macro.updated) + '. Green = higher, red = lower, as elsewhere on this page.';
+    $('macro-src').textContent = 'Each figure is the latest month released; charts show 3 years, coloured by the latest reading\'s signal. The signal compares the latest month with the one before; it is a guide, not a forecast, and the Fed weighs many data. Checked automatically ' + sgt(D.macro.updated) + '.';
   } else { $('ov-macro').append(el('p', 'k', 'Indicators unavailable right now.')); $('macro-card').hidden = true; }
 
   // ================= INCOME: news =================
