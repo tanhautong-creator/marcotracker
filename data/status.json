@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-12T11:22:02Z",
+ "run_at": "2026-12-12T13:36:39Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -307,7 +307,7 @@
   },
   "news:dax": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:ftse": {
    "ok": true,
@@ -327,7 +327,7 @@
   },
   "news:credit": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:bonds": {
    "ok": true,
@@ -339,7 +339,7 @@
   },
   "news:cb_ecb": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:cb_boe": {
    "ok": true,
@@ -359,7 +359,7 @@
   },
   "news:cb_bok": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:cb_mas": {
    "ok": true,
@@ -423,11 +423,11 @@
   },
   "news:th_in_cons": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:th_in_pharma": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_jp_ai": {
    "ok": true,
@@ -459,7 +459,7 @@
   },
   "news:th_eu_lux": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_eu_def": {
    "ok": true,
