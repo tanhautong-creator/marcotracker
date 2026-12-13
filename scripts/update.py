@@ -1038,7 +1038,18 @@ def update_macro():
             fail('macro:' + key, e)
             if key in old:
                 o = dict(old[key]); o['stale'] = True; rows.append(o)
-    save('macro.json', {'rows': rows, 'updated': STATUS['run_at']})
+    # real GDP growth, year on year, for the Bank House Views comparison (kept outside rows so the macro cards don't change)
+    gdp = (load('macro.json', {}) or {}).get('gdp')
+    try:
+        s = fred('GDPC1', start); mp = dict(s)
+        v = [(dt, round((val / mp[date(dt.year - 1, dt.month, 1)] - 1) * 100, 1)) for dt, val in s if date(dt.year - 1, dt.month, 1) in mp]
+        q = (v[-1][0].month - 1) // 3 + 1
+        gdp = dict(latest=v[-1][1], period=v[-1][0].isoformat(), label=f"{q}Q{v[-1][0]:%y}", series='GDPC1', url=F + 'GDPC1', note='Real GDP, % change from a year earlier')
+        ok('macro:gdp', f"{gdp['latest']}% y/y {gdp['label']}")
+    except Exception as e:  # noqa: BLE001
+        fail('macro:gdp', e)
+        if gdp: gdp['stale'] = True
+    save('macro.json', {'rows': rows, 'gdp': gdp, 'updated': STATUS['run_at']})
 
 
 def main():

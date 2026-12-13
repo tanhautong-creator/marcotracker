@@ -7,16 +7,16 @@
 <meta name="color-scheme" content="light dark">
 <title>Macro Tracker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22l6-6 5 4 9-10' stroke='%234cc38a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1213d">
+<link rel="stylesheet" href="style.css?v=1213e">
 </head>
 <body>
 <header class="top">
   <div class="top-row">
     <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t">Macro Tracker</span></div>
-    <div class="mode" role="group" aria-label="Section">
-      <button type="button" data-mode="markets">Markets</button><button type="button" data-mode="research">Research</button>
-    </div>
-    <button type="button" class="btn" id="refresh" aria-label="Reload latest data">↻<span class="btn-t"> Refresh</span></button>
+    <button type="button" class="btn" id="refresh" aria-label="Reload latest data">↻ Refresh</button>
+  </div>
+  <div class="mode" role="group" aria-label="Section">
+    <button type="button" data-mode="markets">Markets</button><button type="button" data-mode="research">Bank House Views</button>
   </div>
   <div class="status" id="status">Loading data…</div>
   <nav class="tabs" role="tablist" aria-label="Sections">
@@ -199,7 +199,7 @@
   <!-- ================= BANK OUTLOOKS ================= -->
   <!-- ================= RESEARCH: BANK OUTLOOKS ================= -->
   <section class="panel" id="outlooks" hidden>
-    <div class="head"><h1>Bank Outlooks 2027</h1><p class="dates" id="ol-dates">—</p></div>
+    <div class="head"><h1>Bank House Views 2027</h1><p class="dates" id="ol-dates">—</p></div>
     <div id="ol-root" class="ol-lg">
       <span><i class="sg b"></i>Bullish</span><span><i class="sg n"></i>Neutral</span><span><i class="sg r"></i>Bearish</span><span><i class="sg x"></i>Not stated</span>
     </div>
@@ -212,9 +212,13 @@
       <section class="card"><div class="card-h"><h2>Bonds: IG vs HY</h2></div><div id="ol-credit"></div></section>
     </div>
     <div class="grid2">
-      <section class="card"><div class="card-h"><h2>Targets vs Today</h2></div><div id="ol-nums"></div>
-        <p class="k" id="ol-nums-k"></p></section>
-      <section class="card"><div class="card-h"><h2>US Macro &amp; Fed, 2027</h2></div><div id="ol-macro"></div>
+      <section class="card"><div class="card-h"><h2>S&amp;P 500: End-2027 Targets</h2></div>
+        <div class="ol-stats" id="ol-spx-now"></div>
+        <div id="ol-spx"></div>
+        <p class="k" id="ol-spx-k"></p></section>
+      <section class="card"><div class="card-h"><h2>US Macro &amp; Fed: 2027 Forecasts</h2></div>
+        <div class="ol-stats" id="ol-mac-now"></div>
+        <div id="ol-macro"></div>
         <p class="k" id="ol-macro-k"></p></section>
     </div>
   </section>
@@ -243,7 +247,7 @@
   <footer class="foot" id="foot"></footer>
 </main>
 <div class="tip-pop" id="tip" hidden></div>
-<script src="app.js?v=1213d"></script>
-<script src="outlooks.js?v=1213d"></script>
+<script src="app.js?v=1213e"></script>
+<script src="outlooks.js?v=1213e"></script>
 </body>
 </html>
