@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-13T21:23:59Z",
+ "run_at": "2026-12-13T21:43:58Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -280,6 +280,10 @@
   "macro:gdp": {
    "ok": true,
    "detail": "2.3% y/y 3Q26"
+  },
+  "macro:fed_hist": {
+   "ok": true,
+   "detail": "148 points"
   },
   "news:spx": {
    "ok": true,
