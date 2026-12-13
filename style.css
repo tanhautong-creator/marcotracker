@@ -258,3 +258,7 @@ tr.det td{padding:0 0 12px!important;background:var(--soft);text-align:left;whit
   .ol-bank{font-size:12.5px}
   .tab{font-size:14px;padding-left:2px;padding-right:2px}
 }
+.ol-srcl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.ol-srcl li{display:flex;gap:7px;align-items:baseline}
+.kind{flex:0 0 40px;text-align:center;font-size:10.5px;font-weight:700;border-radius:4px;padding:0 4px;border:1px solid var(--line);color:var(--muted)}
+.kind.pdf{color:var(--ok);border-color:var(--ok)}

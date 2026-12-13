@@ -7,30 +7,37 @@
    "name": "J.P. Morgan",
    "short": "JPM",
    "date": "2026-12-07",
-   "title": "2027 Market Outlook: Resilient markets, evolving risks",
+   "title": "J.P. Morgan AM 2027 Investment Outlook and Global Research 2027 Market Outlook",
    "links": [
     [
-     "Global Research outlook",
-     "https://www.jpmorgan.com/insights/global-research/outlook/market-outlook"
+     "J.P. Morgan AM 2027 Investment Outlook (PDF)",
+     "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/market-insights/investment-outlook-2027.pdf",
+     "pdf"
+    ],
+    [
+     "Global Research 2027 Market Outlook",
+     "https://www.jpmorgan.com/insights/global-research/outlook/market-outlook",
+     "page"
     ],
     [
      "Private Bank Outlook 2027",
-     "https://privatebank.jpmorgan.com/nam/en/insights/latest-and-featured/outlook/2027-outlook-pbexchange"
+     "https://privatebank.jpmorgan.com/nam/en/insights/latest-and-featured/outlook/2027-outlook-pbexchange",
+     "page"
     ]
    ],
    "focus": "AI supercycle, healthcare, banks, strong US dollar",
    "asset": {
     "eq": [
      "b",
-     "S&P 500 8,200 (+14%), STOXX 600 +12%, MSCI EM +20%"
+     "\"Still likely to be up, but may be bumpier\"; S&P 500 8,200"
     ],
     "bonds": [
      "b",
-     "Private Bank: IG yields above 6% are \"better entry points\""
+     "High-quality bonds a \"primary source of portfolio protection\"; Treasuries \"high on our preferred list\""
     ],
     "gold": [
      "b",
-     "Gold about $4,500 by end-2027; Private Bank says add gold"
+     "Research: about $4,500 by end-2027; Private Bank: add gold"
     ],
     "hf": [
      "b",
@@ -38,61 +45,61 @@
     ],
     "infra": [
      "b",
-     "Private Bank: infrastructure as a diversifier"
+     "AM: infrastructure \"a clear beneficiary of higher spending\""
     ]
    },
    "region": {
     "us": [
      "b",
-     "S&P 500 8,200 at end-2027 (about +14%)"
+     "Preferred to EM; S&P 500 8,200"
     ],
     "eu": [
      "b",
-     "STOXX 600 target raised to 6,800 (about +12%)"
+     "\"We expect European stocks to do well\"; STOXX 600 6,800"
     ],
     "jp": [
-     null,
-     "TOPIX 4,600 target; no rating"
+     "n",
+     "Constructive on reforms but \"hesitant\" on a weak yen"
     ],
     "axj": [
      null,
-     "No China target; calls growth \"K-shaped\""
+     "No view"
     ],
     "em": [
-     "b",
-     "MSCI EM 1,800 (about +20%)"
+     "r",
+     "AM: underweight vs US (\"hardware-heavy\"); Research target MSCI EM +20%"
     ]
    },
    "credit": {
     "ig": [
      "b",
-     "US IG spreads tighten to 90bp; 7.1% total return"
+     "IG \"in healthy shape\"; spreads to 90bp (Research)"
     ],
     "hy": [
-     "b",
-     "US HY spreads tighten to 365bp; 8-9% total return"
+     "n",
+     "Healthy overall, but stress in CCC and EUR HY"
     ]
    },
    "themes": {
     "ai": [
      "b",
-     "AI supercycle intact, with more dispersion"
+     "AI \"a key driver of 2027 earnings growth\""
     ],
     "power": [
-     null,
-     ""
+     "b",
+     "Infrastructure; record US utility capex"
     ],
     "defence": [
-     null,
-     ""
+     "b",
+     "European defence a favoured area"
     ],
     "health": [
      "b",
-     "Positive on higher-growth healthcare"
+     "Research: positive on higher-growth healthcare"
     ],
     "fins": [
      "b",
-     "Banks benefit from higher rates"
+     "European banks favoured"
     ]
    },
    "fed": {
@@ -106,122 +113,125 @@
    },
    "macro": "Global GDP 2.7%, US about 2.0%, China 4.5%; US core PCE about 2.5%; no recession",
    "bullets": [
-    "S&P 500 8,200 on about $430 EPS; STOXX 600 6,800; MSCI EM 1,800; Nikkei 73,000.",
-    "Fed hikes to 4.50-4.75% by March, then holds; 10Y peaks near 5.10% in Q1 and ends 2027 near 4.95%; USD bullish on wide yield gaps.",
-    "Credit spreads tighten (US IG 90bp, HY 365bp); gold about $4,500 and Brent averaging $72; Private Bank adds gold, hedge funds and infrastructure."
+    "Equities still up but bumpier: prefers US and Europe (banks, defence, infrastructure), hesitant on Japan, underweight EM vs US.",
+    "High-quality bonds favoured for protection; Treasuries and Bunds attractive; IG healthy, stress in CCC and euro HY.",
+    "Research: Fed to 4.50-4.75% by March then hold; 10Y ends near 4.95%; USD bullish; gold about $4,500; infrastructure favoured."
    ]
   },
   {
    "key": "gs",
    "name": "Goldman Sachs",
    "short": "GS",
-   "date": "2026-11-14",
-   "title": "Macro Outlook 2027 and 2027 asset allocation",
+   "date": "2026-12-02",
+   "title": "GSAM Investment Outlook 2027: Up and Over (plus GS Research 2027 outlooks)",
    "links": [
     [
-     "2027 outlook summary (Crypto Briefing)",
-     "https://cryptobriefing.com/goldman-sachs-2027-outlook-ai-risk/"
+     "GSAM Investment Outlook 2027 (PDF)",
+     "https://am.gs.com/cms-assets/gsam-app/documents/insights/en/evergreen/am-2027-outlook.pdf",
+     "pdf"
     ],
     [
-     "Asset allocation summary (TechFlow)",
-     "https://techflowpost.com/en-US/article/35842/goldman-sachs-2027-asset-allocation-outlook-overweight-stocks-bonds-spx-8700"
+     "GSAM outlook page",
+     "https://am.gs.com/en-nl/advisors/insights/article/investment-outlook",
+     "page"
     ],
     [
-     "GS Research PDF (may need login)",
-     "https://www.gspublishing.com/content/research/en/reports/2026/11/12/0c0ea955-0dca-4122-bf64-1ba3ee02be8b.pdf"
+     "GS Research asset allocation (TechFlow summary)",
+     "https://techflowpost.com/en-US/article/35842/goldman-sachs-2027-asset-allocation-outlook-overweight-stocks-bonds-spx-8700",
+     "news"
     ]
    ],
-   "focus": "US and Japan, selective growth, hedging AI risk",
+   "focus": "Own the AI bottlenecks (power, grid, optics), lend against AI contracts, EM and infrastructure",
    "asset": {
     "eq": [
      "b",
-     "Overweight equities"
+     "\"Constructive, but demanding\"; GS Research overweight equities"
     ],
     "bonds": [
      "b",
-     "Overweight 10Y government bonds"
+     "Front-end Treasuries \"offer the best balance\"; GS Research overweight 10Y govts"
     ],
     "gold": [
      "b",
-     "Overweight over 12 months; $4,610 target"
+     "Structural case \"remains supported\" by central bank buying; GS Research overweight on 12 months ($4,610)"
     ],
     "hf": [
-     null,
-     "Not stated"
+     "b",
+     "Favours skill-based managers, incl. quant and systematic"
     ],
     "infra": [
-     null,
-     "Not stated"
+     "b",
+     "Backs essential infrastructure: water, waste, defence, power grids"
     ]
    },
    "region": {
     "us": [
      "b",
-     "Overweight; S&P 500 8,700"
+     "AI benefits the US most; GS Research overweight, S&P 500 8,700"
     ],
     "eu": [
      "r",
-     "Underweight; STOXX 600 700"
+     "GS Research underweight; GSAM sees growth \"subdued\" and margins squeezed"
     ],
     "jp": [
      "b",
-     "Overweight; TOPIX 4,500"
+     "GSAM: Japan \"stands out as an AI adoption story\"; GS Research overweight"
     ],
     "axj": [
      "n",
-     "Asia Pacific ex-Japan neutral"
+     "GS Research: Asia Pacific ex-Japan neutral; GSAM highest conviction in India"
     ],
     "em": [
-     null,
-     "Not stated"
+     "b",
+     "GSAM chooses EM equities \"country by country\" for structural growth"
     ]
    },
    "credit": {
     "ig": [
      "b",
-     "US IG overweight (7.0% total return)"
+     "Favours IG carry, especially the front end"
     ],
     "hy": [
-     "r",
-     "US HY underweight (5.7% total return)"
+     "n",
+     "\"Attractive yields, but quality matters\": BB/B only, cautious on CCC (GS Research underweight HY)"
     ]
    },
    "themes": {
     "ai": [
-     "n",
-     "Hedge AI risk: capex nearing its peak"
+     "b",
+     "\"We own the bottleneck and lend to the contracts\""
     ],
     "power": [
-     null,
-     ""
+     "b",
+     "Owns shortages in power, grid equipment and optical networking"
     ],
     "defence": [
-     null,
-     ""
+     "b",
+     "Defence and European rearmament support infrastructure spending"
     ],
     "health": [
-     null,
-     ""
+     "b",
+     "Backs capital-efficient drug programmes for uncorrelated returns"
     ],
     "fins": [
-     null,
-     ""
+     "b",
+     "Favours sound financials in US high yield; banks screen well in IG"
     ]
    },
    "fed": {
-    "dir": "mixed",
-    "text": "Hikes in Dec 2026 and Mar 2027; cuts in late 2027"
+    "dir": "hike",
+    "text": "A \"shallow hiking cycle\"; policy rates stay below post-pandemic peaks"
    },
    "nums": {
-    "spx": "8,700",
-    "ust10": "4.64% (12 months)",
-    "usd": "Mildly weaker (EUR/USD 1.15)"
+    "spx": "8,700 (GS Research)",
+    "ust10": "4.6% (GS Research)",
+    "usd": "Firm near term, softer over 2027"
    },
-   "macro": "Global GDP 2.8%, US 2.4%, China 4.5%, euro area 0.9%; US core PCE 2.4% by end-2027",
+   "macro": "Global GDP 2.8%, US 2.4%, euro area 0.9%, China 4.5%; US core inflation moderates by end-2027",
    "bullets": [
-    "Overweight equities and 10Y government bonds, underweight credit; S&P 500 8,700 as EPS growth slows from 36% to 11%.",
-    "Overweight US and Japan, neutral Asia ex-Japan, underweight Europe; US IG overweight, HY underweight.",
-    "Gold $4,610 and Brent $80; mild dollar weakening; trades: buy bonds, short the euro, hedge AI-related risk."
+    "Seven calls: stay dynamic with duration, own the AI bottlenecks and lend against AI contracts, private secondaries, income and growth beyond AI, hedge funds, and a mix of hedges.",
+    "Favours IG (front end) and public/private credit; high yield only in sound BB/B names; EM equities and debt chosen country by country (India highest conviction).",
+    "Shallow Fed hiking cycle; 10Y to 4.6% by end-2027 (GS Research); dollar firm near term, then softer; gold structurally supported."
    ]
   },
   {
@@ -229,19 +239,22 @@
    "name": "Citi",
    "short": "Citi",
    "date": "2026-12-02",
-   "title": "2027 US and European equity outlooks",
+   "title": "Citi Research 2027 US and European equity outlooks (Citi Wealth had not published a 2027 outlook)",
    "links": [
     [
      "US: S&P 500 8,300 (Stocktwits)",
-     "https://stocktwits.com/news-articles/markets/equity/can-the-s-and-p-500-cross-8-000-in-2027-citigroup-joins-wall-street-bulls-with-a-12-upside-forecast/cN55OJWR9q9"
+     "https://stocktwits.com/news-articles/markets/equity/can-the-s-and-p-500-cross-8-000-in-2027-citigroup-joins-wall-street-bulls-with-a-12-upside-forecast/cN55OJWR9q9",
+     "news"
     ],
     [
      "Europe: STOXX 600 730 (Yahoo Finance)",
-     "https://uk.finance.yahoo.com/news/citi-says-risks-tilt-upside-070611320.html"
+     "https://uk.finance.yahoo.com/news/citi-says-risks-tilt-upside-070611320.html",
+     "news"
     ],
     [
      "Citi Wealth CIO on 2027 (CNBC video)",
-     "https://www.cnbc.com/video/2026/12/10/citi-wealth-cio-kate-moore-favor-hyperscalers-and-cybersecurity-into-2027.html"
+     "https://www.cnbc.com/video/2026/12/10/citi-wealth-cio-kate-moore-favor-hyperscalers-and-cybersecurity-into-2027.html",
+     "news"
     ]
    ],
    "focus": "Semis and AI compute, Europe ex-UK, hyperscalers and cybersecurity",
@@ -341,113 +354,111 @@
    "key": "hsbc",
    "name": "HSBC",
    "short": "HSBC",
-   "date": "2026-12-01",
-   "title": "Q1 2027 Investment Outlook: Artificial Intelligence, Real Returns",
+   "date": "2026-11-12",
+   "title": "HSBC Asset Management 2027 Global Investment Outlook (house view)",
    "links": [
     [
-     "Outlook coverage (The Standard)",
-     "https://www.thestandard.com.hk/finance/article/350163/HSBC-Private-Bank-expects-markets-to-remain-volatile-in-2027"
-    ],
-    [
-     "Detail (investingLive)",
-     "https://investinglive.com/stock-market-update/hsbc-firms-spend-just-16-a-worker-a-month-on-ai-so-the-real-payoff-has-barely-begun/"
-    ],
-    [
      "HSBC AM Global Investment Outlook 2027",
-     "https://www.assetmanagement.hsbc.co.uk/en/intermediary/global-investment-outlook-2027"
+     "https://www.assetmanagement.hsbc.co.uk/en/intermediary/global-investment-outlook-2027",
+     "page"
+    ],
+    [
+     "HSBC Private Bank Q1 2027 coverage (The Standard)",
+     "https://www.thestandard.com.hk/finance/article/350163/HSBC-Private-Bank-expects-markets-to-remain-volatile-in-2027",
+     "news"
     ]
    ],
-   "focus": "AI adoption, AI infrastructure and energy security, North Asia",
+   "focus": "Broadening AI leadership, EM and Asia, infrastructure and real assets",
    "asset": {
     "eq": [
      "b",
-     "Positive for the next 6-12 months"
+     "EM positive; developed markets neutral-to-positive"
     ],
     "bonds": [
      "b",
-     "Lock in income while yields are attractive"
+     "\"Bonds are back\"; US 10Y positive, DM govts neutral-to-positive"
     ],
     "gold": [
      "b",
-     "Positive; sees the recent fall as temporary"
+     "Gold positive"
     ],
     "hf": [
-     null,
-     "Not stated"
+     "b",
+     "Hedge funds positive"
     ],
     "infra": [
-     null,
-     "Notes client interest, no view"
+     "b",
+     "Infrastructure strongly positive (double ▲)"
     ]
    },
    "region": {
     "us": [
-     "b",
-     "Overweight"
+     "n",
+     "Neutral"
     ],
     "eu": [
-     null,
-     "Expects lower earnings growth than US and Asia; no rating"
+     "n",
+     "Eurozone neutral-to-negative"
     ],
     "jp": [
-     "b",
-     "Overweight"
+     "n",
+     "Neutral-to-positive"
     ],
     "axj": [
      "b",
-     "Overweight South Korea and Hong Kong"
+     "Asia ex-Japan positive; India positive, China neutral-to-positive"
     ],
     "em": [
-     null,
-     "Not stated"
+     "b",
+     "EM positive (LatAm, frontier positive)"
     ]
    },
    "credit": {
     "ig": [
-     "b",
-     "\"Value is in the quality end of the bond market\""
+     "n",
+     "Global IG neutral: \"tight spreads and rising AI issuance\""
     ],
     "hy": [
-     null,
-     "Not stated"
+     "n",
+     "Global HY neutral; Europe HY negative"
     ]
    },
    "themes": {
     "ai": [
      "b",
-     "AI adoption has barely begun; own firms putting AI to work"
+     "Tech stays the dominant earnings contributor as AI broadens out"
     ],
     "power": [
      "b",
-     "Invest in AI infrastructure and energy security"
+     "Real assets and infrastructure against supply shocks"
     ],
     "defence": [
-     null,
-     ""
+     "b",
+     "Defence among its thematic baskets"
     ],
     "health": [
      "b",
-     "Earnings gains spreading to healthcare"
+     "Healthcare earnings contribution \"could increase\""
     ],
     "fins": [
-     "b",
-     "Earnings gains spreading to financial services"
+     null,
+     ""
     ]
    },
    "fed": {
-    "dir": "na",
-    "text": "Not stated"
+    "dir": "hike",
+    "text": "\"Modest Fed hikes\" to about 4.50% (base case)"
    },
    "nums": {
     "spx": "—",
-    "ust10": "—",
-    "usd": "Prefers AUD, CNY, KRW"
+    "ust10": "Range-bound",
+    "usd": "Neutral-to-negative"
    },
-   "macro": "Volatile but positive over 6-12 months; inflation \"relatively sticky\"",
+   "macro": "Base case \"Broadening out\": US growth 2.0-2.5%, core inflation about 2.5%",
    "bullets": [
-    "Overweight US, Japan, South Korea and Hong Kong equities; AI stocks on mid-teens forward P/E, not a bubble.",
-    "Lock in bond income while yields are attractive, focused on quality; positive on gold.",
-    "Themes: AI adoption, AI infrastructure and energy security, and diversifying across sectors and styles."
+    "House view: EM, Asia ex-Japan, India and LatAm equities positive; US neutral, eurozone neutral-to-negative.",
+    "US 10Y and EM local bonds positive; IG and HY neutral (Europe HY negative); securitised credit strongly positive.",
+    "Gold, hedge funds, private credit and private equity positive; infrastructure strongly positive; oil negative; USD neutral-to-negative."
    ]
   },
   {
@@ -455,30 +466,42 @@
    "name": "Julius Baer",
    "short": "J. Baer",
    "date": "2026-11-30",
-   "title": "Outlook 2027 and Secular Outlook",
+   "title": "Julius Baer 2027 outlook (CIO Weekly, research head) and Secular Outlook",
    "links": [
     [
+     "Positioning for 2027 (CIO Weekly, 2 Dec)",
+     "https://menafn.com/1112073044/Fine-tuning-our-portfolio-positioning-for-2027-Julius-Baer-CIO-Weekly-2-December-2026",
+     "news"
+    ],
+    [
      "2027 outlook (Cash., German)",
-     "https://www.cash-online.de/a/das-jahr-des-oekonomischen-gleichgewichts-was-2027-fuer-anleger-bedeutet-732131/"
+     "https://www.cash-online.de/a/das-jahr-des-oekonomischen-gleichgewichts-was-2027-fuer-anleger-bedeutet-732131/",
+     "news"
+    ],
+    [
+     "Fed view (CIO, 11 Dec)",
+     "https://menafn.com/1112107660/AI-and-Markets-test-the-Fed-put-Julius-Baer-11-December-2026",
+     "news"
     ],
     [
      "Secular Outlook (PDF)",
-     "https://investmentguruindia.com/editorial/uploads/news-pdf/7d9a0b49_2027_SecularOutlook_Yves%20Bonzon_Julius%20Baer.pdf"
+     "https://investmentguruindia.com/editorial/uploads/news-pdf/7d9a0b49_2027_SecularOutlook_Yves%20Bonzon_Julius%20Baer.pdf",
+     "pdf"
     ]
    ],
    "focus": "Defensives (utilities, healthcare), quality bonds, gold and metals",
    "asset": {
     "eq": [
      "b",
-     "Constructive but selective, slightly more defensive"
+     "Equities should keep outperforming bonds"
     ],
     "bonds": [
      "b",
-     "Shift to high-grade bonds with longer maturities"
+     "Real yields make bonds \"a credible portfolio alternative again\"; high grade, longer maturities"
     ],
     "gold": [
      "b",
-     "\"Reserve currency of first choice\"; buy metals on dips"
+     "Constructive as a strategic diversifier"
     ],
     "hf": [
      null,
@@ -492,23 +515,23 @@
    "region": {
     "us": [
      null,
-     "Diversified AI exposure with valuation discipline; no rating"
+     "No rating"
     ],
     "eu": [
-     "b",
-     "Secular Outlook favours Europe (banks, defence, industrials)"
+     null,
+     "\"Broadly unloved\", room for positive surprises; no rating"
     ],
     "jp": [
      null,
      "Not stated"
     ],
     "axj": [
-     null,
-     "China uncertain; India helped if oil eases; no rating"
+     "b",
+     "India favoured as a diversifier; China faces headwinds"
     ],
     "em": [
      null,
-     "Equities not stated (favours local-currency EM debt)"
+     "Not stated"
     ]
    },
    "credit": {
@@ -544,8 +567,8 @@
     ]
    },
    "fed": {
-    "dir": "na",
-    "text": "Not stated"
+    "dir": "hike",
+    "text": "One more hike in Jan 2027, then on hold most of the year"
    },
    "nums": {
     "spx": "—",
@@ -554,9 +577,9 @@
    },
    "macro": "\"Goldilocks\" base case: growth continues, tighter conditions cool inflation, recession unlikely",
    "bullets": [
-    "Equities constructive but selective as earnings growth slows; upgrades utilities and reaffirms healthcare.",
-    "Moves to higher-quality bonds with longer maturities; cautious on G7 government bonds over the decade.",
-    "Buys metals on dips (copper) and keeps gold as the reserve currency of first choice; Europe is 2027's main political risk."
+    "Equities to keep beating bonds; favours Switzerland and India as diversifiers; slightly more defensive (utilities, healthcare).",
+    "Bonds credible again on real yields: high grade with longer maturities; cautious on energy prices.",
+    "Gold a strategic diversifier, buy metals on dips; Fed hikes once more in January then holds."
    ]
   },
   {
@@ -567,71 +590,74 @@
    "title": "CIO Insights 1Q27: The Great Rebuild",
    "links": [
     [
-     "CIO Insights 1Q27",
-     "https://www.dbs.com.sg/private-banking/aics/templatedata/article/generic/data/en/CIO/122026/CIOInsights1Q27.xml"
+     "CIO Insights 1Q27 (PDF)",
+     "https://www.dbs.com/content/article/pdf/CIO/2026/202612/CIOInsights1Q27.pdf",
+     "pdf"
     ],
     [
-     "Asset Allocation 1Q27",
-     "https://www.dbs.com.sg/private-banking/aics/investment-strategy/templatedata/article/generic/data/en/CIO/122026/CIOInsights1Q27_AA.xml"
+     "CIO Insights 1Q27 page",
+     "https://www.dbs.com.sg/private-banking/aics/templatedata/article/generic/data/en/CIO/122026/CIOInsights1Q27.xml",
+     "page"
     ],
     [
      "Economics 2027 scenarios (The Standard)",
-     "https://www.thestandard.com.hk/finance/article/350106/DBS-sees-43pc-China-growth-in-2027-warns-on-US-debt"
+     "https://www.thestandard.com.hk/finance/article/350106/DBS-sees-43pc-China-growth-in-2027-warns-on-US-debt",
+     "news"
     ]
    ],
    "focus": "The Great Rebuild: semis, data centres, power, critical minerals",
    "asset": {
     "eq": [
-     null,
-     "No overall call: US raised to overweight, funded by Europe underweight"
+     "n",
+     "Neutral (12-month)"
     ],
     "bonds": [
-     "b",
-     "Upgraded to overweight"
+     "n",
+     "Neutral 12-month (overweight 3-month)"
     ],
     "gold": [
-     null,
-     "Diversifier only; no call"
+     "b",
+     "Overweight 12-month (neutral 3-month)"
     ],
     "hf": [
      "b",
-     "Overweight private assets and hedge funds"
+     "Private assets and hedge funds overweight"
     ],
     "infra": [
      null,
-     "Not stated"
+     "Not rated separately (inside private assets)"
     ]
    },
    "region": {
     "us": [
      "b",
-     "Upgraded to overweight"
+     "Overweight"
     ],
     "eu": [
      "r",
      "Underweight"
     ],
     "jp": [
-     null,
-     "Not stated"
+     "n",
+     "Neutral"
     ],
     "axj": [
-     null,
-     "\"Selective\"; Taiwan preferred, Korea neutral; no rating"
+     "b",
+     "Overweight"
     ],
     "em": [
      null,
-     "Not stated"
+     "Equities covered by Asia ex-Japan (EM bonds underweight)"
     ]
    },
    "credit": {
     "ig": [
      "b",
-     "BBB credit \"compelling\", 5-7 year duration"
+     "DM corporates overweight; BBB \"compelling\""
     ],
     "hy": [
      "b",
-     "BB credit \"compelling\""
+     "BB \"compelling\" (US HY yield 8.6%)"
     ]
    },
    "themes": {
@@ -657,19 +683,19 @@
     ]
    },
    "fed": {
-    "dir": "hold",
-    "text": "Base case (45%): holds at 4.5% through 2027"
+    "dir": "hike",
+    "text": "About two more hikes, then a pause"
    },
    "nums": {
     "spx": "—",
     "ust10": "—",
-    "usd": "—"
+    "usd": "Supported into 1Q27 (DXY 105)"
    },
    "macro": "Base case \"slowing but growing\": US GDP peaks about 2.25%, inflation about 3%; China 4.3%",
    "bullets": [
-    "Upgrades US equities to overweight, funded by underweight Europe; Taiwan is the preferred AI play in Asia.",
-    "Bonds upgraded to overweight: BBB/BB credit at two-decade-high yields, 5-7 year duration.",
-    "Overweight private assets and hedge funds; theme is a new industrial supercycle (AI, power, critical minerals)."
+    "Equities neutral: overweight US and Asia ex-Japan, neutral Japan, underweight Europe.",
+    "Bonds neutral over 12 months: DM corporates overweight (BBB/BB, 5-7 years), EM bonds underweight.",
+    "Alternatives overweight: gold (12-month), private assets and hedge funds; theme is \"The Great Rebuild\"."
    ]
   },
   {
@@ -680,41 +706,43 @@
    "title": "Year Ahead 2027: Sustaining resilience",
    "links": [
     [
-     "UBS press release",
-     "https://www.ubs.com/global/en/media/display-page-ndp/en-20261118-ubs-year-ahead-2027.html"
+     "UBS House View Year Ahead 2027 (PDF)",
+     "https://www.ubs.com/us/en/wealth-management/insights/market-news/article/_jcr_content.503631324.file/PS9jb250ZW50L2RhbS9pbXBvcnRlZC9jaW9yZXNlYXJjaC9wZGYvNDAvMjUvMjcvNS80MDI1Mjc1L2VuLzQwMjUyNzUucGRm/4025275.pdf",
+     "pdf"
     ],
     [
-     "Coverage (finews)",
-     "https://www.finews.com/news/english-news/74557-ubs-2027-steigende-aktienmaerkte-goldpreis-5000-dollar-je-unze-risiken-des-ki-booms-aktien-europa-usa"
+     "UBS press release",
+     "https://www.ubs.com/global/en/media/display-page-ndp/en-20261118-ubs-year-ahead-2027.html",
+     "page"
     ]
    ],
    "focus": "Eurozone, AI hyperscalers, power and resources, longevity",
    "asset": {
     "eq": [
-     "b",
-     "Rising markets; S&P 500 8,200 base case"
+     "n",
+     "Global equities neutral (from more positive)"
     ],
     "bonds": [
      "b",
-     "Quality bonds for income and resilience"
+     "Fixed income attractive; add quality bonds, 2-10 year duration"
     ],
     "gold": [
      "b",
-     "$5,000 base case"
+     "Keep a long-term allocation, add below $4,000; $5,000 base case"
     ],
     "hf": [
      "b",
-     "Hedge funds that exploit dispersion"
+     "Favours dispersion strategies"
     ],
     "infra": [
      "b",
-     "Core and core-plus infrastructure"
+     "Core and core-plus private infrastructure"
     ]
    },
    "region": {
     "us": [
      "n",
-     "Downgraded to neutral; S&P 500 8,200"
+     "Neutral"
     ],
     "eu": [
      "b",
@@ -722,15 +750,15 @@
     ],
     "jp": [
      null,
-     "Not stated"
+     "No separate rating (likes Japan domestic demand and financials)"
     ],
     "axj": [
-     null,
-     "Not stated"
+     "n",
+     "Neutral"
     ],
     "em": [
-     null,
-     "Not stated (favours selected EM currencies)"
+     "n",
+     "Neutral"
     ]
    },
    "credit": {
@@ -740,7 +768,7 @@
     ],
     "hy": [
      "b",
-     "Consider diversified EM and HY exposure"
+     "Favoured on a relative basis (US HY yield about 8.3%)"
     ]
    },
    "themes": {
@@ -772,13 +800,13 @@
    "nums": {
     "spx": "8,200",
     "ust10": "4.75%",
-    "usd": "EUR/USD 1.16"
+    "usd": "Balanced (EUR/USD 1.16)"
    },
-   "macro": "Growth around trend; inflation moderates unevenly; global AI capex $1.4T",
+   "macro": "World GDP 3.5%, US 2.3%, eurozone 1.2%, China 4.6%; US inflation 2.3%",
    "bullets": [
-    "S&P 500 8,200 base case (9,500 upside, 5,500 AI-bust downside); US cut to neutral, Eurozone preferred.",
-    "Quality bonds with intermediate duration; consider diversified EM and HY; Fed at 4.50% and 10Y at 4.75% by end-2027.",
-    "Gold $5,000 and copper preferred; hedge funds, private equity secondaries and infrastructure for diversification."
+    "Equities neutral overall (US neutral, Asia ex-Japan and EM neutral); Eurozone preferred; S&P 500 8,200.",
+    "Fixed income attractive: quality bonds (2-10 years), with high yield and EM debt favoured on a relative basis.",
+    "Gold $5,000 and copper preferred; hedge funds, PE secondaries and core infrastructure; Fed 4.50%, 10Y 4.75% by end-2027."
    ]
   },
   {
@@ -790,11 +818,13 @@
    "links": [
     [
      "Outlook 2027 (PDF)",
-     "https://www.sc.com/en/uploads/sites/66/content/docs/wm-outlook-2027-rebalancing-for-mid-cycle-11-december-2026.pdf"
+     "https://www.sc.com/en/uploads/sites/66/content/docs/wm-outlook-2027-rebalancing-for-mid-cycle-11-december-2026.pdf",
+     "pdf"
     ],
     [
      "Press release",
-     "https://www.sc.com/en/press-release/standard-chartered-outlook-2027-rebalancing-for-mid-cycle/"
+     "https://www.sc.com/en/press-release/standard-chartered-outlook-2027-rebalancing-for-mid-cycle/",
+     "page"
     ]
    ],
    "focus": "Mid-cycle rebalancing, India and Taiwan, credit over duration",
@@ -899,11 +929,18 @@
    "links": [
     [
      "Outlook page",
-     "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027"
+     "https://www.morganstanley.com/insights/articles/stock-market-investment-outlook-2027",
+     "page"
+    ],
+    [
+     "Cross-asset detail (WealthBriefing)",
+     "https://www.wealthbriefing.com/html/article.php/morgan-stanley-takes-maximum-%22overweight%22-stance-on-global-equities-for-2027",
+     "news"
     ],
     [
      "Japan & Europe upgrades (StockAnalysis)",
-     "https://stockanalysis.com/news/morgan-stanley-maximum-overweight-global-stocks/"
+     "https://stockanalysis.com/news/morgan-stanley-maximum-overweight-global-stocks/",
+     "news"
     ]
    ],
    "focus": "AI capex cycle, quality balance sheets, Japan and Europe",
@@ -914,11 +951,11 @@
     ],
     "bonds": [
      "n",
-     "Core fixed income neutral; UK and German government bonds look attractive"
+     "Core fixed income neutral; favours Bunds and gilts"
     ],
     "gold": [
      "b",
-     "Gold is the top commodity pick (commodities overall underweight)"
+     "Top commodity pick; $5,250 by Q4 2027"
     ],
     "hf": [
      null,
@@ -932,7 +969,7 @@
    "region": {
     "us": [
      "b",
-     "US favoured, tilted to strong balance sheets; S&P 500 8,700"
+     "Overweight; S&P 500 8,700"
     ],
     "eu": [
      "b",
@@ -940,25 +977,25 @@
     ],
     "jp": [
      "b",
-     "Raised to overweight"
+     "Raised to overweight; best risk-adjusted call"
     ],
     "axj": [
      null,
      "Not stated"
     ],
     "em": [
-     null,
-     "Says EM has the most upside \"if things go right\", no rating"
+     "n",
+     "Equal weight"
     ]
    },
    "credit": {
     "ig": [
      "n",
-     "Neutral on corporate credit; IG preferred over HY"
+     "Credit raised to equal weight; prefers IG to sub-IG"
     ],
     "hy": [
      "r",
-     "Underweight versus IG; prefers US loans to HY bonds"
+     "Less preferred than IG; prefers US loans to HY bonds"
     ]
    },
    "themes": {
@@ -985,18 +1022,18 @@
    },
    "fed": {
     "dir": "hike",
-    "text": "Hikes through early 2027; first cuts in 2028"
+    "text": "Two more hikes in the base case; cuts start in 2028"
    },
    "nums": {
     "spx": "8,700",
-    "ust10": "\"Elevated\"",
-    "usd": "Modest rally"
+    "ust10": "5.0%",
+    "usd": "Modest rally (DXY 105)"
    },
    "macro": "Resilient growth, healthy earnings and abundant credit",
    "bullets": [
-    "Global equities at maximum overweight; S&P 500 at 8,700 in 12 months (about +15%), with EPS growth above 10% in the US, Japan and EM.",
-    "Prefers IG over HY and US loans over HY bonds; neutral on Treasuries; UK gilts and German Bunds look attractive.",
-    "Underweight commodities, with gold the top pick; oil drifting towards $75 by Q4 2027; USD to rally modestly and the euro to lag into the French election."
+    "Maximum overweight global equities: overweight US, Japan and Europe, equal weight EM; S&P 500 8,700.",
+    "Credit raised to equal weight with IG preferred over HY; 10Y UST 5%, Bunds and gilts favoured.",
+    "Gold top commodity pick ($5,250 by Q4 2027); dollar modestly stronger (DXY 105); Fed hikes twice more, cuts from 2028."
    ]
   },
   {
@@ -1004,96 +1041,99 @@
    "name": "Bank of America",
    "short": "BofA",
    "date": "2026-12-01",
-   "title": "BofA Global Research 2027 outlook",
+   "title": "Merrill and BofA CIO Viewpoint: 2027, a \"Show Me\" year (plus BofA Global Research)",
    "links": [
     [
-     "2027 outlook release (PR Newswire)",
-     "https://www.prnewswire.com/news-releases/bofa-global-research-sees-steady-global-economic-growth-in-2027-boosted-by-continued-strong-ai-capex-302954207.html"
+     "CIO Viewpoint Dec 2026 (PDF)",
+     "https://mlaem.fs.ml.com/content/dam/ML/ecomm/pdf/ML_Viewpoint_December2026.pdf",
+     "pdf"
     ],
     [
-     "Release (Investing News)",
-     "https://investingnews.com/bofa-global-research-sees-steady-global-economic-growth-in-2027-boosted-by-continued-strong-ai-capex/"
+     "BofA Global Research 2027 release (PR Newswire)",
+     "https://www.prnewswire.com/news-releases/bofa-global-research-sees-steady-global-economic-growth-in-2027-boosted-by-continued-strong-ai-capex-302954207.html",
+     "page"
     ],
     [
      "S&P 500 7,800 (investingLive)",
-     "https://investinglive.com/stock-market-update/bofa-sees-s-p-500-at-7-800-by-end-2027-a-target-that-only-takes-it-back-to-october/"
+     "https://investinglive.com/stock-market-update/bofa-sees-s-p-500-at-7-800-by-end-2027-a-target-that-only-takes-it-back-to-october/",
+     "news"
     ]
    ],
-   "focus": "AI capex and AI debt, metals and grains, credit income",
+   "focus": "AI leaders and adopters, energy and grid infrastructure, healthcare, banks",
    "asset": {
     "eq": [
      "b",
-     "Soft landing with positive stock returns; S&P 500 7,800"
+     "Overweight global equities"
     ],
     "bonds": [
-     "b",
-     "Global credit high-single-digit total returns"
+     "r",
+     "Slightly underweight fixed income (funds equities); duration neutral"
     ],
     "gold": [
-     null,
-     "Not stated (prefers metals and grains to oil)"
+     "n",
+     "Long consolidation \"would not be surprising\" before uptrend resumes"
     ],
     "hf": [
-     null,
-     "Not stated"
+     "b",
+     "Favours equity hedge and macro"
     ],
     "infra": [
-     null,
-     "Not stated"
+     "b",
+     "Diversified infrastructure (power, grid, digital) a focus"
     ]
    },
    "region": {
     "us": [
      "b",
-     "S&P 500 7,800 (about +8%)"
+     "Overweight"
     ],
     "eu": [
      "r",
-     "Underweight versus global equities"
+     "Cautious; International Developed slightly underweight"
     ],
     "jp": [
-     null,
-     "Not stated"
+     "b",
+     "Favourable"
     ],
     "axj": [
      null,
-     "Not stated"
+     "Asia Pac ex-Japan \"dampened\" by China; no rating"
     ],
     "em": [
      "b",
-     "Volatile Q1, then supported by growth, lower inflation and a weaker dollar"
+     "Slightly overweight"
     ]
    },
    "credit": {
     "ig": [
-     "b",
-     "Strong long-end corporate returns; AI debt a value play"
+     "r",
+     "Slightly underweight IG corporates"
     ],
     "hy": [
-     null,
-     "Not stated"
+     "n",
+     "Neutral"
     ]
    },
    "themes": {
     "ai": [
      "b",
-     "Core AI stocks below bubble-risk threshold; AI debt is value"
+     "Buildout moving to profitable leaders and adopters"
     ],
     "power": [
-     null,
-     ""
+     "b",
+     "Energy infrastructure and \"energy addition\" a dominant theme"
     ],
     "defence": [
-     null,
-     ""
+     "b",
+     "Aerospace and defence a Future Security theme"
     ],
     "health": [
      "b",
-     "Favours health care"
+     "Healthcare overweight"
     ],
     "fins": [
      "b",
-     "Favours financials"
+     "Financials overweight, especially banks"
     ]
    },
    "fed": {
@@ -1101,15 +1141,15 @@
     "text": "Hikes in Dec, Jan and Mar to 4.50-4.75%"
    },
    "nums": {
-    "spx": "7,800",
-    "ust10": "4.75%",
-    "usd": "Weaker over the year (EM view)"
+    "spx": "7,800 (Research)",
+    "ust10": "4.75% (Research); \"attractive around 5%\"",
+    "usd": "Overvalued vs yen and renminbi"
    },
    "macro": "Global GDP 3.4%, US 2.3%, euro area 0.8%, China 4.2%; soft landing",
    "bullets": [
-    "S&P 500 7,800 (bull 8,500, bear 6,600); favours communication services, financials, health care and discretionary.",
-    "Fed hikes to 4.50-4.75% by March; 10Y ends 2027 at 4.75%; risk assets may resume rising around March-April.",
-    "Global credit high-single-digit returns; underweight European equities; Brent averages $80, metals and grains preferred."
+    "CIO: overweight equities (US overweight, EM slightly overweight, Japan favourable, Europe cautious); slightly underweight bonds.",
+    "Healthcare and financials overweight; favours infrastructure, hedge funds (equity hedge, macro) and middle-market PE.",
+    "Fed hikes in Dec, Jan and Mar to 4.50-4.75%; Research sees S&P 500 7,800 and the 10Y at 4.75% by end-2027."
    ]
   },
   {
@@ -1120,35 +1160,37 @@
    "title": "Wells Fargo Investment Institute 2027 Outlook",
    "links": [
     [
-     "Outlook summary (PDF)",
-     "https://www.wellsfargomedia.com/im/ps/research/wfii/wfii_reports/investment_strategy/outlook_summary.pdf"
+     "WFII 2027 Outlook report (PDF)",
+     "https://www.wellsfargomedia.com/im/ps/research/wfii/wfii_reports/investment_strategy/outlook_report.pdf",
+     "pdf"
     ],
     [
-     "Full report (PDF)",
-     "https://www.wellsfargomedia.com/im/ps/research/wfii/wfii_reports/investment_strategy/outlook_report.pdf"
+     "Outlook summary (PDF)",
+     "https://www.wellsfargomedia.com/im/ps/research/wfii/wfii_reports/investment_strategy/outlook_summary.pdf",
+     "pdf"
     ]
    ],
    "focus": "AI execution, income, scarcity and bottlenecks, self-reliance",
    "asset": {
     "eq": [
      "b",
-     "S&P 500 8,200-8,400; US large caps favoured"
+     "S&P 500 8,200-8,400; US large caps favourable"
     ],
     "bonds": [
-     "n",
-     "\"Income is back\", but shorter maturities; IG compensation limited"
+     "b",
+     "Favours short-term bonds and IG; patience on duration"
     ],
     "gold": [
      "b",
-     "Commodities favoured; gold $4,300-4,500"
+     "Gold favourable; commodities a tactical overweight"
     ],
     "hf": [
      "b",
-     "Long/short equity, relative value credit, macro"
+     "L/S equity, L/S credit, macro, distressed, merger arb"
     ],
     "infra": [
      "b",
-     "Private infrastructure favoured"
+     "Private infrastructure favourable"
     ]
    },
    "region": {
@@ -1175,8 +1217,8 @@
    },
    "credit": {
     "ig": [
-     "n",
-     "Yields attractive but credit compensation limited"
+     "b",
+     "IG corporates favourable (banks, utilities)"
     ],
     "hy": [
      "n",
@@ -1225,222 +1267,232 @@
    "key": "barc",
    "name": "Barclays",
    "short": "Barclays",
-   "date": "2026-11-21",
+   "date": "2026-11-20",
    "title": "Barclays Private Bank Outlook 2027",
    "links": [
     [
-     "Private Bank Outlook 2027 (ANI)",
-     "https://www.newkerala.com/news/a/ai-lead-investment-strategy-2027-energy-borrowing-costs-776.htm"
+     "Outlook 2027 coverage (ANI)",
+     "https://www.newkerala.com/news/a/ai-lead-investment-strategy-2027-energy-borrowing-costs-776.htm",
+     "news"
     ],
     [
-     "Global Outlook Q1 2027",
-     "https://www.ib.barclays/research/global-outlook/q1-2027-a-correction-not-collapse.html"
+     "Barclays Global Outlook Q1 2027 (Research)",
+     "https://www.ib.barclays/research/global-outlook/q1-2027-a-correction-not-collapse.html",
+     "page"
     ],
     [
-     "S&P 500 8,700 (ROIC)",
-     "https://www.roic.ai/news/barclays-trims-sp-500-target-but-sticks-with-bullish-bet-on-ai-11-16-2026"
+     "S&P 500 8,700 (Research, ROIC)",
+     "https://www.roic.ai/news/barclays-trims-sp-500-target-but-sticks-with-bullish-bet-on-ai-11-16-2026",
+     "news"
     ]
    ],
-   "focus": "AI, energy, healthcare, real assets",
+   "focus": "US AI exposure, energy, healthcare and tech, hedge funds and private markets",
    "asset": {
     "eq": [
-     "b",
-     "Overweight equities versus bonds; S&P 500 8,700"
+     "n",
+     "Neutral at index level; positive on US"
     ],
     "bonds": [
      "n",
-     "Cautious on government bonds; don't extend duration yet"
+     "Fixed income neutral; DM government bonds cautious"
     ],
     "gold": [
-     null,
-     "Not stated"
+     "n",
+     "Commodities cautious, but \"benefits in maintaining some exposure\" to gold"
     ],
     "hf": [
      "b",
-     "\"Growing opportunity set\""
+     "Positive; \"increase our positive bias\""
     ],
     "infra": [
      "b",
-     "Revisit real assets, especially infrastructure"
+     "Private markets positive; infrastructure \"stands out\""
     ]
    },
    "region": {
     "us": [
      "b",
-     "Favours US equities"
+     "Positive (turned positive, modest overweight)"
     ],
     "eu": [
-     null,
-     "Expects European earnings growth to cool; no rating"
+     "r",
+     "Cautious: eurozone \"in the penalty box\""
     ],
     "jp": [
-     null,
-     "Not stated"
+     "r",
+     "Cautious view"
     ],
     "axj": [
      null,
-     "Not stated"
+     "No separate Asia ex-Japan view"
     ],
     "em": [
-     null,
-     "Not stated"
+     "n",
+     "Back to neutral"
     ]
    },
    "credit": {
     "ig": [
      "b",
-     "Prefers higher-quality credit and the belly of the curve"
+     "IG corporate bonds positive"
     ],
     "hy": [
-     null,
-     "Not stated"
+     "r",
+     "HY bonds cautious (underweight)"
     ]
    },
    "themes": {
     "ai": [
      "b",
-     "Stay overweight the AI theme"
+     "Overweight the AI theme, via US equities"
     ],
     "power": [
      "b",
-     "Favours energy; infrastructure for supply shocks"
+     "Energy sector positive; infrastructure for the AI build-out"
     ],
     "defence": [
-     "b",
-     "Rotation into defence"
+     null,
+     ""
     ],
     "health": [
      "b",
-     "Favours healthcare"
+     "Healthcare positive"
     ],
     "fins": [
-     null,
-     ""
+     "r",
+     "Financials cautious"
     ]
    },
    "fed": {
-    "dir": "na",
-    "text": "Not stated"
+    "dir": "hike",
+    "text": "\"A couple more rate hikes\" around year-end, then a long pause"
    },
    "nums": {
-    "spx": "8,700",
+    "spx": "8,700 (Research)",
     "ust10": "—",
     "usd": "—"
    },
-   "macro": "Get the price of energy and of money right; a correction, not a collapse",
+   "macro": "Global GDP 3.2%, US 2.1%, eurozone 1.3%, China 4.0%; US CPI 2.8%",
    "bullets": [
-    "Favour US equities and the tech, energy and healthcare sectors; blend momentum, quality and low volatility.",
-    "Don't extend duration yet: prefer the belly of the curve and higher-quality credit; cautious on government bonds.",
-    "Real assets (infrastructure) and hedge funds for diversification; S&P 500 8,700 at end-2027."
+    "Neutral on equities and bonds overall; positive US, cautious eurozone and Japan, neutral UK and EM.",
+    "In bonds: IG and EM debt positive, HY and DM government bonds cautious; slightly short duration in the US (3-5 years).",
+    "Positive on hedge funds and private markets (infrastructure stands out); commodities cautious but keep some gold."
    ]
   },
   {
    "key": "db",
    "name": "Deutsche Bank",
    "short": "Deutsche",
-   "date": "2026-11-26",
-   "title": "Capital Market Outlook 2027",
+   "date": "2026-12-04",
+   "title": "Deutsche Bank CIO Perspectives: Annual Outlook 2027",
    "links": [
     [
-     "Media release",
-     "https://www.db.com/news/detail/20261126-capital-market-outlook-2027"
+     "CIO Annual Outlook 2027 (PDF)",
+     "https://wealth.db.com/dam/deutschewealth/insights/investing-insights/economic-and-market-outlook/2027/perspectives-annual-outlook-2027.pdf",
+     "pdf"
     ],
     [
-     "DB Research: S&P 500 9,000 (investingLive)",
-     "https://investinglive.com/stock-market-update/deutsche-bank-sees-s-p-500-at-9-000-by-end-2027-25-upside-on-ai-driven-earnings/"
+     "Outlook page",
+     "https://wealth.db.com/en/insights/investing-insights/economic-and-market-outlook/cio-annual-outlook-2027.html",
+     "page"
+    ],
+    [
+     "Media release",
+     "https://www.db.com/news/detail/20261126-capital-market-outlook-2027",
+     "page"
     ]
    ],
    "focus": "AI infrastructure, energy and grid, defence, Europe",
    "asset": {
     "eq": [
      "b",
-     "S&P 500 8,200, DAX 28,800, STOXX 600 700"
+     "\"Another good year for equities\""
     ],
     "bonds": [
      "b",
-     "Constructive on high-quality corporates"
+     "\"Positive real yields will maintain the appeal of bonds\""
     ],
     "gold": [
      "b",
-     "$4,500; a portfolio stabiliser"
+     "Gold \"particularly interesting\"; $4,500"
     ],
     "hf": [
      null,
-     "Not stated"
+     "Not covered"
     ],
     "infra": [
-     "b",
-     "Private markets and infrastructure"
+     "n",
+     "Constructive on infrastructure financing but warns on illiquidity; no rating"
     ]
    },
    "region": {
     "us": [
      "b",
-     "S&P 500 8,200 (CIO); 9,000 (Research)"
+     "Positive AI stance points \"especially towards the US\""
     ],
     "eu": [
      "b",
-     "Europe and Switzerland as a counterweight to US tech"
+     "\"Appears solid\"; less tech-exposed diversifier; STOXX 600 700"
     ],
     "jp": [
      null,
-     "MSCI Japan EPS +12%; no rating"
+     "Target only (MSCI Japan 2,550)"
     ],
     "axj": [
      null,
-     "Not stated"
+     "Target only (MSCI Asia ex-Japan 1,050)"
     ],
     "em": [
      "b",
-     "Selected EM investments"
+     "AI stance favours \"some emerging markets\""
     ]
    },
    "credit": {
     "ig": [
      "b",
-     "Especially euro-area IG"
+     "\"Broad preference remains for quality\""
     ],
     "hy": [
-     "n",
-     "High income but low risk premia"
+     "r",
+     "Not favoured: spreads \"rather thin\""
     ]
    },
    "themes": {
     "ai": [
      "b",
-     "AI and its infrastructure"
+     "\"The dominating theme in 2027\""
     ],
     "power": [
      "b",
-     "Energy and grid infrastructure"
+     "Electrification across the value chain"
     ],
     "defence": [
      "b",
-     "Defence"
+     "Defence spending via industrials"
     ],
     "health": [
-     null,
-     ""
+     "b",
+     "Healthcare favoured"
     ],
     "fins": [
      "b",
-     "Banks"
+     "Financials favoured"
     ]
    },
    "fed": {
-    "dir": "hold",
-    "text": "Rates stay elevated; little room for cuts"
+    "dir": "hike",
+    "text": "Further hikes, no cuts in 2027; fed funds 4.25-4.50% at end-2027"
    },
    "nums": {
-    "spx": "8,200 (CIO)",
+    "spx": "8,200",
     "ust10": "4.70%",
-    "usd": "Supported (EUR/USD 1.12)"
+    "usd": "Very modest decline (EUR/USD 1.12)"
    },
-   "macro": "Germany GDP 1.3%; inflation keeps easing; rates stay higher for longer",
+   "macro": "World GDP 3.4%, US 2.1%, eurozone 1.3%, China 4.3%; US CPI 2.9%",
    "bullets": [
-    "S&P 500 8,200, DAX 28,800, EURO STOXX 50 6,750 and STOXX 600 700 by Dec 2027 (DB Research separately sees S&P 9,000).",
-    "Constructive on high-quality corporates, especially euro IG; HY pays well but risk premia are low; 10Y UST 4.70%, Bund 3.30%.",
-    "Gold $4,500 and Brent $79; themes are AI infrastructure, energy and grids, defence, deep tech and private markets."
+    "Equities another good year: US via AI, Europe and Switzerland as diversifiers; S&P 500 8,200, STOXX 600 700, DAX 28,800.",
+    "Bonds keep their appeal on positive real yields; quality IG preferred, HY spreads \"rather thin\"; 10Y UST 4.70%.",
+    "Gold $4,500 and electrification favoured; central banks hike further with no 2027 cuts; dollar only slightly weaker."
    ]
   },
   {
@@ -1448,19 +1500,22 @@
    "name": "Nomura",
    "short": "Nomura",
    "date": "2026-12-11",
-   "title": "Global macro outlook 2027 and Japan Macro Outlook 2027",
+   "title": "Nomura global macro outlook 2027, Japan Macro Outlook 2027 and Nomura AM",
    "links": [
     [
      "Japan Macro Outlook 2027",
-     "https://www.nomuraconnects.com/focused-thinking-posts/japan-macro-outlook-2027/"
+     "https://www.nomuraconnects.com/focused-thinking-posts/japan-macro-outlook-2027/",
+     "page"
     ],
     [
      "Global outlook coverage (The Reader)",
-     "https://thereader.ai/news/market/nomura-sees-lower-oil-prices-ai-resilience-in-2027-but-is-not-confident-amid-uncertainties-what-are-its-3-risk-scenarios-6b1bc3ed54be9e191402f5fd"
+     "https://thereader.ai/news/market/nomura-sees-lower-oil-prices-ai-resilience-in-2027-but-is-not-confident-amid-uncertainties-what-are-its-3-risk-scenarios-6b1bc3ed54be9e191402f5fd",
+     "news"
     ],
     [
      "Nomura AM on Japan (WealthBriefingAsia)",
-     "https://wealthbriefingasia.com/article.php/Nomura-AM-Positive-On-Japan-In-2027"
+     "https://wealthbriefingasia.com/article.php/Nomura-AM-Positive-On-Japan-In-2027",
+     "news"
     ]
    ],
    "focus": "Japan (governance, buybacks, robotics), AI capex resilience",
@@ -1561,11 +1616,12 @@
    "name": "UOB",
    "short": "UOB",
    "date": "2026-12-01",
-   "title": "Monthly CIO Signals, December 2026 (2027 outlook not yet published)",
+   "title": "UOB Private Bank Monthly CIO Signals, Dec 2026 (no 2027 outlook published yet)",
    "links": [
     [
      "CIO Signals Dec 2026 (PDF)",
-     "https://www.uob.com.sg/assets/web-resources/private/pdfs/our-insights/monthly-cio-signals-dec-26.pdf"
+     "https://www.uob.com.sg/assets/web-resources/private/pdfs/our-insights/monthly-cio-signals-dec-26.pdf",
+     "pdf"
     ]
    ],
    "focus": "AI infrastructure and power, credit income, PE secondaries",
