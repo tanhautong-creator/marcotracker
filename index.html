@@ -7,20 +7,25 @@
 <meta name="color-scheme" content="light dark">
 <title>Macro Tracker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22l6-6 5 4 9-10' stroke='%234cc38a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1213c">
+<link rel="stylesheet" href="style.css?v=1213d">
 </head>
 <body>
 <header class="top">
   <div class="top-row">
-    <div class="brand"><span class="logo" aria-hidden="true"></span>Macro Tracker</div>
-    <button type="button" class="btn" id="refresh" aria-label="Reload latest data">↻ Refresh</button>
+    <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t">Macro Tracker</span></div>
+    <div class="mode" role="group" aria-label="Section">
+      <button type="button" data-mode="markets">Markets</button><button type="button" data-mode="research">Research</button>
+    </div>
+    <button type="button" class="btn" id="refresh" aria-label="Reload latest data">↻<span class="btn-t"> Refresh</span></button>
   </div>
   <div class="status" id="status">Loading data…</div>
   <nav class="tabs" role="tablist" aria-label="Sections">
-    <button type="button" class="tab" role="tab" data-tab="overview">Overview</button>
-    <button type="button" class="tab" role="tab" data-tab="equities">Equities</button>
-    <button type="button" class="tab" role="tab" data-tab="income">Income</button>
-    <button type="button" class="tab" role="tab" data-tab="outlooks">Outlooks</button>
+    <button type="button" class="tab" role="tab" data-mode="markets" data-tab="overview">Overview</button>
+    <button type="button" class="tab" role="tab" data-mode="markets" data-tab="equities">Equities</button>
+    <button type="button" class="tab" role="tab" data-mode="markets" data-tab="income">Income</button>
+    <button type="button" class="tab" role="tab" data-mode="research" data-tab="outlooks" hidden>Dashboard</button>
+    <button type="button" class="tab" role="tab" data-mode="research" data-tab="banks" hidden>Banks</button>
+    <button type="button" class="tab" role="tab" data-mode="research" data-tab="dataroom" hidden>Dataroom</button>
   </nav>
 </header>
 
@@ -192,53 +197,53 @@
   </section>
 
   <!-- ================= BANK OUTLOOKS ================= -->
+  <!-- ================= RESEARCH: BANK OUTLOOKS ================= -->
   <section class="panel" id="outlooks" hidden>
     <div class="head"><h1>Bank Outlooks 2027</h1><p class="dates" id="ol-dates">—</p></div>
     <div id="ol-root" class="ol-lg">
       <span><i class="sg b"></i>Bullish</span><span><i class="sg n"></i>Neutral</span><span><i class="sg r"></i>Bearish</span><span><i class="sg x"></i>Not stated</span>
-      <p class="k">Every call is taken from the bank's own 2027 outlook (or reporting on it), never our view. Tap a dot for the bank's words; tap a bank name for its detail and a link to the outlook.</p>
     </div>
     <div class="grid2">
-      <section class="card"><div class="card-h"><h2>Asset Classes</h2></div><div id="ol-asset"></div>
-        <p class="k">Alternatives are compared on the three that most outlooks cover: gold, hedge funds and infrastructure.</p></section>
+      <section class="card"><div class="card-h"><h2>Asset Classes</h2></div><div id="ol-asset"></div></section>
       <section class="card"><div class="card-h"><h2>Equities by Region</h2></div><div id="ol-region"></div></section>
     </div>
     <div class="grid2">
-      <section class="card"><div class="card-h"><h2>Focus Themes</h2></div><div id="ol-themes"></div>
-        <p class="k">Green = favoured, grey = neutral, red = cautious, blank = not a stated focus.</p>
-        <ul class="ol-fl" id="ol-focus"></ul></section>
-      <section class="card"><div class="card-h"><h2>Bonds: IG vs HY</h2></div><div id="ol-credit"></div>
-        <p class="k">IG = investment grade, HY = high yield. Some outlooks give only a general "quality bonds" view, shown under IG.</p></section>
+      <section class="card"><div class="card-h"><h2>Focus Themes</h2></div><div id="ol-themes"></div></section>
+      <section class="card"><div class="card-h"><h2>Bonds: IG vs HY</h2></div><div id="ol-credit"></div></section>
     </div>
     <div class="grid2">
-      <section class="card"><div class="card-h"><h2>Fed in 2027</h2></div>
-        <p class="sig-lg">Colour by direction:<span class="hawk"><i></i>Hikes</span><span class="flat"><i></i>Hold</span><span class="mixc"><i></i>Hike, then cut</span></p>
-        <div class="list" id="ol-fed"></div></section>
-      <section class="card"><div class="card-h"><h2>Key Numbers, End-2027</h2></div><div id="ol-nums"></div>
-        <p class="k">As published. Where a bank gave a 12-month or quarterly figure instead, it says so.</p></section>
+      <section class="card"><div class="card-h"><h2>Targets vs Today</h2></div><div id="ol-nums"></div>
+        <p class="k" id="ol-nums-k"></p></section>
+      <section class="card"><div class="card-h"><h2>US Macro &amp; Fed, 2027</h2></div><div id="ol-macro"></div>
+        <p class="k" id="ol-macro-k"></p></section>
     </div>
-    <section class="card"><div class="card-h"><h2>Macro in One Line</h2></div><div class="list" id="ol-macro"></div></section>
-    <section class="card"><div class="card-h"><h2>Sources: Every Outlook Used</h2></div>
-      <p class="k">Check any cell against the bank's own document. PDF = the full outlook; Bank = the bank's own page; News = reporting on the outlook where the full document isn't public.</p>
-      <div class="list" id="ol-src"></div></section>
-    <h2 class="sec-h">Bank by Bank</h2>
+  </section>
+
+  <section class="panel" id="banks" hidden>
+    <div class="head"><h1>Bank by Bank</h1><p class="dates" id="bk-dates">—</p></div>
+    <nav class="subtabs ol-jump" id="ol-jump" aria-label="Jump to bank"></nav>
     <div class="cards" id="ol-cards"></div>
+  </section>
+
+  <section class="panel" id="dataroom" hidden>
+    <div class="head"><h1>Dataroom</h1><p class="dates" id="dr-dates">—</p></div>
+    <nav class="subtabs" id="dr-filter" aria-label="Filter documents"></nav>
+    <section class="card"><div id="ol-src"></div></section>
     <details class="notes">
-      <summary>How This Page Is Put Together</summary>
+      <summary>How the Outlooks Are Put Together</summary>
       <ul>
-        <li>Researched by hand from each bank's published 2027 outlook, its press release or reputable reporting on it. Each bank card links to the sources used and shows the publication date.</li>
-        <li>A dot is filled only where the outlook states a view (an overweight or underweight, a stated preference, or a target). Blank means the outlook we found did not cover it.</li>
-        <li>Some banks publish house views from more than one team (for example research, asset management and private bank). Where more than one is used, the tooltip says which; ratings come from the full asset-allocation document where one is public.</li>
-        <li>Citi, Julius Baer, Nomura and Bank of Singapore are marked Unreleased and left blank until their full 2027 outlooks come out. UOB uses its 1H 2027 Investment Outlook (balanced portfolio grid). The Goldman Sachs AM, Barclays Private Bank, HSBC AM and UOB PDFs were read in full.</li>
-        <li>This page does not update by itself. Banks revise views during the year.</li>
+        <li>Every call comes from the bank's own 2027 outlook, never our view. Where the full document isn't public, reporting on it is used and tagged News.</li>
+        <li>A dot is filled only where the outlook states a view (an overweight or underweight, a stated preference, or a target). An empty dashed dot means not stated.</li>
+        <li>Some banks publish house views from more than one team (research, asset management, private bank). The tooltip says which one a figure comes from.</li>
+        <li>Citi, Julius Baer, Nomura and Bank of Singapore are Unreleased and left blank until their full 2027 outlooks come out.</li>
+        <li>This section does not update by itself. Banks revise views during the year.</li>
       </ul>
     </details>
   </section>
-
   <footer class="foot" id="foot"></footer>
 </main>
 <div class="tip-pop" id="tip" hidden></div>
-<script src="app.js?v=1213c"></script>
-<script src="outlooks.js?v=1213c"></script>
+<script src="app.js?v=1213d"></script>
+<script src="outlooks.js?v=1213d"></script>
 </body>
 </html>

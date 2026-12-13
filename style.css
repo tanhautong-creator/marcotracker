@@ -264,3 +264,33 @@ tr.det td{padding:0 0 12px!important;background:var(--soft);text-align:left;whit
 .kind.pdf{color:var(--ok);border-color:var(--ok)}
 .ol-un{color:var(--muted);font-style:italic;text-align:center;font-size:13px}
 .ol-txt.ol-un,#ol-focus .ol-un{text-align:left}
+/* Markets / Research switch */
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--panel);margin-left:auto}
+.mode button{appearance:none;border:0;background:none;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:650;color:var(--muted);cursor:pointer}
+.mode button.on{background:var(--fg);color:var(--bg)}
+body[data-mode="research"] .status{display:none}
+body[data-mode="research"] #refresh{visibility:hidden}
+.tab[hidden]{display:none}
+/* research number tables */
+.ol-n th{vertical-align:bottom}
+.ol-n .ol-now{font-size:11px;font-weight:500;color:var(--muted)}
+.ol-n td.ol-v{font-variant-numeric:tabular-nums;color:var(--fg)}
+.ol-n td.ol-v.good,.ol-n td.ol-v.bad{color:var(--fg)}
+.ol-big{font-weight:600;display:block}
+.ol-sub{font-size:11px;color:var(--muted);display:block}
+.ol-na,.ol-word{color:var(--muted)}
+.ol-h .ol-big{text-decoration:underline dotted;text-underline-offset:3px}
+.ol-n td.ol-un{text-align:center}
+/* bank by bank + dataroom */
+.ol-jump{margin-bottom:2px}
+.ol-jump .sub{padding:5px 11px}
+.sub.ol-unb{opacity:.55}
+.ol-cun{opacity:.7}
+.dr-row{padding:10px 0;border-top:1px solid var(--line)}
+.dr-row:first-child{border-top:0;padding-top:0}
+@media(max-width:560px){
+  .brand-t{display:none}
+  .btn-t{display:none}
+  .ol-n th,.ol-n td{font-size:12px;padding-left:3px;padding-right:3px}
+}
+body[data-mode="research"] .foot{display:none}

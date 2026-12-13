@@ -40,12 +40,17 @@
 
   // ================= navigation =================
   const SUBS = { equities: ['global', 'themes'], income: ['credit', 'rates', 'calendar', 'policy', 'news'] };
-  const cur = { tab: 'overview', equities: 'global', income: 'credit' };
+  const RESEARCH = ['outlooks', 'banks', 'dataroom'];
+  const cur = { tab: 'overview', equities: 'global', income: 'credit', last: { markets: 'overview', research: 'outlooks' } };
   const redraws = [];
   const redrawVisible = () => redraws.forEach(([box, fn]) => { if (box.offsetParent !== null) fn(); });
   function nav(path, opts = {}) {
     const [tab, sub] = (path || '').split('/');
-    cur.tab = ['overview', 'equities', 'income', 'outlooks'].includes(tab) ? tab : 'overview';
+    cur.tab = ['overview', 'equities', 'income', ...RESEARCH].includes(tab) ? tab : 'overview';
+    const mode = RESEARCH.includes(cur.tab) ? 'research' : 'markets'; cur.last[mode] = cur.tab;
+    document.body.dataset.mode = mode;
+    document.querySelectorAll('.mode button').forEach((b) => { const on = b.dataset.mode === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('.tab').forEach((b) => { b.hidden = b.dataset.mode !== mode; });
     if (sub && SUBS[cur.tab] && SUBS[cur.tab].includes(sub)) cur[cur.tab] = sub;
     document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== cur.tab; });
     document.querySelectorAll('.tab').forEach((b) => { const on = b.dataset.tab === cur.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
@@ -58,6 +63,8 @@
     if (!opts.keepScroll) scrollTo(0, 0);
     redrawVisible();
   }
+  window.mtNav = nav;
+  document.querySelectorAll('.mode button').forEach((b) => b.addEventListener('click', () => nav(cur.last[b.dataset.mode])));
   document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => nav(b.dataset.tab)));
   document.querySelectorAll('.sub').forEach((b) => b.addEventListener('click', () => nav(b.closest('.panel').id + '/' + b.dataset.sub)));
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => nav(b.dataset.go)));
