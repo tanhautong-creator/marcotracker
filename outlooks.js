@@ -66,6 +66,17 @@
   const mb = $('ol-macro');
   for (const bk of B) { const row = el('div', 'ol-row'); const top = el('div', 'ol-row-top'); const nb = el('button', 'ol-bank', bk.short); nb.type = 'button'; nb.addEventListener('click', () => goBank(bk.key)); top.append(nb); row.append(top, el('div', 'ol-txt', bk.macro)); mb.append(row); }
 
+  // sources card: every document used, tagged by type
+  const KIND = { pdf: 'PDF', page: 'Bank', news: 'News' };
+  const sb = $('ol-src');
+  for (const bk of B) {
+    const row = el('div', 'ol-row'); const top = el('div', 'ol-row-top');
+    const nb = el('button', 'ol-bank', bk.name); nb.type = 'button'; nb.addEventListener('click', () => goBank(bk.key));
+    top.append(nb, el('span', 'src', bk.date_label || dLong(bk.date))); row.append(top, el('div', 'k', bk.title));
+    const ul = el('ul', 'ol-srcl'); bk.links.forEach(([lab, u, kind]) => { const li = el('li'); li.append(el('span', 'kind ' + (kind || 'page'), KIND[kind] || 'Bank'), ext(u, lab + ' ↗')); ul.append(li); });
+    row.append(ul); sb.append(row);
+  }
+
   // bank-by-bank detail
   const cards = $('ol-cards');
   for (const bk of B) {
@@ -74,7 +85,7 @@
     c.append(el('p', 'k', bk.title));
     const f = el('p', 'ol-focus1'); f.append(el('b', null, 'Focus: '), document.createTextNode(bk.focus)); c.append(f);
     const ul = el('ul', 'ol-bul'); bk.bullets.forEach((x) => ul.append(el('li', null, x))); c.append(ul);
-    const lk = el('div', 'ol-links'); bk.links.forEach(([lab, u], i) => { const a = ext(u, lab + ' ↗'); if (i === 0) a.className = 'ol-main'; lk.append(a); }); c.append(lk);
+    const lk = el('div', 'ol-links'); bk.links.forEach(([lab, u, kind], i) => { const a = ext(u, (kind === 'pdf' ? 'PDF: ' : '') + lab + ' ↗'); if (i === 0) a.className = 'ol-main'; lk.append(a); }); c.append(lk);
     cards.append(c);
   }
 })();
