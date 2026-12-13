@@ -264,10 +264,11 @@ tr.det td{padding:0 0 12px!important;background:var(--soft);text-align:left;whit
 .kind.pdf{color:var(--ok);border-color:var(--ok)}
 .ol-un{color:var(--muted);font-style:italic;text-align:center;font-size:13px}
 .ol-txt.ol-un,#ol-focus .ol-un{text-align:left}
-/* Markets / Research switch */
-.mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--panel);margin-left:auto}
-.mode button{appearance:none;border:0;background:none;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:650;color:var(--muted);cursor:pointer}
+/* Markets / Bank House Views switch: full-width segmented control under the brand */
+.mode{max-width:1180px;margin:8px auto 2px;display:flex;border:1.5px solid var(--fg);border-radius:12px;padding:3px;background:var(--panel);gap:3px}
+.mode button{flex:1 1 0;appearance:none;border:0;background:none;border-radius:9px;padding:9px 8px;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;letter-spacing:.1px}
 .mode button.on{background:var(--fg);color:var(--bg)}
+.mode button:not(.on):hover{color:var(--fg)}
 body[data-mode="research"] .status{display:none}
 body[data-mode="research"] #refresh{visibility:hidden}
 .tab[hidden]{display:none}
@@ -289,8 +290,30 @@ body[data-mode="research"] #refresh{visibility:hidden}
 .dr-row{padding:10px 0;border-top:1px solid var(--line)}
 .dr-row:first-child{border-top:0;padding-top:0}
 @media(max-width:560px){
-  .brand-t{display:none}
-  .btn-t{display:none}
   .ol-n th,.ol-n td{font-size:12px;padding-left:3px;padding-right:3px}
 }
 body[data-mode="research"] .foot{display:none}
+/* today's levels as stat tiles */
+.ol-stats{display:flex;gap:8px;flex-wrap:wrap}
+.ol-stat{flex:1 1 0;min-width:92px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--fg) 3%,transparent)}
+.ol-stat-l{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.ol-stat-v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.ol-stat-s{font-size:11.5px;color:var(--muted)}
+/* S&P target dot chart */
+.ol-chart{display:flex;flex-direction:column;margin-top:4px}
+.ol-cr{display:grid;grid-template-columns:72px 1fr 78px;align-items:center;min-height:34px;border-radius:6px}
+.ol-cr:not(.ol-ax):hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.ol-tr{position:relative;height:34px}
+.ol-ax .ol-tr{height:32px}
+.ol-tick{position:absolute;top:2px;transform:translateX(-50%);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.ol-tick.ol-today{top:auto;bottom:-2px;color:var(--fg);font-weight:700;background:var(--panel);padding:0 3px}
+.ol-grid{position:absolute;top:0;bottom:0;border-left:1px solid var(--grid)}
+.ol-nowl{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--muted)}
+.ol-stem{position:absolute;top:50%;height:2px;margin-top:-1px;background:color-mix(in srgb,var(--fg) 30%,transparent)}
+.ol-dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--fg);box-shadow:0 0 0 2px var(--panel)}
+.ol-rng{position:absolute;top:50%;height:12px;margin-top:-6px;min-width:12px;border-radius:6px;background:var(--fg);box-shadow:0 0 0 2px var(--panel)}
+.ol-cv{text-align:right;font-variant-numeric:tabular-nums;line-height:1.15;padding-left:6px}
+.ol-cv b{display:block;font-size:13px}
+.ol-cv span{font-size:11px;color:var(--muted)}
+.ol-cn{min-width:0}
+@media(max-width:560px){.ol-cr{grid-template-columns:64px 1fr 70px}.ol-cv b{font-size:12px}.ol-stat-v{font-size:19px}.ol-stat{padding:7px 8px}.mode button{font-size:14.5px}}
