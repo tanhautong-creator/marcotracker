@@ -288,6 +288,12 @@
           null,
           "A \"shallow hiking cycle\": modest, risk-management tightening. Policy rates stay below post-pandemic peaks. No cuts forecast for the Fed in 2027"
         ]
+      },
+      "dirs": {
+        "infl": [
+          "down",
+          "US core inflation moderates by end-2027 as tariff and energy effects fade. No figure given"
+        ]
       }
     },
     {
@@ -524,6 +530,12 @@
         "fedpk": [
           4.5,
           "Base case: modest Fed hikes to about 4.50%"
+        ]
+      },
+      "dirs": {
+        "spx": [
+          "flat",
+          "No index target. US equities: Neutral"
         ]
       }
     },
@@ -766,6 +778,12 @@
         "fedpk": [
           null,
           "About two more hikes, then a pause. No level given"
+        ]
+      },
+      "dirs": {
+        "spx": [
+          "up",
+          "No index target. US equities: Overweight"
         ]
       }
     },
@@ -1044,6 +1062,12 @@
         "fedpk": [
           4.5,
           "One more hike to 4.50% in Mar 2027, then a cut in 4Q27"
+        ]
+      },
+      "dirs": {
+        "spx": [
+          "up",
+          "No index target. US equities: Overweight"
         ]
       }
     },
@@ -1998,6 +2022,12 @@
         "fedpk": [
           4.75,
           "Two more hikes by end-1Q27 to a 4.75% upper bound, then on hold through 2027"
+        ]
+      },
+      "dirs": {
+        "spx": [
+          "up",
+          "No index target. US equities shifted to Overweight; S&P 500 EPS growth about 11% in 2027"
         ]
       }
     },

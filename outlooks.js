@@ -86,7 +86,7 @@
   // generic dot chart: items [{bk, v:[lo,hi,tip], tip}] against a Today line
   const dotChart = (o) => {
     const ch = el('div', 'ol-chart');
-    const vals = o.items.flatMap((it) => [it.v[0], it.v[1] != null ? it.v[1] : it.v[0]]).concat(o.now != null ? [o.now] : []);
+    const num = o.items.filter((it) => !it.d); const vals = num.flatMap((it) => [it.v[0], it.v[1] != null ? it.v[1] : it.v[0]]).concat(o.now != null ? [o.now] : []);
     const lo = Math.floor((Math.min(...vals) - o.pad) / o.step) * o.step, hi = Math.ceil((Math.max(...vals) + o.pad) / o.step) * o.step;
     const P = (v) => ((v - lo) / (hi - lo)) * 100;
     const X = (v) => P(v) + '%';
@@ -95,10 +95,18 @@
     ax.append(at, el('div', 'ol-ch', o.valHead)); ch.append(ax);
     const body = el('div', 'ol-body');
     for (const it of o.items) {
-      const v = it.v, m = mid(v);
-      const row = el('div', 'ol-cr'); row.dataset.tip = it.tip;
+      const row = el('div', 'ol-cr' + (it.d ? ' ol-dr' : '')); row.dataset.tip = it.tip;
       const tr = el('div', 'ol-tr');
       for (let g = lo; g <= hi + 1e-9; g += o.step) { const gl = el('i', 'ol-grid'); gl.style.left = X(g); tr.append(gl); }
+      if (it.d) {
+        // direction only, no figure: a hollow marker just off the Today line on the stated side
+        const pn = o.now != null ? P(o.now) : 50, at = Math.max(3, Math.min(97, pn + (it.d === 'up' ? 9 : it.d === 'down' ? -9 : 0)));
+        if (it.d !== 'flat') { const st = el('i', 'ol-stem ol-dstem'); st.style.left = Math.min(pn, at) + '%'; st.style.width = Math.abs(at - pn) + '%'; tr.append(st); }
+        const mk = el('i', 'ol-dir', it.d === 'up' ? '›' : it.d === 'down' ? '‹' : ''); mk.style.left = at + '%'; tr.append(mk);
+        const lab = el('div', 'ol-cv ol-dv'); lab.append(el('span', null, it.word));
+        const nm = el('div', 'ol-cn'); nm.append(bankBtn(it.bk)); row.append(nm, tr, lab); body.append(row); continue;
+      }
+      const v = it.v, m = mid(v);
       if (o.now != null) { const st = el('i', 'ol-stem'); const a = Math.min(o.now, m), b2 = Math.max(o.now, m); st.style.left = X(a); st.style.width = (P(b2) - P(a)) + '%'; tr.append(st); }
       if (v[1] != null) { const r = el('i', 'ol-rng'); r.style.left = 'calc(' + X(v[0]) + ' - 6px)'; r.style.width = 'calc(' + (P(v[1]) - P(v[0])) + '% + 12px)'; tr.append(r); }
       else { const d = el('i', 'ol-dot'); d.style.left = X(v[0]); tr.append(d); }
@@ -129,13 +137,14 @@
     const S = window.MT_SPX || (IX && IX.rows && (() => { const r = IX.rows.find((x) => x.key === 'spx'); return r ? { close: r.close, as_of: r.as_of, live: null, hist: [] } : null; })());
     const now = S ? S.close : null;
     const items = sortDesc(B.filter((b) => !UN(b) && b.kn && mid(b.kn.spx) != null).map((bk) => { const v = bk.kn.spx, m = mid(v); return { bk, v, tip: bk.short + ' · S&P 500 ' + rng(v, 0) + (now ? ', ' + sgn((m / now - 1) * 100, 1, '%') + ' from today' : '') + '. ' + v[2] }; }));
+    B.filter((b) => !UN(b) && b.dirs && b.dirs.spx).forEach((bk) => { const [d, t] = bk.dirs.spx; items.push({ bk, d, word: d === 'up' ? 'US OW' : d === 'down' ? 'US UW' : 'US N', tip: bk.short + ' · ' + t }); });
     const hist = (S && S.hist) || []; const sp = hist.length > 20 ? sparkSvg(hist.slice(-260)) : null;
     let chg = null; if (sp && hist.length) { const c = (now / hist[Math.max(0, hist.length - 260)][1] - 1) * 100; chg = el('span', 'ol-hero-c ' + (c >= 0 ? 'pos' : 'neg'), sgn(c, 1, '%') + ' 1Y'); }
     const sub = S ? (S.live ? 'live · ' + sgtTime(S.live) + ' SGT' : 'close ' + dLong(S.as_of)) : '';
     card($('oc-spx'), [tile('S&P 500 today', now ? fmtN(now, 0) : '—', sub, S && S.live ? 'Live quote, delayed up to 15 minutes' : 'Latest close; live quotes could not load on this network', sp, chg)],
       { items, now, nowShort: now ? fmtN(now, 0) : '', step: 500, pad: 150, tick: (v) => fmtN(v / 1000, 1) + 'k', valHead: 'Target',
         val: (v) => (v[1] != null ? fmtN(v[0] / 1000, 1) + '–' + fmtN(v[1] / 1000, 1) + 'k' : fmtN(v[0], 0)), diff: (d) => sgn((d / now) * 100, 0, '%') },
-      missing((b) => !(b.kn && mid(b.kn.spx) != null), 'No index target') + unrelTxt + 'Tap a row for the bank\'s wording.');
+      'Hollow markers: no index target, placed by the bank\'s US equity call (OW = overweight, N = neutral). ' + unrelTxt + 'Tap a row for the bank\'s wording.');
   };
   drawSpx(); addEventListener('mt-spx', drawSpx);
 
@@ -143,10 +152,11 @@
   {
     const now = fRow ? fRow.rate_num : null;
     const items = sortDesc(B.filter((b) => !UN(b) && b.mac.fedpk[0] != null).map((bk) => { const pk = bk.mac.fedpk[0]; return { bk, v: [pk, null], tip: bk.short + ' · Fed: ' + bk.mac.fedpk[1] }; }));
+    B.filter((b) => !UN(b) && b.mac.fedpk[0] == null && b.fed.dir !== 'na').forEach((bk) => items.push({ bk, d: bk.fed.dir === 'hike' ? 'up' : bk.fed.dir === 'cut' ? 'down' : 'flat', word: bk.fed.dir === 'hike' ? 'Hikes' : bk.fed.dir === 'cut' ? 'Cuts' : 'Hold', tip: bk.short + ' · Fed: ' + bk.mac.fedpk[1] }));
     card($('oc-fed'), [tile('Fed funds today', fRow ? fRow.rate.replace('%', '') + '%' : '—', fRow ? 'last move ' + fRow.last_move + ', ' + dLong(fRow.last_move_date) : '', 'Current Fed funds target range, from the latest FOMC statement')],
       { items, now, nowShort: now != null ? fmtN(now, 2) + '%' : '', step: 0.25, pad: 0.1, tick: (v) => fmtN(v, 2), valHead: 'Peak',
         val: (v) => fmtN(v[0], 2) + '%', diff: (d) => { const bp = Math.round(d * 100); return bp ? sgn(bp, 0, 'bp') : 'no change'; } },
-      'Peak = highest upper bound the bank expects in 2027. ' + missing((b) => b.mac.fedpk[0] == null, 'Hikes, no level given') + 'SC sees a cut in 4Q27 after its peak. Tap a row for the bank\'s wording.');
+      'Peak = highest upper bound the bank expects in 2027. Hollow markers: direction given, no level. SC sees a cut in 4Q27 after its peak. Tap a row for the bank\'s wording.');
   }
   // US real GDP growth
   {
@@ -154,18 +164,19 @@
     const items = sortDesc(B.filter((b) => !UN(b) && mid(b.mac.gdp) != null).map((bk) => ({ bk, v: bk.mac.gdp, tip: bk.short + ' · US GDP 2027: ' + bk.mac.gdp[2] })));
     card($('oc-gdp'), [tile('Real GDP today', G ? fmtN(G.latest, 1) + '%' : '—', G ? 'y/y, ' + G.label + (MA.updated ? ' · checked ' + dLong(MA.updated.slice(0, 10)) : '') : 'not loaded', 'US real GDP, % change from a year earlier (FRED GDPC1). Updates with each data refresh')],
       { items, now, nowShort: now != null ? fmtN(now, 1) + '%' : '', step: 0.5, pad: 0.15, tick: (v) => fmtN(v, 1) + '%', valHead: '2027',
-        val: (v) => rng(v, 1, '%'), diff: (d) => (Math.abs(d) < 0.05 ? 'same as today' : sgn(Math.round(d * 10) / 10, 1, 'pt')) },
-      missing((b) => mid(b.mac.gdp) == null, 'No figure') + 'Tap a row for the bank\'s wording.');
+        val: (v) => rng(v, 1, '%'), diff: (d) => (Math.abs(d) < 0.05 ? '= today' : sgn(Math.round(d * 10) / 10, 1, 'pt')) },
+      missing((b) => mid(b.mac.gdp) == null, 'No figure or direction') + 'Tap a row for the bank\'s wording.');
   }
   // US inflation
   {
     const cpi = mrow('cpi'), cpce = mrow('core_pce'); const now = cpi ? cpi.latest : null;
     const items = sortDesc(B.filter((b) => !UN(b) && mid(b.mac.infl) != null).map((bk) => ({ bk, v: bk.mac.infl, tip: bk.short + ' · US inflation: ' + bk.mac.infl[2] })));
+    B.filter((b) => !UN(b) && b.dirs && b.dirs.infl).forEach((bk) => { const [d, t] = bk.dirs.infl; items.push({ bk, d, word: d === 'up' ? 'Higher' : d === 'down' ? 'Lower' : 'Similar', tip: bk.short + ' · US inflation: ' + t }); });
     card($('oc-infl'), [tile('CPI today', cpi ? fmtN(cpi.latest, 1) + '%' : '—', cpi ? 'y/y, ' + mShort(cpi.period) : '', 'US CPI inflation, % year on year (FRED). Updates with each data refresh'),
       tile('Core PCE today', cpce ? fmtN(cpce.latest, 1) + '%' : '—', cpce ? 'y/y, ' + mShort(cpce.period) : '', 'US core PCE inflation, the Fed\'s preferred gauge, % year on year (FRED)')],
       { items, now, nowShort: now != null ? 'CPI ' + fmtN(now, 1) + '%' : '', step: 0.5, pad: 0.15, tick: (v) => fmtN(v, 1) + '%', valHead: '2027',
-        val: (v) => rng(v, 1, '%'), diff: (d) => (Math.abs(d) < 0.05 ? 'same as today' : sgn(Math.round(d * 10) / 10, 1, 'pt')) },
-      'Banks quote different gauges (CPI, core CPI or core PCE); tap a row to see which. The Today line is CPI. ' + missing((b) => mid(b.mac.infl) == null, 'No figure'));
+        val: (v) => rng(v, 1, '%'), diff: (d) => (Math.abs(d) < 0.05 ? '= today' : sgn(Math.round(d * 10) / 10, 1, 'pt')) },
+      'Banks quote different gauges (CPI, core CPI or core PCE); tap a row to see which. The Today line is CPI. Hollow markers: direction given, no figure. ' + missing((b) => mid(b.mac.infl) == null && !(b.dirs && b.dirs.infl), 'No figure or direction'));
   }
 
   // ---------- Bank by Bank ----------
