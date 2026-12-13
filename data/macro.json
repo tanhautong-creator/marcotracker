@@ -985,5 +985,13 @@
    ]
   }
  ],
- "updated": "2026-12-13T21:15:21Z"
+ "gdp": {
+  "latest": 2.3,
+  "period": "2026-07-01",
+  "label": "3Q26",
+  "series": "GDPC1",
+  "url": "https://fred.stlouisfed.org/series/GDPC1",
+  "note": "Real GDP, % change from a year earlier"
+ },
+ "updated": "2026-12-13T21:23:59Z"
 }
