@@ -116,7 +116,35 @@
         "Equities still up but bumpier: prefers US and Europe (banks, defence, infrastructure), hesitant on Japan, underweight EM vs US.",
         "High-quality bonds favoured for protection; Treasuries and Bunds attractive; IG healthy, stress in CCC and euro HY.",
         "Research: Fed to 4.50-4.75% by March then hold; 10Y ends near 4.95%; USD bullish; gold about $4,500; infrastructure favoured."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          8200,
+          null,
+          "J.P. Morgan Global Research: S&P 500 at 8,200 by end-2027, on EPS of about $430"
+        ],
+        "ust10": [
+          4.95,
+          null,
+          "Peaks around 5.10% in 1Q27, then ends 2027 at 4.95%"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.0,
+          null,
+          "US about 2.0%. Global 2.7%, China 4.5%. No recession"
+        ],
+        "infl": [
+          2.5,
+          null,
+          "US core PCE about 2.5%"
+        ],
+        "fedpk": [
+          4.75,
+          "Hikes in Dec, Jan and Mar to 4.50–4.75%, then on hold"
+        ]
+      }
     },
     {
       "key": "gs",
@@ -232,7 +260,35 @@
         "Seven calls: stay dynamic with duration, own the AI bottlenecks and lend against AI contracts, private secondaries, income and growth beyond AI, hedge funds, and a mix of hedges.",
         "Favours IG (front end) and public/private credit; high yield only in sound BB/B names; EM equities and debt chosen country by country (India highest conviction).",
         "Shallow Fed hiking cycle; 10Y to 4.6% by end-2027 (GS Research); dollar firm near term, then softer; gold structurally supported."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          8700,
+          null,
+          "Goldman Sachs Research target, as reported. The GSAM outlook itself gives no index target"
+        ],
+        "ust10": [
+          4.6,
+          null,
+          "GSAM outlook, citing GS Research: range-bound near term, then eases to 4.6% by end-2027 once Fed hikes are over"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.4,
+          null,
+          "US resilient at 2.4%. Global 2.8%, euro area 0.9%, China 4.5%"
+        ],
+        "infl": [
+          null,
+          null,
+          "US core inflation moderates by end-2027 as tariff and energy effects fade, but not to pre-pandemic lows. No figure given"
+        ],
+        "fedpk": [
+          null,
+          "A \"shallow hiking cycle\": modest, risk-management tightening. Policy rates stay below post-pandemic peaks. No cuts forecast for the Fed in 2027"
+        ]
+      }
     },
     {
       "key": "citi",
@@ -441,7 +497,35 @@
         "House view: EM, Asia ex-Japan, India and LatAm equities positive; US neutral, eurozone neutral-to-negative.",
         "US 10Y and EM local bonds positive; IG and HY neutral (Europe HY negative); securitised credit strongly positive.",
         "Gold, hedge funds, private credit and private equity positive; infrastructure strongly positive; oil negative; USD neutral-to-negative."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          null,
+          null,
+          "No S&P 500 target in the HSBC AM outlook"
+        ],
+        "ust10": [
+          null,
+          null,
+          "Treasury yields seen range-bound; no point forecast"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.0,
+          2.5,
+          "Base case \"Broadening out\": US growth 2.0–2.5%"
+        ],
+        "infl": [
+          2.5,
+          null,
+          "US core inflation around 2.5% and slowing"
+        ],
+        "fedpk": [
+          4.5,
+          "Base case: modest Fed hikes to about 4.50%"
+        ]
+      }
     },
     {
       "key": "jb",
@@ -655,7 +739,35 @@
         "Equities neutral: overweight US and Asia ex-Japan, neutral Japan, underweight Europe.",
         "Bonds neutral over 12 months: DM corporates overweight (BBB/BB, 5-7 years), EM bonds underweight.",
         "Alternatives overweight: gold (12-month), private assets and hedge funds; theme is \"The Great Rebuild\"."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          null,
+          null,
+          "No S&P 500 target given"
+        ],
+        "ust10": [
+          null,
+          null,
+          "No 10Y forecast given"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.25,
+          null,
+          "Base case \"slowing but growing\": US GDP peaks around 2.25%. China 4.3%"
+        ],
+        "infl": [
+          3.0,
+          null,
+          "US inflation around 3%"
+        ],
+        "fedpk": [
+          null,
+          "About two more hikes, then a pause. No level given"
+        ]
+      }
     },
     {
       "key": "ubs",
@@ -766,7 +878,35 @@
         "Equities neutral overall (US neutral, Asia ex-Japan and EM neutral); Eurozone preferred; S&P 500 8,200.",
         "Fixed income attractive: quality bonds (2-10 years), with high yield and EM debt favoured on a relative basis.",
         "Gold $5,000 and copper preferred; hedge funds, PE secondaries and core infrastructure; Fed 4.50%, 10Y 4.75% by end-2027."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          8200,
+          null,
+          "Base case 8,200 by end-2027. Upside 9,500, downside 7,000"
+        ],
+        "ust10": [
+          4.75,
+          null,
+          "10Y Treasury 4.75% by end-2027"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.3,
+          null,
+          "US 2.3%. World 3.5%, eurozone 1.2%, China 4.6%"
+        ],
+        "infl": [
+          2.3,
+          null,
+          "US inflation 2.3%"
+        ],
+        "fedpk": [
+          4.5,
+          "Fed policy rate at 4.50% in Dec 2027"
+        ]
+      }
     },
     {
       "key": "sc",
@@ -877,7 +1017,35 @@
         "Overweight equities and bonds, underweight cash; US, Asia ex-Japan, India and Taiwan overweight.",
         "Credit over duration: DM IG, DM HY and EM USD bonds overweight; DM government bonds underweight.",
         "Gold neutral ($4,300); add long/short equity and private infrastructure; dollar to ease to DXY 99.5."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          null,
+          null,
+          "No S&P 500 target given"
+        ],
+        "ust10": [
+          4.75,
+          5.0,
+          "10Y at 4.75–5.00% in 4Q27"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.0,
+          null,
+          "Mid-cycle: US growth cools to about 2%. Soft-landing probability 40%"
+        ],
+        "infl": [
+          2.0,
+          2.5,
+          "US core inflation 2.0–2.5% by 4Q27"
+        ],
+        "fedpk": [
+          4.5,
+          "One more hike to 4.50% in Mar 2027, then a cut in 4Q27"
+        ]
+      }
     },
     {
       "key": "ms",
@@ -993,7 +1161,35 @@
         "Maximum overweight global equities: overweight US, Japan and Europe, equal weight EM; S&P 500 8,700.",
         "Credit raised to equal weight with IG preferred over HY; 10Y UST 5%, Bunds and gilts favoured.",
         "Gold top commodity pick ($5,250 by Q4 2027); dollar modestly stronger (DXY 105); Fed hikes twice more, cuts from 2028."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          8700,
+          null,
+          "S&P 500 8,700 by end-2027"
+        ],
+        "ust10": [
+          5.0,
+          null,
+          "10Y Treasury about 5.0% by end-2027"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          null,
+          null,
+          "Resilient growth, healthy earnings and abundant credit. No GDP figure in the outlook summary"
+        ],
+        "infl": [
+          null,
+          null,
+          "No inflation figure given"
+        ],
+        "fedpk": [
+          null,
+          "Two more hikes in the base case; cuts start in 2028. No level given"
+        ]
+      }
     },
     {
       "key": "bofa",
@@ -1109,7 +1305,35 @@
         "CIO: overweight equities (US overweight, EM slightly overweight, Japan favourable, Europe cautious); slightly underweight bonds.",
         "Healthcare and financials overweight; favours infrastructure, hedge funds (equity hedge, macro) and middle-market PE.",
         "Fed hikes in Dec, Jan and Mar to 4.50-4.75%; Research sees S&P 500 7,800 and the 10Y at 4.75% by end-2027."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          7800,
+          null,
+          "BofA Global Research: 7,800 by end-2027. Bull case 8,500, bear case 6,600"
+        ],
+        "ust10": [
+          4.75,
+          null,
+          "BofA Global Research: 4.75% at end-2027. Merrill CIO sees Treasuries attractive around 5%"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.3,
+          null,
+          "US 2.3%, soft landing. Global 3.4%, euro area 0.8%, China 4.2%"
+        ],
+        "infl": [
+          null,
+          null,
+          "No inflation figure given"
+        ],
+        "fedpk": [
+          4.75,
+          "Hikes in Dec, Jan and Mar to 4.50–4.75%"
+        ]
+      }
     },
     {
       "key": "wf",
@@ -1220,7 +1444,35 @@
         "S&P 500 8,200-8,400 on $400 EPS; favour US large caps, communication services and industrials; small caps unfavourable.",
         "Fed funds to 4.75-5.00% and 10Y to 5.00-5.50%; favour shorter maturities, BB high yield and MBS/ABS.",
         "Commodities favoured (gold $4,300-4,500, Brent $80-90); hedge funds, secondaries, distressed credit and private infrastructure."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          8200,
+          8400,
+          "S&P 500 8,200–8,400 at end-2027"
+        ],
+        "ust10": [
+          5.0,
+          5.5,
+          "10Y at 5.00–5.50% at end-2027"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.2,
+          null,
+          "US GDP 2.2%; unemployment 4.6%"
+        ],
+        "infl": [
+          3.0,
+          null,
+          "US CPI 3.0% at end-2027"
+        ],
+        "fedpk": [
+          5.0,
+          "A full point of hikes, to 4.75–5.00% by end-2027"
+        ]
+      }
     },
     {
       "key": "barc",
@@ -1336,7 +1588,35 @@
         "Neutral on equities and bonds overall; positive US, cautious eurozone and Japan, neutral UK and EM.",
         "In bonds: IG and EM debt positive, HY and DM government bonds cautious; slightly short duration in the US (3-5 years).",
         "Positive on hedge funds and private markets (infrastructure stands out); commodities cautious but keep some gold."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          8700,
+          null,
+          "Barclays Research target, as reported. The Private Bank outlook gives no index target"
+        ],
+        "ust10": [
+          null,
+          null,
+          "No 10Y forecast given"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.1,
+          null,
+          "US 2.1%. Global 3.2%, eurozone 1.3%, China 4.0%"
+        ],
+        "infl": [
+          2.8,
+          null,
+          "US CPI 2.8%"
+        ],
+        "fedpk": [
+          null,
+          "\"A couple more rate hikes\" around year-end, then a long pause. No level given"
+        ]
+      }
     },
     {
       "key": "db",
@@ -1452,7 +1732,35 @@
         "Equities another good year: US via AI, Europe and Switzerland as diversifiers; S&P 500 8,200, STOXX 600 700, DAX 28,800.",
         "Bonds keep their appeal on positive real yields; quality IG preferred, HY spreads \"rather thin\"; 10Y UST 4.70%.",
         "Gold $4,500 and electrification favoured; central banks hike further with no 2027 cuts; dollar only slightly weaker."
-      ]
+      ],
+      "kn": {
+        "spx": [
+          8200,
+          null,
+          "S&P 500 8,200 by end-2027"
+        ],
+        "ust10": [
+          4.7,
+          null,
+          "10Y Treasury 4.70% by end-2027"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.1,
+          null,
+          "US 2.1%. World 3.4%, eurozone 1.3%, China 4.3%"
+        ],
+        "infl": [
+          2.9,
+          null,
+          "US CPI 2.9%"
+        ],
+        "fedpk": [
+          4.5,
+          "Further hikes and no cuts in 2027; fed funds 4.25–4.50% at end-2027"
+        ]
+      }
     },
     {
       "key": "nomura",
@@ -1662,7 +1970,36 @@
         "Equities stay Neutral overall, but US shifted to Overweight and Europe to Underweight; Japan and EM Asia Neutral.",
         "Alternatives Neutral but selectively Overweight: hedge funds and private infrastructure up, private real estate cut to Underweight."
       ],
-      "date_label": "1H 2027"
+      "date_label": "1H 2027",
+      "kn": {
+        "spx": [
+          null,
+          null,
+          "No index target. S&P 500 EPS growth seen moderating to about 11% in 2027"
+        ],
+        "ust10": [
+          5.4,
+          null,
+          "5.30% in 1Q27 and 5.40% in 2Q27, the furthest forecast given (not end-2027)",
+          "h"
+        ]
+      },
+      "mac": {
+        "gdp": [
+          2.3,
+          null,
+          "US GDP 2.3% in 2027, after 2.5% in 2026"
+        ],
+        "infl": [
+          null,
+          null,
+          "Inflation above central bank targets in most developed markets. No figure given"
+        ],
+        "fedpk": [
+          4.75,
+          "Two more hikes by end-1Q27 to a 4.75% upper bound, then on hold through 2027"
+        ]
+      }
     },
     {
       "key": "bos",
