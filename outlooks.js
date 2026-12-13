@@ -55,76 +55,118 @@
   matrix($('ol-credit'), [['ig', 'IG', 'Investment-grade credit'], ['hy', 'HY', 'High-yield credit']], (b) => b.credit, WORD);
   matrix($('ol-themes'), [['ai', 'AI', 'AI'], ['power', 'Power', 'Power, energy and infrastructure build-out'], ['defence', 'Defence', 'Defence and reshoring'], ['health', 'Health', 'Healthcare'], ['fins', 'Banks', 'Banks and financials']], (b) => b.themes, TWORD);
 
-  // ---------- today's levels, S&P target chart, macro table ----------
+  // ---------- forecasts vs today: one dot-chart card per measure ----------
   const mid = (v) => (v[0] == null ? null : v[1] == null ? v[0] : (v[0] + v[1]) / 2);
   const fmtN = (x, d) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const dp = (x, d) => (d && Math.round(x * 10) !== x * 10 ? 2 : d);
   const rng = (v, d, unit) => fmtN(v[0], dp(v[0], d)) + (v[1] != null ? '–' + fmtN(v[1], dp(v[1], d)) : '') + (unit || '');
   const sgn = (x, d, unit) => (x > 0 ? '+' : x < 0 ? '−' : '') + fmtN(Math.abs(x), d) + unit;
-  const mShort = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', month: 'short' });
-  const stat = (box, lab, val, sub, tipTxt) => { const d = el('div', 'ol-stat'); d.append(el('div', 'ol-stat-l', lab), el('div', 'ol-stat-v', val)); if (sub) d.append(el('div', 'ol-stat-s', sub)); if (tipTxt) d.dataset.tip = tipTxt; box.append(d); };
-  const ixRow = IX && IX.rows && IX.rows.find((r) => r.key === 'spx');
+  const mShort = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', month: 'short', year: 'numeric' });
+  const sgtTime = (t) => new Date(t).toLocaleString('en-GB', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+  const unrelNames = B.filter(UN).map((b) => b.short);
   const PR = PO && (PO.rows || PO); const fRow = Array.isArray(PR) ? PR.find((r) => r.key === 'fed') : null;
   const MR = (MA && MA.rows) || []; const mrow = (k) => MR.find((r) => r.key === k);
-  const spxNow = ixRow ? ixRow.close : null, fedNow = fRow ? fRow.rate_num : null;
 
-  // S&P 500: today as a hero number, then each bank's target on one scale
-  stat($('ol-spx-now'), 'S&P 500 today', spxNow ? fmtN(spxNow, 0) : '—', ixRow ? 'close ' + dLong(ixRow.as_of) : '', 'Latest S&P 500 close, from the Markets data');
-  const tg = B.filter((b) => !UN(b) && b.kn && mid(b.kn.spx) != null).sort((a, b) => mid(b.kn.spx) - mid(a.kn.spx));
-  const noT = B.filter((b) => !UN(b) && !(b.kn && mid(b.kn.spx) != null));
-  if (tg.length) {
-    const vals = tg.flatMap((b) => [b.kn.spx[0], b.kn.spx[1] || b.kn.spx[0]]).concat(spxNow ? [spxNow] : []);
-    const lo = Math.floor((Math.min(...vals) - 150) / 500) * 500, hi = Math.ceil((Math.max(...vals) + 150) / 500) * 500;
-    const X = (v) => ((v - lo) / (hi - lo)) * 100 + '%';
+  const sparkSvg = (pts) => {
+    const vs = pts.map((p) => +p[1]).filter(isFinite); if (vs.length < 2) return null;
+    const W = 120, H = 40, lo = Math.min(...vs), hi = Math.max(...vs);
+    const X = (i) => (i / (vs.length - 1) * (W - 4) + 2).toFixed(1), Y = (v) => (H - 3 - (v - lo) / (hi - lo || 1) * (H - 6)).toFixed(1);
+    const col = vs[vs.length - 1] >= vs[0] ? 'var(--ok)' : 'var(--bad)';
+    const d = el('div', 'ol-spark');
+    d.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><path fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke:' + col + '" d="' + vs.map((v, i) => (i ? 'L' : 'M') + X(i) + ',' + Y(v)).join('') + '"/><circle r="2.4" cx="' + X(vs.length - 1) + '" cy="' + Y(vs[vs.length - 1]) + '" style="fill:' + col + '"/></svg>';
+    return d;
+  };
+  // tile: label, big value, sub line, optional sparkline + change
+  const tile = (lab, val, sub, tipTxt, spark, chg) => {
+    const d = el('div', 'ol-stat ol-hero'); const tx = el('div', 'ol-hero-t');
+    tx.append(el('div', 'ol-stat-l', lab), el('div', 'ol-stat-v', val)); if (sub) tx.append(el('div', 'ol-stat-s', sub)); d.append(tx);
+    if (spark) { const r = el('div', 'ol-hero-r'); r.append(spark); if (chg) r.append(chg); d.append(r); }
+    if (tipTxt) d.dataset.tip = tipTxt; return d;
+  };
+  // generic dot chart: items [{bk, v:[lo,hi,tip], tip}] against a Today line
+  const dotChart = (o) => {
     const ch = el('div', 'ol-chart');
+    const vals = o.items.flatMap((it) => [it.v[0], it.v[1] != null ? it.v[1] : it.v[0]]).concat(o.now != null ? [o.now] : []);
+    const lo = Math.floor((Math.min(...vals) - o.pad) / o.step) * o.step, hi = Math.ceil((Math.max(...vals) + o.pad) / o.step) * o.step;
+    const P = (v) => ((v - lo) / (hi - lo)) * 100;
+    const X = (v) => P(v) + '%';
     const ax = el('div', 'ol-cr ol-ax'); ax.append(el('span')); const at = el('div', 'ol-tr');
-    for (let v = lo; v <= hi; v += 500) { const t = el('span', 'ol-tick', fmtN(v / 1000, 1) + 'k'); t.style.left = X(v); at.append(t); }
-    if (spxNow) { const t = el('span', 'ol-tick ol-today', 'Today'); t.style.left = X(spxNow); at.append(t); }
-    ax.append(at, el('span')); ch.append(ax);
-    for (const bk of tg) {
-      const v = bk.kn.spx, m = mid(v), up = spxNow ? (m / spxNow - 1) * 100 : null;
-      const tipTxt = bk.short + ' · S&P 500 ' + rng(v, 0) + (up != null ? ', ' + sgn(up, 1, '%') + ' from today' : '') + '. ' + v[2];
-      const row = el('div', 'ol-cr'); row.dataset.tip = tipTxt;
+    for (let v = lo; v <= hi + 1e-9; v += o.step) { const t = el('span', 'ol-tick', o.tick(v)); t.style.left = X(v); at.append(t); }
+    ax.append(at, el('div', 'ol-ch', o.valHead)); ch.append(ax);
+    const body = el('div', 'ol-body');
+    for (const it of o.items) {
+      const v = it.v, m = mid(v);
+      const row = el('div', 'ol-cr'); row.dataset.tip = it.tip;
       const tr = el('div', 'ol-tr');
-      for (let g = lo; g <= hi; g += 500) { const gl = el('i', 'ol-grid'); gl.style.left = X(g); tr.append(gl); }
-      if (spxNow) { const nl = el('i', 'ol-nowl'); nl.style.left = X(spxNow); tr.append(nl); }
-      if (spxNow) { const st = el('i', 'ol-stem'); const a = Math.min(spxNow, m), b2 = Math.max(spxNow, m); st.style.left = X(a); st.style.width = ((b2 - a) / (hi - lo)) * 100 + '%'; tr.append(st); }
-      if (v[1] != null) { const r = el('i', 'ol-rng'); r.style.left = 'calc(' + X(v[0]) + ' - 6px)'; r.style.width = 'calc(' + ((v[1] - v[0]) / (hi - lo)) * 100 + '% + 12px)'; tr.append(r); }
+      for (let g = lo; g <= hi + 1e-9; g += o.step) { const gl = el('i', 'ol-grid'); gl.style.left = X(g); tr.append(gl); }
+      if (o.now != null) { const st = el('i', 'ol-stem'); const a = Math.min(o.now, m), b2 = Math.max(o.now, m); st.style.left = X(a); st.style.width = (P(b2) - P(a)) + '%'; tr.append(st); }
+      if (v[1] != null) { const r = el('i', 'ol-rng'); r.style.left = 'calc(' + X(v[0]) + ' - 6px)'; r.style.width = 'calc(' + (P(v[1]) - P(v[0])) + '% + 12px)'; tr.append(r); }
       else { const d = el('i', 'ol-dot'); d.style.left = X(v[0]); tr.append(d); }
-      const lab = el('div', 'ol-cv'); lab.append(el('b', null, v[1] != null ? fmtN(v[0] / 1000, 1) + '–' + fmtN(v[1] / 1000, 1) + 'k' : rng(v, 0)), el('span', null, up != null ? sgn(up, 0, '%') : ''));
-      const nm = el('div', 'ol-cn'); nm.append(bankBtn(bk));
-      row.append(nm, tr, lab); ch.append(row);
+      const lab = el('div', 'ol-cv'); lab.append(el('b', null, o.val(v)), el('span', null, o.now != null ? o.diff(m - o.now) : ''));
+      const nm = el('div', 'ol-cn'); nm.append(bankBtn(it.bk));
+      row.append(nm, tr, lab); body.append(row);
     }
-    $('ol-spx').append(ch);
-  }
-  const unrelNames = B.filter(UN).map((b) => b.short);
-  $('ol-spx-k').textContent = (noT.length ? 'No index target: ' + noT.map((b) => b.short).join(', ') + '. ' : '') + (unrelNames.length ? 'Unreleased: ' + unrelNames.join(', ') + '. ' : '') + 'Tap a row for the bank\'s wording.';
+    // the Today line runs through every row, labelled at the top
+    if (o.now != null) {
+      const ov = el('div', 'ol-nowov'); const ln = el('i', 'ol-nowl'); ln.style.left = X(o.now); ov.append(ln);
+      const tag = el('span', 'ol-nowtag', 'Today ' + o.nowShort); tag.style.left = X(o.now); const pn = P(o.now); if (pn > 80) tag.style.transform = 'translateX(-100%)'; else if (pn < 20) tag.style.transform = 'translateX(0)'; ov.append(tag);
+      body.append(ov);
+    }
+    ch.append(body); return ch;
+  };
+  const card = (box, heroEls, chartOpts, foot) => {
+    box.replaceChildren();
+    const hs = el('div', 'ol-stats'); heroEls.forEach((h) => hs.append(h)); box.append(hs);
+    if (chartOpts.items.length) box.append(dotChart(chartOpts));
+    box.append(el('p', 'k', foot));
+  };
+  const missing = (pick, label) => { const n = B.filter((b) => !UN(b) && pick(b)).map((b) => b.short); return n.length ? label + ': ' + n.join(', ') + '. ' : ''; };
+  const unrelTxt = unrelNames.length ? 'Unreleased: ' + unrelNames.join(', ') + '. ' : '';
+  const sortDesc = (arr) => arr.sort((a, b) => mid(b.v) - mid(a.v));
 
-  // US macro & Fed: today's levels, then a plain table of each bank's 2027 forecasts
-  const G = MA && MA.gdp, cpi = mrow('cpi'), cpce = mrow('core_pce');
-  const mn = $('ol-mac-now');
-  stat(mn, 'Real GDP', G ? fmtN(G.latest, 1) + '%' : '—', G ? 'y/y, ' + G.label : 'loads with next data refresh', 'US real GDP, % change from a year earlier (FRED GDPC1)');
-  stat(mn, 'Inflation', cpi ? fmtN(cpi.latest, 1) + '%' : '—', (cpi ? 'CPI ' + mShort(cpi.period) : '') + (cpce ? ' · core PCE ' + fmtN(cpce.latest, 1) + '%' : ''), 'Latest US CPI inflation and core PCE inflation, % year on year (FRED)');
-  stat(mn, 'Fed funds', fRow ? fRow.rate.replace('%', '') + '%' : '—', fRow ? 'last move ' + dLong(fRow.last_move_date) : '', 'Current Fed funds target range');
-  const FEDW = { hike: 'Hikes', hold: 'Hold', mixed: 'Hike, cut', cut: 'Cuts', na: '—' };
+  // S&P 500: live level (or last close) with 1Y sparkline, then each bank's target
+  const drawSpx = () => {
+    const S = window.MT_SPX || (IX && IX.rows && (() => { const r = IX.rows.find((x) => x.key === 'spx'); return r ? { close: r.close, as_of: r.as_of, live: null, hist: [] } : null; })());
+    const now = S ? S.close : null;
+    const items = sortDesc(B.filter((b) => !UN(b) && b.kn && mid(b.kn.spx) != null).map((bk) => { const v = bk.kn.spx, m = mid(v); return { bk, v, tip: bk.short + ' · S&P 500 ' + rng(v, 0) + (now ? ', ' + sgn((m / now - 1) * 100, 1, '%') + ' from today' : '') + '. ' + v[2] }; }));
+    const hist = (S && S.hist) || []; const sp = hist.length > 20 ? sparkSvg(hist.slice(-260)) : null;
+    let chg = null; if (sp && hist.length) { const c = (now / hist[Math.max(0, hist.length - 260)][1] - 1) * 100; chg = el('span', 'ol-hero-c ' + (c >= 0 ? 'pos' : 'neg'), sgn(c, 1, '%') + ' 1Y'); }
+    const sub = S ? (S.live ? 'live · ' + sgtTime(S.live) + ' SGT' : 'close ' + dLong(S.as_of)) : '';
+    card($('oc-spx'), [tile('S&P 500 today', now ? fmtN(now, 0) : '—', sub, S && S.live ? 'Live quote, delayed up to 15 minutes' : 'Latest close; live quotes could not load on this network', sp, chg)],
+      { items, now, nowShort: now ? fmtN(now, 0) : '', step: 500, pad: 150, tick: (v) => fmtN(v / 1000, 1) + 'k', valHead: 'Target',
+        val: (v) => (v[1] != null ? fmtN(v[0] / 1000, 1) + '–' + fmtN(v[1] / 1000, 1) + 'k' : fmtN(v[0], 0)), diff: (d) => sgn((d / now) * 100, 0, '%') },
+      missing((b) => !(b.kn && mid(b.kn.spx) != null), 'No index target') + unrelTxt + 'Tap a row for the bank\'s wording.');
+  };
+  drawSpx(); addEventListener('mt-spx', drawSpx);
+
+  // Fed funds: today's upper bound vs each bank's 2027 peak
   {
-    const t = el('table', 't ol-n'); const hr = el('tr');
-    [['Bank'], ['GDP', 'US real GDP growth forecast for 2027'], ['Inflation', 'US inflation forecast for 2027 (core PCE, CPI or core, as each bank states it; tap a cell for which)'], ['Fed peak', 'Highest fed funds rate (upper bound) the bank expects in 2027, and the change from today\'s upper bound']].forEach(([l, tp]) => { const h = el('th', null, l); if (tp) h.dataset.tip = tp; hr.append(h); });
-    const th = el('thead'); th.append(hr); t.append(th); const tb = el('tbody');
-    const cell = (td, txt, tipTxt, sub) => { td.append(el('span', txt === '—' ? 'ol-na' : 'ol-big', txt)); if (sub) td.append(el('span', 'ol-sub', sub)); td.dataset.tip = tipTxt; return td; };
-    for (const bk of B) {
-      if (UN(bk)) continue;
-      const tr = el('tr'); tr.append(nameCell(bk));
-      const g = bk.mac.gdp, i = bk.mac.infl, [pk, ftip] = bk.mac.fedpk;
-      tr.append(cell(el('td', 'ol-v'), mid(g) == null ? '—' : rng(g, 1, '%'), bk.short + ' · US GDP 2027: ' + g[2]));
-      tr.append(cell(el('td', 'ol-v'), mid(i) == null ? '—' : rng(i, 1, '%'), bk.short + ' · US inflation: ' + i[2]));
-      const bp = pk != null && fedNow ? Math.round((pk - fedNow) * 100) : null;
-      tr.append(cell(el('td', 'ol-v'), pk != null ? fmtN(pk, 2) + '%' : (FEDW[bk.fed.dir] || '—'), bk.short + ' · Fed: ' + ftip, pk != null && bp != null ? (bp ? sgn(bp, 0, 'bp') : 'no change') + (bk.fed.dir === 'mixed' ? ', then cut' : '') : ''));
-      tb.append(tr);
-    }
-    t.append(tb); $('ol-macro').append(t);
+    const now = fRow ? fRow.rate_num : null;
+    const items = sortDesc(B.filter((b) => !UN(b) && b.mac.fedpk[0] != null).map((bk) => { const pk = bk.mac.fedpk[0]; return { bk, v: [pk, null], tip: bk.short + ' · Fed: ' + bk.mac.fedpk[1] }; }));
+    card($('oc-fed'), [tile('Fed funds today', fRow ? fRow.rate.replace('%', '') + '%' : '—', fRow ? 'last move ' + fRow.last_move + ', ' + dLong(fRow.last_move_date) : '', 'Current Fed funds target range, from the latest FOMC statement')],
+      { items, now, nowShort: now != null ? fmtN(now, 2) + '%' : '', step: 0.25, pad: 0.1, tick: (v) => fmtN(v, 2), valHead: 'Peak',
+        val: (v) => fmtN(v[0], 2) + '%', diff: (d) => { const bp = Math.round(d * 100); return bp ? sgn(bp, 0, 'bp') : 'no change'; } },
+      'Peak = highest upper bound the bank expects in 2027. ' + missing((b) => b.mac.fedpk[0] == null, 'Hikes, no level given') + 'SC sees a cut in 4Q27 after its peak. Tap a row for the bank\'s wording.');
   }
-  $('ol-macro-k').textContent = (unrelNames.length ? 'Unreleased banks are left out. ' : '') + '— = the outlook gives no figure. Tap any cell for the bank\'s own words.';
+  // US real GDP growth
+  {
+    const G = MA && MA.gdp; const now = G ? G.latest : null;
+    const items = sortDesc(B.filter((b) => !UN(b) && mid(b.mac.gdp) != null).map((bk) => ({ bk, v: bk.mac.gdp, tip: bk.short + ' · US GDP 2027: ' + bk.mac.gdp[2] })));
+    card($('oc-gdp'), [tile('Real GDP today', G ? fmtN(G.latest, 1) + '%' : '—', G ? 'y/y, ' + G.label + (MA.updated ? ' · checked ' + dLong(MA.updated.slice(0, 10)) : '') : 'not loaded', 'US real GDP, % change from a year earlier (FRED GDPC1). Updates with each data refresh')],
+      { items, now, nowShort: now != null ? fmtN(now, 1) + '%' : '', step: 0.5, pad: 0.15, tick: (v) => fmtN(v, 1) + '%', valHead: '2027',
+        val: (v) => rng(v, 1, '%'), diff: (d) => (Math.abs(d) < 0.05 ? 'same as today' : sgn(Math.round(d * 10) / 10, 1, 'pt')) },
+      missing((b) => mid(b.mac.gdp) == null, 'No figure') + 'Tap a row for the bank\'s wording.');
+  }
+  // US inflation
+  {
+    const cpi = mrow('cpi'), cpce = mrow('core_pce'); const now = cpi ? cpi.latest : null;
+    const items = sortDesc(B.filter((b) => !UN(b) && mid(b.mac.infl) != null).map((bk) => ({ bk, v: bk.mac.infl, tip: bk.short + ' · US inflation: ' + bk.mac.infl[2] })));
+    card($('oc-infl'), [tile('CPI today', cpi ? fmtN(cpi.latest, 1) + '%' : '—', cpi ? 'y/y, ' + mShort(cpi.period) : '', 'US CPI inflation, % year on year (FRED). Updates with each data refresh'),
+      tile('Core PCE today', cpce ? fmtN(cpce.latest, 1) + '%' : '—', cpce ? 'y/y, ' + mShort(cpce.period) : '', 'US core PCE inflation, the Fed\'s preferred gauge, % year on year (FRED)')],
+      { items, now, nowShort: now != null ? 'CPI ' + fmtN(now, 1) + '%' : '', step: 0.5, pad: 0.15, tick: (v) => fmtN(v, 1) + '%', valHead: '2027',
+        val: (v) => rng(v, 1, '%'), diff: (d) => (Math.abs(d) < 0.05 ? 'same as today' : sgn(Math.round(d * 10) / 10, 1, 'pt')) },
+      'Banks quote different gauges (CPI, core CPI or core PCE); tap a row to see which. The Today line is CPI. ' + missing((b) => mid(b.mac.infl) == null, 'No figure'));
+  }
 
   // ---------- Bank by Bank ----------
   const jump = $('ol-jump');

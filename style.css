@@ -308,7 +308,6 @@ body[data-mode="research"] .foot{display:none}
 .ol-tick{position:absolute;top:2px;transform:translateX(-50%);font-size:10.5px;color:var(--muted);white-space:nowrap}
 .ol-tick.ol-today{top:auto;bottom:-2px;color:var(--fg);font-weight:700;background:var(--panel);padding:0 3px}
 .ol-grid{position:absolute;top:0;bottom:0;border-left:1px solid var(--grid)}
-.ol-nowl{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--muted)}
 .ol-stem{position:absolute;top:50%;height:2px;margin-top:-1px;background:color-mix(in srgb,var(--fg) 30%,transparent)}
 .ol-dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--fg);box-shadow:0 0 0 2px var(--panel)}
 .ol-rng{position:absolute;top:50%;height:12px;margin-top:-6px;min-width:12px;border-radius:6px;background:var(--fg);box-shadow:0 0 0 2px var(--panel)}
@@ -317,3 +316,16 @@ body[data-mode="research"] .foot{display:none}
 .ol-cv span{font-size:11px;color:var(--muted)}
 .ol-cn{min-width:0}
 @media(max-width:560px){.ol-cr{grid-template-columns:64px 1fr 70px}.ol-cv b{font-size:12px}.ol-stat-v{font-size:19px}.ol-stat{padding:7px 8px}.mode button{font-size:14.5px}}
+/* round 3: hero tiles with sparkline, bold Today line, value header */
+.ol-hero{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ol-hero-r{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ol-hero-c{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+.ol-spark svg{display:block}
+.ol-ch{text-align:right;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;align-self:end;padding-bottom:2px}
+.ol-body{position:relative;margin-bottom:26px}
+.ol-nowov{position:absolute;top:0;bottom:0;left:72px;right:78px;pointer-events:none}
+.ol-nowov .ol-nowl{position:absolute;top:-4px;bottom:-6px;width:0;border-left:2.5px solid var(--warn);margin-left:-1px}
+.ol-nowtag{position:absolute;bottom:-24px;transform:translateX(-50%);background:var(--warn);color:#1b1b1a;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ol-ax .ol-tr{height:22px}
+.ol-stem{background:color-mix(in srgb,var(--warn) 45%,transparent)!important}
+@media(max-width:560px){.ol-nowov{left:64px;right:70px}.ol-spark svg{width:96px;height:34px}}
