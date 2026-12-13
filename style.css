@@ -336,3 +336,5 @@ body[data-mode="research"] .foot{display:none}
 .ol-dstem{background:none!important;border-top:1.5px dashed color-mix(in srgb,var(--warn) 45%,transparent);height:0!important;margin-top:-1px}
 .ol-dv span{font-size:11.5px;color:var(--muted);font-style:italic}
 .ol-dr .ol-cn .ol-bank{color:var(--muted)}
+.ol-hero-c.mut{color:var(--muted);font-weight:600}
+@media(max-width:560px){.ol-stats{flex-direction:column}}

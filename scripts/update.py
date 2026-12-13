@@ -1045,11 +1045,20 @@ def update_macro():
         v = [(dt, round((val / mp[date(dt.year - 1, dt.month, 1)] - 1) * 100, 1)) for dt, val in s if date(dt.year - 1, dt.month, 1) in mp]
         q = (v[-1][0].month - 1) // 3 + 1
         gdp = dict(latest=v[-1][1], period=v[-1][0].isoformat(), label=f"{q}Q{v[-1][0]:%y}", series='GDPC1', url=F + 'GDPC1', note='Real GDP, % change from a year earlier')
+        gdp['hist'] = [[dt.isoformat(), x] for dt, x in v[-16:]]
         ok('macro:gdp', f"{gdp['latest']}% y/y {gdp['label']}")
     except Exception as e:  # noqa: BLE001
         fail('macro:gdp', e)
         if gdp: gdp['stale'] = True
-    save('macro.json', {'rows': rows, 'gdp': gdp, 'updated': STATUS['run_at']})
+    # Fed funds upper bound, daily, for the House Views sparkline (weekly points, 2 years)
+    fedh = (load('macro.json', {}) or {}).get('fed_hist')
+    try:
+        s = fred('DFEDTARU', (NOW.date() - timedelta(days=2 * 366)).isoformat())
+        fedh = [[dt.isoformat(), x] for dt, x in s[::5]] + ([[s[-1][0].isoformat(), s[-1][1]]] if (len(s) - 1) % 5 else [])
+        ok('macro:fed_hist', f'{len(fedh)} points')
+    except Exception as e:  # noqa: BLE001
+        fail('macro:fed_hist', e)
+    save('macro.json', {'rows': rows, 'gdp': gdp, 'fed_hist': fedh, 'updated': STATUS['run_at']})
 
 
 def main():
