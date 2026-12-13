@@ -67,11 +67,11 @@
   const PR = PO && (PO.rows || PO); const fRow = Array.isArray(PR) ? PR.find((r) => r.key === 'fed') : null;
   const MR = (MA && MA.rows) || []; const mrow = (k) => MR.find((r) => r.key === k);
 
-  const sparkSvg = (pts) => {
+  const sparkSvg = (pts, upBad) => {
     const vs = pts.map((p) => +p[1]).filter(isFinite); if (vs.length < 2) return null;
     const W = 120, H = 40, lo = Math.min(...vs), hi = Math.max(...vs);
     const X = (i) => (i / (vs.length - 1) * (W - 4) + 2).toFixed(1), Y = (v) => (H - 3 - (v - lo) / (hi - lo || 1) * (H - 6)).toFixed(1);
-    const col = vs[vs.length - 1] >= vs[0] ? 'var(--ok)' : 'var(--bad)';
+    const rise = vs[vs.length - 1] >= vs[0]; const col = vs[vs.length - 1] === vs[0] ? 'var(--muted)' : (rise !== !!upBad) ? 'var(--ok)' : 'var(--bad)';
     const d = el('div', 'ol-spark');
     d.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><path fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke:' + col + '" d="' + vs.map((v, i) => (i ? 'L' : 'M') + X(i) + ',' + Y(v)).join('') + '"/><circle r="2.4" cx="' + X(vs.length - 1) + '" cy="' + Y(vs[vs.length - 1]) + '" style="fill:' + col + '"/></svg>';
     return d;
@@ -122,6 +122,15 @@
     }
     ch.append(body); return ch;
   };
+  // short footnote: direction-only banks, banks with no view, unreleased banks
+  const footTxt = (items, noView) => {
+    const dr = {}; items.filter((i) => i.d).forEach((i) => { const w = i.fw || i.word.toLowerCase(); (dr[w] = dr[w] || []).push(i.bk.short); });
+    const parts = []; const d = Object.entries(dr).map(([w, n]) => n.join(', ') + ' (' + w + ')');
+    if (d.length) parts.push('Direction only: ' + d.join('; ') + '.');
+    const nv = B.filter((b) => !UN(b) && noView(b)).map((b) => b.short); if (nv.length) parts.push('No view: ' + nv.join(', ') + '.');
+    if (unrelNames.length) parts.push('Unreleased: ' + unrelNames.join(', ') + '.');
+    parts.push('Tap a row for the bank\'s wording.'); return parts.join(' ');
+  };
   const card = (box, heroEls, chartOpts, foot) => {
     box.replaceChildren();
     const hs = el('div', 'ol-stats'); heroEls.forEach((h) => hs.append(h)); box.append(hs);
@@ -137,14 +146,14 @@
     const S = window.MT_SPX || (IX && IX.rows && (() => { const r = IX.rows.find((x) => x.key === 'spx'); return r ? { close: r.close, as_of: r.as_of, live: null, hist: [] } : null; })());
     const now = S ? S.close : null;
     const items = sortDesc(B.filter((b) => !UN(b) && b.kn && mid(b.kn.spx) != null).map((bk) => { const v = bk.kn.spx, m = mid(v); return { bk, v, tip: bk.short + ' · S&P 500 ' + rng(v, 0) + (now ? ', ' + sgn((m / now - 1) * 100, 1, '%') + ' from today' : '') + '. ' + v[2] }; }));
-    B.filter((b) => !UN(b) && b.dirs && b.dirs.spx).forEach((bk) => { const [d, t] = bk.dirs.spx; items.push({ bk, d, word: d === 'up' ? 'US OW' : d === 'down' ? 'US UW' : 'US N', tip: bk.short + ' · ' + t }); });
+    B.filter((b) => !UN(b) && b.dirs && b.dirs.spx).forEach((bk) => { const [d, t] = bk.dirs.spx; items.push({ bk, d, word: d === 'up' ? 'US OW' : d === 'down' ? 'US UW' : 'US N', fw: d === 'up' ? 'US overweight' : d === 'down' ? 'US underweight' : 'US neutral', tip: bk.short + ' · ' + t }); });
     const hist = (S && S.hist) || []; const sp = hist.length > 20 ? sparkSvg(hist.slice(-260)) : null;
     let chg = null; if (sp && hist.length) { const c = (now / hist[Math.max(0, hist.length - 260)][1] - 1) * 100; chg = el('span', 'ol-hero-c ' + (c >= 0 ? 'pos' : 'neg'), sgn(c, 1, '%') + ' 1Y'); }
     const sub = S ? (S.live ? 'live · ' + sgtTime(S.live) + ' SGT' : 'close ' + dLong(S.as_of)) : '';
     card($('oc-spx'), [tile('S&P 500 today', now ? fmtN(now, 0) : '—', sub, S && S.live ? 'Live quote, delayed up to 15 minutes' : 'Latest close; live quotes could not load on this network', sp, chg)],
       { items, now, nowShort: now ? fmtN(now, 0) : '', step: 500, pad: 150, tick: (v) => fmtN(v / 1000, 1) + 'k', valHead: 'Target',
         val: (v) => (v[1] != null ? fmtN(v[0] / 1000, 1) + '–' + fmtN(v[1] / 1000, 1) + 'k' : fmtN(v[0], 0)), diff: (d) => sgn((d / now) * 100, 0, '%') },
-      'Hollow markers: no index target, placed by the bank\'s US equity call (OW = overweight, N = neutral). ' + unrelTxt + 'Tap a row for the bank\'s wording.');
+      footTxt(items, (b) => !(b.kn && mid(b.kn.spx) != null) && !(b.dirs && b.dirs.spx)));
   };
   drawSpx(); addEventListener('mt-spx', drawSpx);
 
@@ -153,30 +162,31 @@
     const now = fRow ? fRow.rate_num : null;
     const items = sortDesc(B.filter((b) => !UN(b) && b.mac.fedpk[0] != null).map((bk) => { const pk = bk.mac.fedpk[0]; return { bk, v: [pk, null], tip: bk.short + ' · Fed: ' + bk.mac.fedpk[1] }; }));
     B.filter((b) => !UN(b) && b.mac.fedpk[0] == null && b.fed.dir !== 'na').forEach((bk) => items.push({ bk, d: bk.fed.dir === 'hike' ? 'up' : bk.fed.dir === 'cut' ? 'down' : 'flat', word: bk.fed.dir === 'hike' ? 'Hikes' : bk.fed.dir === 'cut' ? 'Cuts' : 'Hold', tip: bk.short + ' · Fed: ' + bk.mac.fedpk[1] }));
-    card($('oc-fed'), [tile('Fed funds today', fRow ? fRow.rate.replace('%', '') + '%' : '—', fRow ? 'last move ' + fRow.last_move + ', ' + dLong(fRow.last_move_date) : '', 'Current Fed funds target range, from the latest FOMC statement')],
+    const fh = (MA && MA.fed_hist) || [];
+    card($('oc-fed'), [tile('Fed funds today', fRow ? fRow.rate.replace('%', '') + '%' : '—', fRow ? 'last move ' + fRow.last_move + ', ' + dLong(fRow.last_move_date) : '', 'Current Fed funds target range, from the latest FOMC statement. Sparkline: upper bound, last 2 years', fh.length > 3 ? sparkSvg(fh, true) : null, fh.length > 3 ? el('span', 'ol-hero-c mut', '2Y') : null)],
       { items, now, nowShort: now != null ? fmtN(now, 2) + '%' : '', step: 0.25, pad: 0.1, tick: (v) => fmtN(v, 2), valHead: 'Peak',
         val: (v) => fmtN(v[0], 2) + '%', diff: (d) => { const bp = Math.round(d * 100); return bp ? sgn(bp, 0, 'bp') : 'no change'; } },
-      'Peak = highest upper bound the bank expects in 2027. Hollow markers: direction given, no level. SC sees a cut in 4Q27 after its peak. Tap a row for the bank\'s wording.');
+      footTxt(items, (b) => b.mac.fedpk[0] == null && b.fed.dir === 'na'));
   }
   // US real GDP growth
   {
     const G = MA && MA.gdp; const now = G ? G.latest : null;
     const items = sortDesc(B.filter((b) => !UN(b) && mid(b.mac.gdp) != null).map((bk) => ({ bk, v: bk.mac.gdp, tip: bk.short + ' · US GDP 2027: ' + bk.mac.gdp[2] })));
-    card($('oc-gdp'), [tile('Real GDP today', G ? fmtN(G.latest, 1) + '%' : '—', G ? 'y/y, ' + G.label + (MA.updated ? ' · checked ' + dLong(MA.updated.slice(0, 10)) : '') : 'not loaded', 'US real GDP, % change from a year earlier (FRED GDPC1). Updates with each data refresh')],
+    card($('oc-gdp'), [tile('Real GDP today', G ? fmtN(G.latest, 1) + '%' : '—', G ? 'y/y, ' + G.label + (MA.updated ? ' · checked ' + dLong(MA.updated.slice(0, 10)) : '') : 'not loaded', 'US real GDP, % change from a year earlier (FRED GDPC1). Sparkline: last 4 years, quarterly', G && G.hist && G.hist.length > 3 ? sparkSvg(G.hist) : null, G && G.hist && G.hist.length > 3 ? el('span', 'ol-hero-c mut', '4Y') : null)],
       { items, now, nowShort: now != null ? fmtN(now, 1) + '%' : '', step: 0.5, pad: 0.15, tick: (v) => fmtN(v, 1) + '%', valHead: '2027',
         val: (v) => rng(v, 1, '%'), diff: (d) => (Math.abs(d) < 0.05 ? '= today' : sgn(Math.round(d * 10) / 10, 1, 'pt')) },
-      missing((b) => mid(b.mac.gdp) == null, 'No figure or direction') + 'Tap a row for the bank\'s wording.');
+      footTxt(items, (b) => mid(b.mac.gdp) == null && !(b.dirs && b.dirs.gdp)));
   }
   // US inflation
   {
     const cpi = mrow('cpi'), cpce = mrow('core_pce'); const now = cpi ? cpi.latest : null;
     const items = sortDesc(B.filter((b) => !UN(b) && mid(b.mac.infl) != null).map((bk) => ({ bk, v: bk.mac.infl, tip: bk.short + ' · US inflation: ' + bk.mac.infl[2] })));
     B.filter((b) => !UN(b) && b.dirs && b.dirs.infl).forEach((bk) => { const [d, t] = bk.dirs.infl; items.push({ bk, d, word: d === 'up' ? 'Higher' : d === 'down' ? 'Lower' : 'Similar', tip: bk.short + ' · US inflation: ' + t }); });
-    card($('oc-infl'), [tile('CPI today', cpi ? fmtN(cpi.latest, 1) + '%' : '—', cpi ? 'y/y, ' + mShort(cpi.period) : '', 'US CPI inflation, % year on year (FRED). Updates with each data refresh'),
-      tile('Core PCE today', cpce ? fmtN(cpce.latest, 1) + '%' : '—', cpce ? 'y/y, ' + mShort(cpce.period) : '', 'US core PCE inflation, the Fed\'s preferred gauge, % year on year (FRED)')],
+    card($('oc-infl'), [tile('CPI today', cpi ? fmtN(cpi.latest, 1) + '%' : '—', cpi ? 'y/y, ' + mShort(cpi.period) : '', 'US CPI inflation, % year on year (FRED). Sparkline: last 3 years', cpi && cpi.hist ? sparkSvg(cpi.hist, true) : null, cpi && cpi.hist ? el('span', 'ol-hero-c mut', '3Y') : null),
+      tile('Core PCE today', cpce ? fmtN(cpce.latest, 1) + '%' : '—', cpce ? 'y/y, ' + mShort(cpce.period) : '', 'US core PCE inflation, the Fed\'s preferred gauge, % year on year (FRED). Sparkline: last 3 years', cpce && cpce.hist ? sparkSvg(cpce.hist, true) : null, cpce && cpce.hist ? el('span', 'ol-hero-c mut', '3Y') : null)],
       { items, now, nowShort: now != null ? 'CPI ' + fmtN(now, 1) + '%' : '', step: 0.5, pad: 0.15, tick: (v) => fmtN(v, 1) + '%', valHead: '2027',
         val: (v) => rng(v, 1, '%'), diff: (d) => (Math.abs(d) < 0.05 ? '= today' : sgn(Math.round(d * 10) / 10, 1, 'pt')) },
-      'Banks quote different gauges (CPI, core CPI or core PCE); tap a row to see which. The Today line is CPI. Hollow markers: direction given, no figure. ' + missing((b) => mid(b.mac.infl) == null && !(b.dirs && b.dirs.infl), 'No figure or direction'));
+      footTxt(items, (b) => mid(b.mac.infl) == null && !(b.dirs && b.dirs.infl)));
   }
 
   // ---------- Bank by Bank ----------
