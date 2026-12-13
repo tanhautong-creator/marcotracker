@@ -186,6 +186,8 @@
       mark(r, t);
     }
   } catch (e) { LIVE.err = String(e && e.name === 'AbortError' ? 'timed out' : e); }
+  // hand the (possibly live) S&P 500 to the Bank House Views dashboard
+  { const r = rows('indexes').find((x) => x.key === 'spx'); if (r) { window.MT_SPX = { close: r.close, as_of: r.as_of, live: r.live || null, hist: ((D.index_hist && D.index_hist.series) || {}).spx || [] }; dispatchEvent(new Event('mt-spx')); } }
   const withRet = (r, hist) => {
     const ret = {};
     for (const p of P) { const b = +r['base_' + p]; ret[p] = b ? Math.round((r.close / b - 1) * 10000) / 100 : null; }
