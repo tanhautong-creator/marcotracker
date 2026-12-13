@@ -45,7 +45,7 @@
   const redrawVisible = () => redraws.forEach(([box, fn]) => { if (box.offsetParent !== null) fn(); });
   function nav(path, opts = {}) {
     const [tab, sub] = (path || '').split('/');
-    cur.tab = ['overview', 'equities', 'income'].includes(tab) ? tab : 'overview';
+    cur.tab = ['overview', 'equities', 'income', 'outlooks'].includes(tab) ? tab : 'overview';
     if (sub && SUBS[cur.tab] && SUBS[cur.tab].includes(sub)) cur[cur.tab] = sub;
     document.querySelectorAll('.panel').forEach((p) => { p.hidden = p.id !== cur.tab; });
     document.querySelectorAll('.tab').forEach((b) => { const on = b.dataset.tab === cur.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
