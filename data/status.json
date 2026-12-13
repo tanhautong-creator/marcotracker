@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-13T17:23:24Z",
+ "run_at": "2026-12-13T19:28:31Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -283,7 +283,7 @@
   },
   "news:csi": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:hsi": {
    "ok": true,
@@ -415,7 +415,7 @@
   },
   "news:th_in_it": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_in_bank": {
    "ok": true,
@@ -427,7 +427,7 @@
   },
   "news:th_in_pharma": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_jp_ai": {
    "ok": true,
@@ -435,7 +435,7 @@
   },
   "news:th_jp_bank": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_kr_chips": {
    "ok": true,
@@ -447,7 +447,7 @@
   },
   "news:th_sg_bank": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_asean": {
    "ok": true,
