@@ -262,3 +262,5 @@ tr.det td{padding:0 0 12px!important;background:var(--soft);text-align:left;whit
 .ol-srcl li{display:flex;gap:7px;align-items:baseline}
 .kind{flex:0 0 40px;text-align:center;font-size:10.5px;font-weight:700;border-radius:4px;padding:0 4px;border:1px solid var(--line);color:var(--muted)}
 .kind.pdf{color:var(--ok);border-color:var(--ok)}
+.ol-un{color:var(--muted);font-style:italic;text-align:center;font-size:13px}
+.ol-txt.ol-un,#ol-focus .ol-un{text-align:left}

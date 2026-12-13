@@ -10,6 +10,9 @@
   try { const r = await fetch('data/bank_outlooks.json?v=' + Date.now(), { cache: 'no-store' }); D = r.ok ? await r.json() : null; } catch (e) { D = null; }
   if (!D || !D.banks) { root.append(el('p', 'k', 'Bank outlooks could not be loaded.')); return; }
   const B = D.banks;
+  const UN = (bk) => bk.status === 'unreleased';
+  const NREL = B.filter((b) => !UN(b)).length;
+  const unrel = (span) => { const td = el('td', 'ol-un', 'Unreleased'); if (span) td.colSpan = span; return td; };
   $('ol-dates').replaceChildren(document.createTextNode(B.length + ' banks · researched '), el('b', null, dLong(D.as_of)), document.createTextNode(' · fixed content, not auto-updated'));
 
   const WORD = { b: 'Bullish', n: 'Neutral', r: 'Bearish' };
@@ -28,13 +31,13 @@
     cols.forEach(([, lab, full]) => { const h = el('th', null, lab); if (full) h.dataset.tip = full; th.append(h); });
     const thead = el('thead'); thead.append(th); t.append(thead);
     const tb = el('tbody');
-    for (const bk of B) { const tr = el('tr'); tr.append(nameCell(bk)); cols.forEach(([k, lab, full]) => tr.append(dot(pick(bk)[k], bk, full || lab, words))); tb.append(tr); }
+    for (const bk of B) { const tr = el('tr'); tr.append(nameCell(bk)); if (UN(bk)) { tr.append(unrel(cols.length)); tb.append(tr); continue; } cols.forEach(([k, lab, full]) => tr.append(dot(pick(bk)[k], bk, full || lab, words))); tb.append(tr); }
     // tally row: how many banks are bullish / neutral / bearish on each column
     const tf = el('tr', 'tally'); tf.append(el('td', 'nm', 'Count'));
     cols.forEach(([k]) => {
       const c = { b: 0, n: 0, r: 0 }; B.forEach((bk) => { const s = pick(bk)[k]; if (s && s[0]) c[s[0]]++; });
       const td = el('td'); td.append(el('span', 'pos', c.b), el('span', 'mut', '·' + c.n + '·'), el('span', 'neg', c.r));
-      td.dataset.tip = c.b + ' ' + words.b.toLowerCase() + ', ' + c.n + ' neutral, ' + c.r + ' ' + words.r.toLowerCase() + ', ' + (B.length - c.b - c.n - c.r) + ' not stated'; tf.append(td);
+      td.dataset.tip = c.b + ' ' + words.b.toLowerCase() + ', ' + c.n + ' neutral, ' + c.r + ' ' + words.r.toLowerCase() + ', ' + (NREL - c.b - c.n - c.r) + ' not stated, ' + (B.length - NREL) + ' unreleased'; tf.append(td);
     });
     tb.append(tf); t.append(tb); box.append(t);
   };
@@ -46,13 +49,13 @@
 
   // focus line per bank under the themes grid
   const fl = $('ol-focus');
-  for (const bk of B) { const li = el('li'); const b = el('button', 'ol-bank', bk.short); b.type = 'button'; b.addEventListener('click', () => goBank(bk.key)); li.append(b, document.createTextNode(' ' + bk.focus)); fl.append(li); }
+  for (const bk of B) { const li = el('li'); const b = el('button', 'ol-bank', bk.short); b.type = 'button'; b.addEventListener('click', () => goBank(bk.key)); li.append(b, UN(bk) ? el('span', 'ol-un', ' Unreleased') : document.createTextNode(' ' + bk.focus)); fl.append(li); }
 
   // Fed path: red = hikes (hawkish), grey = hold, amber = hikes then cuts, consistent with the site's rate-signal colours
   const FED = { hike: ['Hikes', 'hawk'], hold: ['Hold', 'flat'], mixed: ['Hike, then cut', 'mix'], cut: ['Cuts', 'dove'], na: ['Not stated', 'na'] };
   const fb = $('ol-fed');
   for (const bk of B) {
-    const [lab, cls] = FED[bk.fed.dir] || FED.na; const row = el('div', 'ol-row');
+    const [lab, cls] = UN(bk) ? ['Unreleased', 'na'] : (FED[bk.fed.dir] || FED.na); const row = el('div', 'ol-row');
     const top = el('div', 'ol-row-top'); const nb = el('button', 'ol-bank', bk.short); nb.type = 'button'; nb.addEventListener('click', () => goBank(bk.key));
     top.append(nb, el('span', 'fedc ' + cls, lab)); row.append(top);
     if (bk.fed.dir !== 'na') row.append(el('div', 'ol-txt', bk.fed.text)); fb.append(row);
@@ -60,11 +63,11 @@
   // key numbers
   const kn = $('ol-nums'); const t = el('table', 't ol-n'); const h = el('tr'); ['Bank', 'S&P 500', 'US 10Y', 'US dollar'].forEach((x) => h.append(el('th', null, x)));
   const th2 = el('thead'); th2.append(h); t.append(th2); const tb = el('tbody');
-  for (const bk of B) { const tr = el('tr'); tr.append(nameCell(bk)); ['spx', 'ust10', 'usd'].forEach((k) => tr.append(el('td', null, bk.nums[k] || '—'))); tb.append(tr); }
+  for (const bk of B) { const tr = el('tr'); tr.append(nameCell(bk)); if (UN(bk)) { tr.append(unrel(3)); tb.append(tr); continue; } ['spx', 'ust10', 'usd'].forEach((k) => tr.append(el('td', null, bk.nums[k] || '—'))); tb.append(tr); }
   t.append(tb); kn.append(t);
   // macro one-liners
   const mb = $('ol-macro');
-  for (const bk of B) { const row = el('div', 'ol-row'); const top = el('div', 'ol-row-top'); const nb = el('button', 'ol-bank', bk.short); nb.type = 'button'; nb.addEventListener('click', () => goBank(bk.key)); top.append(nb); row.append(top, el('div', 'ol-txt', bk.macro)); mb.append(row); }
+  for (const bk of B) { const row = el('div', 'ol-row'); const top = el('div', 'ol-row-top'); const nb = el('button', 'ol-bank', bk.short); nb.type = 'button'; nb.addEventListener('click', () => goBank(bk.key)); top.append(nb); row.append(top, UN(bk) ? el('div', 'ol-txt ol-un', 'Unreleased') : el('div', 'ol-txt', bk.macro)); mb.append(row); }
 
   // sources card: every document used, tagged by type
   const KIND = { pdf: 'PDF', page: 'Bank', news: 'News' };
@@ -73,6 +76,7 @@
     const row = el('div', 'ol-row'); const top = el('div', 'ol-row-top');
     const nb = el('button', 'ol-bank', bk.name); nb.type = 'button'; nb.addEventListener('click', () => goBank(bk.key));
     top.append(nb, el('span', 'src', bk.date_label || dLong(bk.date))); row.append(top, el('div', 'k', bk.title));
+    if (UN(bk)) { sb.append(row); continue; }
     const ul = el('ul', 'ol-srcl'); bk.links.forEach(([lab, u, kind]) => { const li = el('li'); li.append(el('span', 'kind ' + (kind || 'page'), KIND[kind] || 'Bank'), ext(u, lab + ' ↗')); ul.append(li); });
     row.append(ul); sb.append(row);
   }
@@ -83,6 +87,7 @@
     const c = el('article', 'card ol-card'); c.id = 'ol-' + bk.key;
     const hd = el('div', 'ol-card-h'); hd.append(el('h3', null, bk.name), el('span', 'src', bk.date_label || dLong(bk.date))); c.append(hd);
     c.append(el('p', 'k', bk.title));
+    if (UN(bk)) { cards.append(c); continue; }
     const f = el('p', 'ol-focus1'); f.append(el('b', null, 'Focus: '), document.createTextNode(bk.focus)); c.append(f);
     const ul = el('ul', 'ol-bul'); bk.bullets.forEach((x) => ul.append(el('li', null, x))); c.append(ul);
     const lk = el('div', 'ol-links'); bk.links.forEach(([lab, u, kind], i) => { const a = ext(u, (kind === 'pdf' ? 'PDF: ' : '') + lab + ' ↗'); if (i === 0) a.className = 'ol-main'; lk.append(a); }); c.append(lk);
