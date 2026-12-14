@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-14T12:46:53Z",
+ "run_at": "2026-12-14T14:58:46Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -251,7 +251,7 @@
   },
   "fed_odds": {
    "ok": true,
-   "detail": "next 2027-01-27: hike 84.0% hold 16.0% cut 0%"
+   "detail": "next 2027-01-27: hike 82.0% hold 18.0% cut 0%"
   },
   "macro:unrate": {
    "ok": true,
@@ -291,11 +291,11 @@
   },
   "news:csi": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:hsi": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:kospi": {
    "ok": true,
@@ -307,7 +307,7 @@
   },
   "news:sxxp": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:sx5e": {
    "ok": true,
@@ -371,7 +371,7 @@
   },
   "news:cb_mas": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_us_semis": {
    "ok": true,
@@ -431,7 +431,7 @@
   },
   "news:th_in_cons": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_in_pharma": {
    "ok": true,
@@ -443,7 +443,7 @@
   },
   "news:th_jp_bank": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:th_kr_chips": {
    "ok": true,
@@ -471,7 +471,7 @@
   },
   "news:th_eu_def": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_gl_clean": {
    "ok": true,
