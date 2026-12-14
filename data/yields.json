@@ -152,18 +152,18 @@
    "order": 8,
    "market": "Euro area AAA govt",
    "tenor": "10Y",
-   "yld": 3.201,
-   "as_of": "2026-12-10",
-   "base_1w": 3.309,
-   "base_1w_date": "2026-12-03",
-   "base_1m": 3.331,
-   "base_1m_date": "2026-11-10",
-   "base_3m": 3.503,
-   "base_3m_date": "2026-09-10",
-   "base_6m": 3.116,
-   "base_6m_date": "2026-06-10",
-   "base_1y": 2.947,
-   "base_1y_date": "2025-12-10",
+   "yld": 3.166,
+   "as_of": "2026-12-11",
+   "base_1w": 3.265,
+   "base_1w_date": "2026-12-04",
+   "base_1m": 3.34,
+   "base_1m_date": "2026-11-11",
+   "base_3m": 3.523,
+   "base_3m_date": "2026-09-11",
+   "base_6m": 3.08,
+   "base_6m_date": "2026-06-11",
+   "base_1y": 2.927,
+   "base_1y_date": "2025-12-11",
    "source": "ECB yield curve (AAA-rated, spot)",
    "url": "https://data.ecb.europa.eu/data/datasets/YC",
    "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself"
@@ -253,5 +253,5 @@
    "note": ""
   }
  ],
- "updated": "2026-12-14T14:58:46Z"
+ "updated": "2026-12-14T16:42:54Z"
 }
