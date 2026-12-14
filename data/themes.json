@@ -372,20 +372,20 @@
    "group": "China",
    "feed": "1398.HK + 0939.HK + 3988.HK + 1288.HK",
    "as_of": "2026-12-11",
-   "close": 155.04,
-   "base_1d": 155.58,
+   "close": 153.41,
+   "base_1d": 153.94,
    "base_1d_date": "2026-12-10",
-   "base_1w": 159.42,
+   "base_1w": 157.75,
    "base_1w_date": "2026-12-04",
-   "base_1m": 165.53,
+   "base_1m": 163.8,
    "base_1m_date": "2026-11-11",
-   "base_3m": 157.03,
+   "base_3m": 155.4,
    "base_3m_date": "2026-09-11",
-   "base_6m": 142.13,
+   "base_6m": 140.64,
    "base_6m_date": "2026-06-11",
-   "base_ytd": 127.73,
+   "base_ytd": 126.35,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 125.75,
+   "base_1y": 124.39,
    "base_1y_date": "2025-12-11",
    "name": "China Big Banks",
    "region": "China",
@@ -403,25 +403,25 @@
      "sym": "1398.HK",
      "close": 7.52,
      "date": "2026-12-11",
-     "base": 4.79
+     "base": 4.86
     },
     {
      "sym": "0939.HK",
      "close": 9.82,
      "date": "2026-12-11",
-     "base": 6.23
+     "base": 6.28
     },
     {
      "sym": "3988.HK",
      "close": 5.71,
      "date": "2026-12-11",
-     "base": 3.82
+     "base": 3.83
     },
     {
      "sym": "1288.HK",
      "close": 6.43,
      "date": "2026-12-11",
-     "base": 4.12
+     "base": 4.19
     }
    ]
   },
@@ -731,20 +731,20 @@
    "group": "Korea & Taiwan",
    "feed": "2330.TW + 2317.TW + 2454.TW + 2382.TW",
    "as_of": "2026-12-11",
-   "close": 162.65,
-   "base_1d": 172.28,
+   "close": 161.29,
+   "base_1d": 170.74,
    "base_1d_date": "2026-12-10",
-   "base_1w": 178.38,
+   "base_1w": 176.75,
    "base_1w_date": "2026-12-04",
-   "base_1m": 189.15,
+   "base_1m": 187.54,
    "base_1m_date": "2026-11-11",
-   "base_3m": 204.68,
+   "base_3m": 202.95,
    "base_3m_date": "2026-09-11",
-   "base_6m": 195.9,
+   "base_6m": 194.72,
    "base_6m_date": "2026-06-11",
-   "base_ytd": 117.75,
+   "base_ytd": 117.92,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 115.98,
+   "base_1y": 116.28,
    "base_1y_date": "2025-12-11",
    "name": "Taiwan AI Supply Chain",
    "region": "Korea & Taiwan",
@@ -762,25 +762,25 @@
      "sym": "2330.TW",
      "close": 2010.0,
      "date": "2026-12-11",
-     "base": 1045.0
+     "base": 1085.0
     },
     {
      "sym": "2317.TW",
      "close": 206.0,
      "date": "2026-12-11",
-     "base": 189.0
+     "base": 182.0
     },
     {
      "sym": "2454.TW",
      "close": 3485.0,
      "date": "2026-12-11",
-     "base": 1350.0
+     "base": 1385.0
     },
     {
      "sym": "2382.TW",
      "close": 261.5,
      "date": "2026-12-11",
-     "base": 287.0
+     "base": 275.0
     }
    ]
   },
@@ -793,20 +793,20 @@
    "group": "ASEAN",
    "feed": "D05.SI + O39.SI + U11.SI",
    "as_of": "2026-12-11",
-   "close": 127.48,
-   "base_1d": 133.32,
+   "close": 125.65,
+   "base_1d": 131.4,
    "base_1d_date": "2026-12-10",
-   "base_1w": 137.95,
+   "base_1w": 135.95,
    "base_1w_date": "2026-12-04",
-   "base_1m": 145.69,
+   "base_1m": 143.57,
    "base_1m_date": "2026-11-11",
-   "base_3m": 159.17,
+   "base_3m": 156.86,
    "base_3m_date": "2026-09-11",
-   "base_6m": 128.75,
+   "base_6m": 126.96,
    "base_6m_date": "2026-06-11",
-   "base_ytd": 114.12,
+   "base_ytd": 112.56,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 110.29,
+   "base_1y": 108.79,
    "base_1y_date": "2025-12-11",
    "name": "Singapore Banks",
    "region": "ASEAN",
@@ -823,19 +823,19 @@
      "sym": "D05.SI",
      "close": 62.12,
      "date": "2026-12-11",
-     "base": 43.68
+     "base": 44.31
     },
     {
      "sym": "O39.SI",
      "close": 24.8,
      "date": "2026-12-11",
-     "base": 16.63
+     "base": 17.0
     },
     {
      "sym": "U11.SI",
      "close": 33.8,
      "date": "2026-12-11",
-     "base": 37.1
+     "base": 37.2
     }
    ]
   },
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-14T00:14:04Z"
+ "updated": "2026-12-14T01:42:41Z"
 }
