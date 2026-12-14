@@ -456,7 +456,8 @@
    "symbols": [
     "^CNXIT"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "in_bank",
@@ -489,7 +490,8 @@
    "symbols": [
     "^NSEBANK"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "in_cons",
@@ -522,7 +524,8 @@
    "symbols": [
     "^CNXFMCG"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "in_pharma",
@@ -555,7 +558,8 @@
    "symbols": [
     "^CNXPHARMA"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "jp_ai",
@@ -730,22 +734,22 @@
    "currency": "TWD",
    "group": "Korea & Taiwan",
    "feed": "2330.TW + 2317.TW + 2454.TW + 2382.TW",
-   "as_of": "2026-12-11",
-   "close": 161.29,
-   "base_1d": 170.74,
-   "base_1d_date": "2026-12-10",
-   "base_1w": 176.75,
-   "base_1w_date": "2026-12-04",
-   "base_1m": 187.54,
-   "base_1m_date": "2026-11-11",
-   "base_3m": 202.95,
-   "base_3m_date": "2026-09-11",
-   "base_6m": 194.72,
-   "base_6m_date": "2026-06-11",
+   "as_of": "2026-12-14",
+   "close": 162.31,
+   "base_1d": 161.29,
+   "base_1d_date": "2026-12-11",
+   "base_1w": 169.76,
+   "base_1w_date": "2026-12-07",
+   "base_1m": 186.76,
+   "base_1m_date": "2026-11-13",
+   "base_3m": 201.51,
+   "base_3m_date": "2026-09-14",
+   "base_6m": 198.28,
+   "base_6m_date": "2026-06-12",
    "base_ytd": 117.92,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 116.28,
-   "base_1y_date": "2025-12-11",
+   "base_1y": 116.69,
+   "base_1y_date": "2025-12-12",
    "name": "Taiwan AI Supply Chain",
    "region": "Korea & Taiwan",
    "cat": "AI & Tech",
@@ -760,26 +764,26 @@
    "members": [
     {
      "sym": "2330.TW",
-     "close": 2010.0,
-     "date": "2026-12-11",
+     "close": 2050.0,
+     "date": "2026-12-14",
      "base": 1085.0
     },
     {
      "sym": "2317.TW",
-     "close": 206.0,
-     "date": "2026-12-11",
+     "close": 209.0,
+     "date": "2026-12-14",
      "base": 182.0
     },
     {
      "sym": "2454.TW",
-     "close": 3485.0,
-     "date": "2026-12-11",
+     "close": 3450.0,
+     "date": "2026-12-14",
      "base": 1385.0
     },
     {
      "sym": "2382.TW",
-     "close": 261.5,
-     "date": "2026-12-11",
+     "close": 265.0,
+     "date": "2026-12-14",
      "base": 275.0
     }
    ]
@@ -1041,5 +1045,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-14T03:42:10Z"
+ "updated": "2026-12-14T05:53:53Z"
 }
