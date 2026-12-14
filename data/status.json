@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-14T10:39:17Z",
+ "run_at": "2026-12-14T12:46:53Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -175,7 +175,7 @@
   },
   "yield:eu2": {
    "ok": true,
-   "detail": "2.975 on 2026-12-10"
+   "detail": "2.923 on 2026-12-11"
   },
   "yield:eu10": {
    "ok": true,
@@ -291,11 +291,11 @@
   },
   "news:csi": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:hsi": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:kospi": {
    "ok": true,
@@ -307,7 +307,7 @@
   },
   "news:sxxp": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:sx5e": {
    "ok": true,
@@ -371,7 +371,7 @@
   },
   "news:cb_mas": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_us_semis": {
    "ok": true,
@@ -383,7 +383,7 @@
   },
   "news:th_us_soft": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_us_bank": {
    "ok": true,
@@ -423,7 +423,7 @@
   },
   "news:th_in_it": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_in_bank": {
    "ok": true,
@@ -431,7 +431,7 @@
   },
   "news:th_in_cons": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_in_pharma": {
    "ok": true,
@@ -439,11 +439,11 @@
   },
   "news:th_jp_ai": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_jp_bank": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_kr_chips": {
    "ok": true,
@@ -467,7 +467,7 @@
   },
   "news:th_eu_lux": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_eu_def": {
    "ok": true,
