@@ -59,7 +59,7 @@
    "group": "Asia",
    "feed": "Yahoo ^HSI",
    "as_of": "2026-12-14",
-   "close": 22318.45,
+   "close": 22332.37,
    "base_1d": 22227.41,
    "base_1d_date": "2026-12-11",
    "base_1w": 22351.86,
@@ -109,7 +109,7 @@
    "group": "Asia",
    "feed": "Yahoo ^NSEI",
    "as_of": "2026-12-14",
-   "close": 25989.15,
+   "close": 25931.5,
    "base_1d": 25921.8,
    "base_1d_date": "2026-12-11",
    "base_1w": 25921.2,
@@ -123,8 +123,7 @@
    "base_ytd": 26129.6,
    "base_ytd_date": "2025-12-31",
    "base_1y": 26046.95,
-   "base_1y_date": "2025-12-12",
-   "stale": true
+   "base_1y_date": "2025-12-12"
   },
   {
    "key": "sxxp",
@@ -277,5 +276,5 @@
    "base_1y_date": "2025-12-11"
   }
  ],
- "updated": "2026-12-14T08:22:58Z"
+ "updated": "2026-12-14T10:39:17Z"
 }
