@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-15T02:17:54Z",
+ "run_at": "2026-12-15T04:10:59Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,15 +7,15 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Tencent sh000300 close 3998.25 on 2026-12-14"
+   "detail": "Eastmoney 000300 close 3998.25 on 2026-12-14"
   },
   "index:hsi": {
-   "ok": false,
-   "detail": "feed returned older data (2026-12-11) than stored (2026-12-14)"
+   "ok": true,
+   "detail": "Yahoo ^HSI close 22332.37 on 2026-12-14"
   },
   "index:kospi": {
-   "ok": false,
-   "detail": "feed returned older data (2026-12-11) than stored (2026-12-14)"
+   "ok": true,
+   "detail": "Yahoo ^KS11 close 5131.24 on 2026-12-14"
   },
   "index:nifty": {
    "ok": true,
@@ -35,7 +35,7 @@
   },
   "index:ftse": {
    "ok": true,
-   "detail": "Yahoo ^FTSE close 10757.71 on 2026-12-14"
+   "detail": "Yahoo ^FTSE close 10757.7 on 2026-12-14"
   },
   "index:cac": {
    "ok": true,
@@ -182,12 +182,12 @@
    "detail": "3.166 on 2026-12-11"
   },
   "yield:gilt5": {
-   "ok": true,
-   "detail": "4.7675 on 2026-12-10"
+   "ok": false,
+   "detail": "BoE IUDSNPY: no data (response began: '<!DOCTYPE html>\\r\\n<html lang=\"en\" class=\"no-js\">\\r\\n    <head>\\r\\n    <meta charset=\"utf-8\">\\r\\n    <meta http-equiv=\"Content-t')"
   },
   "yield:gilt10": {
-   "ok": true,
-   "detail": "5.0741 on 2026-12-10"
+   "ok": false,
+   "detail": "BoE IUDSNPY: no data (response began: '<!DOCTYPE html>\\r\\n<html lang=\"en\" class=\"no-js\">\\r\\n    <head>\\r\\n    <meta charset=\"utf-8\">\\r\\n    <meta http-equiv=\"Content-t')"
   },
   "yield:jgb2": {
    "ok": true,
@@ -234,8 +234,8 @@
    "detail": "2.50% since 2026-09-16"
   },
   "policy:boe": {
-   "ok": true,
-   "detail": "4.00% since 2026-11-05"
+   "ok": false,
+   "detail": "BoE IUDBEDR: no data (response began: '<!DOCTYPE html>\\r\\n<html lang=\"en\" class=\"no-js\">\\r\\n    <head>\\r\\n    <meta charset=\"utf-8\">\\r\\n    <meta http-equiv=\"Content-t')"
   },
   "policy:boj": {
    "ok": true,
@@ -295,7 +295,7 @@
   },
   "news:hsi": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:kospi": {
    "ok": true,
@@ -307,7 +307,7 @@
   },
   "news:sxxp": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:sx5e": {
    "ok": true,
@@ -371,7 +371,7 @@
   },
   "news:cb_mas": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_us_semis": {
    "ok": true,
@@ -415,7 +415,7 @@
   },
   "news:th_cn_cons": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_cn_bank": {
    "ok": true,
@@ -471,18 +471,16 @@
   },
   "news:th_eu_def": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_gl_clean": {
    "ok": true,
    "detail": "0 headlines"
   }
  },
- "notes": [
-  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
- ],
  "failed": [
-  "index:hsi",
-  "index:kospi"
+  "yield:gilt5",
+  "yield:gilt10",
+  "policy:boe"
  ]
 }
