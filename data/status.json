@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-15T04:10:59Z",
+ "run_at": "2026-12-15T06:20:01Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -15,7 +15,7 @@
   },
   "index:kospi": {
    "ok": true,
-   "detail": "Yahoo ^KS11 close 5131.24 on 2026-12-14"
+   "detail": "Yahoo ^KS11 close 4986.82 on 2026-12-15"
   },
   "index:nifty": {
    "ok": true,
@@ -119,11 +119,11 @@
   },
   "theme:kr_chips": {
    "ok": true,
-   "detail": "005930.KS + 000660.KS 489.95 on 2026-12-14"
+   "detail": "005930.KS + 000660.KS 474.65 on 2026-12-15"
   },
   "theme:tw_ai": {
    "ok": true,
-   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 162.31 on 2026-12-14"
+   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 158.44 on 2026-12-15"
   },
   "theme:sg_bank": {
    "ok": true,
@@ -182,12 +182,12 @@
    "detail": "3.166 on 2026-12-11"
   },
   "yield:gilt5": {
-   "ok": false,
-   "detail": "BoE IUDSNPY: no data (response began: '<!DOCTYPE html>\\r\\n<html lang=\"en\" class=\"no-js\">\\r\\n    <head>\\r\\n    <meta charset=\"utf-8\">\\r\\n    <meta http-equiv=\"Content-t')"
+   "ok": true,
+   "detail": "4.7675 on 2026-12-10"
   },
   "yield:gilt10": {
-   "ok": false,
-   "detail": "BoE IUDSNPY: no data (response began: '<!DOCTYPE html>\\r\\n<html lang=\"en\" class=\"no-js\">\\r\\n    <head>\\r\\n    <meta charset=\"utf-8\">\\r\\n    <meta http-equiv=\"Content-t')"
+   "ok": true,
+   "detail": "5.0741 on 2026-12-10"
   },
   "yield:jgb2": {
    "ok": true,
@@ -234,8 +234,8 @@
    "detail": "2.50% since 2026-09-16"
   },
   "policy:boe": {
-   "ok": false,
-   "detail": "BoE IUDBEDR: no data (response began: '<!DOCTYPE html>\\r\\n<html lang=\"en\" class=\"no-js\">\\r\\n    <head>\\r\\n    <meta charset=\"utf-8\">\\r\\n    <meta http-equiv=\"Content-t')"
+   "ok": true,
+   "detail": "4.00% since 2026-11-05"
   },
   "policy:boj": {
    "ok": true,
@@ -251,7 +251,7 @@
   },
   "fed_odds": {
    "ok": true,
-   "detail": "next 2027-01-27: hike 82.0% hold 18.0% cut 0%"
+   "detail": "next 2027-01-27: hike 86.0% hold 14.0% cut 0%"
   },
   "macro:unrate": {
    "ok": true,
@@ -315,7 +315,7 @@
   },
   "news:dax": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:ftse": {
    "ok": true,
@@ -367,7 +367,7 @@
   },
   "news:cb_bok": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:cb_mas": {
    "ok": true,
@@ -399,7 +399,7 @@
   },
   "news:th_us_ind": {
    "ok": true,
-   "detail": "1 headlines"
+   "detail": "0 headlines"
   },
   "news:th_us_hc": {
    "ok": true,
@@ -439,7 +439,7 @@
   },
   "news:th_jp_ai": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_jp_bank": {
    "ok": true,
@@ -459,7 +459,7 @@
   },
   "news:th_asean": {
    "ok": true,
-   "detail": "1 headlines"
+   "detail": "0 headlines"
   },
   "news:th_eu_bank": {
    "ok": true,
@@ -478,9 +478,5 @@
    "detail": "0 headlines"
   }
  },
- "failed": [
-  "yield:gilt5",
-  "yield:gilt10",
-  "policy:boe"
- ]
+ "failed": []
 }

@@ -3938,6 +3938,10 @@
    [
     "2026-12-14",
     5131.24
+   ],
+   [
+    "2026-12-15",
+    4986.82
    ]
   ],
   "nifty": [
@@ -10983,6 +10987,6 @@
    ]
   ]
  },
- "updated": "2026-12-15T04:10:59Z",
+ "updated": "2026-12-15T06:20:01Z",
  "note": "Daily closes over the last year, same feeds as indexes.json"
 }

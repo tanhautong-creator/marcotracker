@@ -187,8 +187,7 @@
    "base_1y_date": "2025-12-10",
    "source": "Bank of England (IUDSNPY, nominal par yield)",
    "url": "https://www.bankofengland.co.uk/boeapps/database/",
-   "note": "BoE does not publish a 2Y par yield in this series",
-   "stale": true
+   "note": "BoE does not publish a 2Y par yield in this series"
   },
   {
    "key": "gilt10",
@@ -209,8 +208,7 @@
    "base_1y_date": "2025-12-10",
    "source": "Bank of England (IUDMNPY, nominal par yield)",
    "url": "https://www.bankofengland.co.uk/boeapps/database/",
-   "note": "",
-   "stale": true
+   "note": ""
   },
   {
    "key": "jgb2",
@@ -255,5 +253,5 @@
    "note": ""
   }
  ],
- "updated": "2026-12-15T04:10:59Z"
+ "updated": "2026-12-15T06:20:01Z"
 }
