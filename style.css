@@ -338,3 +338,12 @@ body[data-mode="research"] .foot{display:none}
 .ol-dr .ol-cn .ol-bank{color:var(--muted)}
 .ol-hero-c.mut{color:var(--muted);font-weight:600}
 @media(max-width:560px){.ol-stats{flex-direction:column}}
+/* House Views dashboard: two clearly separated parts */
+.hv-jump .sub b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:11px;margin-right:6px}
+.hv-jump .sub{display:inline-flex;align-items:center}
+.hv-part{display:flex;gap:12px;align-items:center;border-top:2px solid var(--fg);padding-top:14px;margin-top:10px}
+.hv-part:first-of-type{margin-top:0}
+.hv-part h2{margin:0;font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.15}
+.hv-part p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.hv-part-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:16px}
+@media(max-width:560px){.hv-part h2{font-size:21px}}
