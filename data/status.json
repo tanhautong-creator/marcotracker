@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-15T00:14:10Z",
+ "run_at": "2026-12-15T02:17:54Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,15 +7,15 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3998.25 on 2026-12-14"
+   "detail": "Tencent sh000300 close 3998.25 on 2026-12-14"
   },
   "index:hsi": {
-   "ok": true,
-   "detail": "Yahoo ^HSI close 22332.37 on 2026-12-14"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-11) than stored (2026-12-14)"
   },
   "index:kospi": {
-   "ok": true,
-   "detail": "Yahoo ^KS11 close 5131.24 on 2026-12-14"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-11) than stored (2026-12-14)"
   },
   "index:nifty": {
    "ok": true,
@@ -191,11 +191,11 @@
   },
   "yield:jgb2": {
    "ok": true,
-   "detail": "1.796 on 2026-12-11"
+   "detail": "1.791 on 2026-12-14"
   },
   "yield:jgb10": {
    "ok": true,
-   "detail": "2.586 on 2026-12-11"
+   "detail": "2.591 on 2026-12-14"
   },
   "spread:hy": {
    "ok": true,
@@ -395,7 +395,7 @@
   },
   "news:th_us_stap": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:th_us_ind": {
    "ok": true,
@@ -439,11 +439,11 @@
   },
   "news:th_jp_ai": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:th_jp_bank": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_kr_chips": {
    "ok": true,
@@ -463,7 +463,7 @@
   },
   "news:th_eu_bank": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "1 headlines"
   },
   "news:th_eu_lux": {
    "ok": true,
@@ -471,12 +471,18 @@
   },
   "news:th_eu_def": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:th_gl_clean": {
    "ok": true,
    "detail": "0 headlines"
   }
  },
- "failed": []
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
+ "failed": [
+  "index:hsi",
+  "index:kospi"
+ ]
 }
