@@ -16,6 +16,8 @@
   const asOf = dLong(D.as_of);
   const dates = (id) => { const e = $(id); if (e) e.replaceChildren(document.createTextNode(NREL + ' of ' + B.length + ' banks released · researched '), el('b', null, asOf)); };
   ['ol-dates', 'bk-dates', 'dr-dates'].forEach(dates);
+  // dashboard: jump between Part 1 (positioning) and Part 2 (targets & rates)
+  document.querySelectorAll('.hv-jump [data-jump]').forEach((b) => b.addEventListener('click', () => { const t = $(b.dataset.jump); if (t) { t.scrollIntoView({ block: 'start' }); scrollBy(0, -(document.querySelector('.top').offsetHeight + 8)); } }));
 
   const WORD = { b: 'Bullish', n: 'Neutral', r: 'Bearish' };
   const TWORD = { b: 'Favoured', n: 'Neutral', r: 'Cautious' };

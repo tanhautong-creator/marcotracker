@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light dark">
 <title>Macro Tracker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M6 22l6-6 5 4 9-10' stroke='%234cc38a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1213h">
+<link rel="stylesheet" href="style.css?v=1215a">
 </head>
 <body>
 <header class="top">
@@ -200,6 +200,14 @@
   <!-- ================= RESEARCH: BANK OUTLOOKS ================= -->
   <section class="panel" id="outlooks" hidden>
     <div class="head"><h1>Bank House Views, 2027</h1><p class="dates" id="ol-dates">—</p></div>
+    <nav class="subtabs hv-jump" aria-label="Jump to part">
+      <button type="button" class="sub" data-jump="hv-p1"><b>1</b> Positioning</button><button type="button" class="sub" data-jump="hv-p2"><b>2</b> Targets &amp; rates</button>
+    </nav>
+
+    <div class="hv-part" id="hv-p1">
+      <div class="hv-part-n">1</div>
+      <div><h2>Positioning by Asset Class</h2><p>Where each bank is overweight, neutral or underweight</p></div>
+    </div>
     <div id="ol-root" class="ol-lg">
       <span><i class="sg b"></i>Bullish</span><span><i class="sg n"></i>Neutral</span><span><i class="sg r"></i>Bearish</span><span><i class="sg x"></i>Not stated</span>
     </div>
@@ -208,8 +216,13 @@
       <section class="card"><div class="card-h"><h2>Equities by Region</h2></div><div id="ol-region"></div></section>
     </div>
     <div class="grid2">
-      <section class="card"><div class="card-h"><h2>Focus Themes</h2></div><div id="ol-themes"></div></section>
       <section class="card"><div class="card-h"><h2>Bonds: IG vs HY</h2></div><div id="ol-credit"></div></section>
+      <section class="card"><div class="card-h"><h2>Focus Themes</h2></div><div id="ol-themes"></div></section>
+    </div>
+
+    <div class="hv-part" id="hv-p2">
+      <div class="hv-part-n">2</div>
+      <div><h2>Targets &amp; Rates</h2><p>Each bank's 2027 numbers against today's level</p></div>
     </div>
     <div class="grid2">
       <section class="card"><div class="card-h"><h2>S&amp;P 500: End-2027 Targets</h2><span class="hv-badge">Bank house views</span></div><p class="hv-sub">Banks' end-2027 S&amp;P 500 targets vs today</p><div id="oc-spx"></div></section>
@@ -245,7 +258,7 @@
   <footer class="foot" id="foot"></footer>
 </main>
 <div class="tip-pop" id="tip" hidden></div>
-<script src="app.js?v=1213h"></script>
-<script src="outlooks.js?v=1213h"></script>
+<script src="app.js?v=1215a"></script>
+<script src="outlooks.js?v=1215a"></script>
 </body>
 </html>
