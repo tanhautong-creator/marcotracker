@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-15T06:20:01Z",
+ "run_at": "2026-12-15T08:43:06Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,15 +7,15 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3998.25 on 2026-12-14"
+   "detail": "Tencent sh000300 close 3991.33 on 2026-12-15"
   },
   "index:hsi": {
    "ok": true,
-   "detail": "Yahoo ^HSI close 22332.37 on 2026-12-14"
+   "detail": "Yahoo ^HSI close 22126.36 on 2026-12-15"
   },
   "index:kospi": {
    "ok": true,
-   "detail": "Yahoo ^KS11 close 4986.82 on 2026-12-15"
+   "detail": "Yahoo ^KS11 close 5010.04 on 2026-12-15"
   },
   "index:nifty": {
    "ok": true,
@@ -91,7 +91,7 @@
   },
   "theme:cn_bank": {
    "ok": true,
-   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 152.02 on 2026-12-14"
+   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 152.36 on 2026-12-15"
   },
   "theme:in_it": {
    "ok": true,
@@ -111,15 +111,15 @@
   },
   "theme:jp_ai": {
    "ok": true,
-   "detail": "8035.T + 6857.T + 6146.T + 9984.T 175.09 on 2026-12-14"
+   "detail": "8035.T + 6857.T + 6146.T + 9984.T 172.53 on 2026-12-15"
   },
   "theme:jp_bank": {
    "ok": true,
-   "detail": "8306.T + 8316.T + 8411.T 169.18 on 2026-12-14"
+   "detail": "8306.T + 8316.T + 8411.T 165.2 on 2026-12-15"
   },
   "theme:kr_chips": {
    "ok": true,
-   "detail": "005930.KS + 000660.KS 474.65 on 2026-12-15"
+   "detail": "005930.KS + 000660.KS 476.49 on 2026-12-15"
   },
   "theme:tw_ai": {
    "ok": true,
@@ -319,7 +319,7 @@
   },
   "news:ftse": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:cac": {
    "ok": true,
@@ -367,7 +367,7 @@
   },
   "news:cb_bok": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:cb_mas": {
    "ok": true,
@@ -411,7 +411,7 @@
   },
   "news:th_cn_tech": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:th_cn_cons": {
    "ok": true,
@@ -435,11 +435,11 @@
   },
   "news:th_in_pharma": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "2 headlines"
   },
   "news:th_jp_ai": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_jp_bank": {
    "ok": true,
@@ -478,5 +478,8 @@
    "detail": "0 headlines"
   }
  },
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
  "failed": []
 }
