@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-15T08:43:06Z",
+ "run_at": "2026-12-15T10:49:07Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Tencent sh000300 close 3991.33 on 2026-12-15"
+   "detail": "Eastmoney 000300 close 3991.33 on 2026-12-15"
   },
   "index:hsi": {
    "ok": true,
@@ -19,7 +19,7 @@
   },
   "index:nifty": {
    "ok": true,
-   "detail": "Yahoo ^NSEI close 25931.5 on 2026-12-14"
+   "detail": "Yahoo ^NSEI close 25900.6 on 2026-12-15"
   },
   "index:sxxp": {
    "ok": true,
@@ -95,19 +95,19 @@
   },
   "theme:in_it": {
    "ok": true,
-   "detail": "^CNXIT 33937.5 on 2026-12-14"
+   "detail": "^CNXIT 33867.05 on 2026-12-15"
   },
   "theme:in_bank": {
    "ok": true,
-   "detail": "^NSEBANK 64391.65 on 2026-12-14"
+   "detail": "^NSEBANK 64081.75 on 2026-12-15"
   },
   "theme:in_cons": {
    "ok": true,
-   "detail": "^CNXFMCG 48800.55 on 2026-12-14"
+   "detail": "^CNXFMCG 48576.3 on 2026-12-15"
   },
   "theme:in_pharma": {
    "ok": true,
-   "detail": "^CNXPHARMA 30623.25 on 2026-12-14"
+   "detail": "^CNXPHARMA 30997.65 on 2026-12-15"
   },
   "theme:jp_ai": {
    "ok": true,
@@ -127,7 +127,7 @@
   },
   "theme:sg_bank": {
    "ok": true,
-   "detail": "D05.SI + O39.SI + U11.SI 126.82 on 2026-12-14"
+   "detail": "D05.SI + O39.SI + U11.SI 124.47 on 2026-12-15"
   },
   "theme:asean": {
    "ok": true,
@@ -183,11 +183,11 @@
   },
   "yield:gilt5": {
    "ok": true,
-   "detail": "4.7675 on 2026-12-10"
+   "detail": "4.6686 on 2026-12-11"
   },
   "yield:gilt10": {
    "ok": true,
-   "detail": "5.0741 on 2026-12-10"
+   "detail": "4.9878 on 2026-12-11"
   },
   "yield:jgb2": {
    "ok": true,
@@ -319,7 +319,7 @@
   },
   "news:ftse": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:cac": {
    "ok": true,
@@ -411,7 +411,7 @@
   },
   "news:th_cn_tech": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_cn_cons": {
    "ok": true,
@@ -435,7 +435,7 @@
   },
   "news:th_in_pharma": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "4 headlines"
   },
   "news:th_jp_ai": {
    "ok": true,
@@ -478,8 +478,5 @@
    "detail": "0 headlines"
   }
  },
- "notes": [
-  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
- ],
  "failed": []
 }
