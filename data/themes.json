@@ -371,22 +371,22 @@
    "currency": "HKD",
    "group": "China",
    "feed": "1398.HK + 0939.HK + 3988.HK + 1288.HK",
-   "as_of": "2026-12-15",
-   "close": 152.36,
-   "base_1d": 152.02,
-   "base_1d_date": "2026-12-14",
-   "base_1w": 153.63,
-   "base_1w_date": "2026-12-08",
-   "base_1m": 164.52,
-   "base_1m_date": "2026-11-13",
-   "base_3m": 153.27,
-   "base_3m_date": "2026-09-15",
-   "base_6m": 144.59,
-   "base_6m_date": "2026-06-15",
+   "as_of": "2026-12-16",
+   "close": 153.49,
+   "base_1d": 152.36,
+   "base_1d_date": "2026-12-15",
+   "base_1w": 152.95,
+   "base_1w_date": "2026-12-09",
+   "base_1m": 167.36,
+   "base_1m_date": "2026-11-16",
+   "base_3m": 154.09,
+   "base_3m_date": "2026-09-16",
+   "base_6m": 144.06,
+   "base_6m_date": "2026-06-16",
    "base_ytd": 126.35,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 122.74,
-   "base_1y_date": "2025-12-15",
+   "base_1y": 120.12,
+   "base_1y_date": "2025-12-16",
    "name": "China Big Banks",
    "region": "China",
    "cat": "Banks",
@@ -401,26 +401,26 @@
    "members": [
     {
      "sym": "1398.HK",
-     "close": 7.52,
-     "date": "2026-12-15",
+     "close": 7.55,
+     "date": "2026-12-16",
      "base": 4.86
     },
     {
      "sym": "0939.HK",
-     "close": 9.73,
-     "date": "2026-12-15",
+     "close": 9.88,
+     "date": "2026-12-16",
      "base": 6.28
     },
     {
      "sym": "3988.HK",
-     "close": 5.64,
-     "date": "2026-12-15",
+     "close": 5.68,
+     "date": "2026-12-16",
      "base": 3.83
     },
     {
      "sym": "1288.HK",
-     "close": 6.39,
-     "date": "2026-12-15",
+     "close": 6.41,
+     "date": "2026-12-16",
      "base": 4.19
     }
    ]
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-16T07:39:55Z"
+ "updated": "2026-12-16T08:58:29Z"
 }

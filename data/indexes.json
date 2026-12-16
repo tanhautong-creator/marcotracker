@@ -58,23 +58,22 @@
    "currency": "HKD",
    "group": "Asia",
    "feed": "Yahoo ^HSI",
-   "as_of": "2026-12-15",
-   "close": 22126.36,
+   "as_of": "2026-12-16",
+   "close": 21956.81,
    "base_1d": 22332.37,
    "base_1d_date": "2026-12-14",
-   "base_1w": 22552.78,
-   "base_1w_date": "2026-12-08",
-   "base_1m": 23637.6,
-   "base_1m_date": "2026-11-13",
-   "base_3m": 24667.24,
-   "base_3m_date": "2026-09-15",
-   "base_6m": 24842.67,
-   "base_6m_date": "2026-06-15",
+   "base_1w": 22443.29,
+   "base_1w_date": "2026-12-09",
+   "base_1m": 23753.84,
+   "base_1m_date": "2026-11-16",
+   "base_3m": 24713.78,
+   "base_3m_date": "2026-09-16",
+   "base_6m": 24493.95,
+   "base_6m_date": "2026-06-16",
    "base_ytd": 25630.54,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 25628.88,
-   "base_1y_date": "2025-12-15",
-   "stale": true
+   "base_1y": 25235.41,
+   "base_1y_date": "2025-12-16"
   },
   {
    "key": "kospi",
@@ -150,7 +149,8 @@
    "base_ytd": 592.78,
    "base_ytd_date": "2025-12-30",
    "base_1y": 582.54,
-   "base_1y_date": "2025-12-15"
+   "base_1y_date": "2025-12-15",
+   "stale": true
   },
   {
    "key": "sx5e",
@@ -175,7 +175,8 @@
    "base_ytd": 5796.22,
    "base_ytd_date": "2025-12-30",
    "base_1y": 5752.52,
-   "base_1y_date": "2025-12-15"
+   "base_1y_date": "2025-12-15",
+   "stale": true
   },
   {
    "key": "dax",
@@ -200,7 +201,8 @@
    "base_ytd": 24490.41,
    "base_ytd_date": "2025-12-30",
    "base_1y": 24229.91,
-   "base_1y_date": "2025-12-15"
+   "base_1y_date": "2025-12-15",
+   "stale": true
   },
   {
    "key": "ftse",
@@ -225,7 +227,8 @@
    "base_ytd": 9931.4,
    "base_ytd_date": "2025-12-31",
    "base_1y": 9751.3,
-   "base_1y_date": "2025-12-15"
+   "base_1y_date": "2025-12-15",
+   "stale": true
   },
   {
    "key": "cac",
@@ -250,7 +253,8 @@
    "base_ytd": 8149.5,
    "base_ytd_date": "2025-12-31",
    "base_1y": 8124.88,
-   "base_1y_date": "2025-12-15"
+   "base_1y_date": "2025-12-15",
+   "stale": true
   },
   {
    "key": "eem",
@@ -278,5 +282,5 @@
    "base_1y_date": "2025-12-15"
   }
  ],
- "updated": "2026-12-16T07:39:55Z"
+ "updated": "2026-12-16T08:58:29Z"
 }

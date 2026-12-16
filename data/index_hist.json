@@ -2974,8 +2974,8 @@
     22332.37
    ],
    [
-    "2026-12-15",
-    22126.36
+    "2026-12-16",
+    21956.81
    ]
   ],
   "kospi": [
@@ -11031,6 +11031,6 @@
    ]
   ]
  },
- "updated": "2026-12-16T07:39:55Z",
+ "updated": "2026-12-16T08:58:29Z",
  "note": "Daily closes over the last year, same feeds as indexes.json"
 }
