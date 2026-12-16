@@ -33,22 +33,22 @@
    "currency": "CNY",
    "group": "Asia",
    "feed": "Eastmoney 000300",
-   "as_of": "2026-12-15",
-   "close": 3991.33,
-   "base_1d": 3998.25,
-   "base_1d_date": "2026-12-14",
-   "base_1w": 4013.84,
-   "base_1w_date": "2026-12-08",
-   "base_1m": 4016.29,
-   "base_1m_date": "2026-11-13",
-   "base_3m": 4450.04,
-   "base_3m_date": "2026-09-15",
-   "base_6m": 4891.71,
-   "base_6m_date": "2026-06-15",
+   "as_of": "2026-12-16",
+   "close": 3995.2,
+   "base_1d": 3991.33,
+   "base_1d_date": "2026-12-15",
+   "base_1w": 3995.85,
+   "base_1w_date": "2026-12-09",
+   "base_1m": 3979.8,
+   "base_1m_date": "2026-11-16",
+   "base_3m": 4480.27,
+   "base_3m_date": "2026-09-16",
+   "base_6m": 4884.23,
+   "base_6m_date": "2026-06-16",
    "base_ytd": 4629.94,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 4552.06,
-   "base_1y_date": "2025-12-15"
+   "base_1y": 4497.55,
+   "base_1y_date": "2025-12-16"
   },
   {
    "key": "hsi",
@@ -85,7 +85,7 @@
    "group": "Asia",
    "feed": "Yahoo ^KS11",
    "as_of": "2026-12-16",
-   "close": 5022.56,
+   "close": 5039.69,
    "base_1d": 5131.24,
    "base_1d_date": "2026-12-14",
    "base_1w": 5260.88,
@@ -278,5 +278,5 @@
    "base_1y_date": "2025-12-15"
   }
  ],
- "updated": "2026-12-16T06:17:47Z"
+ "updated": "2026-12-16T07:39:55Z"
 }
