@@ -134,7 +134,7 @@
    "group": "Europe",
    "feed": "Yahoo ^STOXX",
    "as_of": "2026-12-16",
-   "close": 628.98,
+   "close": 629.03,
    "base_1d": 634.71,
    "base_1d_date": "2026-12-15",
    "base_1w": 656.02,
@@ -159,7 +159,7 @@
    "group": "Europe",
    "feed": "Yahoo ^STOXX50E",
    "as_of": "2026-12-16",
-   "close": 5945.57,
+   "close": 5948.72,
    "base_1d": 6008.3,
    "base_1d_date": "2026-12-15",
    "base_1w": 6210.3,
@@ -184,7 +184,7 @@
    "group": "Europe",
    "feed": "Yahoo ^GDAXI",
    "as_of": "2026-12-16",
-   "close": 24805.34,
+   "close": 24823.37,
    "base_1d": 25141.77,
    "base_1d_date": "2026-12-15",
    "base_1w": 25975.26,
@@ -209,7 +209,7 @@
    "group": "Europe",
    "feed": "Yahoo ^FTSE",
    "as_of": "2026-12-16",
-   "close": 10503.0,
+   "close": 10496.61,
    "base_1d": 10604.9,
    "base_1d_date": "2026-12-15",
    "base_1w": 10978.2,
@@ -234,7 +234,7 @@
    "group": "Europe",
    "feed": "Yahoo ^FCHI",
    "as_of": "2026-12-16",
-   "close": 8009.79,
+   "close": 8012.95,
    "base_1d": 8124.02,
    "base_1d_date": "2026-12-15",
    "base_1w": 8375.78,
@@ -276,5 +276,5 @@
    "base_1y_date": "2025-12-15"
   }
  ],
- "updated": "2026-12-16T16:44:12Z"
+ "updated": "2026-12-16T17:38:12Z"
 }
