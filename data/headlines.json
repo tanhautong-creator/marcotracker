@@ -2,10 +2,16 @@
  "items": {
   "spx": [
    {
-    "title": "US stocks jump, powered by tech shares",
+    "title": "Wall Street’s Biggest Warning About the Economy Isn’t Coming From Stocks",
+    "source": "Barron's",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeG9Vd2JMX0xhRWlzRm9SMUpFMDhGa2EtSS1LME5LNzhOczF2b0dTOEF1MlUyb2ZDMm9ka0FFcEgwamdjNndacXBWcVVUQmRSMUhiMGVXdVQ0UEhncUxXSWtkT2dfTVBoZUZPNVA4QkRJa0NLa1hNVlJqZWpOR2xmdTllNGhlOXYySTZZVk5uSnU?oc=5",
+    "published": "2026-12-16T21:39:00Z"
+   },
+   {
+    "title": "US stocks rally, powered by tech shares",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5",
-    "published": "2026-12-16T19:58:18Z"
+    "published": "2026-12-16T21:25:21Z"
    },
    {
     "title": "U.S. Stocks Rise as Tech Bounces Back",
@@ -18,12 +24,6 @@
     "source": "Barron's",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE90bS1HYVJFb1RsSndITHhEZVpaQ1p0dUtvRGRvX2lKZE9wZmg4S1JuNGJ0bWVNTVoyc05xQjZiUkRzSGh3RGRPakZkVVAyTnN3V1FNVF9JTDJwam4wOUZZbDNhemh1eGlROEVsRVRlblBfcW9xVGNCRzFJQQ?oc=5",
     "published": "2026-12-16T18:51:00Z"
-   },
-   {
-    "title": "Puma’s Shares Plunge After Profit Warning",
-    "source": "WSJ",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOU24yN25OS1JrelJQako3N3J4b3dPNVdjTTRGTFlaMEV2NzZoeElyYzNoRjBzUW10LVY2Vm9SMkhNcGY1aU9RQ3pBQjU0UVhqdnVSRmZQRnlCMnMyYU8tTDRrbUZhTXF1MDh3NjRyQlBZWklwejZOalRIWmZoMjV2WU1Sa2ZVV081d0dmV1F3?oc=5",
-    "published": "2026-12-16T17:15:09Z"
    }
   ],
   "csi": [
@@ -46,10 +46,10 @@
     "published": "2026-12-15T06:03:37Z"
    },
    {
-    "title": "Hong Kong stocks near 3-week low on angst over AI buildout, China data",
+    "title": "China vows stronger support for stock market through ‘national team’ of buyers",
     "source": "South China Morning Post",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPYW1ZejRlRF9lN042WEpnWV9UT0F3NHN5c2V4c1JBWTgtTUNTNTE5MW04cHRkNTFYSnF6VFRNZWpHLXBBeGc1QjluU0FmZjhmUW1HNkUwcEUwNlNwN254aTBwTDl5OHUwLUw0RW5LdTRCamFibWc0cTItZmIxenFkVkdfZFVZdXVCVkJITTlUWWh3a2RkOG1fTUkzSkJSZkF6LVQ4NnBwTldSMWdVdzZ3V2dSYktRZXhXVUdDdDV2S0ZmYzZnRDlxNklNYWEySlgzTkHSAdIBQVVfeXFMTWlBeVBVMGRxTTF4OWh6U1RFRlhfNnVDTVFaSkMxdkJvd0xwOHVnZVNQNGpIX214ajBhaFE1M2tpaWF0b2RuWTZETUpuVGpLa3V0UzVXNVpUd0duY0M0TkRZcnFReWZ6WUFpdmhpdjRlYTFCWU4zdS1lbVFmVE43WTVtRS1xSFJmQ0MxZGZhbHlkbnZZUm9QMFpldlBZRnNlaHNNQ25qUi1JMW9PN05keEpISmVCbV95am1pb2hlS3h5S1lUb0NYTnNSTDNHaUV2R3JR?oc=5",
-    "published": "2026-12-15T03:29:24Z"
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxORWJFeURjOEVhR3VYeUlHZFJpMm9UbnFybHc2YWhRUmxDTmhpUDNmMnc3am5pZ1poUVZTTFhqc21rUkc1eUR2cW5vbXl4d1ppaUxwMnlMVzhFcURTWWphaHJucDkwNTk3aUluRnNCdlUwSjAzQkRuVElpMnNfbk82SHZfdS1IejQyRlh2U004aVVaQkhrZkN1blo2ZmFzYzFWX1BzMWdmSWplYk5iTE5zdm1WbThWWm0zZnVfRHdFbkdZcHczLTBVM29wbTJIQdIBzgFBVV95cUxQRVY4clFrVkI3ajdWZHZ4RGhfajZDTjhvWnZJMWxWZ0JkT0dTa3V1d0VpMWpSZDEtV3p2WVdrazBiZ2pNbEFkLTdWSEgyR2hWZkF2SFhmVmVFVUY0N1E3QjdvNlBMQ1JqY3U1cmR0YnNTM3FVSDU5SDJpeFA3d3Q5Z2J3NlhITmdFNGl2QjBQdktmemVCVnh4aW1qdktvZlVWZTRhZHA3VzZMWXRXcTBYeWIyLXpMbjU0WXVIbUZoUjBJS0tDeTJ4YTdBLVZ3dw?oc=5",
+    "published": "2026-12-14T13:20:24Z"
    }
   ],
   "hsi": [
@@ -98,10 +98,10 @@
     "published": "2026-12-16T06:51:27Z"
    },
    {
-    "title": "South Korea’s Kospi drops as Asian stock sell-off deepens on rate, AI worries",
-    "source": "The Business Times",
-    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQczBnNWJXMVZRN1d3Y3V3Y0RCUFcxa3R0aVZ6TkZHN0cyMnhsSjNSVFh0ckJNOERvcFA0cThvZjNxQU5LdkdZWDFtWkFvWS1oWjJzbk9EejdxSVpDMGJkcEUxQVl4X0VybzRKaUZPaGd1SHVQd1JFa0dRNC1Xd25VUjdnV0RQa2M0dDV3bEhlWWt2NGZWT1BxLVBfQ0VjdGtzNXo0cXFFT29rR2pzVTJ6MmkybTRNOUxFYmJORkI5SVZJb1VfLWVySDEyZjlvdkVrMV9WeEtWZzIwRWs?oc=5",
-    "published": "2026-12-16T03:30:00Z"
+    "title": "Seoul shares end tad higher to retain 5,000-point level on tech rebound",
+    "source": "Yonhap News Agency",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sZlVyREZzbGtfTV9hR2hPXzlHY1YyQ012WkdDZEpKTDNIdjFoZEY1dmhvODhIc3Rra3ZmNjkyVElSa2F3Uk5KT0FVT1ZqWnlrb0ZzXzltOEFaZw?oc=5",
+    "published": "2026-12-16T06:32:49Z"
    }
   ],
   "nifty": [
@@ -132,6 +132,12 @@
   ],
   "sxxp": [
    {
+    "title": "European shares slide as soft eurozone PMI data adds to growth fears",
+    "source": "The Business Times",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQamJkLXppcy16Mi1nZTJreG9RY1FaRzNFbkR3ci1mREZSeVZYYU1yRDg1VVNBa1l4ZEFSVVhfdk9MMjd6a29Td2N2OTd2dWloVDFBVWdUNE9SNGpHejFmMmg4ZzhpYXFSdWtZVF9WcFhYbWI0YnJIUVVDVGJmSk5RQ2RTSkxid2sxSmd2UWRSd1VpSlU1bUJsRXpVQWRNcU5OWVdJSXNOS0xYMUlsbjd1a21HUm94N0hEZEFNcmxVVDc3ejlzVHpwczA0aUJISnVUT1I3U2J5bw?oc=5",
+    "published": "2026-12-16T22:17:00Z"
+   },
+   {
     "title": "European luxury stocks hit four-year lows as 2027 recovery hopes fade",
     "source": "The Economic Times",
     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNdXdfQ0lmUXVFMWhYTFpENkJhZm02aHBsa3Z5clI0ZHhSSktDQmdxX2FmYWlHNW5wLXY0eHhRZGd3WTRCRXRqNUxIS3VQSXlZdEdQdURhX1BUTDh1S2ozbFJZNEF2azdYNVJBVjJMS3lwRktySlN1UnJ3QXdrWUUxNW5WSUJtT2d2V2ZlWDhYaVZpOHFBZzNpVjkyaFJsa1pCeHFjcVdwTUl5X0VnTV9mUzFqY3RlRks2c0JZNXBQdzZqMm5RX1duZnAzZmY2OGhxcklmZFpzZ3BwNG9Ub29r0gHkAUFVX3lxTE9sWk5qUWM3eURwVDVmMk5zcnJUOGhpM1J1VjRwd2tpc3I3ZkhqaDFDRE1iUmFnN1ZMSDJyeDB4bDNhMHdOc0tSV2JrMjlGTlhYRUpJVW1ZNmFXZFVBblRGQy12R0VRdE53dEZLMFZXTmxYdlJqZ2VlN1hVbXY4V2oya1N3d2pnWEJNRUN1MWVPamRoR05wX2ZGWVpRSW5oYjJ5UU5UYU1hNlJ2a3J3SW1OLUhadkN4VWt0NUhhb0w3OUJfYml1eWRURDhtWTFYbmpwY0ViWVZ5aHpwSjRtcEFaMGdZTQ?oc=5",
@@ -148,15 +154,15 @@
     "source": "The Economic Times",
     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOSGZUTk9KOERMWFJxMVJ3YVEtSXBOUERSVFpsSk1WNV9LeEUxZFNySE9pWW9PbGotUkc5c1dhQmFkSG5YR2dIWXJ6ZEI4M0NPZERuSjhJVnJsdUJDMEZHWEhpY3FkY2hXdnMwWmljLVp0dXZsYWVfYW9mUEtZa19rRnhiNkNaYm43MmRaMHFLaldaUVlkcU5LWXpZTWsyUTVHSDNySHJjQmlORzN4OWh5aGNvWEN0SnlvV1p2OHVRS1l0TGlvQndpaFpDcncyVE91RmxpUHVLak5KdDl3THlXeDRGbzJOWFRKQm1F0gHwAUFVX3lxTFAyZWZNNV9Ob0FQanJIUFBIWlBPUjM2VzRtSzRoMFk2RVRObTB5bDNPaE9BaGZhQmk3emY4TVZWUkpsQlI2Qi0xbG1YY0hEb09BenJfdHlJOTRJanRJMDhqZTVVcF9DY1ZKU0NMWVBZWTV0MzRNRzJKU3hWX005VXg0eWdocjdLQlVaNjV2VkRIQVZVRlBVdE1LY3lleGN2M3lRQXhXZDBJRjVhU3hEelNDd2I5dkNYNnQyWnZnalE4VTkwSlh1aGYzUTVGVVRwZEdmZk5hOUhJM2thWkFmM19PUHJXcmxnTWUwd3pZVXk1Mg?oc=5",
     "published": "2026-12-16T09:22:22Z"
-   },
-   {
-    "title": "Chinese yuan hits over two-month low against dollar as weak economic data weigh",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPd3lhUmpJb056aGdaVWZmUDFzcVVkSWl6dHZEVHNYb3A3LTNEY1BVV2Rsd1RwY2hQbDN0YTEwUGVCeHBEaVRFYS1pWlh5XzQ0dUQ4YXlFakI4MFR5M2lYQVE5MVpDWEM4MU5kbHVTWFVHdURtY2xxRXFoeHBOendmYTFzdGU5SEl3UHlicmdLa2dJTDlxVmRaSWFPcFgzdm42MGNlSkppSTFOcDQwZ0J3ME9WNVFqNkVTdkNma0ZOblNxelVVc014cm5yRzRKMzRadjNaS2wtcVFTUWs5R2RuME1zbkhFSWlMaXFxMtIB8gFBVV95cUxObEVYY0daTER4Z3Jnc01LenBXdWhHLUpwUDB5U0RJZklwSGM4TF9Tc3h2Z3Q2aV9PMGZXdTRtT2tkWnY3TVkxelRPWE9JcTYyLTY2bFdCR2hPakxBTHpleHJscG1KNm9WWlZ6UkNPZjFNbnQ2U2ZNYjFIN05wakpOc05hYVRrOU0wVlMwWVNSRzNmWHlkMUdxU0ZYNTk5Z2VsdzFmY0tTMHNCdXYzSG40RzBxQ2JyQWtKbEo5OGxnMDJySkFUUmV3TFZCQkxtWVFQZEo2R3BNMDBReFJOczFXa1JpOWZkRjJSdzB2d19famhsQQ?oc=5",
-    "published": "2026-12-16T05:31:17Z"
    }
   ],
   "sx5e": [
+   {
+    "title": "European shares slide as soft eurozone PMI data adds to growth fears",
+    "source": "The Business Times",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQamJkLXppcy16Mi1nZTJreG9RY1FaRzNFbkR3ci1mREZSeVZYYU1yRDg1VVNBa1l4ZEFSVVhfdk9MMjd6a29Td2N2OTd2dWloVDFBVWdUNE9SNGpHejFmMmg4ZzhpYXFSdWtZVF9WcFhYbWI0YnJIUVVDVGJmSk5RQ2RTSkxid2sxSmd2UWRSd1VpSlU1bUJsRXpVQWRNcU5OWVdJSXNOS0xYMUlsbjd1a21HUm94N0hEZEFNcmxVVDc3ejlzVHpwczA0aUJISnVUT1I3U2J5bw?oc=5",
+    "published": "2026-12-16T22:17:00Z"
+   },
    {
     "title": "European shares retreat as AI doubts linger, dollar firms",
     "source": "The Star",
@@ -174,12 +180,6 @@
     "source": "The Economic Times",
     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOSGZUTk9KOERMWFJxMVJ3YVEtSXBOUERSVFpsSk1WNV9LeEUxZFNySE9pWW9PbGotUkc5c1dhQmFkSG5YR2dIWXJ6ZEI4M0NPZERuSjhJVnJsdUJDMEZHWEhpY3FkY2hXdnMwWmljLVp0dXZsYWVfYW9mUEtZa19rRnhiNkNaYm43MmRaMHFLaldaUVlkcU5LWXpZTWsyUTVHSDNySHJjQmlORzN4OWh5aGNvWEN0SnlvV1p2OHVRS1l0TGlvQndpaFpDcncyVE91RmxpUHVLak5KdDl3THlXeDRGbzJOWFRKQm1F0gHwAUFVX3lxTFAyZWZNNV9Ob0FQanJIUFBIWlBPUjM2VzRtSzRoMFk2RVRObTB5bDNPaE9BaGZhQmk3emY4TVZWUkpsQlI2Qi0xbG1YY0hEb09BenJfdHlJOTRJanRJMDhqZTVVcF9DY1ZKU0NMWVBZWTV0MzRNRzJKU3hWX005VXg0eWdocjdLQlVaNjV2VkRIQVZVRlBVdE1LY3lleGN2M3lRQXhXZDBJRjVhU3hEelNDd2I5dkNYNnQyWnZnalE4VTkwSlh1aGYzUTVGVVRwZEdmZk5hOUhJM2thWkFmM19PUHJXcmxnTWUwd3pZVXk1Mg?oc=5",
     "published": "2026-12-16T09:22:22Z"
-   },
-   {
-    "title": "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOEpMa0lhU3VINUZOVkFGb0gyRTYtN21wN1VURVJkOHVZVi1kV2FhZzdKRTZDdG9CRkg0NzFZVHJRc0c4UUI3LUg2clJ1OVVzYmw3Vmc1T3NHMVNFanl5RHZTSGxteEJGamJoRTRKZ2l0al9CZmtJTFZ1blpDNG5ZakdBdm13RFlkemRUUXRlZUUySnNqb2ZzUEJpRGJ1ellWMDM5LVp6SlZ5TC1vVHREbDJyWkZsTHJyR2ZVWm03RmQ?oc=5",
-    "published": "2026-12-16T08:27:49Z"
    }
   ],
   "dax": [
@@ -188,12 +188,6 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPMjdPYVFpSGEyZUFaNzRaM25laGpZdktpelh3alVlaUlaTjlUSjR1QXFiUWNHZTVTMDBMQUNzRWVRRElIbzBQY2tVelFMdDJrVWJzQUl0V0NVTExYUi10WGxKbDB0ZWVnUlBtWU9LSEQ3TlhjZ0Vjc1Y2MHhrMGgzRUZxTEIyMkJWQU5wRkdCWFZuanNuUHN4UUIxM29iMWJyd3Z0VGpEM2V2bG85VFdDOFZ4ZXR4RkNERVBTbTVhSjBpRWplRFZJQzNrTQ?oc=5",
     "published": "2026-12-16T10:19:34Z"
-   },
-   {
-    "title": "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOEpMa0lhU3VINUZOVkFGb0gyRTYtN21wN1VURVJkOHVZVi1kV2FhZzdKRTZDdG9CRkg0NzFZVHJRc0c4UUI3LUg2clJ1OVVzYmw3Vmc1T3NHMVNFanl5RHZTSGxteEJGamJoRTRKZ2l0al9CZmtJTFZ1blpDNG5ZakdBdm13RFlkemRUUXRlZUUySnNqb2ZzUEJpRGJ1ellWMDM5LVp6SlZ5TC1vVHREbDJyWkZsTHJyR2ZVWm03RmQ?oc=5",
-    "published": "2026-12-16T08:27:49Z"
    },
    {
     "title": "Europe's STOXX 600 drop over 1% on bank sector losses, weak data",
@@ -206,6 +200,12 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSWVSekt2V1FqaDNBVlpSaWh4b08zbThDblpvNEpLQ1UzTl91OEw0SWE5cjhZMjg1cTNyU3dUeDQ1ZTZkcmVwcGtLTThMS1RyUW9kbTNlNTRPaXRJS3I5UEZfdlgtYTA0ZWZyMUl6azN0UHZjbjA5c1dhVERjdFhSblNzZnlRdHAwM1k3b1FGNFVmU2tNV1VFbDdmLVY?oc=5",
     "published": "2026-12-15T10:09:57Z"
+   },
+   {
+    "title": "European shares edge lower as miners, defence stocks drag; Puma tumbles",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOSU1UZXQ2Vi1LRWg2c1lOTmJmdHd1dXlOamRjZTdxUnNIUWtSaU9MSjJEUzlCbGNrR29OMEZRblBqNzNmYk5TWHVUTVFOUTlEMzdrek1VNXRpOHN1bC0tVEEtQThnUFBrV0ZHeUJObjhCYmV0ejJQSG5NUHZjUGp6NDMzZzRiZ3JSN0l1RHRDNm5ORWltcENjQWNfMFV3VXBWdmtkUm0wS1VSdlJGcldn?oc=5",
+    "published": "2026-12-14T17:45:07Z"
    }
   ],
   "ftse": [
@@ -237,7 +237,7 @@
   "cac": [
    {
     "title": "French Stocks, Bonds Tempt Bargain Hunters Looking for a Bounce",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRDVXWklGYnpmZlFnZ3FYT0lVMXhjZkYzR3piclZyRVQtUG9MejlyUlVwMXZNQ0hwZXV4ZzJsNmdxYXU5eTIzS3haZkZiTUc1TjFuNlVLZE95b0dVSGVHVWdVbmRQX18teXBnSjdNZVhQWTJxQ3ZraUhWR194ZHoyMGd1X1RlM25kSjF3ZFdkcmNUeVZBeXFWRmR4ZEhGRjktRlVaSlg0RmxUUVhOd3d4VnFqYw?oc=5",
     "published": "2026-12-16T14:14:17Z"
    }
@@ -257,7 +257,7 @@
    },
    {
     "title": "Global Stocks on Brink of Losing 2026 Gains as AI Trade Unravels",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNV0hnMXZNTmdoR3ZLaHpiM3ZtSVhQdl9odDRsYUF4RkFZMDZuTXhVWlNSZlh2SERoTWRBa3hPSkdCWXl2Snc3eTF6b1pST0thSXhCVkpmWU1ybnVKekdWTzZYcTloR2N6UTdIblVQSEtYU3d0b1pvT3pmQlNBTzBRdWZ0NUpHczMxNzhqNTNzNWNpT3FHZGVwMm13NVRITWdfWWtuOFc3ZHVacnRmUWltekxLYjBOdw?oc=5",
     "published": "2026-12-16T09:30:56Z"
    },
@@ -276,22 +276,22 @@
     "published": "2026-12-16T12:03:17Z"
    },
    {
-    "title": "Eurozone bond yields steady ahead of ECB rate decision, PMI data",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOczZ3RHptVkxzQnFycmVkaGJMemNjNnhJOFN1RExvazZEdHd3WHhUcjBNU19QUmZud1RZaUdjN0Z2X0VuVVNMaUExakpnMERCSFg2N0pvR05wekczRW1MaXhCN3F6Z2RPZThETmtrckhTVUN5RGttd1pYdE5fNkFlMzFRXy1WQ3NjMFRxZmMwZGlzLUE5Y1NSemNnYjY2Y1Nmb0dERjd6blFYY1VtUTVIcTJWSVdaT2RrdWhYSlZ3Y0VKb3JIODdaOTlveUxMV1JnYTFyWTlqVdIB3AFBVV95cUxPX3lIdmhoMUlYMGppNXBIdEpkRDNrQVJQMzhYcjFyUmpKRzJpTzhCeDlGWWlGZGxyTTVfUTY0VDhNS1pjS1Rtc2FLeGFORTJzbGlWUXF4RzNNMTlxMlE5OGd1bExJajFNbWRuYWkwdVpma2tPXzhqYnpaTlRRRXJFbFktNE92VExVX2JxQnBGbjFiazNHUlVETV9Fd1Y3NGE1TS1YeVdXNkxNbzY5bWVlcmtfV3ZTNHBURHJoeTRmNjl3VVA2Y0I1Q1lscWRiLXlmMjdvQ2Voa2hRQ2Z5?oc=5",
-    "published": "2026-12-16T09:24:49Z"
-   },
-   {
     "title": "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOEpMa0lhU3VINUZOVkFGb0gyRTYtN21wN1VURVJkOHVZVi1kV2FhZzdKRTZDdG9CRkg0NzFZVHJRc0c4UUI3LUg2clJ1OVVzYmw3Vmc1T3NHMVNFanl5RHZTSGxteEJGamJoRTRKZ2l0al9CZmtJTFZ1blpDNG5ZakdBdm13RFlkemRUUXRlZUUySnNqb2ZzUEJpRGJ1ellWMDM5LVp6SlZ5TC1vVHREbDJyWkZsTHJyR2ZVWm03RmQ?oc=5",
     "published": "2026-12-16T08:27:49Z"
    },
    {
-    "title": "UK inflation holds at 3.6% in November ahead of BoE rate decision",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQX3phYnFFSlJYREJWdXNQdGhUME85WF9TR0xkcUxjb3NpdnZCVkp2YUk1S1pCajBlZjNpN0FydlJZdEJ1YkhKOV9UOUxlY1ZabnBNRFRBZXNXYVNuVzJoZ2daRGhCTzVPOFR5M3JNTXM4eWdkN3k2QklvOXQ4cDRCaXN1RFhaZDNSM0liSWxaNHloa19weWljcUxBdl9kNk01azhoNlNpbGdGLUFLdE1saGlrQTNMTF9xQ1hmU1VGa2d4bzhiaTBkMDM3UU1YdFRKNUJPWUtoUWtWSExOSHV3eXV5RzhWcHhiYVHSAe8BQVVfeXFMTnlkWGEwU3NHbUJlTzV5U0xQUjIxbnoyR0tpQzRXRUVfb0stVk5LYlRfaS0wb3FvSmJ2REZMLV9hNDFqN21MaE1fWmdPZkhXX1lYcFBDQWJETFc4cTdjdDRwc3k5ZmR0U3N1a1psY25rVlNfeUd1OXJyS2xsNWh1Z2lmZk4yVnlGUHdGT3VoTUZ2ZWFqVS1XbXp0RzJkLVl3WkNpU3RnM0R6SnJhdmtiTDR2SFVLdFNQeDVKNDA0YmlTdWNfVjM3cG10RmxXSFJFT0hkNjBibW1sYWN1SGN3NDZCMEtuWWVySzhwaVNQVlU?oc=5",
-    "published": "2026-12-16T08:00:55Z"
+    "title": "FTSE 100 falls more than 1% as UK rate decision looms",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRlFDZnByUEVfYzRjQ1U1T2xmQkg5d2JtRUZ1UGwzbW1NaUZoYjhzYnNnQ2NvYklVMEVXalpldEtveVppeEpONnRfdmpJbWNwUVMtbnU0SFpBZTZKMHlzNXRGSGVuTmo0OVI1Smk5Qm9qcTZSZW9VSWJfSnFDRlhJTUJHMW5neTFxQ0E0dDJOVk1ab2hL?oc=5",
+    "published": "2026-12-15T17:23:52Z"
+   },
+   {
+    "title": "US Treasury yields hold steady as investors await November PPI inflation data and Fed rate outlook | Hindustan Times",
+    "source": "Hindustan Times",
+    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQZVVaVFFzR1Y2Tm5FdGJ6ekxBN2dRQWFCcFJqUm1nU3diSFQ3d3Z1ZjIwOGlycHh4elFlV1NRM19SMkM1eFVuS0NNNEVaM3lJOGxIVFpTdjFad0JYLUVSVVE1b1RqQXgzaDdxcktEM2JiT0FJQ0F5Qmp3YmRwV2lDdzF5RUNPcmR1ZV8tRzJSSW94UTJqdmxsUWtMbVpRR0RsUWhTeDJHNTN3d1VQRER4ek9Zb1ZTTmpxYVd0Z3N4TlpDU1BLNzNMWkxwSnZUMkx1TWdlYy1BWEZVSENtbEdQV1p2QjJ4SUc1T3hkNHpCUmdhaldNNGRtSE9wWmFjd9IBgwJBVV95cUxQQm1ud0hWcEdPUWRrOGc0QlFEeVlNNEtsQVUxWkFqR1V4SmhTazkzbGgzWV9NQUw2d3AtQlpsd3ZiMjdjcVJSZTZ0Z1FMNUY1d0RyR0Q3emo2dFpJdkZaVTRndmdoNFlNa2R4ZFhTZ3lpLVpPTEhBSEtPcnFoTVBqNE9TVHZHb1NnZ0Qzc2lITlppbU13dUx3RTFVMU1kZ1N0cElPT2V3eUhVNGhUMWctUTFzNGxyUmZkc0pjZTVWLUFPVFlFbzYtVExtTTFZSVRmQkNfRGlleGg3TUFsdXZtSzhNR09zbDVsWDlOdkhONWF5dU1Cal84U19Id2hOTjlmakxz?oc=5",
+    "published": "2026-12-15T12:13:26Z"
    }
   ],
   "credit": [
@@ -322,10 +322,10 @@
   ],
   "bonds": [
    {
-    "title": "U.S. Treasury Yields Mixed After U.S. Economic Data; Eurozone Yields Fall",
+    "title": "U.S. Treasury Yields Rise Following Flurry of Economic Data; Eurozone Yields Mixed",
     "source": "WSJ",
     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSFdPcFl3UlZ2NmtySkx5M21RVlU1WDc5OFAxNUplVDZSRFkyeGIwOU9tVDktek9ya1dFU2F5cWVvclN5bjRIU1p2RkNtUVBjYTZjM3pnZmM1bGpJWEpnamVxR2FzRXpPWjFZNWU3bno4S2FsblQzUk5jR2ZqdDJwek9XY1Z2S2l5NWtQREtYcTBob1g2OVZ0TWxqSGJYWDdmU094TXlzLXdranNJalFDV2dUNUxHLUx4RTY0dzRodDQzM0stY213VG1UUUk?oc=5",
-    "published": "2026-12-16T16:28:00Z"
+    "published": "2026-12-16T21:26:00Z"
    },
    {
     "title": "Bond Yields Rise, Dimming Prospects for Tech Stocks",
@@ -360,16 +360,16 @@
     "published": "2026-12-16T04:54:28Z"
    },
    {
+    "title": "Gold dips to two-week low as dollar, yields rise; Fed hike concerns loom",
+    "source": "CNBC",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS2JRZ01NNWFxRXBwSEI2TU5Pc3E1UTJMQk9aSWs5UmJzOHp1U1lqMlN3Uk9walVBeHgybFg1MGdxYl9VczhxUWtaOFVqckc0YnpWbDhlZnZ6dUZTUzktZWNpMXZZRURFT0Y5Q0loMENRM1RMbnE1QkRmRjQ0U2d6SU9B0gGHAUFVX3lxTE9TTmt5dFFxaDd2SS0zWXBfVTJrRi1iMFU5azVkM1pRbnEwcjFuVzdwYVdOYmFVTjVtZmZoeXU5WThjNEJFb3VxY29WSHJsU25Kam1yRVB1YWo1WTlMZS13VFQ0N2hzNUdJNWVMWE1JaGZnMUJJcVBpWlJPQW9mcVpIT0RldGs4OA?oc=5",
+    "published": "2026-12-16T03:48:00Z"
+   },
+   {
     "title": "Gold slips on US Federal Reserve rate hike bets",
     "source": "The Business Times",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMVRpMjM4MklMNnNtc2JFRS1nYmctbWhFV09sMUFtVzVqeFNHS05hc3ktS29NcXExaVVmMV9xNmhuYktiMl85LU9xRTF5LXBEYlNEWHltaXdVMWJ6c2pIR2lXWFo4b1VhR0YxVWFGRDlzX3JMM3RkN1JHQUVoWGdzMGpvd2ZzeWRubjhqRVA2QWF2YTM0bkEyTUZ6dExlcTFuRlRyN2c4NmVCSXZyei1jU3YtM2U?oc=5",
     "published": "2026-12-16T01:57:00Z"
-   },
-   {
-    "title": "New York Fed President Williams points to more rate hikes, cites AI's impact",
-    "source": "CNBC",
-    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE04NXZfLTlEU3FzVzdkbWlVVmNQUm5EMUV0WW0tY2VCeW9pUTMxZ1RfUkQ3cThhLXBteEpzZ3ZwVkpQZUFValZ0ZWdIVmJZWGhleDRiRzRTUElZYWpDRmpwZHZJNlhXWGxSTmlrR2JBUGdzdVE0UHBuOHNMSS3SAYIBQVVfeXFMTU55VnZRaDUwSzFPWXZRMUY0NVdzRmNjRi1iUEEyNlJJNU96NXNQcG1SZDZNRVV5X01ObTlTWElYcTRaQ3dLVGpSSXgtRXNlQTFfTDFCbTdYUThLU3Rhd2tLUXdRamhoM08xaUp1ZVdsbk9tV2cxNU1BV0I5aElLME94UQ?oc=5",
-    "published": "2026-12-15T18:15:05Z"
    }
   ],
   "cb_ecb": [
@@ -393,7 +393,7 @@
    },
    {
     "title": "Lagarde’s Early Exit Clouds the ECB’s Rate Outlook",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNS1RxdkdUNW5tSVp3aGNJRVRqNWJ4NHBrRUFENFA1dXp6SnVjcEpPQjRLdmtNa2tmVHhYdHJiNng5VFhZZEVHU0FxaXZDb0djcEFDZVFHTS1FeEFGS2J2OVU1U3VZUGlMOTZKYkFVYW5yLW9ISGVWOU4zZjN3VkI3RloyQnAtTU5qdnM2Sm1Gak5sYjNITWppRERZckRVMW1WU29lZXVoZw?oc=5",
     "published": "2026-12-15T12:00:01Z"
    }
@@ -406,12 +406,6 @@
     "published": "2026-12-16T17:26:09Z"
    },
    {
-    "title": "Pound Volatility Jumps as Inflation Complicates BOE Rate Path",
-    "source": "Bloomberg.com",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUTJuNmFCYkVjMXNlLWZzNUxRRlpqSDZjdFVnQXlCOTFXbWt3RTlJVnlTUEZBWFdfeGZ3RzF4b2Z0QmtaZWVsMVBZaFVQQ19wMm1FMXpfWHZRY1B1MVpIc3pfeklKQlZSNEFYbVB1Y2NZN2xUZWEzZmJqczBEUnZRQTczRlpvVWQ5UlJqR0ZTcld0dFE3ZHFXaC0zZWhyM1plZGZOb3RWOHAxdDN2aDdhTXdR?oc=5",
-    "published": "2026-12-16T11:08:15Z"
-   },
-   {
     "title": "Sterling slips as soft economic data dampens BoE rate hike bets",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeXZJRmI0ZC1YM3pjdG5wM0FWMFhDYnJuRk51amFBQUEzOXFsY3ladzRMTkQ0enNjblhNb0xjTUM1dnA2aHNzMlA1aE9hS3hRNVZHYVNUUkRRVl9JM2ZtT0ZIN0Z3MFFfTVNTMkxZeWJUdHJINmstMGROc0xnc0lzY3RKRU5YdlgxWk1RZkRhME42SG9VSjFtTjUtSjNJN09nZnM5SWUzaXVtNjF5dVg4?oc=5",
@@ -422,9 +416,21 @@
     "source": "WSJ",
     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQc3ZDUG1hUW9GaVh2bHJJSkZ3c2x5Y2ozdUwxMWxLSEpoSEg1eVhTdllNd2JiTFdRbk84bHhSbkNyTWVnOW9kSk43SmZocmxSZDd6WlNsdEJJMXRWWHlxaXNKLU5NaGwxT29EdjdJZWNuTnJLdW00bUVmcUtfTi1PVDN6RmE0VDBaS1VLS0s1NGg1U0FCeGROMDFSVlVXZw?oc=5",
     "published": "2026-12-16T10:30:00Z"
+   },
+   {
+    "title": "UK inflation sticks at 3.6% ahead of expected BoE rate hike",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMkRyS0FtSHkzcXF0d2JmR0tjbi1NU1JpUTVZMUJnQzZvX0VWNlBNMkstcmFrRTlFd1V5U1lWSEpUalFpQWV6elBxbWtYX1lha3gxaEFDUWtFSElaQ3NRSGhFb2xDdFNNN2l1a25Vdmc5VzNvNkI5Um1kaktkcEY2Z05SLUZCbloxbWp6YU1ZREY0dw?oc=5",
+    "published": "2026-12-16T09:38:58Z"
    }
   ],
   "cb_boj": [
+   {
+    "title": "BOJ Set to Cap Year With Most Rate Hikes in 37 Years: Day Guide",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPT005Vkt2Y2plbG8zbHl5MWFmVWNxQTRELTFNeGxMc0tRdHBScjZoRWVxYWdMNlV2OUVQRFp2UFA0VXZtZEJ5czQxdXZLRmJnSkRhRXRtVi1IVFp1azUtMmo5UHpIQ0RKNm5jZG1WUDFyZnplTVBfd1B3RkhacTlxY1hPdDJtREk1ZHBXbXRkRDlKS19qcXowWUE4T3YyV2tyZWI4QmJ3ZzdDV3VtcFVpRkxOOA?oc=5",
+    "published": "2026-12-16T21:00:00Z"
+   },
    {
     "title": "BOJ Poised to Deliver Third Rate Hike of Year as Focus Turns to 2027 Path",
     "source": "WSJ",
@@ -438,12 +444,6 @@
     "published": "2026-12-16T04:56:00Z"
    },
    {
-    "title": "BOJ expected to raise interest rates to 31-year high, signal further hikes in 2027",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPZWxIZGM2NFYxdFVhYnc2a3VxTFhRUThyM1h2ak5SODRhTlRiLVUySGJuYUVOQkg3T1FvT3lQZEpNUWdEckhCNm1VSGFCQUctRTh5Z0syaWJadkprWjZXa2ZWNFh4bXhYaFVDZ3luTzktYnVGcmZYa0pOQWx5MEhiTkNNUWVNRThGYTBBeEhBanhhNHFPcVpmc202TkhseFhEVmowSHVVS19NVzBRMkp4N1VKWlpwajRFcjFKbDlhWXViQnpIRENRdHliaXVNTmw5bHIyeXp6Tm9sVXkxZnhWbDNHWktsbjI5MUVWNDNNZGZTUWxuUDNJSjQ0M3BBUmlv0gGGAkFVX3lxTE9sS2UzYkhmM2xvSWZxV2FKTnpTRi1Qbm1fMjFlMll3VE5xWDVCSTZXNkdGaWV4bHBhRjJ6cEhvaG1CWTd0ZEJVT05sNVpJbW9ibkdFTjFhR09LMktVdUhlUUdoNFFONGZTeWI1XzRrVDN4Z0JqRm4tSHJuTmZsQ3ZCWlF3NmFhVnVZNVA4cjBPaVhyUmoxN00yTkJsWmxhaHJZTnJQU013ZEZWVkNSUVYzYkRUWWJ3Mnl4NTBmX1dYZVg5NG1sQjdxVmtWOUtnMG1qa0hsX3otNWYzN1Y3cUNZR1hhUlFYOExtN0lJUWsteGZOdDcyMU5uZXdWMHNscTRiXzZoU0E?oc=5",
-    "published": "2026-12-15T05:06:21Z"
-   },
-   {
     "title": "Bank of Japan set to hike rates to 31-year high, signal more to come",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNU1h1Z3Rob2daYzZTLXpMcEpQanhUQjJSVE53cFdvYk5XNmE2QkQ5ZzQyUmU4Q1RwekFObU41SldvLUkzY0ZqZzFpXzhXeDFQRVFLWElnamU4V2lIdmtJR0FvcGtqdWZET3lyb1hJODU0N0NFS2wyQzd4R0YwM3dLZUFsUkVQYW5hX2oxeHNXWWJZbWFMRnpxalI0V2xEUzZLeFFLdHVFWQ?oc=5",
@@ -453,7 +453,7 @@
   "cb_pboc": [
    {
     "title": "China’s 10-Year Bond Yield Drops Below 1.5% on PBOC Easing Bets",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRVNvQmZMMkpUdjg0Y2xCVFM5U013enpQN05jM095QU1keWV1cGszVkNKcHVLbGxDUHZTa0Y4RTdvaGpkQy1iNWVkSWFfX0ZzYm5mMU5IWHZqR1BqMFdaMGs0bGYtVDhudC1VekVPZldLUWN6eWd5UGN3b2ZXMGRMdWpidUk4bENKOGtrQUhmekctR3BWT096Wjh0N21XaE1qeE00emc3T0hnNlUybVRZaTYyaw?oc=5",
     "published": "2026-12-16T04:45:00Z"
    }
@@ -538,28 +538,28 @@
   ],
   "th_us_semis": [
    {
+    "title": "China’s military sought banned Nvidia chips for shadowy air base, records show",
+    "source": "The Washington Post",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOWnNoVnlTQ3ZMU1VNTV9aQXBreG9NRVdSNlhMd1hWOFowaDZKUXdWM3BjX09NSEZSMlg2ZEtqUW9WODExYW1nbjEzQUVMcEw5MF9CN0N0QV9jTlhkb1BjbGNYamlLOVpzN1p6X2lYTUtlODVBaDJsTGxWOGdkaWt6NkRwb2pIcGN3cDhTajdxcVZNQm81bUlGSTVHQXlPb2dadXpMcFFsb3AxU2duVko3cHBnZGZvZzVKZG1QWDl3?oc=5",
+    "published": "2026-12-16T22:37:11Z"
+   },
+   {
     "title": "Inside the Commerce Dept. as it fast-tracked Nvidia while delaying others",
     "source": "The Washington Post",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOXdGcmRKNHFIcjFaUUxTdHFtOG03WEdzV1cyeElRWGw3YXhzMzMwZmtJRExVSWxDVGRhTlJ0dnhjclVKUmU0QXNSUjFkS2JvaTRKeVB3ZG93VXBHMVY2LUFJbXAyQ2lERnY2VHhBYjh3eThxaDZvZ1oyckxBVGhEZjhXb3VUc29XUXNDblF1WkJpTXlHbmJ3bGViTEJLWHp3dEhBeEUyYzE5WVU2SExRYWV3X1pEaGxG?oc=5",
-    "published": "2026-12-16T20:48:55Z"
+    "published": "2026-12-16T22:34:41Z"
    },
    {
-    "title": "Letitia James, NY Attorney General, Opens Nvidia Investigation",
-    "source": "The New York Times",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUTJGZHR6MXUyS1hINEo1b0ZwREpmSncybldKbjB1LTczMm9iSElaOTB5cVo0SXRhTTFsTEVWczBoNnVQeGFza0xLNDAtdlVsanczUXN0a0M5QzVUQWVHSUx0ZjVGUFVlMzJGTGdOaEJHY3ZwR1BiaWQzdGhNUXhrbWNTdlVrdS16d3NIblNRMGxUblZpaGpDelBZdTJGaTVDbnJQOA?oc=5",
-    "published": "2026-12-16T20:24:46Z"
+    "title": "Jensen Huang and Nvidia face scrutiny over Megaspeed timeline",
+    "source": "Axios",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBHVHNSRXBXZlduNWFqd1FwWU9zOWVtOHN4ZXh3UDRFblFqZV9ydllUblFKLWIyeEFFTGFkd3VZc0dxTVRZZUJMRDRvVno5em4ybmxtUG1IQUxsYXlJdXRoYzZLX1M1RTJFekFZT1JWbkVFVm9JSjZBeVNn?oc=5",
+    "published": "2026-12-16T22:21:23Z"
    },
    {
-    "title": "New York’s attorney general opens investigation into Nvidia",
-    "source": "The Washington Post",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTjREMlFNLXA4WTNjcGhTcnRlVXVvdWJMUGJrQlFlakFLaWEyRnpldWpIc3FzWFlTeXkxMk5FWndMeVVpclB1WFQyQ1VSMk81YXB2eldRS2g5NjNQNnlwa25DYlJPQVNBUGpkeHd2MFBpNlhWVUU2REY0aHB2MkhkQTFfUHowMTcyV1M1d0x5anpyYjNqSW96S1VVaWUtRmZiZThmSFFGdUo1SHNQbTBZ?oc=5",
-    "published": "2026-12-16T19:52:22Z"
-   },
-   {
-    "title": "Over $200m worth of stolen Nvidia chips found in two trucks in California",
-    "source": "The Guardian",
-    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdmhzLS11ck12TDZ0WHdkS0hPMVJjVFBSdGNybllDenNiTmtiaFN4X3lXUUE0QnN6SktVMHIxcEZ0TUhpRmNhZEkzMzZ3Xy1vMkQ0ZWdsWkx0Y09PVXRfb3g4Z3lvM09IdndRRFBJdS01cDVmT19HeS1vREZrdUhTYmtmRms?oc=5",
-    "published": "2026-12-16T19:42:00Z"
+    "title": "We’re Pulling Our Nvidia Stock Pick. It’s Time to Take Losses and Move On.",
+    "source": "Barron's",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMy1oaUFfZUxRYVN5VWxSNWtwY3l4bnltc2RsRWY4MWRZV1NRX016eEZ5V0NCWFVpdlAwVkpMcm54S21zbHM0YUdkUHJEdzVlaVBCdDYybDNrSklBc3pmMU4tb29IU2xqWUt3T2ZsRC1Fb1JRYTZIZzNmZDhHc2o1am00eHBEYVJtc3ZYSg?oc=5",
+    "published": "2026-12-16T22:16:09Z"
    }
   ],
   "th_us_tech": [
@@ -604,28 +604,28 @@
   ],
   "th_us_bank": [
    {
-    "title": "Pirro slams JPMorgan Chase, Capital One for debanking Trump but says no laws were broken",
+    "title": "Trump and his supporters ‘refused service’ by top US banks",
+    "source": "The Times",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTXAyT0hWb0FyV1lONlhKcUUwbnoyRWx3ZURNMmJvSGg2aFQzNDNxM2hDYTgxbndFR21takF5ZU9oQm5ZSDJIalUzc1k1eFBnZHVCd21pUEMzX2VYaFNTWDVMNGw5UnBJT1dkU1d0NGJ6d2wtOEFvM1Y1MUFNNHRacHNvZVN4b1VWb0tTZjQzbjlnV1dXTFE?oc=5",
+    "published": "2026-12-16T22:21:16Z"
+   },
+   {
+    "title": "JPMorgan Matt Boss: Nike earnings get worse before they get better",
     "source": "CNBC",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPeUsxT2dRYzFMOG9SWTZZWXZUVFl5d0trOG1Xa2F3eU9SVUhOWld5cEdCNmpOVXlobXlNOFhPSFc1RVVvMzdfSFJVbDR2MndHNkowekh3VkpMRzNnNkpfSEowYU1CcWRkV2tLZ2s0eWNCekg1eFlybE5HQl91TnNXejlRNFpWY3dPb2VmeWhreXRUektqRVdHOdIBngFBVV95cUxPMV9YYVlwaC1nYWlrdFppVFdqWWVHc3lEdEIxblNJRERxTVVXRnJ1dENISDFSeTRlWmd4MUxDYXR0b0J5M0hEM2NNcWNaVHF5TUphMGp5WUtWdFk1SEpnTHdHckU5SHlKbDVnbm1aeVVjSEdlZ1ZMWUFWZ01pYU5aVzNHLTZQdWh1NmVZNVlIak1Wb3ZxczhLcEJDbGV0QQ?oc=5",
-    "published": "2026-12-16T18:28:36Z"
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObmpaYlNicTZWcDA3X1RwSzNXYWpQekhTMFRhZEYyczJmMGJRQ2pYeVhPVVZyVHBsdkhfM1A4SGd2bWdLZ2FSM1FscFEta0FCTC1SaGNObG12UEMzSVc3ZFg3b2F1SFd1ZUpxbXA2OE52X0hBZ1AwRlhyR1Y1cFdXWDJES1AyXzA0X0VQc2V6aUdXc2x0OC1fNDhiWjVSQ0kxQXRnZmZ3ZEQ5ZE9X?oc=5",
+    "published": "2026-12-16T22:13:05Z"
    },
    {
-    "title": "Pirro decries alleged conservative ‘debanking’ — but says banks broke no federal law",
-    "source": "Politico",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWlR2OUdaaUdIVllzaktNS0VyUnZFRXcxRVdFczc3aWFXcVR6T0NCVzdKS3U2aVdTNzVMckZ0Z0tQeEFCdHhxNFNVSGFjVzlrLV9zSFR2V3Q5d2xSX2dEMkxTcUZUTVhNVHM2V3UyVVJRbDg2ZWtlLTBxMDd1eTN2cDRDY3N1VkhOZTMtT21jRFczeDY5SVE?oc=5",
-    "published": "2026-12-16T18:05:00Z"
+    "title": "Trump Officials Signal End to Debanking Probes Into JPMorgan, Other Big Banks",
+    "source": "WSJ",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcFVubHBqbE5RWDhtNTRPeVRjT1JUcTlqM19HS05fUnRhd0JUSmJNMXBERUxtQUhlTWJ5TUh5eEVXcTBITXpieF9rUjhQWFlEM3Mtak9tWG9kVkNFaDBFYkk5NU9EdkFkc0xlTnNtUHpTdEdKNm1ybU1jM3NieUFuRjZIbmtuRk1HSWxvQ05qYnBCOEd0cG0tX0M4ZHl5dlNkMEQ3QVZOOEJlM0ViZHdnSDZoU2NUZEdISC1zMlEyZjJUUQ?oc=5",
+    "published": "2026-12-16T21:50:00Z"
    },
    {
-    "title": "Top federal prosecutor in D.C. accuses big banks of \"debanking\" Trump-aligned businesses and individuals",
-    "source": "CBS News",
-    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQWGNJcG5XTlY4Vjg4SFdEOTQycjhwek5GRkRWQUVUZzZOckhlbTZsdFZ1WXpuQW9CVUx6SXRGYWprakhYRk1KaUJDc3NUcnJDMllnZnpJQTdyUy1XRFRYN3lDaWJCSjlhUUdBUVk1T1VaazhXNmpwYjJmaHo4M09hSUtn?oc=5",
-    "published": "2026-12-16T17:24:03Z"
-   },
-   {
-    "title": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
-    "source": "CNBC",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPQWNUbGI0YzB2WVJDdjA0VEYtVm9zU3BlRnRXUUlUMzVfOU5hWjRjc3B5SG5tV0xmd3F1WnVGUE5ZaGtTX2wzbUtKdExBMGRabkhyMlBral9QQ2hTYWNTRVZMbzVCUUsxN01FdktFWGVrcUFfUzlRMkVLcTBid2dveVVkb3owUnBCU0c4cXNfLWpjdGVGd3BLOFo1dWXSAaIBQVVfeXFMUGlmV1NaMGN4dTljWS13TjVMMWhwNnBVQ1k5bmI4ZXJSWm9nRGxHSFVPRG83YXFySEhIYkJzOWNKcDcwWnZGZ0RPalVMREhhQ3RmY2dGQkV3QkRydWttXzBYMWRuek9pQmFmREtHZzNQYjZMV2NfWlJTd0dzNGM1bGpoM2pscGU2VVVWbjBmS01ZemZNUjhUQWR4d1hHWkdxMUZB?oc=5",
-    "published": "2026-12-16T17:23:58Z"
+    "title": "Wells Fargo & Co. stock outperforms competitors on strong trading day",
+    "source": "MarketWatch",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNdGRiMm9icUtMb2RUR2RPRHNUZEVLTDRXOVQ2LTVyZjQtVTRRTWpfWjBxWjJxdjh3UjRFdm5UNkRmVUR2UUhpSG50WnNTeTJWaWUtNmkzajlpQUY4Szh6d2h0S3pnbDVhTXlRNUtScWkyWlYxbnVSVmJhMk5CRXRIam9EN3hEakt6NTYwcEZiMmpLSFhVNXQxYjR2TDdneFpjWklZMTR1cHJrVG1kQTN0RnlDTGNib2JaS3ZiNUJ5TEh4OTBOazlCemV3cjNUcDNCX19DSTlabWFpeFZP?oc=5",
+    "published": "2026-12-16T21:34:00Z"
    }
   ],
   "th_us_disc": [
@@ -633,7 +633,7 @@
     "title": "Lower gasoline prices curb US retail sales, but consumer spending remains resilient",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOQUV1UlhjSkVJem13WHpjY0JNY1VhR2RqaUw3RmNYT1lwVDRrSlpSaDNCV3k4c1ZwUVo4elhxaUN3eHh0azdDZnh4dFBicGY5Y0RlU3Jua1dVRl9xLTgwWXNBazBWUzBBWGZqWFk3ejVBMHB6am9BcWJwYXVHY29GS0lJVmNJZ3FEcVhCSjQyZjJCdw?oc=5",
-    "published": "2026-12-16T17:31:11Z"
+    "published": "2026-12-16T20:22:45Z"
    },
    {
     "title": "CNA938 Rewind - Market Brief (11/12): Dow plunges nearly 1,600 points. Could Wall Street’s sell-off hurt US consumer spending?",
@@ -671,28 +671,28 @@
   "th_us_ind": [],
   "th_us_hc": [
    {
-    "title": "UnitedHealth to restructure pharmacy benefit unit in transparency bid",
+    "title": "HCA Healthcare Inc. stock underperforms Wednesday when compared to competitors despite daily gains",
+    "source": "MarketWatch",
+    "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPUlgyMXg2eUl2Sy1tVTlmbEFIWjRVNkhMVTlaLVRqRHZKUDBsTnVNQ0owMklXVkNNdEpDNzg5clhiZkxFRkhLU2trZTBkcU44aklfcjV5V2pnWE9FTFJuUGxRZk1selNPUnlCd1BUc2VNQ19HZTFFU1kyNW9FeXFvZlR5bVFqZXU3YThfQVZsUUhXb0NnTjVLVkFNX0p0dURjcWlIWjRCMzlmb1ZFLVBDcTFnOTRCdEtrdnNVQzNFYk1hZzlMWWVpUEZlcDlPWENmN0tKZDRjOWRRd2ZBcFQwWXlpakh3TnlEZ09nUVh5Q2lpcG53UW4xTnM1MzJTWDVNTWlFN2Vn?oc=5",
+    "published": "2026-12-16T21:39:00Z"
+   },
+   {
+    "title": "UnitedHealth restructures pharmacy benefit unit as sector scrutiny grows",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNGt1RFNLbzZtS2FxWFJQRkdXQmVJUENxTFlzVGs5a1Rqd0FUbXFWNmcxWVhXU21pc0ZvTlU4WEpWTW13bGd6THpYV3BJNU1GWmRXN2NNaXZXOHh3MkVBRnlPajdUWXdkWFEzdkJtMkFkTU15dTlWV3RZWHlqZldzMW9kNUZ4S0tGdVRsWWQzNmlWSFJIVFFRSmRpaUdZb0M4NG1kd1JCWDFpMDNUWkhkNnhYX2xPRXJfNGc?oc=5",
-    "published": "2026-12-16T17:53:38Z"
+    "published": "2026-12-16T20:40:10Z"
+   },
+   {
+    "title": "UnitedHealth: Margin Over Market Share Remains in Focus for 2027",
+    "source": "Morningstar",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPQVdkX1Nmb1BIQ1gwdm9ianBZME1GeVp1OEZ6c0w2bjFSd0c2VTRpTHBBdmYyWVl1Z05hNVE2M1dNcUQyYTFzSFE5OWxVcnZlMDlXdlF0ZnJIMTd4Y0dyRUM2MXNGbU1jT05aWHluY1VwWmpId2dRUVZYbkNSY2VkNmU2Q25tblRPVERUYVF5Tmc3QjVaU0pKSGppcm1OX3doRHlpZUx4d0FLR0JZWEZrWjVSQ3NmeTBiTThjUnJtb3ZQX0NKQVJOaGd5VHRHelk?oc=5",
+    "published": "2026-12-16T17:22:16Z"
    },
    {
     "title": "UnitedHealth Targets Earnings Boost With Pharmacy Overhaul",
     "source": "Barron's",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSzJuTHZlY2hfNnVkSEp0TVhoTzBweFhZR2twQzZLeFk0cUM5cHZuNU05RE5xV2tBWkFwY08tTW1DdkNiT19KSy1pQ01YX2IzZXljaTAtd0RlaVY3bUJMSXlucEhCM0x4VnJtNUJUbmN2V1JWXzFjWEZFN2hQX0J2UlVjQkdsNmJTdDZmVk1ReFpmb1pxRmtPaUNJZkJkVWxKSXNrMk1BOWpVcGpNRGR3?oc=5",
     "published": "2026-12-16T15:02:00Z"
-   },
-   {
-    "title": "UnitedHealth’s Initial 2027 Profit View Tops Estimates by a Hair",
-    "source": "Bloomberg.com",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOVBDV3MzbF9PY1NLeDVQZHdFQlBCZUxpSzFCSHdiajJ3MTJZV3pZeXNxbkRtQmNTUnVUeUJRRlhoNlJCVFVOUVNJRTZPOWlQOFpKMWVmQTFKRmViaTlJa3o0dm9kdlpNS2NDZHU2SXVQYnV5czNEVkdJaFdkNUhIaVhjMDJVOUpHMHJ0LWtzWWdZS1FHbGxVNEs5YTNBV2lvd2prTkI4SEVvbDVNQkYyemtwdlhNUQ?oc=5",
-    "published": "2026-12-16T14:43:16Z"
-   },
-   {
-    "title": "UnitedHealth 2027 profit forecast tops estimates, revenue outlook disappoints",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPNnRYSDk4cXB1N0prbVl0LTYxWVNGQ05OOFVHTTZaZm5ScklNck9lSFhfUXVJWkFFWndNYUFuM1J0cTFRNzVzaktMQ0ZHcnpnLW5NQ01mZU1nNHdVQ0wxdllNNEpLSTJvVnlFcXVQOHlRVTBvRm50TEIwOVBtbDJLM3hsUVowNjdYWUdSSWNpMzhyNjZhdzltdURkUmFVa3prREt5a2NJZUdoNHNoUTlYY3dCSDc3RWpXa2JlZGJmc3V2S2JRTWExNmNMQVhiLThzLUlfRmkxNHg5Z29XWWgxTHYyNWFBTk9TSC1yQS1Da1RicGI3WWE5ZlpR0gH_AUFVX3lxTE1kTnVWQjNJN3FtV2VKVE5uV1Y3Z0Ffc0ZLVjRiVDJKWFpmQlEwSURSWWE5U3k3ZFctSHhDZzZzMDNqbzdvckhZSmJrSkgxdWRxNnBERnlzSVZXNUx4UExvd3VHQWc4UVkzM1Q0MnNacmp6SVN4QkE2UG5kMUgxa0FxTEI5M0d3akxqRklhNE1FNEp5b2lxdVE3WTY3ME40cUdxMnRFc1FSWHNkYjIzT19QemxHbnVIbDE2UE9xSmdMMDVwUEcxMHdCbkdPc29lUHZhSkJLLWloMjJxSEx5VkMzanpCZWpvcmxGUno2c1hfd3hHMTVzTldEaDJnWHpOdw?oc=5",
-    "published": "2026-12-16T07:38:40Z"
    }
   ],
   "th_us_esg": [
@@ -723,10 +723,10 @@
     "published": "2026-12-15T12:03:28Z"
    },
    {
-    "title": "US Stock Market Today: Nasdaq Edges Higher As Alibaba's AI Bet Lifts Sentiments",
-    "source": "NDTV Profit",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeTl2NmJYdDNkYVU2enVwTzJ5WlQwai1aRjhscmp4c1ZwbVhhaFRzVlluVHhaREd6Q1pXMjBRLUI4ZmN3emVtQk5zUHpxeXJMY200NGhESmZycEtLNmNKQnhMbzNaV2EtX2tlRGp2UkdvbFg3M3Rxazc1OGxDVGxjVkQ0eHFpb3BqV1NXTnhTbWVPTi1qMWpnQ0VHSFFpcll2aThUV0NPYVhQOXpoSkwtbDZnTjBWcjhwWEp5eGduZUF1WGJP0gHEAUFVX3lxTFBVM2wwNEpKSjRZanlzZnJ3eWFoNjU3TDBxTVZKVllyS1QyYnNKUWl4WFprUTF3V1RVN01fTnhXZVZfNkFsRERsOVpITFg2QS1VbTJYWWwzSE85blBkblRGdWlDUjFOb2V5VWJzSC1KcFE5aU5XeDlsMDJyWjRYaVREaUs4SkRJX0tUQjRzcm1vbHc5ZzU1ZjFTWHFtb1dpbmlxNUdHSlpXOVZOdHJFVVlSWlI5WWZPcU5LRG1VZlpBejRIRE4?oc=5",
-    "published": "2026-12-15T11:38:55Z"
+    "title": "Alibaba Executive’s Firm Was a Client of Alleged Nvidia Smuggler",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPbVAxb3RyU3lGNWdHSkhTUGppUHk1TllvQkNxbXg0cmY5YUpiUjZVT1JmZXc4NHByaEwyRjNtNlhsdHljcFZqRkNUQ1Z5OFJ6NDF6VS1iMXdGUkxHdHZyeldELXIxcmt5UnpVdkZZZFc4c0VHZWIzVU1FbElBdUtaUUZtNnRPRm5tM283TXhYT3JxanNSTmZrbjVTa0lVY3BQMFdoQlVqUkJuY2JGa21UdHBGakhOaFZsSXBEdXN1VGE5OEdXQVFPUmNoS1BaWDV5NGVuSmlfN2JtQQ?oc=5",
+    "published": "2026-12-15T09:31:51Z"
    }
   ],
   "th_cn_cons": [
@@ -869,12 +869,6 @@
   ],
   "th_jp_ai": [
    {
-    "title": "China-Exposed Japan Chip Gear Stocks at Risk on US Trade Curbs",
-    "source": "Bloomberg.com",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVmFUQV85Q2I1am1RRnQ2WThYV1MteDlwaGFTOWdMQVc0cmNLdHVzdWdKMDc3cVIxMm0zOVZtSldmSm1kdHl5bE5PdGJSQkZlQ0U4eF9YWVpxWDV3ZVY2WkxJdUdwNHVCY0R4ZjZFVDJFcFdseE5KUm1yNWRnX0pJaUIwcmRLalNRSnpkMDd0S3ZCMjNNVTNFa2Z4TlVzT3dfckFBQ2h2R3hxU0tzQjByZHhEQQ?oc=5",
-    "published": "2026-12-16T02:37:00Z"
-   },
-   {
     "title": "Singapore's Bridge Data Centres enters Japan amid US chip curbs",
     "source": "Nikkei Asia",
     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYlZZdUpYNUQtcENsTldkN3lFcUpUQlRLVU9JdEc2NDY2aWJXM1VpTEdlZjVuY3gyWTJMU081YnBvdWR1dzBIZkIzSEg2YVlzb1QtTlZ6SWRZMFMwV1RESHpQTjRPNF9fTUlIcnJ3T2RQcDVLbkZRSjMwMUo5aVdwekpodWF4eTRXN0xIVkZZdnh1dElHRHhBSzVVSnM3aEx6UXlhbldHcGtqOTg?oc=5",
@@ -896,7 +890,7 @@
   "th_jp_bank": [
    {
     "title": "Mizuho CEO Targets 16% ROE to Join Ranks of Top Global Banks",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVHdSZ0JnMGVGazZWcXhLT2xUMkZjak1XbXZnaUJxRldPWWlGa0hlWmd1anVaRDVlT0pVTi1NWmdwLUZ3MFR3bWVKbXZNbnNzOWRweW9EQVlhclB6eUxnMWNUODlSaUhfbm5POTctMU4tMlUwbHZSUkRnS1VITThiZU1RdnV3RVFfTGdTLS0zWl9qd0o4dW02cTd0Q0tLYzJiOURrOXFHdENRakhTalJn?oc=5",
     "published": "2026-12-15T00:54:00Z"
    },
@@ -921,6 +915,12 @@
   ],
   "th_kr_chips": [
    {
+    "title": "Korean chipmakers turn to Japan as advanced packaging becomes next competitive advantage",
+    "source": "Korea JoongAng Daily",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSU1TTW5DRE9kQkMwQk9mLTYwRV8zbkxOUGVqd1Q2VG40YkplVjd5U2wxdDJtczNvQWxjQjlneEF4ZzJsOE94dmc1cEZTeXI3cjVxOFpNYU5wSThCZExBTER2VU16UTdLaWwzWmJibHAtVmxvVFlkY1pLQlN3X0t3Y0dVUkFHUURUZE1aZTZvRHB2eUdDSWg1T2l3dEJfa1hUYkFoTmk1X3lmMERXVWUwZVpMdVVEeFd5bWFRdzY0WUxZclBGaWhkZE01WkhvX3lncWhqNUhTM1Q?oc=5",
+    "published": "2026-12-16T22:03:32Z"
+   },
+   {
     "title": "Samsung Electronics plans nearly US$96 bln in additional U.S. chip investment in Texas",
     "source": "Yonhap News Agency",
     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9YclQ4QWxPc2QyOU0xbFVhNnBjeGpIU1hJSE43SThmMU1JX2NPOVZHNVBHZnh3OTFzTnMzTTZtZmtaSmY5UXVuUG4xbUlmVUFQSE9rbGVwMFNzUQ?oc=5",
@@ -933,12 +933,6 @@
     "published": "2026-12-16T17:34:00Z"
    },
    {
-    "title": "Lutnick, Seoul deny report of US demand for 15% Samsung stake",
-    "source": "The Korea Times",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUFRnSVZJWHFOQzhMUTBBMUtyZVNQVUdsWXlXeVQ2VHVvWHF1NW1aZUFaWHZNaFpnNV9qVE9kcjZ3TVFXWEJUQzUtMDl5Q1ZqWEhpaWt3WXJ2OTRKa2NHeGZfYnZYdUxrQ3hnWnBxMm03dVhxbHJLQ2Q1QmFSOGZHOEx6VkNra3Q0cWNXSEpMNk8teGR4RF9NRG9UNWZiUGEtSmJHcjFB0gGrAUFVX3lxTE55MGE5aUdtVmIxNzJKeTdkdmgxUkJjQlNJWS1VQ0NDQzdBR0hpWUR1WkFTbWRuWVhBQmQwd0lVUzJiWURvZ0g3N1R2Tmw2d2ZiTmRkQzlWYWlZVWxVQXRRb3lwam1ZdnpLaDBYdkh2aUVRLVFxMXN5bW83ZUtzd3RZY1hXeTZhbzJqZFBkdTBhd0dBNElGbVA5UHF0Umt6a2tNN3lWRlA4RU9uZw?oc=5",
-    "published": "2026-12-16T16:31:00Z"
-   },
-   {
     "title": "Lutnick, Seoul deny report of US request for 15% Samsung stake",
     "source": "The Korea Times",
     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbkUwNTNFOVo3WHF5aGlIaTFaN0RVZUU4U0dxZkVTNV9aajMzWGZBVmVyZ3g3SGp4WkZ4aWE1R1pleGwxYmwyOXVIQzQ2M3NyWlVhWXZtMUZfUEpMc0c1S2ZuSFh4NDJNY0pxa0dsbVBNbkhlTDQySHE1YktiNnlscEllRlFkOHpCV3VFc2ViOWJlTTRCLVNWNkhWTDFJbElvT0ZIX1pxVdIBrAFBVV95cUxNSEJfcmExeW9JRlJoR2x3bXhzMmdEWEduOE1ZZG9VYjRWV3VnUU9haTZ0TTJ4RldEN2ZFMGdWWGxDaG9FS1BKQlBWYnRQdkRzQ1MxVFlrU0ZlNGV3ZjJuSHFMSlpfakVBaUxpMlZXYzVKaW56bDVZRW1qMDhINlNtZFdsR1ZrbHdySnJtV0lhUGxSaFZPOGdnU2ZkVmMxaTExOUx5dTl2OF9yLXZk?oc=5",
@@ -946,6 +940,12 @@
    }
   ],
   "th_tw_ai": [
+   {
+    "title": "Texas Flexes Its Computer Chip Muscle With TSMC and Samsung Expansion",
+    "source": "The New York Times",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOeGU1Z2lFdTdjOGpuWE0xMUlYWWxsRHlzNjNUVFlaSzdHUWcwU3VJVzFoY05jVmtFU0xXQjRkczB3YkRKcnI2YkpTMS02VHI4a3I3ajZiMUpnaEVYUjJSVWZNWjVLWlpfSmQ0RnR0QUZkaXJyRGkwSEktbTg2VnZNMWFrbUpiTjFnWFE?oc=5",
+    "published": "2026-12-16T21:50:23Z"
+   },
    {
     "title": "TSMC Commits to $22.6B Texas Chip Project. What It Means for Musk’s Terafab.",
     "source": "Barron's",
@@ -963,15 +963,15 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQanN5S0Vkd0hLVjB3NGxFWjdrZzFZbHpOTlptNDJoRm5raU1DMVoyUzkwSXRwa00tUHdYQUxWdzZrYlE0RXRMRWRNenRVNmVRRVdVUm4yVzNoQUtOMWhRVWhMcmNqNG16dUtFeGZwOXVrY3dUdEI3TWw1bWZQcnNwUjZESEV1VUkzOThxQ2ZzMkdYSFlnQ2FWblJzNDB0dzFxTDU1Vzd1TVpsS2pEOXc?oc=5",
     "published": "2026-12-16T13:19:53Z"
-   },
-   {
-    "title": "Poland Sets Up Joint Venture With Foxconn to Build Electric Cars",
-    "source": "Bloomberg.com",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOU1RmR1ZMb3hwd2FsWFktZ1RZV0o4VXVhUTVLMG5XV05mVTJSelI1S1dVSVVzeUROcFRLVHc4dGl3UjRGTTF6Ny1JZmkwRXNIU2IxckFUblhQV05DRklCMTVwS04xODQ0T0FFSHRlQ0ZQaGxyMFBNSHhJYjNpSVNtMnFqdVAtVk1TTHk5RHRxTWpRbzJ4VklwNzBTeHo5c1Y4WVVwT0xiVXdsS29LQ2QtU3I2eVNTQQ?oc=5",
-    "published": "2026-12-16T12:51:03Z"
    }
   ],
   "th_sg_bank": [
+   {
+    "title": "Tokenised gold: What investors should know before buying into DBS' new offering",
+    "source": "CNA",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNHNURFlUa3pyeTlIaHlFaElwbWZUTEZvOGRwVjJxZWF6aTNZaVVwazFackZHSVJ6VUowTVEzZzVKdE5Sd1FYNmgtVUVPb0laX215TDB6TlNQSHRnajZyc2ZCMDF2S1FHalNwX2g4UW1uM0E3eklIdHhRWHpSX25kS3VPbEI0NV9vLWp3X1hseVQ3YlZZX3k4bGhR?oc=5",
+    "published": "2026-12-16T22:00:00Z"
+   },
    {
     "title": "Gen Z and Gen Y lead Malaysians' AI adoption in managing finances, rising living costs — UOB survey",
     "source": "The Edge Malaysia",
@@ -980,7 +980,7 @@
    },
    {
     "title": "Bankers Who Rode Asia Data Center Boom Brace for Sharp Slowdown",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMjJhdUhzcmlOOFJYejFlMUgtYmdDVG5nRTI1SVdjUFgzekd4Tmx6NVg4cFZJVllwTklwZW1NWTB4OUNzOGxHR0ZKWnVEOGdyMVloemlPRXAySk9LSk01cUtjcTdsVndYZzBkTWZsYzJMVEFsRXpQSGpPcTdHM1MyWHg2VmNrQk4tS0FIaUl5eHNWNmxieGdmNThDdVM5ZzJuTmdjQm96eUQxX1Y5NTJHeVJoVkw?oc=5",
     "published": "2026-12-16T06:22:00Z"
    },
@@ -989,12 +989,6 @@
     "source": "The Business Times",
     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPdE9xMnZlTnpmQUp1MV9BRjJ1dVlTaTE5T0JzT0NhZzQyRkdUOVE0MlhJS2RhQnROT2U0OXNoNTZ1ZklBVG1zUE01d2V1YzZ0dXBNRWRMVVA5SkNJVDl2Zk5PRmRTbGlxcFFqbWtDTUZveVBTRkp1dVMwTTJnNDJTMkt0a0JKdGMtaUdrRGYwaDJWSGJzNVJqcGN0c2dHN0pHdzNmc0JkTkpoOE9hUWszVlQybnh5UC1UWkt0TkMzSjk?oc=5",
     "published": "2026-12-16T04:13:00Z"
-   },
-   {
-    "title": "Bankers who rode Asia data centre boom brace themselves for sharp slowdown",
-    "source": "The Straits Times",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNX1RqTHRPaGNPbUN6TXlyQzZYWkRzVzVJX3g2S0E4Tk03ZzQ0SmZFcTM4d2ZUMTgydVduN2RwYzhXSFphNllBa0pVNVlEbV94VWc0bFkwV0t1WlBiQWFudlVXUW8yZjR3ZlRJT0E2clFRVHk3MHphM2NNdmV4TllKOXVsU1N2SHFZdnNJVDRkV0VlMjlfUllvUkJvaG9PamZmTFZz?oc=5",
-    "published": "2026-12-16T00:52:00Z"
    }
   ],
   "th_asean": [],
@@ -1014,7 +1008,7 @@
    },
    {
     "title": "Zara Owner Tops LVMH in Market Value for First Time Since 2017",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNV2NYLUJ2aDQ1MlJ5U0RQSlN6QndBc21mYU83dmRkV08xLURDM2dmT0tMSDdiOFQ4TzFjalFTaFJQUGdrZ1dfWHNIcTJETlBDQmVOLXRDeGhQOVd0eWllNmJXMXk0MEZLQnNIek15THJ0S0N1YVdlbUNMSnpzenI2WmoxdDQ1MW94czdoU1hqOHpGbnM3cVQtVHBUS1ljd3lYVnIta3M1YUFORGVBZXRhQTE4OA?oc=5",
     "published": "2026-12-16T16:49:00Z"
    },
@@ -1053,6 +1047,6 @@
   ],
   "th_gl_clean": []
  },
- "updated": "2026-12-16T20:44:33Z",
+ "updated": "2026-12-16T22:38:45Z",
  "source": "Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)"
 }
