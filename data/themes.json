@@ -456,7 +456,8 @@
    "symbols": [
     "^CNXIT"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "in_bank",
@@ -489,7 +490,8 @@
    "symbols": [
     "^NSEBANK"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "in_cons",
@@ -522,7 +524,8 @@
    "symbols": [
     "^CNXFMCG"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "in_pharma",
@@ -555,7 +558,8 @@
    "symbols": [
     "^CNXPHARMA"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "jp_ai",
@@ -1041,5 +1045,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-16T03:18:41Z"
+ "updated": "2026-12-16T04:19:42Z"
 }

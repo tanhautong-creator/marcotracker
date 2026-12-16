@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-16T03:18:41Z",
+ "run_at": "2026-12-16T04:19:42Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -18,8 +18,8 @@
    "detail": "feed returned older data (2026-12-14) than stored (2026-12-15)"
   },
   "index:nifty": {
-   "ok": true,
-   "detail": "Yahoo ^NSEI close 25900.6 on 2026-12-15"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-14) than stored (2026-12-15)"
   },
   "index:sxxp": {
    "ok": true,
@@ -94,20 +94,20 @@
    "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 152.36 on 2026-12-15"
   },
   "theme:in_it": {
-   "ok": true,
-   "detail": "^CNXIT 33867.05 on 2026-12-15"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-14) than stored (2026-12-15)"
   },
   "theme:in_bank": {
-   "ok": true,
-   "detail": "^NSEBANK 64081.75 on 2026-12-15"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-14) than stored (2026-12-15)"
   },
   "theme:in_cons": {
-   "ok": true,
-   "detail": "^CNXFMCG 48576.3 on 2026-12-15"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-14) than stored (2026-12-15)"
   },
   "theme:in_pharma": {
-   "ok": true,
-   "detail": "^CNXPHARMA 30997.65 on 2026-12-15"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-14) than stored (2026-12-15)"
   },
   "theme:jp_ai": {
    "ok": true,
@@ -285,13 +285,206 @@
    "ok": true,
    "detail": "148 points"
   },
-  "news": {
+  "news:spx": {
    "ok": true,
-   "detail": "kept headlines from 2026-12-16T02:22:06Z (news is searched every 2 hours)"
+   "detail": "4 headlines"
+  },
+  "news:csi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:hsi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:kospi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:nifty": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:sxxp": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:sx5e": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:dax": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:ftse": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:cac": {
+   "ok": true,
+   "detail": "0 headlines"
+  },
+  "news:eem": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:rates": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:credit": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:bonds": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_fed": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_ecb": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_boe": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_boj": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_pboc": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:cb_rbi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_bok": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_mas": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_semis": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_tech": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_soft": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:th_us_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_disc": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_us_stap": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:th_us_ind": {
+   "ok": true,
+   "detail": "0 headlines"
+  },
+  "news:th_us_hc": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_esg": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_cn_tech": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_cn_cons": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_cn_bank": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_in_it": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_cons": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_pharma": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_jp_ai": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_jp_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_kr_chips": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_tw_ai": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_sg_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_asean": {
+   "ok": true,
+   "detail": "0 headlines"
+  },
+  "news:th_eu_bank": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:th_eu_lux": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_eu_def": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_gl_clean": {
+   "ok": true,
+   "detail": "0 headlines"
   }
  },
  "failed": [
   "index:hsi",
-  "index:kospi"
+  "index:kospi",
+  "index:nifty",
+  "theme:in_it",
+  "theme:in_bank",
+  "theme:in_cons",
+  "theme:in_pharma"
  ]
 }
