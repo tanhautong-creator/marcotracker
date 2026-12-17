@@ -456,7 +456,8 @@
    "symbols": [
     "^CNXIT"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "in_bank",
@@ -489,7 +490,8 @@
    "symbols": [
     "^NSEBANK"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "in_cons",
@@ -522,7 +524,8 @@
    "symbols": [
     "^CNXFMCG"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "in_pharma",
@@ -555,7 +558,8 @@
    "symbols": [
     "^CNXPHARMA"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "jp_ai",
@@ -566,20 +570,20 @@
    "group": "Japan",
    "feed": "8035.T + 6857.T + 6146.T + 9984.T",
    "as_of": "2026-12-16",
-   "close": 177.44,
-   "base_1d": 172.53,
+   "close": 182.32,
+   "base_1d": 177.52,
    "base_1d_date": "2026-12-15",
-   "base_1w": 174.97,
+   "base_1w": 180.32,
    "base_1w_date": "2026-12-09",
-   "base_1m": 180.59,
+   "base_1m": 185.98,
    "base_1m_date": "2026-11-16",
-   "base_3m": 231.51,
+   "base_3m": 236.53,
    "base_3m_date": "2026-09-16",
-   "base_6m": 279.13,
+   "base_6m": 283.44,
    "base_6m_date": "2026-06-16",
-   "base_ytd": 163.57,
+   "base_ytd": 166.55,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 154.89,
+   "base_1y": 157.89,
    "base_1y_date": "2025-12-16",
    "name": "Japan Chips & AI",
    "region": "Japan",
@@ -597,25 +601,25 @@
      "sym": "8035.T",
      "close": 8116.0,
      "date": "2026-12-16",
-     "base": 4731.0
+     "base": 4768.0
     },
     {
      "sym": "6857.T",
      "close": 25780.0,
      "date": "2026-12-16",
-     "base": 9558.0
+     "base": 8664.0
     },
     {
      "sym": "6146.T",
      "close": 44730.0,
      "date": "2026-12-16",
-     "base": 41190.0
+     "base": 41280.0
     },
     {
      "sym": "9984.T",
      "close": 3766.0,
      "date": "2026-12-16",
-     "base": 2355.25
+     "base": 2459.25
     }
    ]
   },
@@ -628,20 +632,20 @@
    "group": "Japan",
    "feed": "8306.T + 8316.T + 8411.T",
    "as_of": "2026-12-16",
-   "close": 163.42,
-   "base_1d": 165.2,
+   "close": 165.99,
+   "base_1d": 167.79,
    "base_1d_date": "2026-12-15",
-   "base_1w": 177.78,
+   "base_1w": 180.57,
    "base_1w_date": "2026-12-09",
-   "base_1m": 191.22,
+   "base_1m": 194.21,
    "base_1m_date": "2026-11-16",
-   "base_3m": 201.21,
+   "base_3m": 204.37,
    "base_3m_date": "2026-09-16",
-   "base_6m": 182.63,
+   "base_6m": 185.5,
    "base_6m_date": "2026-06-16",
-   "base_ytd": 139.31,
+   "base_ytd": 141.52,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 137.35,
+   "base_1y": 139.53,
    "base_1y_date": "2025-12-16",
    "name": "Japan Megabanks",
    "region": "Japan",
@@ -658,19 +662,19 @@
      "sym": "8306.T",
      "close": 2920.5,
      "date": "2026-12-16",
-     "base": 1857.0
+     "base": 1821.0
     },
     {
      "sym": "8316.T",
      "close": 2827.5,
      "date": "2026-12-16",
-     "base": 1880.0
+     "base": 1842.0
     },
     {
      "sym": "8411.T",
      "close": 6957.0,
      "date": "2026-12-16",
-     "base": 3810.0
+     "base": 3779.0
     }
    ]
   },
@@ -683,20 +687,20 @@
    "group": "Korea & Taiwan",
    "feed": "005930.KS + 000660.KS",
    "as_of": "2026-12-16",
-   "close": 484.42,
-   "base_1d": 476.49,
+   "close": 480.08,
+   "base_1d": 472.25,
    "base_1d_date": "2026-12-15",
-   "base_1w": 506.75,
+   "base_1w": 502.23,
    "base_1w_date": "2026-12-09",
-   "base_1m": 489.3,
+   "base_1m": 485.9,
    "base_1m_date": "2026-11-16",
-   "base_3m": 718.49,
+   "base_3m": 711.85,
    "base_3m_date": "2026-09-16",
-   "base_6m": 972.7,
+   "base_6m": 963.7,
    "base_6m_date": "2026-06-16",
-   "base_ytd": 289.36,
+   "base_ytd": 287.51,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 240.24,
+   "base_1y": 238.86,
    "base_1y_date": "2025-12-16",
    "name": "Korea AI Memory",
    "region": "Korea & Taiwan",
@@ -712,13 +716,13 @@
      "sym": "005930.KS",
      "close": 174000.0,
      "date": "2026-12-16",
-     "base": 55600.0
+     "base": 54200.0
     },
     {
      "sym": "000660.KS",
      "close": 1176000.0,
      "date": "2026-12-16",
-     "base": 179300.0
+     "base": 184000.0
     }
    ]
   },
@@ -1041,5 +1045,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-16T23:37:07Z"
+ "updated": "2026-12-17T00:11:39Z"
 }

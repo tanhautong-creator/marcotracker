@@ -1,25 +1,25 @@
 {
- "run_at": "2026-12-16T23:37:07Z",
+ "run_at": "2026-12-17T00:11:39Z",
  "sources": {
   "index:spx": {
-   "ok": true,
-   "detail": "Yahoo ^GSPC close 6974.08 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3995.2 on 2026-12-16"
+   "detail": "Tencent sh000300 close 3995.2 on 2026-12-16"
   },
   "index:hsi": {
-   "ok": true,
-   "detail": "Yahoo ^HSI close 21956.81 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "index:kospi": {
    "ok": true,
    "detail": "Yahoo ^KS11 close 5039.69 on 2026-12-16"
   },
   "index:nifty": {
-   "ok": true,
-   "detail": "Yahoo ^NSEI close 25666.7 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "index:sxxp": {
    "ok": true,
@@ -30,16 +30,16 @@
    "detail": "Yahoo ^STOXX50E close 5948.72 on 2026-12-16"
   },
   "index:dax": {
-   "ok": true,
-   "detail": "Yahoo ^GDAXI close 24823.37 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "index:ftse": {
-   "ok": true,
-   "detail": "Yahoo ^FTSE close 10496.61 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "index:cac": {
-   "ok": true,
-   "detail": "Yahoo ^FCHI close 8012.95 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "index:eem": {
    "ok": true,
@@ -94,32 +94,32 @@
    "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 153.49 on 2026-12-16"
   },
   "theme:in_it": {
-   "ok": true,
-   "detail": "^CNXIT 32949.8 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "theme:in_bank": {
-   "ok": true,
-   "detail": "^NSEBANK 63250.95 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "theme:in_cons": {
-   "ok": true,
-   "detail": "^CNXFMCG 48712.3 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "theme:in_pharma": {
-   "ok": true,
-   "detail": "^CNXPHARMA 30808.05 on 2026-12-16"
+   "ok": false,
+   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
   },
   "theme:jp_ai": {
    "ok": true,
-   "detail": "8035.T + 6857.T + 6146.T + 9984.T 177.44 on 2026-12-16"
+   "detail": "8035.T + 6857.T + 6146.T + 9984.T 182.32 on 2026-12-16"
   },
   "theme:jp_bank": {
    "ok": true,
-   "detail": "8306.T + 8316.T + 8411.T 163.42 on 2026-12-16"
+   "detail": "8306.T + 8316.T + 8411.T 165.99 on 2026-12-16"
   },
   "theme:kr_chips": {
    "ok": true,
-   "detail": "005930.KS + 000660.KS 484.42 on 2026-12-16"
+   "detail": "005930.KS + 000660.KS 480.08 on 2026-12-16"
   },
   "theme:tw_ai": {
    "ok": true,
@@ -290,5 +290,19 @@
    "detail": "kept headlines from 2026-12-16T22:38:45Z (news is searched every 2 hours)"
   }
  },
- "failed": []
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
+ "failed": [
+  "index:spx",
+  "index:hsi",
+  "index:nifty",
+  "index:dax",
+  "index:ftse",
+  "index:cac",
+  "theme:in_it",
+  "theme:in_bank",
+  "theme:in_cons",
+  "theme:in_pharma"
+ ]
 }
