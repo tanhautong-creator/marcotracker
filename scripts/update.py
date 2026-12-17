@@ -797,11 +797,12 @@ def pol_fed(r):
     vote = re.search(r'by an? (\d+-\d+) vote', t)
     act = {'raise': 'Hike', 'lower': 'Cut', 'maintain': 'Hold'}[m[1]]
     if dt >= (r.get('last_decision_date') or ''):
+        is_new = dt > (r.get('last_decision_date') or '')
         old_hi = r.get('rate_num')
         r.update(rate=f'{lo:.2f}–{hi:.2f}%', rate_num=hi, last_decision=act + (f" ({vote[1].replace('-', '–')})" if vote else ''),
                  last_decision_date=dt, url=url, source=f'Federal Reserve FOMC statement, {dt}', verified='Primary (read automatically)')
-        if act != 'Hold':
-            r.update(last_move=bp(hi, old_hi) if isinstance(old_hi, (int, float)) and old_hi != hi else (('+' if act == 'Hike' else '−') + m[2] + ' pt'),
+        if act != 'Hold' and is_new:
+            r.update(last_move=bp(hi, old_hi) if isinstance(old_hi, (int, float)) and old_hi != hi else ('+' if act == 'Hike' else '−') + str(round(fed_num(m[2] or '0') * 100)) + 'bp',
                      last_move_date=dt)
         sent = re.search(r'(The Committee decided to .*? percent)[,.]', t)
         r['headline'] = ('Statement: "' + sent[1] + '."') if sent else ''
