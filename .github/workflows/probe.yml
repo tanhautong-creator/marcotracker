@@ -1,0 +1,21 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd scripts && python3 - <<'PY' || true
+          import update as u, re
+          import xml.etree.ElementTree as ET
+          for url in ['https://www.ecb.europa.eu/rss/press.html','https://www.bankofengland.co.uk/rss/news','https://www.bankofengland.co.uk/rss/publications']:
+              try:
+                  r=ET.fromstring(u.get(url))
+                  for it in list(r.iter('item'))[:12]: print('ITEM',url[12:30],it.findtext('title'),'|',it.findtext('link'),'|',it.findtext('pubDate'))
+              except Exception as e: print('ERR',url,e)
+          for url in ['https://www.ecb.europa.eu/press/pr/date/2026/html/index.en.html']:
+              try:
+                  t=u.get(url).decode('utf-8','replace'); print('LINKS',re.findall(r'href="([^"]*mp26[^"]*)"',t)[:6])
+              except Exception as e: print('ERR',url,e)
+          PY
