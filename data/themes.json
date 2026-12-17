@@ -372,20 +372,20 @@
    "group": "China",
    "feed": "1398.HK + 0939.HK + 3988.HK + 1288.HK",
    "as_of": "2026-12-16",
-   "close": 153.49,
-   "base_1d": 152.36,
+   "close": 153.98,
+   "base_1d": 152.85,
    "base_1d_date": "2026-12-15",
-   "base_1w": 152.95,
+   "base_1w": 153.44,
    "base_1w_date": "2026-12-09",
-   "base_1m": 167.36,
+   "base_1m": 167.9,
    "base_1m_date": "2026-11-16",
-   "base_3m": 154.09,
+   "base_3m": 154.59,
    "base_3m_date": "2026-09-16",
-   "base_6m": 144.06,
+   "base_6m": 144.52,
    "base_6m_date": "2026-06-16",
-   "base_ytd": 126.35,
+   "base_ytd": 126.75,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 120.12,
+   "base_1y": 120.5,
    "base_1y_date": "2025-12-16",
    "name": "China Big Banks",
    "region": "China",
@@ -403,25 +403,25 @@
      "sym": "1398.HK",
      "close": 7.55,
      "date": "2026-12-16",
-     "base": 4.86
+     "base": 4.85
     },
     {
      "sym": "0939.HK",
      "close": 9.88,
      "date": "2026-12-16",
-     "base": 6.28
+     "base": 6.26
     },
     {
      "sym": "3988.HK",
      "close": 5.68,
      "date": "2026-12-16",
-     "base": 3.83
+     "base": 3.81
     },
     {
      "sym": "1288.HK",
      "close": 6.41,
      "date": "2026-12-16",
-     "base": 4.19
+     "base": 4.18
     }
    ]
   },
@@ -456,8 +456,7 @@
    "symbols": [
     "^CNXIT"
    ],
-   "is_basket": false,
-   "stale": true
+   "is_basket": false
   },
   {
    "key": "in_bank",
@@ -490,8 +489,7 @@
    "symbols": [
     "^NSEBANK"
    ],
-   "is_basket": false,
-   "stale": true
+   "is_basket": false
   },
   {
    "key": "in_cons",
@@ -524,8 +522,7 @@
    "symbols": [
     "^CNXFMCG"
    ],
-   "is_basket": false,
-   "stale": true
+   "is_basket": false
   },
   {
    "key": "in_pharma",
@@ -558,8 +555,7 @@
    "symbols": [
     "^CNXPHARMA"
    ],
-   "is_basket": false,
-   "stale": true
+   "is_basket": false
   },
   {
    "key": "jp_ai",
@@ -735,20 +731,20 @@
    "group": "Korea & Taiwan",
    "feed": "2330.TW + 2317.TW + 2454.TW + 2382.TW",
    "as_of": "2026-12-16",
-   "close": 163.02,
-   "base_1d": 158.44,
+   "close": 161.52,
+   "base_1d": 157.01,
    "base_1d_date": "2026-12-15",
-   "base_1w": 167.93,
+   "base_1w": 166.4,
    "base_1w_date": "2026-12-09",
-   "base_1m": 173.6,
+   "base_1m": 171.99,
    "base_1m_date": "2026-11-16",
-   "base_3m": 201.63,
+   "base_3m": 199.66,
    "base_3m_date": "2026-09-16",
-   "base_6m": 207.52,
+   "base_6m": 205.52,
    "base_6m_date": "2026-06-16",
-   "base_ytd": 117.92,
+   "base_ytd": 117.35,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 113.46,
+   "base_1y": 112.88,
    "base_1y_date": "2025-12-16",
    "name": "Taiwan AI Supply Chain",
    "region": "Korea & Taiwan",
@@ -766,19 +762,19 @@
      "sym": "2330.TW",
      "close": 2020.0,
      "date": "2026-12-16",
-     "base": 1085.0
+     "base": 1075.0
     },
     {
      "sym": "2317.TW",
      "close": 212.0,
      "date": "2026-12-16",
-     "base": 182.0
+     "base": 183.0
     },
     {
      "sym": "2454.TW",
      "close": 3510.0,
      "date": "2026-12-16",
-     "base": 1385.0
+     "base": 1425.0
     },
     {
      "sym": "2382.TW",
@@ -797,20 +793,20 @@
    "group": "ASEAN",
    "feed": "D05.SI + O39.SI + U11.SI",
    "as_of": "2026-12-16",
-   "close": 124.73,
-   "base_1d": 124.47,
+   "close": 125.4,
+   "base_1d": 125.13,
    "base_1d_date": "2026-12-15",
-   "base_1w": 131.42,
+   "base_1w": 132.11,
    "base_1w_date": "2026-12-09",
-   "base_1m": 141.14,
+   "base_1m": 141.88,
    "base_1m_date": "2026-11-16",
-   "base_3m": 155.84,
+   "base_3m": 156.65,
    "base_3m_date": "2026-09-16",
-   "base_6m": 130.46,
+   "base_6m": 131.18,
    "base_6m_date": "2026-06-16",
-   "base_ytd": 112.56,
+   "base_ytd": 113.2,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 111.0,
+   "base_1y": 111.63,
    "base_1y_date": "2025-12-16",
    "name": "Singapore Banks",
    "region": "ASEAN",
@@ -827,19 +823,19 @@
      "sym": "D05.SI",
      "close": 60.8,
      "date": "2026-12-16",
-     "base": 44.31
+     "base": 44.21
     },
     {
      "sym": "O39.SI",
      "close": 24.75,
      "date": "2026-12-16",
-     "base": 17.0
+     "base": 16.95
     },
     {
      "sym": "U11.SI",
      "close": 34.0,
      "date": "2026-12-16",
-     "base": 37.2
+     "base": 36.7
     }
    ]
   },
@@ -1045,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-17T00:11:39Z"
+ "updated": "2026-12-17T01:36:14Z"
 }
