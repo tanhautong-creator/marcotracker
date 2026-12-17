@@ -371,22 +371,22 @@
    "currency": "HKD",
    "group": "China",
    "feed": "1398.HK + 0939.HK + 3988.HK + 1288.HK",
-   "as_of": "2026-12-16",
-   "close": 153.98,
-   "base_1d": 152.85,
-   "base_1d_date": "2026-12-15",
-   "base_1w": 153.44,
-   "base_1w_date": "2026-12-09",
-   "base_1m": 167.9,
-   "base_1m_date": "2026-11-16",
-   "base_3m": 154.59,
-   "base_3m_date": "2026-09-16",
-   "base_6m": 144.52,
-   "base_6m_date": "2026-06-16",
+   "as_of": "2026-12-17",
+   "close": 154.96,
+   "base_1d": 153.98,
+   "base_1d_date": "2026-12-16",
+   "base_1w": 154.44,
+   "base_1w_date": "2026-12-10",
+   "base_1m": 166.51,
+   "base_1m_date": "2026-11-17",
+   "base_3m": 154.52,
+   "base_3m_date": "2026-09-17",
+   "base_6m": 140.85,
+   "base_6m_date": "2026-06-17",
    "base_ytd": 126.75,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 120.5,
-   "base_1y_date": "2025-12-16",
+   "base_1y": 121.71,
+   "base_1y_date": "2025-12-17",
    "name": "China Big Banks",
    "region": "China",
    "cat": "Banks",
@@ -401,26 +401,26 @@
    "members": [
     {
      "sym": "1398.HK",
-     "close": 7.55,
-     "date": "2026-12-16",
+     "close": 7.53,
+     "date": "2026-12-17",
      "base": 4.85
     },
     {
      "sym": "0939.HK",
-     "close": 9.88,
-     "date": "2026-12-16",
+     "close": 9.89,
+     "date": "2026-12-17",
      "base": 6.26
     },
     {
      "sym": "3988.HK",
-     "close": 5.68,
-     "date": "2026-12-16",
+     "close": 5.72,
+     "date": "2026-12-17",
      "base": 3.81
     },
     {
      "sym": "1288.HK",
-     "close": 6.41,
-     "date": "2026-12-16",
+     "close": 6.54,
+     "date": "2026-12-17",
      "base": 4.18
     }
    ]
@@ -914,20 +914,20 @@
    "group": "Europe",
    "feed": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI",
    "as_of": "2026-12-16",
-   "close": 71.9,
-   "base_1d": 74.82,
+   "close": 71.38,
+   "base_1d": 74.28,
    "base_1d_date": "2026-12-15",
-   "base_1w": 78.1,
+   "base_1w": 77.55,
    "base_1w_date": "2026-12-09",
-   "base_1m": 82.74,
+   "base_1m": 82.17,
    "base_1m_date": "2026-11-16",
-   "base_3m": 87.31,
+   "base_3m": 86.75,
    "base_3m_date": "2026-09-16",
-   "base_6m": 102.0,
+   "base_6m": 101.36,
    "base_6m_date": "2026-06-16",
-   "base_ytd": 111.04,
+   "base_ytd": 110.34,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 112.56,
+   "base_1y": 111.88,
    "base_1y_date": "2025-12-16",
    "name": "Europe Luxury",
    "region": "Europe",
@@ -946,31 +946,31 @@
      "sym": "MC.PA",
      "close": 357.7,
      "date": "2026-12-16",
-     "base": 631.2
+     "base": 635.6
     },
     {
      "sym": "RMS.PA",
      "close": 1165.0,
      "date": "2026-12-16",
-     "base": 2269.0
+     "base": 2303.0
     },
     {
      "sym": "CFR.SW",
      "close": 162.75,
      "date": "2026-12-16",
-     "base": 135.45
+     "base": 137.35
     },
     {
      "sym": "KER.PA",
      "close": 152.74,
      "date": "2026-12-16",
-     "base": 239.65
+     "base": 239.15
     },
     {
      "sym": "MONC.MI",
      "close": 34.74,
      "date": "2026-12-16",
-     "base": 51.4
+     "base": 51.34
     }
    ]
   },
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-17T07:40:13Z"
+ "updated": "2026-12-17T08:54:05Z"
 }
