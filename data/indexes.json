@@ -32,7 +32,7 @@
    "market": "China",
    "currency": "CNY",
    "group": "Asia",
-   "feed": "Tencent sh000300",
+   "feed": "Eastmoney 000300",
    "as_of": "2026-12-17",
    "close": 3992.54,
    "base_1d": 3995.2,
@@ -134,7 +134,7 @@
    "group": "Europe",
    "feed": "Yahoo ^STOXX",
    "as_of": "2026-12-17",
-   "close": 636.51,
+   "close": 636.55,
    "base_1d": 629.03,
    "base_1d_date": "2026-12-16",
    "base_1w": 647.81,
@@ -159,7 +159,7 @@
    "group": "Europe",
    "feed": "Yahoo ^STOXX50E",
    "as_of": "2026-12-17",
-   "close": 6050.62,
+   "close": 6051.28,
    "base_1d": 5948.72,
    "base_1d_date": "2026-12-16",
    "base_1w": 6120.96,
@@ -184,7 +184,7 @@
    "group": "Europe",
    "feed": "Yahoo ^GDAXI",
    "as_of": "2026-12-17",
-   "close": 25170.92,
+   "close": 25175.51,
    "base_1d": 24823.37,
    "base_1d_date": "2026-12-16",
    "base_1w": 25605.05,
@@ -209,7 +209,7 @@
    "group": "Europe",
    "feed": "Yahoo ^FTSE",
    "as_of": "2026-12-17",
-   "close": 10589.19,
+   "close": 10596.25,
    "base_1d": 10496.6,
    "base_1d_date": "2026-12-16",
    "base_1w": 10877.3,
@@ -234,7 +234,7 @@
    "group": "Europe",
    "feed": "Yahoo ^FCHI",
    "as_of": "2026-12-17",
-   "close": 8077.52,
+   "close": 8074.45,
    "base_1d": 8012.95,
    "base_1d_date": "2026-12-16",
    "base_1w": 8260.81,
@@ -276,5 +276,5 @@
    "base_1y_date": "2025-12-16"
   }
  ],
- "updated": "2026-12-17T16:45:39Z"
+ "updated": "2026-12-17T17:38:35Z"
 }
