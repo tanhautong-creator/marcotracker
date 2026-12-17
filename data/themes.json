@@ -372,7 +372,7 @@
    "group": "China",
    "feed": "1398.HK + 0939.HK + 3988.HK + 1288.HK",
    "as_of": "2026-12-17",
-   "close": 154.96,
+   "close": 154.92,
    "base_1d": 153.98,
    "base_1d_date": "2026-12-16",
    "base_1w": 154.44,
@@ -407,7 +407,7 @@
     },
     {
      "sym": "0939.HK",
-     "close": 9.89,
+     "close": 9.88,
      "date": "2026-12-17",
      "base": 6.26
     },
@@ -913,22 +913,22 @@
    "currency": "Local",
    "group": "Europe",
    "feed": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI",
-   "as_of": "2026-12-16",
-   "close": 71.38,
-   "base_1d": 74.28,
-   "base_1d_date": "2026-12-15",
-   "base_1w": 77.55,
-   "base_1w_date": "2026-12-09",
-   "base_1m": 82.17,
-   "base_1m_date": "2026-11-16",
-   "base_3m": 86.75,
-   "base_3m_date": "2026-09-16",
-   "base_6m": 101.36,
-   "base_6m_date": "2026-06-16",
+   "as_of": "2026-12-17",
+   "close": 71.89,
+   "base_1d": 71.38,
+   "base_1d_date": "2026-12-16",
+   "base_1w": 76.25,
+   "base_1w_date": "2026-12-10",
+   "base_1m": 79.78,
+   "base_1m_date": "2026-11-17",
+   "base_3m": 87.07,
+   "base_3m_date": "2026-09-17",
+   "base_6m": 100.61,
+   "base_6m_date": "2026-06-17",
    "base_ytd": 110.34,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 111.88,
-   "base_1y_date": "2025-12-16",
+   "base_1y": 110.92,
+   "base_1y_date": "2025-12-17",
    "name": "Europe Luxury",
    "region": "Europe",
    "cat": "Consumer",
@@ -944,32 +944,32 @@
    "members": [
     {
      "sym": "MC.PA",
-     "close": 357.7,
-     "date": "2026-12-16",
+     "close": 363.1,
+     "date": "2026-12-17",
      "base": 635.6
     },
     {
      "sym": "RMS.PA",
      "close": 1165.0,
-     "date": "2026-12-16",
+     "date": "2026-12-17",
      "base": 2303.0
     },
     {
      "sym": "CFR.SW",
-     "close": 162.75,
-     "date": "2026-12-16",
+     "close": 164.25,
+     "date": "2026-12-17",
      "base": 137.35
     },
     {
      "sym": "KER.PA",
-     "close": 152.74,
-     "date": "2026-12-16",
+     "close": 152.2,
+     "date": "2026-12-17",
      "base": 239.15
     },
     {
      "sym": "MONC.MI",
-     "close": 34.74,
-     "date": "2026-12-16",
+     "close": 35.17,
+     "date": "2026-12-17",
      "base": 51.34
     }
    ]
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-17T15:42:16Z"
+ "updated": "2026-12-17T16:45:39Z"
 }
