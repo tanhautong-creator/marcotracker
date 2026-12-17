@@ -819,16 +819,74 @@ def pol_step(r, series, label, src, url):
     return f'{v:.2f}% since {eff}'
 
 
+def set_decision(r, act, rate, dt, url, src, headline, prev=None):
+    """Record a decision read from a central bank's own release (only if it is the latest we've seen)."""
+    if dt < (r.get('last_decision_date') or ''):
+        return
+    old = r.get('rate_num') if prev is None else prev
+    r.update(rate=f'{rate:.2f}%', rate_num=rate, last_decision=act, last_decision_date=dt, url=url, source=src,
+             verified='Primary (read automatically)', headline=headline)
+    if isinstance(old, (int, float)) and abs(old - rate) > 1e-6:
+        r.update(last_move=bp(rate, old), last_move_date=dt)
+
+
+def rss_items(url):
+    root = ET.fromstring(get(url))
+    for it in root.iter('item'):
+        dt = parsedate_to_datetime(it.findtext('pubDate').strip()).date().isoformat()
+        yield (it.findtext('title') or '').strip(), (it.findtext('link') or '').strip().replace('.eu//', '.eu/'), dt
+
+
 def pol_ecb(r):
-    raw = get('https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?startPeriod=2022-01-01&format=csvdata').decode()
-    s = [(d(x['TIME_PERIOD']), float(x['OBS_VALUE'])) for x in csv.DictReader(io.StringIO(raw)) if x.get('OBS_VALUE')]
-    return pol_step(r, s, 'Deposit facility rate', 'ECB key interest rates (data portal FM.D.U2.EUR.4F.KR.DFR.LEV)',
-                    'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html')
+    try:
+        title, url, dt = next(x for x in rss_items('https://www.ecb.europa.eu/rss/press.html') if x[0].startswith('Monetary policy decisions'))
+        t = page_text(url)
+        m = re.search(r'deposit facility, the main refinancing operations and the marginal lending facility will be (increased|decreased|raised|lowered|reduced|cut) to ([\d.]+) ?%, ([\d.]+) ?% and ([\d.]+) ?%', t)
+        if m:
+            act = 'Hike' if m[1] in ('increased', 'raised') else 'Cut'
+            dfr = float(m[2])
+            eff = re.search(r'with effect from ([^.]*?\d{4})', t)
+            head = f'Deposit rate to {dfr:.2f}%, main refinancing {float(m[3]):.2f}%, marginal lending {float(m[4]):.2f}%' + (f', effective {eff[1]}.' if eff else '.')
+        elif re.search(r'decided to keep the three key ECB interest rates unchanged', t):
+            act, dfr, head = 'Hold', r['rate_num'], 'Kept the three key ECB interest rates unchanged.'
+        else:
+            raise RuntimeError('decision sentence not found in ECB release')
+        set_decision(r, act, dfr, dt, url, f'ECB press release, Monetary policy decisions, {dt}', head)
+        return f'{act} {dfr:.2f}% ({dt}, press release)'
+    except Exception as e:  # noqa: BLE001
+        # fallback: the rate series, which only changes on the effective date
+        raw = get('https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?startPeriod=2022-01-01&format=csvdata').decode()
+        sr = [(d(x['TIME_PERIOD']), float(x['OBS_VALUE'])) for x in csv.DictReader(io.StringIO(raw)) if x.get('OBS_VALUE')]
+        v, eff, _ = last_change(sr)
+        if eff.isoformat() > (r.get('last_decision_date') or ''):
+            pol_step(r, sr, 'Deposit facility rate', 'ECB key interest rates (data portal)',
+                     'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html')
+        return f'{v:.2f}% (data portal; press release unreadable: {str(e)[:80]})'
 
 
 def pol_boe(r):
-    s = boe(['IUDBEDR'], NOW.date() - timedelta(days=900))['IUDBEDR']
-    return pol_step(r, s, 'Bank Rate', 'Bank of England database, IUDBEDR', 'https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate')
+    try:
+        title, url, dt = next(x for x in rss_items('https://www.bankofengland.co.uk/rss/news') if x[0].startswith('Bank Rate '))
+        m = re.match(r'Bank Rate (maintained|increased|reduced|raised|cut|lowered) (?:at|to) ([\d.]+)%', title)
+        if not m:
+            raise RuntimeError('BoE title not understood: ' + title)
+        act = {'maintained': 'Hold', 'increased': 'Hike', 'raised': 'Hike'}.get(m[1], 'Cut')
+        v = float(m[2]); head = title.split(' - ')[0] + '.'
+        try:
+            t = page_text(url)
+            vote = re.search(r'(?:MPC|Committee) voted (?:by a majority of )?(\d+[–-]\d+)', t)
+            if vote:
+                act += f" ({vote[1].replace('-', '–')})"
+        except Exception:  # noqa: BLE001
+            pass
+        set_decision(r, act, v, dt, url, f'Bank of England Monetary Policy Summary, {dt}', head)
+        return f'{act} {v:.2f}% ({dt}, BoE release)'
+    except Exception as e:  # noqa: BLE001
+        sr = boe(['IUDBEDR'], NOW.date() - timedelta(days=900))['IUDBEDR']
+        v, eff, _ = last_change(sr)
+        if eff.isoformat() > (r.get('last_decision_date') or ''):
+            pol_step(r, sr, 'Bank Rate', 'Bank of England database, IUDBEDR', 'https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate')
+        return f'{v:.2f}% (database; release unreadable: {str(e)[:80]})'
 
 
 def pol_pboc(r):
