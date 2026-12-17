@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-17T02:21:51Z",
+ "run_at": "2026-12-17T03:18:38Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,11 +7,11 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3995.2 on 2026-12-16"
+   "detail": "Tencent sh000300 close 3995.2 on 2026-12-16"
   },
   "index:hsi": {
-   "ok": false,
-   "detail": "feed returned older data (2026-12-15) than stored (2026-12-16)"
+   "ok": true,
+   "detail": "Yahoo ^HSI close 21956.81 on 2026-12-16"
   },
   "index:kospi": {
    "ok": true,
@@ -290,7 +290,8 @@
    "detail": "kept headlines from 2026-12-17T01:36:14Z (news is searched every 2 hours)"
   }
  },
- "failed": [
-  "index:hsi"
- ]
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
+ "failed": []
 }
