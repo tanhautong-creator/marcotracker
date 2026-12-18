@@ -83,22 +83,22 @@
    "currency": "KRW",
    "group": "Asia",
    "feed": "Yahoo ^KS11",
-   "as_of": "2026-12-17",
-   "close": 5153.66,
-   "base_1d": 5039.69,
-   "base_1d_date": "2026-12-16",
-   "base_1w": 5351.09,
-   "base_1w_date": "2026-12-10",
-   "base_1m": 4968.48,
-   "base_1m_date": "2026-11-17",
-   "base_3m": 6715.41,
-   "base_3m_date": "2026-09-17",
-   "base_6m": 8864.24,
-   "base_6m_date": "2026-06-17",
+   "as_of": "2026-12-18",
+   "close": 5150.48,
+   "base_1d": 5153.66,
+   "base_1d_date": "2026-12-17",
+   "base_1w": 5064.32,
+   "base_1w_date": "2026-12-11",
+   "base_1m": 5067.44,
+   "base_1m_date": "2026-11-18",
+   "base_3m": 6894.23,
+   "base_3m_date": "2026-09-18",
+   "base_6m": 9063.84,
+   "base_6m_date": "2026-06-18",
    "base_ytd": 4214.17,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 4056.41,
-   "base_1y_date": "2025-12-17"
+   "base_1y": 3994.51,
+   "base_1y_date": "2025-12-18"
   },
   {
    "key": "nifty",
@@ -276,5 +276,5 @@
    "base_1y_date": "2025-12-17"
   }
  ],
- "updated": "2026-12-18T05:44:53Z"
+ "updated": "2026-12-18T06:58:40Z"
 }
