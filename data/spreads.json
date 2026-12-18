@@ -26,7 +26,8 @@
    "window_start": "2023-12-19",
    "source": "FRED BAMLH0A0HYM2",
    "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-   "note": ""
+   "note": "",
+   "stale": true
   },
   {
    "key": "bb",
@@ -54,7 +55,8 @@
    "window_start": "2023-12-19",
    "source": "FRED BAMLH0A1HYBB",
    "url": "https://fred.stlouisfed.org/series/BAMLH0A1HYBB",
-   "note": ""
+   "note": "",
+   "stale": true
   },
   {
    "key": "ccc",
@@ -82,7 +84,8 @@
    "window_start": "2023-12-19",
    "source": "FRED BAMLH0A3HYC",
    "url": "https://fred.stlouisfed.org/series/BAMLH0A3HYC",
-   "note": ""
+   "note": "",
+   "stale": true
   },
   {
    "key": "ig",
@@ -110,7 +113,8 @@
    "window_start": "2023-12-19",
    "source": "FRED BAMLC0A0CM",
    "url": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-   "note": ""
+   "note": "",
+   "stale": true
   },
   {
    "key": "bbb",
@@ -138,7 +142,8 @@
    "window_start": "2023-12-19",
    "source": "FRED BAMLC0A4CBBB",
    "url": "https://fred.stlouisfed.org/series/BAMLC0A4CBBB",
-   "note": ""
+   "note": "",
+   "stale": true
   },
   {
    "key": "baa",
@@ -166,8 +171,9 @@
    "window_start": "1986-01-02",
    "source": "FRED BAA10Y",
    "url": "https://fred.stlouisfed.org/series/BAA10Y",
-   "note": "Not an OAS; a simple yield spread with 40 years of history"
+   "note": "Not an OAS; a simple yield spread with 40 years of history",
+   "stale": true
   }
  ],
- "updated": "2026-12-18T21:38:53Z"
+ "updated": "2026-12-18T22:37:40Z"
 }
