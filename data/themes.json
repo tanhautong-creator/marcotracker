@@ -792,22 +792,22 @@
    "currency": "SGD",
    "group": "ASEAN",
    "feed": "D05.SI + O39.SI + U11.SI",
-   "as_of": "2026-12-17",
-   "close": 124.07,
-   "base_1d": 126.84,
-   "base_1d_date": "2026-12-16",
-   "base_1w": 133.62,
-   "base_1w_date": "2026-12-10",
-   "base_1m": 140.42,
-   "base_1m_date": "2026-11-17",
-   "base_3m": 159.39,
-   "base_3m_date": "2026-09-17",
-   "base_6m": 134.71,
-   "base_6m_date": "2026-06-17",
+   "as_of": "2026-12-18",
+   "close": 124.43,
+   "base_1d": 124.07,
+   "base_1d_date": "2026-12-17",
+   "base_1w": 127.77,
+   "base_1w_date": "2026-12-11",
+   "base_1m": 138.76,
+   "base_1m_date": "2026-11-18",
+   "base_3m": 159.43,
+   "base_3m_date": "2026-09-18",
+   "base_6m": 136.7,
+   "base_6m_date": "2026-06-18",
    "base_ytd": 114.52,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 112.66,
-   "base_1y_date": "2025-12-17",
+   "base_1y": 112.75,
+   "base_1y_date": "2025-12-18",
    "name": "Singapore Banks",
    "region": "ASEAN",
    "cat": "Banks",
@@ -821,20 +821,20 @@
    "members": [
     {
      "sym": "D05.SI",
-     "close": 59.56,
-     "date": "2026-12-17",
+     "close": 59.3,
+     "date": "2026-12-18",
      "base": 43.37
     },
     {
      "sym": "O39.SI",
-     "close": 24.18,
-     "date": "2026-12-17",
+     "close": 24.34,
+     "date": "2026-12-18",
      "base": 16.83
     },
     {
      "sym": "U11.SI",
-     "close": 33.25,
-     "date": "2026-12-17",
+     "close": 33.51,
+     "date": "2026-12-18",
      "base": 36.45
     }
    ]
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-18T08:54:34Z"
+ "updated": "2026-12-18T09:50:00Z"
 }

@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-18T08:54:34Z",
+ "run_at": "2026-12-18T09:50:00Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -127,7 +127,7 @@
   },
   "theme:sg_bank": {
    "ok": true,
-   "detail": "D05.SI + O39.SI + U11.SI 124.07 on 2026-12-17"
+   "detail": "D05.SI + O39.SI + U11.SI 124.43 on 2026-12-18"
   },
   "theme:asean": {
    "ok": true,
@@ -183,11 +183,11 @@
   },
   "yield:gilt5": {
    "ok": true,
-   "detail": "4.6047 on 2026-12-15"
+   "detail": "4.5737 on 2026-12-16"
   },
   "yield:gilt10": {
    "ok": true,
-   "detail": "4.9374 on 2026-12-15"
+   "detail": "4.9287 on 2026-12-16"
   },
   "yield:jgb2": {
    "ok": true,
