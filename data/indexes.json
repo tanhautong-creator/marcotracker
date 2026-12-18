@@ -73,8 +73,7 @@
    "base_ytd": 25630.54,
    "base_ytd_date": "2025-12-31",
    "base_1y": 25468.78,
-   "base_1y_date": "2025-12-17",
-   "stale": true
+   "base_1y_date": "2025-12-17"
   },
   {
    "key": "kospi",
@@ -99,8 +98,7 @@
    "base_ytd": 4214.17,
    "base_ytd_date": "2025-12-30",
    "base_1y": 4056.41,
-   "base_1y_date": "2025-12-17",
-   "stale": true
+   "base_1y_date": "2025-12-17"
   },
   {
    "key": "nifty",
@@ -211,7 +209,7 @@
    "group": "Europe",
    "feed": "Yahoo ^FTSE",
    "as_of": "2026-12-17",
-   "close": 10596.25,
+   "close": 10596.3,
    "base_1d": 10496.6,
    "base_1d_date": "2026-12-16",
    "base_1w": 10877.3,
@@ -278,5 +276,5 @@
    "base_1y_date": "2025-12-17"
   }
  ],
- "updated": "2026-12-18T01:55:06Z"
+ "updated": "2026-12-18T02:49:14Z"
 }

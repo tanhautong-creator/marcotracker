@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-18T01:55:06Z",
+ "run_at": "2026-12-18T02:49:14Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -10,12 +10,12 @@
    "detail": "Eastmoney 000300 close 3992.54 on 2026-12-17"
   },
   "index:hsi": {
-   "ok": false,
-   "detail": "feed returned older data (2026-12-16) than stored (2026-12-17)"
+   "ok": true,
+   "detail": "Yahoo ^HSI close 21872.67 on 2026-12-17"
   },
   "index:kospi": {
-   "ok": false,
-   "detail": "feed returned older data (2026-12-16) than stored (2026-12-17)"
+   "ok": true,
+   "detail": "Yahoo ^KS11 close 5153.66 on 2026-12-17"
   },
   "index:nifty": {
    "ok": true,
@@ -35,7 +35,7 @@
   },
   "index:ftse": {
    "ok": true,
-   "detail": "Yahoo ^FTSE close 10596.25 on 2026-12-17"
+   "detail": "Yahoo ^FTSE close 10596.3 on 2026-12-17"
   },
   "index:cac": {
    "ok": true,
@@ -290,8 +290,5 @@
    "detail": "kept headlines from 2026-12-18T01:00:03Z (news is searched every 2 hours)"
   }
  },
- "failed": [
-  "index:hsi",
-  "index:kospi"
- ]
+ "failed": []
 }
