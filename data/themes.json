@@ -731,20 +731,20 @@
    "group": "Korea & Taiwan",
    "feed": "2330.TW + 2317.TW + 2454.TW + 2382.TW",
    "as_of": "2026-12-17",
-   "close": 166.04,
-   "base_1d": 161.52,
+   "close": 165.48,
+   "base_1d": 160.98,
    "base_1d_date": "2026-12-16",
-   "base_1w": 169.11,
+   "base_1w": 168.57,
    "base_1w_date": "2026-12-10",
-   "base_1m": 171.62,
+   "base_1m": 171.06,
    "base_1m_date": "2026-11-17",
-   "base_3m": 200.84,
+   "base_3m": 200.2,
    "base_3m_date": "2026-09-17",
-   "base_6m": 204.87,
+   "base_6m": 204.21,
    "base_6m_date": "2026-06-17",
-   "base_ytd": 117.35,
+   "base_ytd": 116.76,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 111.92,
+   "base_1y": 111.38,
    "base_1y_date": "2025-12-17",
    "name": "Taiwan AI Supply Chain",
    "region": "Korea & Taiwan",
@@ -762,25 +762,25 @@
      "sym": "2330.TW",
      "close": 2090.0,
      "date": "2026-12-17",
-     "base": 1075.0
+     "base": 1085.0
     },
     {
      "sym": "2317.TW",
      "close": 216.0,
      "date": "2026-12-17",
-     "base": 183.0
+     "base": 184.5
     },
     {
      "sym": "2454.TW",
      "close": 3610.0,
      "date": "2026-12-17",
-     "base": 1425.0
+     "base": 1420.0
     },
     {
      "sym": "2382.TW",
      "close": 270.5,
      "date": "2026-12-17",
-     "base": 275.0
+     "base": 276.0
     }
    ]
   },
@@ -793,20 +793,20 @@
    "group": "ASEAN",
    "feed": "D05.SI + O39.SI + U11.SI",
    "as_of": "2026-12-17",
-   "close": 122.66,
-   "base_1d": 125.4,
+   "close": 124.07,
+   "base_1d": 126.84,
    "base_1d_date": "2026-12-16",
-   "base_1w": 132.09,
+   "base_1w": 133.62,
    "base_1w_date": "2026-12-10",
-   "base_1m": 138.81,
+   "base_1m": 140.42,
    "base_1m_date": "2026-11-17",
-   "base_3m": 157.56,
+   "base_3m": 159.39,
    "base_3m_date": "2026-09-17",
-   "base_6m": 133.17,
+   "base_6m": 134.71,
    "base_6m_date": "2026-06-17",
-   "base_ytd": 113.2,
+   "base_ytd": 114.52,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 111.36,
+   "base_1y": 112.66,
    "base_1y_date": "2025-12-17",
    "name": "Singapore Banks",
    "region": "ASEAN",
@@ -823,19 +823,19 @@
      "sym": "D05.SI",
      "close": 59.56,
      "date": "2026-12-17",
-     "base": 44.21
+     "base": 43.37
     },
     {
      "sym": "O39.SI",
      "close": 24.18,
      "date": "2026-12-17",
-     "base": 16.95
+     "base": 16.83
     },
     {
      "sym": "U11.SI",
      "close": 33.25,
      "date": "2026-12-17",
-     "base": 36.7
+     "base": 36.45
     }
    ]
   },
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-18T00:05:32Z"
+ "updated": "2026-12-18T01:00:03Z"
 }
