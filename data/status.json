@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-17T23:36:06Z",
+ "run_at": "2026-12-18T00:05:32Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -111,15 +111,15 @@
   },
   "theme:jp_ai": {
    "ok": true,
-   "detail": "8035.T + 6857.T + 6146.T + 9984.T 196.51 on 2026-12-17"
+   "detail": "8035.T + 6857.T + 6146.T + 9984.T 196.19 on 2026-12-17"
   },
   "theme:jp_bank": {
    "ok": true,
-   "detail": "8306.T + 8316.T + 8411.T 170.53 on 2026-12-17"
+   "detail": "8306.T + 8316.T + 8411.T 171.14 on 2026-12-17"
   },
   "theme:kr_chips": {
    "ok": true,
-   "detail": "005930.KS + 000660.KS 497.74 on 2026-12-17"
+   "detail": "005930.KS + 000660.KS 496.54 on 2026-12-17"
   },
   "theme:tw_ai": {
    "ok": true,
@@ -223,7 +223,7 @@
   },
   "ust_hist": {
    "ok": true,
-   "detail": "158 weeks"
+   "detail": "157 weeks"
   },
   "policy:fed": {
    "ok": true,
