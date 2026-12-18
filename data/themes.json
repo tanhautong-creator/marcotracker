@@ -499,22 +499,22 @@
    "currency": "INR",
    "group": "India",
    "feed": "^CNXFMCG",
-   "as_of": "2026-12-17",
-   "close": 48883.05,
-   "base_1d": 48712.3,
-   "base_1d_date": "2026-12-16",
-   "base_1w": 49034.35,
-   "base_1w_date": "2026-12-10",
-   "base_1m": 47611.6,
-   "base_1m_date": "2026-11-17",
-   "base_3m": 45572.7,
-   "base_3m_date": "2026-09-17",
-   "base_6m": 49556.05,
-   "base_6m_date": "2026-06-17",
+   "as_of": "2026-12-16",
+   "close": 48712.3,
+   "base_1d": 48576.3,
+   "base_1d_date": "2026-12-15",
+   "base_1w": 49261.8,
+   "base_1w_date": "2026-12-09",
+   "base_1m": 47708.1,
+   "base_1m_date": "2026-11-16",
+   "base_3m": 45559.0,
+   "base_3m_date": "2026-09-16",
+   "base_6m": 49642.4,
+   "base_6m_date": "2026-06-16",
    "base_ytd": 55475.65,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 54603.4,
-   "base_1y_date": "2025-12-17",
+   "base_1y": 54863.45,
+   "base_1y_date": "2025-12-16",
    "name": "India Consumer",
    "region": "India",
    "cat": "Consumer",
@@ -522,8 +522,7 @@
    "symbols": [
     "^CNXFMCG"
    ],
-   "is_basket": false,
-   "stale": true
+   "is_basket": false
   },
   {
    "key": "in_pharma",
@@ -533,22 +532,22 @@
    "currency": "INR",
    "group": "India",
    "feed": "^CNXPHARMA",
-   "as_of": "2026-12-17",
-   "close": 31231.5,
-   "base_1d": 30808.05,
-   "base_1d_date": "2026-12-16",
-   "base_1w": 30259.0,
-   "base_1w_date": "2026-12-10",
-   "base_1m": 28157.1,
-   "base_1m_date": "2026-11-17",
-   "base_3m": 26579.25,
-   "base_3m_date": "2026-09-17",
-   "base_6m": 24146.55,
-   "base_6m_date": "2026-06-17",
+   "as_of": "2026-12-16",
+   "close": 30808.05,
+   "base_1d": 30997.65,
+   "base_1d_date": "2026-12-15",
+   "base_1w": 30392.1,
+   "base_1w_date": "2026-12-09",
+   "base_1m": 28098.4,
+   "base_1m_date": "2026-11-16",
+   "base_3m": 26146.2,
+   "base_3m_date": "2026-09-16",
+   "base_6m": 24157.85,
+   "base_6m_date": "2026-06-16",
    "base_ytd": 22723.65,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 22612.15,
-   "base_1y_date": "2025-12-17",
+   "base_1y": 22591.5,
+   "base_1y_date": "2025-12-16",
    "name": "India Pharma",
    "region": "India",
    "cat": "Healthcare",
@@ -556,8 +555,7 @@
    "symbols": [
     "^CNXPHARMA"
    ],
-   "is_basket": false,
-   "stale": true
+   "is_basket": false
   },
   {
    "key": "jp_ai",
@@ -1043,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-18T03:48:16Z"
+ "updated": "2026-12-18T04:50:25Z"
 }
