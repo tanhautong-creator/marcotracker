@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-18T15:40:56Z",
+ "run_at": "2026-12-18T16:40:54Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3990.7 on 2026-12-18"
+   "detail": "Tencent sh000300 close 3990.7 on 2026-12-18"
   },
   "index:hsi": {
    "ok": true,
@@ -23,23 +23,23 @@
   },
   "index:sxxp": {
    "ok": true,
-   "detail": "Yahoo ^STOXX close 636.55 on 2026-12-17"
+   "detail": "Yahoo ^STOXX close 644.32 on 2026-12-18"
   },
   "index:sx5e": {
    "ok": true,
-   "detail": "Yahoo ^STOXX50E close 6051.28 on 2026-12-17"
+   "detail": "Yahoo ^STOXX50E close 6124.16 on 2026-12-18"
   },
   "index:dax": {
    "ok": true,
-   "detail": "Yahoo ^GDAXI close 25175.51 on 2026-12-17"
+   "detail": "Yahoo ^GDAXI close 25469.63 on 2026-12-18"
   },
   "index:ftse": {
    "ok": true,
-   "detail": "Yahoo ^FTSE close 10596.3 on 2026-12-17"
+   "detail": "Yahoo ^FTSE close 10707.91 on 2026-12-18"
   },
   "index:cac": {
    "ok": true,
-   "detail": "Yahoo ^FCHI close 8074.45 on 2026-12-17"
+   "detail": "Yahoo ^FCHI close 8164.2 on 2026-12-18"
   },
   "index:eem": {
    "ok": true,
@@ -139,7 +139,7 @@
   },
   "theme:eu_lux": {
    "ok": true,
-   "detail": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI 72.21 on 2026-12-17"
+   "detail": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI 72.67 on 2026-12-18"
   },
   "theme:eu_def": {
    "ok": true,
@@ -199,23 +199,23 @@
   },
   "spread:hy": {
    "ok": true,
-   "detail": "3.89 on 2026-12-16"
+   "detail": "3.71 on 2026-12-17"
   },
   "spread:bb": {
    "ok": true,
-   "detail": "2.39 on 2026-12-16"
+   "detail": "2.22 on 2026-12-17"
   },
   "spread:ccc": {
    "ok": true,
-   "detail": "13.7 on 2026-12-16"
+   "detail": "13.54 on 2026-12-17"
   },
   "spread:ig": {
    "ok": true,
-   "detail": "1.03 on 2026-12-16"
+   "detail": "0.99 on 2026-12-17"
   },
   "spread:bbb": {
    "ok": true,
-   "detail": "1.29 on 2026-12-16"
+   "detail": "1.25 on 2026-12-17"
   },
   "spread:baa": {
    "ok": true,
@@ -285,10 +285,201 @@
    "ok": true,
    "detail": "148 points"
   },
-  "news": {
+  "news:spx": {
    "ok": true,
-   "detail": "kept headlines from 2026-12-18T14:49:10Z (news is searched every 2 hours)"
+   "detail": "4 headlines"
+  },
+  "news:csi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:hsi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:kospi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:nifty": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:sxxp": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:sx5e": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:dax": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:ftse": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cac": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:eem": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:rates": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:credit": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:bonds": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_fed": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_ecb": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_boe": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_boj": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_pboc": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:cb_rbi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_bok": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_mas": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_semis": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_tech": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_soft": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_us_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_disc": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_us_stap": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_ind": {
+   "ok": true,
+   "detail": "0 headlines"
+  },
+  "news:th_us_hc": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_esg": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_cn_tech": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_cn_cons": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_cn_bank": {
+   "ok": true,
+   "detail": "0 headlines"
+  },
+  "news:th_in_it": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_cons": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_pharma": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_jp_ai": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_jp_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_kr_chips": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_tw_ai": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_sg_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_asean": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_eu_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_eu_lux": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_eu_def": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_gl_clean": {
+   "ok": true,
+   "detail": "4 headlines"
   }
  },
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
  "failed": []
 }
