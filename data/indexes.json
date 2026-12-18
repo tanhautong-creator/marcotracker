@@ -33,22 +33,22 @@
    "currency": "CNY",
    "group": "Asia",
    "feed": "Eastmoney 000300",
-   "as_of": "2026-12-17",
-   "close": 3992.54,
-   "base_1d": 3995.2,
-   "base_1d_date": "2026-12-16",
-   "base_1w": 4016.95,
-   "base_1w_date": "2026-12-10",
-   "base_1m": 3976.46,
-   "base_1m_date": "2026-11-17",
-   "base_3m": 4460.16,
-   "base_3m_date": "2026-09-17",
-   "base_6m": 4931.39,
-   "base_6m_date": "2026-06-17",
+   "as_of": "2026-12-18",
+   "close": 3990.7,
+   "base_1d": 3992.54,
+   "base_1d_date": "2026-12-17",
+   "base_1w": 3989.75,
+   "base_1w_date": "2026-12-11",
+   "base_1m": 3983.77,
+   "base_1m_date": "2026-11-18",
+   "base_3m": 4507.39,
+   "base_3m_date": "2026-09-18",
+   "base_6m": 4941.6,
+   "base_6m_date": "2026-06-18",
    "base_ytd": 4629.94,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 4579.88,
-   "base_1y_date": "2025-12-17"
+   "base_1y": 4552.79,
+   "base_1y_date": "2025-12-18"
   },
   {
    "key": "hsi",
@@ -276,5 +276,5 @@
    "base_1y_date": "2025-12-17"
   }
  ],
- "updated": "2026-12-18T06:58:40Z"
+ "updated": "2026-12-18T08:04:58Z"
 }

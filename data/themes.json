@@ -914,20 +914,20 @@
    "group": "Europe",
    "feed": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI",
    "as_of": "2026-12-17",
-   "close": 71.89,
-   "base_1d": 71.38,
+   "close": 72.21,
+   "base_1d": 71.7,
    "base_1d_date": "2026-12-16",
-   "base_1w": 76.25,
+   "base_1w": 76.6,
    "base_1w_date": "2026-12-10",
-   "base_1m": 79.78,
+   "base_1m": 80.15,
    "base_1m_date": "2026-11-17",
-   "base_3m": 87.07,
+   "base_3m": 87.5,
    "base_3m_date": "2026-09-17",
-   "base_6m": 100.61,
+   "base_6m": 101.1,
    "base_6m_date": "2026-06-17",
-   "base_ytd": 110.34,
+   "base_ytd": 110.85,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 110.92,
+   "base_1y": 111.45,
    "base_1y_date": "2025-12-17",
    "name": "Europe Luxury",
    "region": "Europe",
@@ -946,31 +946,31 @@
      "sym": "MC.PA",
      "close": 362.95,
      "date": "2026-12-17",
-     "base": 635.6
+     "base": 636.5
     },
     {
      "sym": "RMS.PA",
      "close": 1164.0,
      "date": "2026-12-17",
-     "base": 2303.0
+     "base": 2312.0
     },
     {
      "sym": "CFR.SW",
      "close": 164.25,
      "date": "2026-12-17",
-     "base": 137.35
+     "base": 137.05
     },
     {
      "sym": "KER.PA",
      "close": 152.5,
      "date": "2026-12-17",
-     "base": 239.15
+     "base": 237.15
     },
     {
      "sym": "MONC.MI",
      "close": 35.14,
      "date": "2026-12-17",
-     "base": 51.34
+     "base": 50.54
     }
    ]
   },
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-18T06:58:40Z"
+ "updated": "2026-12-18T08:04:58Z"
 }
