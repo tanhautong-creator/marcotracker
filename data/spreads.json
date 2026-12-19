@@ -84,8 +84,7 @@
    "window_start": "2023-12-19",
    "source": "FRED BAMLH0A3HYC",
    "url": "https://fred.stlouisfed.org/series/BAMLH0A3HYC",
-   "note": "",
-   "stale": true
+   "note": ""
   },
   {
    "key": "ig",
@@ -175,5 +174,5 @@
    "stale": true
   }
  ],
- "updated": "2026-12-19T14:45:09Z"
+ "updated": "2026-12-19T15:44:45Z"
 }
