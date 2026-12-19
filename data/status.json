@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-19T00:04:00Z",
+ "run_at": "2026-12-19T01:14:21Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Tencent sh000300 close 3990.7 on 2026-12-18"
+   "detail": "Eastmoney 000300 close 3990.7 on 2026-12-18"
   },
   "index:hsi": {
    "ok": true,
@@ -131,7 +131,7 @@
   },
   "theme:asean": {
    "ok": true,
-   "detail": "ASEA 17.99 on 2026-12-18"
+   "detail": "ASEA 17.98 on 2026-12-18"
   },
   "theme:eu_bank": {
    "ok": true,
@@ -290,9 +290,6 @@
    "detail": "kept headlines from 2026-12-18T23:31:37Z (news is searched every 2 hours)"
   }
  },
- "notes": [
-  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
- ],
  "failed": [
   "yield:ust3m",
   "yield:ust2",
