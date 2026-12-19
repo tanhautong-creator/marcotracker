@@ -70,12 +70,6 @@
     "source": "South China Morning Post",
     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdkpXSlc5R05kaTJWUVg5WDItWE9BTWdBM2tNczFhbDA5ZjRFSTdvTzJncFRUd1d3czlrRzlUN09VZmFKOGhnaEZ2QVVadVFNQjlsSGdQSUpCdmV0Rmp5WmFDb3k4UWFIcVVZVi11dWVwRGQ4UVNhZUtxcW82SFk1LWNrell1b0NCTDFiZV9WRDA0UURra2lxc3VBbHMyMmNXNW5yWmd2bGtKVDR5dDEyY9IBsAFBVV95cUxQTFFjdGE1UV9KSjlBXzdNZGIyYWJlV3ZneldvNDBjbjBsdnV6bHZ3SHg5OU16aWZaSmw5bW1kbTdVM0UxY2tyUHJwWGphREF3RmMtaDNxa2kzRkFtQzlaQ1ZvRWNfdWRXN0tXNkFQQURuOWNRV1dQbEZ5Y1drLVFER1FVaGFrRUxBWE10eXlKX0dPelZzTnh6LTNhTm5VSkNFbHRlaGhmSEd3NHdkWGdOSA?oc=5",
     "published": "2026-12-17T00:00:06Z"
-   },
-   {
-    "title": "Hong Kong securities regulator urges tighter client data safeguards as breaches rise",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQSDVOSEZGZEEyZURkWEF2XzNGUzhfUS1KQ3VPOHlZdmtzZDFham1VZkZXcGg2Ui0taFlOZTRlVVc4ZjNzYmE5ZmpNSVdJT1BnblFSSldiUC05Y1E4R0JrQXZ4TmpGRUdXX2twZEotYk9PT2xreEpTaXFjYk1ubmFtOGJ0OUJRUWZ0UUt4ai0xb0NFUkJ1QWttbjFVQjVkRmxKTWNrYi1kOEFuSWQ1M2NQSmNqYW0xbEItUnNGVVcxZklMbktwTmdoeA?oc=5",
-    "published": "2026-12-16T02:51:00Z"
    }
   ],
   "kospi": [
@@ -106,6 +100,12 @@
   ],
   "nifty": [
    {
+    "title": "Indices break losing run, but Dalal Street is wary of crude swings",
+    "source": "The Economic Times",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPRjY0Y2lOWUF1QTZOeTg5MVZUQ3VCYkxGalh1SGtRWFJ3a3lEc3IwX2U3aXFZejR3QURYSEplb05Tb1hvNWE0NUswT3pFcmtnS0ZsS1lqWnZrN29oM0ZBSVF0OWVFcm83T25hY3E3aDZvWGc2OWRYVmFtank0cGx2VTVxT2FZZUczaV9JMXoyT1l6M1g4MzJ0T2t0eWczdkN6d3lfbVFWR1R4MXg5bmtuLVE0TnkxVm02Wmhac1JBMFl2YVdIZkljYVpVbUY2b3U3Y0lJWGlB0gHbAUFVX3lxTE1KUUNNWlZldHJDZHhXR21uVjRJTTVhQUFhYlFMWEJTUzVyZWhCRzVEeTlKWnU4c2JZZWUyTnd1QXd5MVF1a3BDejY4d0Rjc0Y3NldFekpNemdidDh0YmVjSFRUTG45WkxfWTBjSVFiS1pYbmV6T2hvVzVsb1BxMUZTOU1wb1pjUHRiZzVoWERUWVJCV2VRdWxJN2liaE9pZFlIcG94S09Pc0tRYmt5TU1xT3ZXLVU5dFRHLVI1TmU4YkJaZkZQTWRUWE1WRm1hZmpiNlJiWTExTkdPTQ?oc=5",
+    "published": "2026-12-19T03:53:14Z"
+   },
+   {
     "title": "Indian stock market: Sensex, Nifty snap 2-week winning streak as crude prices rise; can 2026 returns turn positive?",
     "source": "Livemint",
     "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPd19Nb1NzQzRCSGp3c2RMS3VjSTMzNzhQZU5QSHFuXzhBNDVIV0pZUml3M1ljX3FFaThrMGFJeDNQWUJQRmYzWDljdU5rR25NcTJULVVaZHMwSDZ3SDdtQTNlcnFfemN4STJOVjhiUlNFQ2RXMl9VVzYzWEhWX3pTeWFBNUhlMVFNc2puRURBbW5kcG1DckUzdlVKd003ejR3ZGo2d0QyOHpWRnM3MzNzeWV4cXYxNDRPeEdmc2RYRkswbzU5TDRlc0lCY09sV3gyUm8taWhHcHZ3MXpGZHRnU3FKMEpGdFhQVHBDeC1KX3o4ckVHZzMwQ2VhcFdkWEZYNldrdVpueGtNd1JWRkHSAZMCQVVfeXFMTmwtclJINFRUNkNpWG9TaVVlX0FXTzhTaHAySHJHcU1CYVZuUlJWXzd2ZjcwSy11dTV5QngtSWZfbHZwMVFtSjE4aXc5VmY3VnloR2hwWkRWYVJ1YkdrS1kySVAweUhOUEhnN2xnaGVSNkVtN0JuNkxKcDc3R0ktNF8wWWQ1QTVCUnpZSU8zWTRRNV9xeV9KSDF0TDcyd2dmRnIzWWdYbHIzVjdYSnN6aVRzUkJROVpWcnNCUDE5MlE1UkdLTHV2dWNkNmVzTEVFSFJwV2tnYkdSM1RIOTdFbXU4QUVRYXhndWlJWXFPR3JlVW1OT1V2S3hpZUVHcnNUeVZyQXU4cEVxNE1oWlZCSW5ab1E?oc=5",
@@ -122,12 +122,6 @@
     "source": "The Economic Times",
     "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPa1VpU3Ntd1RRLU9Sd2lNeHpselpnTkRGM1cxd0pBd3YyWGZodm5zaG1DN2lVODRTVFd0WUJHTGdKUjRSN0xvVzhkS0FhbHc2Y3BoWmVLQkJjNzBpQTFKeFVPb1VFY2c2NHRTRDFKSjJKY1FnUXBpRU80TWlrS1VxbFlEWHZKdHp0ODIwaFd1RWxVeGJwUGcyVmlJNUQwZXZFS2ZzTmFTSk9ocG8zWE9FdE9xUkVxMlpFTjFvMGl6bXg2RDZYMlNNU25zVk9aTFFXTl9sZkZTeFVTX3RnNG5PNF9xV0NwdkRLZkllUWZacTBwNkpyRzQ1LW5nSHkzT3dYRDRodjBYVWXSAY4CQVVfeXFMTkwzUTFyaDNHOFY3cXlvVXJ2Tnl4eGhOS3hJZVFRNUxRV285dDFzMlFtTWpELWZpNTNyQnBKMHVGQlFmZGV6RVRSVTRTU2w1NVV1cGxWd2xITEpqTU9OZXJuXzBoUm9wcmN3b3Q2dzVXYTRTa1pBWUdXXzVZc2NvQmJ3cVhxSnNUT0ZUREc4NUpJdmgtUW5QWUJuLUJudHEyTnk4OHZhZXZpcG80dndjZDhJcTB3dVYxaktNaURlYlZaSEtFZGpNbWJLY3p4N2NLNk8yaG13bjdCdDg3Ujl1VGZtaW5UT3M1NkpkWVhwWk5RUjVGLUUzQXBPemRveFhBcWJpNWdwcXkwdzVBM1F3?oc=5",
     "published": "2026-12-18T10:34:50Z"
-   },
-   {
-    "title": "Sensex to cross 1 lakh by 2027, Nifty at 30,000? ICICI Direct explains why it is ‘super bullish’, lists 10",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQQ1lLMGVDZERHRmJ0X3ZtWmRDa29NZnFUeTZPVGFKdFVpVHVncnhIWG14OW9zV1M1N2N2aWo5MW1MNHhPcXFZbWFvRkVkUWNGdGw4NzQ2LWY3MXBXcUI4aWtoQjJ0TDh2cS1tZE4xc1pFY3JSOENsVXZ0WlNrOXZZNFg1eXZsNXAwamk0OVZsYkx0bEpyRW1DLWE3MGRzeDd4b3VjamVBcUR5VWRUS0R5Vno2MFR5dlh3VlFKQ0hoRDFibFF0OWJvX2ZDX2VqR0hwdXNaeVNoNFlRTmM2RkVPbXRaTDhtUThHNENGVS1vZVRuM255UWZmOW5ncE9RSFdIdDBZYW5Na280WEFjUzJDaVpn0gGXAkFVX3lxTFAxQ3NOMnN3Ym5lbkhleElvN3RFbDBkV3FmWHI4bUxKd2MxVmFqTkc5THNOTndwZ3hna2hLN0x4cnFiWnU4MWNBQXlCNDNCUEtGSXFJSy12aEFFbllIVGpueVpteTdwWmFwSVNRNkNkQkJIaU5ZRDZoT0E2SlpEa25fZ3YyYndZWHNLVGxuU2JrU3daNVRlZUZnT1B2c252MWlJX1JSMmhmbi13NEIwNXZfdm4wRHNpR3JYOHR5UjZuY2ppdEE3VzAtV3dfN2RlTmVQMERhNndPWmI3bWczdzd0OWFfUG9jdTVHd2pObHNQeHZVX013bkZhSFVpNEMzS0gyeXZlMlNGRDc2QVpDLU1nRjY4VDB5bw?oc=5",
-    "published": "2026-12-18T08:18:53Z"
    }
   ],
   "sxxp": [
@@ -158,12 +152,6 @@
   ],
   "sx5e": [
    {
-    "title": "European shares gain as investors digest ECB rate decision",
-    "source": "Business Recorder",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1rUjVOQ3UwR1hZclk4T0RnZXBpZjE2b3ZZanY1QzFHVDVhYUl3SEVvN3g3Zy1SRTVOUVo4bjRMRHNjZ1pOUmdncF9MX2g2ME1RcDBWRTZB0gFWQVVfeXFMTWtSNU5DdTBHWFlyWThPRGdlcGlmMTZvdllqdjVDMUdUNWFhSXdIRW83eDdnLVJFNU5RWjhuNExEc2NnWk5SZ2dwX0xfaDYwTVFwMFZFNkE?oc=5",
-    "published": "2026-12-18T22:55:42Z"
-   },
-   {
     "title": "European shares rise as markets digest ECB interest rate rise",
     "source": "The Irish Times",
     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPYlU0dWRfUXpkLU1WZU1jYmVBRTFoUERCM000MXRKUUtZM2JxV3E4S3UwRzk4UGIzdXpsWmZMZmNiYTJLUHNjc3czSEFxd1hNT0hWbDJpaHdjQXF2M1RneG40NUNkWmJTeUF3blJnRExQNWw1U2hkN1owcmRBVFdOd05hWGRGbldxRWxUVmFKaXgxTVhVLS11N3hoTm5HcmJ3WmE4S292ckJzc3Vt?oc=5",
@@ -180,6 +168,12 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVU1nNU0zZ1JpMElvOEM3aGEtZFVXUWtRdWhJT3UzWlRzMnpyQUdpV1NyRERoT3lkaldsT0xhQUd3TEw3WVNDSHFua3NpSm5DOGluQVJBUUNkaGtPNjN0Rm1tcTEySklYTm5lMWo4R3lJSmFvX0N5d18wOURKRDNHWVNoQzVjQXNzcDhIRGprWnc5dTNXd09tbjJET1BKM3RZbVpCMDQtVmRrWHR3d25uYkV1djQtdmNscVZ5RE85aw?oc=5",
     "published": "2026-12-18T08:28:14Z"
+   },
+   {
+    "title": "Citi and HSBC See Record Winning Streak for European Stocks",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNamhQTWUwQ2ZwcklpcTFocE9lWGIxcU96VC1tVUxNMDBjblNxRUt0OXVub3hDSlo2ZXZUSjhMdmNsVThMcUFRYXV6TjNTZVZsd0ZzSWIza3ZWS1Bsa0NFajdBUl9YdWVNaEpRaWZ3Y1NRV3NwSkxPYUlOLWdzZWhfTWpmZUVpQllLWGVMRENyX2hfcUNhQ2pIODhiMC1UZG1NTVJMeTd5ejJ3NWo1Nm1z?oc=5",
+    "published": "2026-12-18T06:45:00Z"
    }
   ],
   "dax": [
@@ -217,7 +211,7 @@
    },
    {
     "title": "London’s Market Disease Leads to a $37 Billion Bid",
-    "source": "Bloomberg.com",
+    "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcHp3cEFnUDNOckp1NE5rR3JiaXJtaS1MSEdINWRKSkVNOHpRc19jRHZwM3M3UHFxM3pNSHMySDFDMHJxbXpCMllqOUR5SVQ3VFZKcFVRLUZpTTExeExnZ2pWUHQ1MmtvQ0JpeElVR3ZlREd3dnp4WUZkNzIxeUJ0X09xbTlOQ1QtcXdQM0FvRlhkUmNSTGl3TTh4Wk9LenhHWlhvT29WbFNIaXpiN0VYcS1B?oc=5",
     "published": "2026-12-17T13:25:31Z"
    },
@@ -254,12 +248,6 @@
     "source": "South China Morning Post",
     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVDRuXzRJcTZhQWQ1NUJtSVVrT0hncC1rRG5yTHRicDgtVmtES0p1MzY4Y0NTcVdId3JiRDladVNpWkE4RUQ5Yzd6NGUzcjF0eEN3TUZTclNTejVzWHNEdGZ3azhnOS1laVQ2eW1kNVJFV2k4UmMyQlQzRkdUVkNoczJVdzF5VlphNXJlel9lN3lZV0NEakFxN1U4U3l4OUlOb3d0bkt30gGmAUFVX3lxTE1pM3BQSXRuN1MteDVMUjNENGhBSFhkemRVOC1fSGtNUWtWQlJhNTV2RTJ2RzIxMTRabktYMlRWTlZ1aUt5LTJuNnJvdEZFNFhwUkdnMGllMTFnZEM2ZnpReml1cWJXTkFfdEpvdkRLdmthT296UGYzZzNkRTNFZzV6VkhXR2NUM09TYUVIQ2otLW5qeGU2RGN6ZmlQUC1lLUFwTFJwb3c?oc=5",
     "published": "2026-12-17T21:30:09Z"
-   },
-   {
-    "title": "Will Nifty hit 29,500 level in 2027? Jefferies sees Indian stocks outperforming emerging markets - Know full details",
-    "source": "Livemint",
-    "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPVTg2UE94RTRhRFdfUFlEWmtTcV9QNXBrTnBmXzhlNFBMUjJqanlCay1XVE9HVnI5bjhjeWRXUXZYVm0yYmhJeFJmaXQxVk05cEQ2RFVOemVBdnZGZTRYc3gwUUNSWXRNMEp6bWFpVS1QQWhMUFo4ODIxLTljY1VLdWUzMzlKTndiMVlwS2VQa1RseVdYWjhIbThjSmNlcHdUMDJFelFpR1BiZFNvMUhHcUhTRFBJYjFXY0NGUGVyMk1ZRFFhcjJQakoxdHJnR19BbERCSy0tUW1kX3cwSm1hT0dBRWtqWkxwYUtEV3E4UUotLXd2QzAzdHVDOHBlOWVwQXhsYzY2a3hBR2c0cHgwadIBlgJBVV95cUxOckQ5bjUtSlhFUkdManNpR29jc2k1aHJnQkVKRjh2T1lhM2dFTW1qWW9oYTVYdFhhZlNlRk1jNGRQY3hUeUQ2NWlVSGdTOUJsbV9UNkpCR0tCbEh0cTA0bGowazBoOUdpejkwMmdBMXlkQ3RoT04tdXZZYXUxa285X2oyR3pHSzJYbWxQS3pwZkdsVHpnNWRTQ2hVSGc0dE16M0drQmFCZGJjblgxT3IyRlJNamFYMlhjQzloTk5PVl9BcVZwdDFlbmR3VlJCMVNFMmt0VjgzeHU5VGJsdzNSaHJsSU1fM1N3Z0t1VS1pMjYxZkVjUVd0LXN5UHQzS2pzMmNzQUxNaUpGZDJ5VEVEUDNqS1JiUQ?oc=5",
-    "published": "2026-12-16T14:57:32Z"
    }
   ],
   "rates": [
@@ -322,6 +310,12 @@
     "published": "2026-12-18T21:34:00Z"
    },
    {
+    "title": "CNA938 Rewind - Stock take today: Rising bond yields test earnings-driven optimism on Wall Street",
+    "source": "CNA",
+    "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNOF9CajRnTVNFRS1fRUNhVkYxbVNJSmtYY2d4UEFZZ1N3ZEJqU2NueEFyb3Ixb3NxTkdQaFZ1VHBWekY4b3locXZmOTdDaC1yWnR5MnR5Umh4cWV1VEptcGVoNi1WUkpWTTI0c0pSX2ZtMEhkTW8yWkdKanVPTU54MzV1cnZsTW92ME41WTFmNFlUZkNJVnN6WEV0NHhaazFraWpIYU11NHJCWTc3VnlJNldOUVVNUjhVWUYtZDZEUHdxc0tnUkJVazF4alN4SXVZUnY2OUVELUMzRjhiaUZOSUVxa3ZKSWFQUTRiRTloZ1lWenJSRUFId0xZeGMtNHJtNVE?oc=5",
+    "published": "2026-12-18T16:43:34Z"
+   },
+   {
     "title": "Treasury yields are little changed as 10-year hovers under 5%",
     "source": "CNBC",
     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8xeG1YR3FfWTJncmYtX3o4TGItamdQdWlHZmRSNFQzR0RwbWtWRVZ2Z3FsVnFnVXhwOEVpY3VEN2lFYWNIa19SUGh3TmdHNk5aRVpnV0JrZVpmbXNlZ0tPMUl0czFfTGJPVUdsX295NNIBdEFVX3lxTE9IZFNqYTJYQWFGalFiVlhKd1RvekpSZmRQZ1IxRHlBbWJITUJTNFNZcVpCRTNaZUJHLVBmTmpMQW1teFVMeGlscE9FeE1RYU9BcHJtYnFZNVU2aThyVUlRaFczZlBpZnVNUWFIanozTGx1bEZn?oc=5",
@@ -332,15 +326,15 @@
     "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVlE4ZDVhSk00OXJvU0h2bUhCd0RIbzFBczRuWl9PUm0ySl9GUUgzZVppWHZfaGZXS1JPUi1qR2o4QTJtcy1HOEM1SFZjN2JyTGd5RWJiRkc0YVBENkpPN2FQV012MGdMYmQ0RkdkZFdHVThlcVh6cG1DSlM5dE91aWplQVpHczljNlBmRXB3enQ0dHJmSU1JeEVEcEREeEthY0g3S29IMnExMGhk?oc=5",
     "published": "2026-12-18T07:55:05Z"
-   },
-   {
-    "title": "Treasury Yields Rise, European Bond Yields Extend Gains After BOE, ECB Rate Decisions",
-    "source": "WSJ",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeE9mUlpUVENyU2szZnBza2w2Nk5NMEtsaWMzVzlYNWFjREVWQXhYYXBFTV8weHBuTVQ3ZnQ3MnU2OUtBQlhHWmxjeHJCWjhCZ0h6cWdCUEJpVFRUdFl2UjF1ZUNhTmt4Rm1CV1p5aUs5cE1YZjRFcE54QXRHNVA3c00tQnFhZWxhWFFBdkFhTFVIS3M0dUItbnFSRTk2empCaEJGbmhaNHpjYWF5S3owSUREOF9iTUpQZHZramlvXzBYYndoc0pmanEwcw?oc=5",
-    "published": "2026-12-17T21:19:00Z"
    }
   ],
   "cb_fed": [
+   {
+    "title": "Trump suggests he wants to try again to fire Fed’s Cook, citing interest rates",
+    "source": "Politico",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORC1yZEx1M05kX0ZkcGtFWHQ2c2dsVWx0RXRBS1BNbk1RYVlnLXRIUzY0dDMwT3A2eFVNelphMmZ2NE9wX3VUMDg1b2M1ZW1SNU9iaktEeUxNT243TXZQZEdiSDctenRRVkZGbV9lTFVDazNaTVpRTURMQ0o0ZV9ndGFITjRjeFZFZ0txUQ?oc=5",
+    "published": "2026-12-19T00:15:00Z"
+   },
    {
     "title": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
     "source": "CNBC",
@@ -358,12 +352,6 @@
     "source": "CNBC",
     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOcmQ4TndaVWd1YWVmdDR4M0RpNWhuUmlxQ2ZlZG1iNGc0YkgySmViWXNGbVdxT0hHRmhkWGZNaFVLMnZvd3JaU3dKT1ZFWGdxS2tEakd2Nm9kX2VrUzBlbFRBelBTdlUtdlRibF8xaURNeDFOa04xcEtiUE5tTnpVUE5R0gGHAUFVX3lxTFBzWHR0X3lJcHFQTmI5MUZrRFJHQm51MVJKcF9kN3hvbWJSSjBXNHJkYVl5U3I1aEJ0Rno3a2IxSmFoQ2xieU8zOTBKcTZENUE2RWhRLXZQSjNHUjNHMk1oMzcyVEc2eUhndkV0TllrX1hsaGQxSU53NU10Nl9KcDdxVWM0aHFiSQ?oc=5",
     "published": "2026-12-18T03:26:00Z"
-   },
-   {
-    "title": "Trump 'disappointed so far' with Fed's Warsh, says rate cuts could help pay down debt",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV05rQzZqcjlTQXVYYklZdXNwTlhZZ3FsS0NjVmllNjZYSDloQ09xeXQ0S2J0aFdlM2wydWR2LURvNndpXzU0R29ZQlkxT0R6eDlkV3UzV2hfODBzbUNNT0N3NVZSM05sRnlZb3ZkMV9VLW5YTUtQNDZsdXktNDRKMV9pa2V2MUhkQnNvZmVFbk16elpJTkIyTFc5WTZFZnE5c21TTWU3bXcxZk8wWDZ5V0lMdG1HblZYTEx4bHRlTThpQUV6aHhGM2xIRlo?oc=5",
-    "published": "2026-12-17T22:16:06Z"
    }
   ],
   "cb_ecb": [
@@ -394,18 +382,6 @@
   ],
   "cb_boe": [
    {
-    "title": "U.K. Inflation Holds Steady as BOE Officials Decide on Key Rate",
-    "source": "WSJ",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQc3ZDUG1hUW9GaVh2bHJJSkZ3c2x5Y2ozdUwxMWxLSEpoSEg1eVhTdllNd2JiTFdRbk84bHhSbkNyTWVnOW9kSk43SmZocmxSZDd6WlNsdEJJMXRWWHlxaXNKLU5NaGwxT29EdjdJZWNuTnJLdW00bUVmcUtfTi1PVDN6RmE0VDBaS1VLS0s1NGg1U0FCeGROMDFSVlVXZw?oc=5",
-    "published": "2026-12-18T23:55:53Z"
-   },
-   {
-    "title": "Wall Street brokerages shift BoE rate hike bets to February",
-    "source": "Reuters",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQektmZk1sX2ljZzAtT1ZSajRZMWE3NGMtVW5IUXVMdDM5UFpISGt6dmhnRVNUY1ZsRk5UaDdDMktvQVpkRmhXdUNmcnhWVnN3STlsLTdFb1BsZlA1cm9yb1pXZWExNUZnWlQ5NGpSTFhrVUpIN3dHT3FrRUs0ZzJhUVMwamdoU3dQbTh2Tml4TWdITDQ1RjdHUTNxci1STGNtVC0xcnVCelZfcVY0U3hmNkpldjFlSTVoQUF0eDl3?oc=5",
-    "published": "2026-12-18T12:26:52Z"
-   },
-   {
     "title": "COMMENTARY: BoE surprise, Nvidia roller coaster, and the cyber tax: The financial week in five charts",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQSHdxaF9xdDh4elJTMFJjNlFHSGh5ZnBvaDFmWkItQ0lmY0xwU1NuUHRsR2I1RmJGVzZLaEsyQU5CZ3N5NmlxYlpGbEY1SHlwNG1fajFHMVBYX3ZRb2xDNTU4YW5vOGtSVDdCUEJUTHJma0VzYTB3bHZtNFVPQnctWVZ2b25pT05RUTNZT1NlaF9IUE5NUUpfVUVLRGtaOHRXN2FUWjduNjVfLWN4WUZ5WEJFbGQzVGJlbzVnMURHaG4zUk4wc1JBekVzODRiN2hmYjN3Q3RPTQ?oc=5",
@@ -416,6 +392,18 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPVEtRdjZMd0M2SERoSkIzLXczbzMzVWluVVBMYWFUWkdGSmYxT2pjVWMwTTJTZll5ZzBsRWQ0Z2RCU1J3RlFNNzRZcExGcDl3UWwyeVBMam03UEZsUmt3Z1NGYmpQQklwRFVoc3ZpdEYxLUdWVEFLRnVNWHBTaXB1b1ZDM3VLMldjZ2FHRnNFUk5PaVNPMFFyWW1yU3NKaTlha3ZzU2t4M1RvdS1ZY3ZGOXZ3?oc=5",
     "published": "2026-12-18T10:43:27Z"
+   },
+   {
+    "title": "Bank of England’s Next Move Hangs on Whether Inflation Hits Home",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQkp0M0lYdUY2OF9TNl9MMjY4dS1adjd2aW91STgtVUxDd3NfMWQ3SG1VUk9VWDMwZ2x3TXJ3ZTZZcURVU3pRaEZHT1FQZG5QRXhBOXNhMjFfMnNSWEVmeDJGTDdMSk5waGxfeXQtZnl4SlF0OGRnNXBPOHBjRzRROWhFSjM4LUozVXNPaktIVmdoemFQUFBWSHNOWm41TEZBN0RNaHBIN3NwUWdSTm0tMWpvT0ZhZw?oc=5",
+    "published": "2026-12-18T08:23:37Z"
+   },
+   {
+    "title": "UK Gilts Get Little Relief From Surprise BOE Rate Hold",
+    "source": "Bloomberg.com",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVlE4ZDVhSk00OXJvU0h2bUhCd0RIbzFBczRuWl9PUm0ySl9GUUgzZVppWHZfaGZXS1JPUi1qR2o4QTJtcy1HOEM1SFZjN2JyTGd5RWJiRkc0YVBENkpPN2FQV012MGdMYmQ0RkdkZFdHVThlcVh6cG1DSlM5dE91aWplQVpHczljNlBmRXB3enQ0dHJmSU1JeEVEcEREeEthY0g3S29IMnExMGhk?oc=5",
+    "published": "2026-12-18T07:55:05Z"
    }
   ],
   "cb_boj": [
@@ -550,6 +538,12 @@
   ],
   "th_us_semis": [
    {
+    "title": "Nvidia’s Madison Huang turns on charm to rebuild father’s status",
+    "source": "The Japan Times",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTmVscVFWUTMxZ3FBVUNkQ3diWEFxTUVTX2pXY1JHQi1zbzduUktxekZ5QlEyY0NDTVZqRVpBNXItWUg5WGZ1TTcyRk81N2JKUkU2MW9iYmc4TUM5Q0JvYkJOSUhUd0dJcno4R2ZEVjZHb3hXdTVkRHZwcV9fanZ1cg?oc=5",
+    "published": "2026-12-19T02:30:00Z"
+   },
+   {
     "title": "Nvidia board offers Congress new details on why Jensen Huang was rehired, talks with Trump administration",
     "source": "CBS News",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPM3dsQ2IyU1dPSjRRc1V6UGtsMFU0a1dINGJMeXlvdWg2ZC1oSUw0RkJLNHljYW9FSmpoWmpOQmNwekc2TkRtYmJMbzhXNEk5RUpHaDc2TFNUWVFIcTBzTlM1bzYxdUxMaHF0eWpsbHFEVWdIWWhkSWZCeDlCVVVzaTQ2cURKS3NMOUc4VHlFTjVQV0t5?oc=5",
@@ -566,12 +560,6 @@
     "source": "Barron's",
     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQX3FmZHJHYjd1OVBLNzlFYTJsa2txWHFjclNKMld2NXlWRHV5LVRydG9waWx4TDFaczh2QzRiTDE5cEJnX29XODhoRGdrWnYzLWJybEVXLWFFSnpqUzlWSVNFd1FNNl85bkVHN3NBeW96dUoyYUo2QWF3SElWZnM2QWVsMA?oc=5",
     "published": "2026-12-19T00:49:00Z"
-   },
-   {
-    "title": "Nvidia’s Madison Huang Turns on Charm to Rebuild Father’s Status",
-    "source": "Bloomberg",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcjlueDBEajVqNXpFdkJ3d0dJVHpmWXlZMm4wSnJSOVpRYVpPX2ZyanNUTFJBUFgydnpBSmxPTUp6UENKWGpnc1FtaE9vMVN3bG9oUzExODFRNXpvZHpndkRuTlRjMU8tZWdQdEphU1pmTW5qZ19QZXNzaGUycldkZmVTcDhQazA4cnliOGhVRERvQnQ1dWpBMndwR25sNENMNUFFbm11YjBpRU5DMy1kZENxMWVXQQ?oc=5",
-    "published": "2026-12-18T23:46:10Z"
    }
   ],
   "th_us_tech": [
@@ -672,12 +660,6 @@
     "source": "CNBC",
     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOM0VGb1ctcWpwWjB5MXFGaFVyeHRiWnloYW4tZTNEdkFFQUZhaDJ2RWNOTzlKUEZNczQ1WDZWdnJDc3ZXSWQyc3FkTjJGQTRFTHpXOU5NaUlBMThiVUZPWTBOLWRXUWc0ODlZcnBNdUE0TXZzLVMtNllfeUV4TE92MkZ1VUd4dw?oc=5",
     "published": "2026-12-16T11:49:06Z"
-   },
-   {
-    "title": "Walmart stocks fall for fifth straight session amid broader US market sell-off, $2.9 billion tariff refund lawsuit fear",
-    "source": "Livemint",
-    "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQSWF3UFFDNENRSEwydW13TXFNSm84LXIxS3lLV0NpNFgtX2FQa0QzRmcwMXBDRXNNemRwUWszaElzX3pRcHU3SEJfOXBGNjlKYlMtZlVUTTlKZ094NnoyS29ZVm41dlRQOWZQZTFXMElReW91eGZNVnNyRHlBbzItN3FNTlpyZnhHZ1Z5N0NKenhmeXAwOHkxdFBQM3FJWmtpNzNxUGtzRXBKZEJ5dnBFRFVZTGlXNW9xX2JjQlJYT3JTR0V3QjM3WW9aR08yRjFqNzFnMERqMFYwd1diWWRCazdmSVpRQmx1Qlp5Wk4wdDJBWDAzS245dEc0RkJhZDYzd181Vlc3aEZVTTdJZi1EcVQ1aGozQdIBmwJBVV95cUxQV19Qc2llb0pKQV9mZjRqRC1qekdoeTN1QzQ3MlgyYUZHbTl3bjVrUVRvNTRtU3NRajhSZXJSTi1adFBhVWtST2JHLXlOX0dVNjFHbGU3c3U2LV80U0RBM01VWkNCWjdTQ2xyOFoxOXZQREFaZlIwRnN1ZnlUcEFOUmJ3UWVwUUpULXlPMU0yQ1FoYmtZOGNFVjI1MEluTUI2bEpESHFpM2JiRDhuZUhQbXhKM2FxZWVRaUFsclBDdXVoaklzZ2hEbTBGUXV3cDVUaHRNNnduMTRVUG5VdEJoVUN4QlJGTV9zTTlwSng3Ti1kd09rNE0zSjdOcjJUenV1U2hKaE5Ia3k4VUNhd25SX1ZsNDZibTkzSTFv?oc=5",
-    "published": "2026-12-16T03:43:59Z"
    }
   ],
   "th_us_ind": [],
@@ -741,36 +723,24 @@
     "published": "2026-12-17T19:40:00Z"
    },
    {
-    "title": "Israeli Spyware Firm Used AI to Hack WeChat Users, Report Says",
-    "source": "Bloomberg.com",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYUpHMEJ0LXhESzNWeUtNcHpmclk0SGFoS1RMUWpScm04UEN0T0otd08tekpoMFdDWHhNV2tFZUtfUE5jbGRXNmotVUlxdWE2TENHMHg3Vks0SXdyUkV2OWREZ0hOMnhjSkRySy1zWl9xTkpNZWJqZDhMQWNZNnI0SjljS0pCVEdqRGxDdkZDeXdNUU44cXdJQkRuSWU2LTFUcXEtcTFzWms2ekJsYl9rMG9n?oc=5",
-    "published": "2026-12-17T12:00:00Z"
+    "title": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeWdsSWt5TEhQb0dsRElmSGJ0OVUxUng2WTBCRk1BTF9yZkVUT2pFY3BydnZ6dUs5dEVGOEVFUWwxeFlMVkNDRkljbGpQU3gzNy13eEdNSm1tNkswal96YmZpc3kxWlZkU0FWSmZpamMwbldLcTZERFgyaXY1WHRqMERqR1dNSFRuTmlZWldVSi1IMVJyc1FEQW5mUUJ2RTVod1NxaEhJbzczcWtfVnBpNFc0UFk3dXRVc0E?oc=5",
+    "published": "2026-12-17T00:05:00Z"
    }
   ],
   "th_cn_cons": [
+   {
+    "title": "China’s welfare crackdown risks squeezing the consumers it needs",
+    "source": "The Straits Times",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOdnJMNjhYaHl4UWg4c2VKaGNVVzBvVTJ4YkFBMHRaUDZCZmhQOUU3MkdaT0l0dzk2TlhhT3c5VDFpNV8wc3cwT3Z4emZPUGFOYmxxc3Z4ZlBXNmVJSE9QRS1qQXJYNFp2aVMzWnBYd044c3VSVGpFR1VLVV9SVWJfZkcxd0FxNVU3SVlGOHpSYlpWWmt6Ql9XbnUzQWEySU1KUWZEbkdQblFmd2xNY1NmU3ZB?oc=5",
+    "published": "2026-12-17T02:10:00Z"
+   },
    {
     "title": "How the Grinch stole China’s consumer spending",
     "source": "The Economist",
     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZTEwRm5kN1pGMzR5V3E4MFNfNVhRMDRjSFhlcDNMbVgteDJvbndQTnZKR0M4TDJVc0NYSFA5OXlmU0todW1SZHJReTNKRng0QlJBS090MjlWN2l4TFhual9RMWNXSEpybFFxQ2FOaGZ3NUdnMkdadDkxbUpzYkNDZFVDcVpPR3l4REg1M1FJZjBlRkxkOUU1Wjh4YUFBbUowUkZqNWltVQ?oc=5",
     "published": "2026-12-16T15:57:25Z"
-   },
-   {
-    "title": "Hey big spenders: China overhauls consumption tax rules for luxury goods",
-    "source": "South China Morning Post",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNTVheW4xaExvNEtnZmthaWtqSllsWWhwTGZkd1JQRmxlVVRCNFZBb1FYVDVEajlnTUdpa3l2UlVGV2YzWDF1WXFHcVg4VjF6b3QyX1IwMTNmYzJ3VVZLeWx0c01Xd0R4VnJxTGRaNzhBdkhSR0htREwtLVY5MklvdUJvZTJvY1BQd3ZGWDM2QzBXZDE3ZzlILU0wUVJoaVRBazVzTmVoaUxSM0QwWXRoSEFaYVNEaDI1OUZ5N01vdkVCZ2pVQ05ZdmIzbHpkejjSAc8BQVVfeXFMUDU1YXluMWhMbzRLZ2ZrYWlrakpZbFlocExmZHdSUEZsZVVUQjRWQW9RWFQ1RGo5Z01HaWt5dlJVRldmM1gxdVlxR3FYOFYxem90Ml9SMDEzZmMyd1VWS3lsdHNNV3dEeFZycUxkWjc4QXZIUkdIbURMLS1WOTJJb3VCb2Uyb2NQUHd2RlgzNkMwV2QxN2c5SC1NMFFSaGlUQWs1c05laGlMUjNEMFl0aEhBWmFTRGgyNTlGeTdNb3ZFQmdqVUNOWXZiM2x6ZHo4?oc=5",
-    "published": "2026-12-15T04:21:20Z"
-   },
-   {
-    "title": "Breaking | China’s retail sales edge up 0.5% in November as weak consumption continues",
-    "source": "South China Morning Post",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTHV5SXBpZngyM0RubVlYUVVabHJBSk10c0ZLblVTUkJlRy0tdlVmSldkN3FER1JmSjVHekpyeFpWYVRYZVZyaVNYUGJLeDhYRklEUlJiZ2ktVmlLRnhfNzc4cEphZTRfLTJwVEJjb0w4aGpLR2tmeW1YMl84NjRjcEFvYjdZaVIxOEQ2NTZlb2lFbTcwcVp3ejBnYjdDLUV5Y2wyVmtyLUw2ckU4TGhSUHFHcGNWQ2dqb2Z5eWFLQ0MwLTNuNUpMTjgtZWhLc3FSbS1kTNIB1AFBVV95cUxQTHV5SXBpZngyM0RubVlYUVVabHJBSk10c0ZLblVTUkJlRy0tdlVmSldkN3FER1JmSjVHekpyeFpWYVRYZVZyaVNYUGJLeDhYRklEUlJiZ2ktVmlLRnhfNzc4cEphZTRfLTJwVEJjb0w4aGpLR2tmeW1YMl84NjRjcEFvYjdZaVIxOEQ2NTZlb2lFbTcwcVp3ejBnYjdDLUV5Y2wyVmtyLUw2ckU4TGhSUHFHcGNWQ2dqb2Z5eWFLQ0MwLTNuNUpMTjgtZWhLc3FSbS1kTA?oc=5",
-    "published": "2026-12-15T02:00:16Z"
-   },
-   {
-    "title": "China’s sluggish retail sales test push to boost domestic demand",
-    "source": "South China Morning Post",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZE1CWk4tdWdxRG5uRDFXYmNGNExUT1VYaXVZLXZ1U2NKT3I3OXBpSDc4MWRtQkUwZXVhZmEwWnZmQjJLVmZnQ2lTb0djNFZ2c094ZXFyNG50QjVjQWQzQ0JEQ0JFSDROSDdiWnZRRHRBUE1tSzBLb1MzUFV2NW40UVN3eXFfbk5QRHQ4Q3RBU29JYzhXS0tIdUUxTUxYcUxLb2RPdk5WZ0R2aEJtTXRvSWhfT1N2Ql9FWkNYQVNiME8xMC1Ia1lSNHdnQ2xmZ3lfeFh5b9IB1AFBVV95cUxQTHV5SXBpZngyM0RubVlYUVVabHJBSk10c0ZLblVTUkJlRy0tdlVmSldkN3FER1JmSjVHekpyeFpWYVRYZVZyaVNYUGJLeDhYRklEUlJiZ2ktVmlLRnhfNzc4cEphZTRfLTJwVEJjb0w4aGpLR2tmeW1YMl84NjRjcEFvYjdZaVIxOEQ2NTZlb2lFbTcwcVp3ejBnYjdDLUV5Y2wyVmtyLUw2ckU4TGhSUHFHcGNWQ2dqb2Z5eWFLQ0MwLTNuNUpMTjgtZWhLc3FSbS1kTA?oc=5",
-    "published": "2026-12-15T02:00:16Z"
    }
   ],
   "th_cn_bank": [],
@@ -820,13 +790,19 @@
     "published": "2026-12-18T07:57:52Z"
    },
    {
-    "title": "SBI, BOB, BOI: Is the rally in PSU Banks over? Here's what analysts say",
-    "source": "Business Standard",
-    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPVm82RXNqMlZBMVNTOUNQeEhtNGI4bjNDZVhodXY5dS1ZOE9FY0tCRWVHRzJsNktwWXpBWW9mNHk0amI5NWZpWjJrcWpwTEg5MlA3X3pOSExrYS1hdktfMWRKMzV5WFRybFI3QjcxTERWb1R3LWViSW5Ud0ZNNUJGcWZtQUF0Vm1MSkR5bDJmSWNQaGtCbE4wdW5idXlRLWk4LUhMOWRHVzQ4ZmV1OUswTm5iVVp2eE0zMjJWQ0xhc3Eza0dUOVdBT3lIcFlJbXVaNUNPWUlQNnFmZFNFZnEzMmYtaXPSAeoBQVVfeXFMT2s5ajRBU1pSdmZWc0ZjOUpPYUFSQVc1eXBaaHNPcUxqNU9kZ0J5VXljVTBDTEtaUmpJVFZJUWRaX2lxM0xKV01qUjhJQmlVTjNMUm5MTUJhaWM0czRDU0t0UjFidGFQN0JzZ25ZOHBYLURiZUdwTjlEajJGSzFrdTlBRVk5OUZxc1NIdG5EVW1lUDN5RzdYUWRjNXFlOHN6RHB2b3RuOERpazJjMW90R3VDbGlOX1daV19XcWtFMWRpV1VKSHljcHZ0dEFFYUszU0hWV08xNHAwWjJUSFZZYlYzSmJ6bWVuczRR?oc=5",
-    "published": "2026-12-17T05:57:33Z"
+    "title": "Drought Risks Hit India Bank Stocks as Nifty’s Record Bid Stalls",
+    "source": "Bloomberg",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQSXl5azZuR2xPU0xZQ1JoMkdrMG1raURKc1VRemZPbV9aR0FsNnpjR3BOaVhsWnI2WmtnYTBBVHNNb3lNZXZpdkFWZV80RWVBS2IteWF0dGlvZDFTaHZBUHhzRExsV0Q4bFVPQW1zUWM2eVRiVTFLWkw0R0tWRmREVlF4QzlCTTNpVVFHYmRCTmZQalpfejhiNnRfU1JFcTdQbmZ5VFBnMl91X0FpczZjek83MTUxbFVOc1E?oc=5",
+    "published": "2026-12-17T02:39:17Z"
    }
   ],
   "th_in_cons": [
+   {
+    "title": "Foreign investors shift focus to 'new India' in search of growth beyond AI",
+    "source": "Business Standard",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOSzUyZUE5UzNvR3lIaDBpUVJtRHI4OEZ5cmk1NWEyVW5adUpCSEZTV0tXZThOSURGQ3ZUT3lpQmlvMWd5VDVxSG1zUUtKT1dZczVyMVg3WXItWnFCRjc5ajltenkwc252UjVnSFJ2ZHE5bVl6Q3BxcktIYnZ1cm5IU2tjMXRzN2tWUXk0X3RNYkIxVnZrNVczcVhkUEZLbEFWX2ZwanJxUVJjandVREFuc3cwb2IwdzlScXVWYzdtS0w2emZSOThmZGNfVGJTU0xWYjFCU0N30gHbAUFVX3lxTE45ZVVqOTEtbnpoM1ZpdjRZdVQzajRPck8xNW4zQnRqMm5vY1RESEFzd0NZajlqS3VieWlxU3RNa1RBOGVZWXAtNmhGd2NlY0UxR2dRdUpadS1nQkl2MnE1bmRQR0N3cGY2cjN2T3N4NUFsZEF5dHBlRlkzMG00N1U0RXZuZnAwZnZNZHVJTXpvUmlKVk1GSnZQdW5hQnV4SkRfbHhTU3RIVUd4ZmZYT2lHb0RJTjZjUDBKdnJNSFlXMVFsWDByUjg5YnJpZXFDQ3NTelJYd2dhZEhRYw?oc=5",
+    "published": "2026-12-19T03:36:54Z"
+   },
    {
     "title": "Sensex slides 400 pts, Nifty below 25,600 as bank and auto stocks drag. What lies ahead?",
     "source": "The Economic Times",
@@ -844,12 +820,6 @@
     "source": "NDTV Profit",
     "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPaHNuOHIzUVRpWmJEWXhHUE5OeHctSThwcmk5WXVoNHpvTm05V3dyWGJ6cDVkcUM4WjF6VkF3SXZoRDZFTUZhTWJuUEl0cGlTMzdoWFdEcmVSaGUxU0tuQm9BSVRWWkg2cHVzLW1yRUtlVWVIVWxQdkV0NUE1dkF4bFpnVDlFZWJoMm1wVGdqclRJSEQtekxDVmNuY2xqNjRYMzVza1JvbUNCanVyQ2diVDBUT0lQN1QtbzFkM01qV25CVGhJREpRU0VaX01kSTdlZTRzd2E2YUZyQVI2ZGNqZXR0emV5NVRjODF1TXJJMlhNT0pNYmVMRFhDaHN3aEUxZUhJ?oc=5",
     "published": "2026-12-17T15:40:29Z"
-   },
-   {
-    "title": "Trent, Max Healthcare, TCS, Infosys top gainers and losers on Nifty and Sensex on Thursday",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPREdtMUJ2ODV2ZXQzNUJDcVRxRTZiNWxqRVBIWm5fZ3RXbF9pMnVPYms0YTlIa1J5QjZiRHJEelFKQ0FWZmJhbjRFeHJ2WXo1UlVsaEdFU0tQX0RLdlN6Y3ZDeWZyZS1FSG5TMjhwemRrRzZQVVNJMEhJOEt2OHB2NFhTcVhzdlg5MExKWEpCRkVDaXNZbUFSY05OaVZCTTNqaFZOSzBNOWUtTzZNMlZ0akhkc0NzVWtDUkEzU2hhNTZKVkszWmpXRGxBcXZ0a0tBX01XRThnMll5aUdwVWctTDNKUk55Q2ZvdUFZWmR2ZllBb1nSAfgBQVVfeXFMTVFLaHI0T0NWbFd6MVM0TklQQThHUUp5UXV4a09hbGx2eGxCNG8yWXdhYng5T0JEa190RmhDZ2FzdE1pUFU4QmRLakJiVWFZd3UtcllyeHlYZ1RET2Q4RzVuUWhLMzQzWVI4NVdwWS1lSDJOekh1VXhYSE1Vam9yUG9idU5HMjBCSWhZSEp1TEgzZ1piN3pna3ZxYlBZWldJc2FwS01iWGsxb1RsQmI5M3JNclBoazhhaDhpSmNkcTNYNEpwTEVZbl9zS0pEMEJua3IxNTBSUUhTXzBRSFg0X0F6Uk5kYnhHWW8yUzBpcG5EcVJUbUloa0Y?oc=5",
-    "published": "2026-12-17T12:07:39Z"
    }
   ],
   "th_in_pharma": [
@@ -944,16 +914,16 @@
     "published": "2026-12-18T07:11:00Z"
    },
    {
-    "title": "Samsung forecast to reclaim No. 1 spot in global DRAM market in 2026",
-    "source": "The Korea Times",
-    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSEd5a201ZmQ1VV9Ccno0RFQ1WnU4VWxoWUlCbmpnTllVY1lMSGRMbFdCdzhJVmgybk1lX0dOeTJRc2JrVEFQUlZ1NTIzZFMzbU9LOVNaVUtsQV9OOWYyV0hjSnIwRmFPcmFoQTYxX25WWVJxcXVuYVFfWF9QSGVZUlpGZld0QnEyclJqN1FSdGM5dlowQ3RMcHlxdXNZUm1WeEJVWkRlNEVKeUVjcFFfeUZGaUtkbkFIeEVjMlIyWE9IRW51Ri1CYVhTbkVfYkNXZ0tmcnln0gHHAUFVX3lxTE9id2lTdjRHdFlRRFJYVWE2SWZmR1FNZEVYZkd0T3pPTHRCenRERENRQVpUX1kwWXdYN0ZPRXpDSHdRRy1PZ3U1WTNGbmxPRFJhY1VfQjJXUnd1MS1wRnVISndmZVhGZGpZV0xUcVVpOXNFWVJLRmRaOGhCVGpBem95dG5KeUQ1S28xUVF0aW1EMmFETWVCUS1FZ0dQUUtWa1U5REJnMXhSa1pJSHZaY0VseHM4MjRlaFZoNWRYSUVmLW1EYzdkdXM?oc=5",
-    "published": "2026-12-18T06:48:03Z"
-   },
-   {
     "title": "Samsung, SK hynix stocks dip as Micron signals cracks in NAND demand",
     "source": "Korea JoongAng Daily",
     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSkFhWVFsMW4zU1dGYjZkUkdIX2pTU1hkMEQ2N2tHREY0c3lTU3NfU2tvT3RRQk9GVFBzMWV4cGtXdE5qVUdheG9panY3M01PUzFPWGt3R0JFN2pVRWo4eW5UOXBEdG9UQTVxc3BVMnRtNWJUdU9rSGVvck1JTmJ0UklkM0lFM25NUXJiWUhrVEl4cDhVYTBsRDBoMFpiMzhYSm51b2JrbkdCakZ5UE02Z0N2RldXVF9Ib0REcA?oc=5",
     "published": "2026-12-18T00:20:29Z"
+   },
+   {
+    "title": "The Chip Stocks Set to Benefit From Samsung’s $133 Billion Texas Bet",
+    "source": "Barron's",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBCV0NtTXdBMExkMTBfV19NMHdJSkNMcEYteUVraHZ6WXRrSjZ4OVJBYXd2WUNoOGlhVXhhMTBXa2N2WGVmQmZ0QjhEMmI0WmF3Wnp6WFZzVWNWcmF4aUhTaklydF9RNE01eWliVnQ4MVZ3NGM4dmc?oc=5",
+    "published": "2026-12-17T14:03:00Z"
    }
   ],
   "th_tw_ai": [
@@ -1031,7 +1001,7 @@
    },
    {
     "title": "Italian Stocks Need New Drivers After Doubling in Four Years",
-    "source": "Bloomberg",
+    "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNdU5iTWxEUXBKYU5MVThtem9qNkxuNmpNTVNnSFpyZ2c0b3N5MVN4T2ZORjdpdzFoVWVwb0JkQWtWdlZCUlhLdXNUc1BHc0lPdUxIR0hBYkVpaldGb19lTkxOMDR4cElzRkNFakdXclN5cEdaUEE4VGJVSklkVVJJazF3M0RJd29IUkc4QjltdWg0d2tJWXRxYlJtdTRqOFc1bG52T2RKUVZjWks1VGJKZQ?oc=5",
     "published": "2026-12-17T07:21:00Z"
    },
@@ -1121,6 +1091,6 @@
    }
   ]
  },
- "updated": "2026-12-19T02:01:48Z",
+ "updated": "2026-12-19T03:53:30Z",
  "source": "Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)"
 }
