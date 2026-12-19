@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-18T23:31:37Z",
+ "run_at": "2026-12-19T00:04:00Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3990.7 on 2026-12-18"
+   "detail": "Tencent sh000300 close 3990.7 on 2026-12-18"
   },
   "index:hsi": {
    "ok": true,
@@ -151,27 +151,27 @@
   },
   "yield:ust3m": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2025-10-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2025-10-15: HTTP Error 403: Forbidden"
   },
   "yield:ust2": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2025-10-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2025-10-15: HTTP Error 403: Forbidden"
   },
   "yield:ust5": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5&cosd=2025-10-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5&cosd=2025-10-15: HTTP Error 403: Forbidden"
   },
   "yield:ust10": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2025-10-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2025-10-15: HTTP Error 403: Forbidden"
   },
   "yield:ust30": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30&cosd=2025-10-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30&cosd=2025-10-15: HTTP Error 403: Forbidden"
   },
   "yield:tips10": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10&cosd=2025-10-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10&cosd=2025-10-15: HTTP Error 403: Forbidden"
   },
   "yield:eu2": {
    "ok": true,
@@ -214,8 +214,8 @@
    "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM&cosd=2000-01-01: HTTP Error 403: Forbidden"
   },
   "spread:bbb": {
-   "ok": true,
-   "detail": "1.25 on 2026-12-17"
+   "ok": false,
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A4CBBB&cosd=2000-01-01: HTTP Error 403: Forbidden"
   },
   "spread:baa": {
    "ok": false,
@@ -223,7 +223,7 @@
   },
   "ust_hist": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2023-12-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2023-12-17: HTTP Error 403: Forbidden"
   },
   "policy:fed": {
    "ok": true,
@@ -255,229 +255,44 @@
   },
   "macro:unrate": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2021-12-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2021-12-15: HTTP Error 403: Forbidden"
   },
   "macro:nfp": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2021-12-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2021-12-15: HTTP Error 403: Forbidden"
   },
   "macro:cpi": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2021-12-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2021-12-15: HTTP Error 403: Forbidden"
   },
   "macro:core_cpi": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL&cosd=2021-12-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL&cosd=2021-12-15: HTTP Error 403: Forbidden"
   },
   "macro:core_pce": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE&cosd=2021-12-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE&cosd=2021-12-15: HTTP Error 403: Forbidden"
   },
   "macro:wages": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES0500000003&cosd=2021-12-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES0500000003&cosd=2021-12-15: HTTP Error 403: Forbidden"
   },
   "macro:gdp": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1&cosd=2021-12-14: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1&cosd=2021-12-15: HTTP Error 403: Forbidden"
   },
   "macro:fed_hist": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-12-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-12-17: HTTP Error 403: Forbidden"
   },
-  "news:spx": {
+  "news": {
    "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:csi": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:hsi": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:kospi": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:nifty": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:sxxp": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:sx5e": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:dax": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:ftse": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cac": {
-   "ok": true,
-   "detail": "1 headlines"
-  },
-  "news:eem": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:rates": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:credit": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:bonds": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_fed": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_ecb": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_boe": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_boj": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_pboc": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:cb_rbi": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_bok": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_mas": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_semis": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_tech": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_soft": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:th_us_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_disc": {
-   "ok": true,
-   "detail": "1 headlines"
-  },
-  "news:th_us_stap": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_ind": {
-   "ok": true,
-   "detail": "0 headlines"
-  },
-  "news:th_us_hc": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_esg": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:th_cn_tech": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_cn_cons": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_cn_bank": {
-   "ok": true,
-   "detail": "0 headlines"
-  },
-  "news:th_in_it": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_in_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_in_cons": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_in_pharma": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_jp_ai": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_jp_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_kr_chips": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_tw_ai": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_sg_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_asean": {
-   "ok": true,
-   "detail": "1 headlines"
-  },
-  "news:th_eu_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_eu_lux": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_eu_def": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_gl_clean": {
-   "ok": true,
-   "detail": "4 headlines"
+   "detail": "kept headlines from 2026-12-18T23:31:37Z (news is searched every 2 hours)"
   }
  },
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
  "failed": [
   "yield:ust3m",
   "yield:ust2",
@@ -489,6 +304,7 @@
   "spread:bb",
   "spread:ccc",
   "spread:ig",
+  "spread:bbb",
   "spread:baa",
   "ust_hist",
   "macro:unrate",
