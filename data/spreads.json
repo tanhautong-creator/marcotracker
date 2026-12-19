@@ -142,8 +142,7 @@
    "window_start": "2023-12-19",
    "source": "FRED BAMLC0A4CBBB",
    "url": "https://fred.stlouisfed.org/series/BAMLC0A4CBBB",
-   "note": "",
-   "stale": true
+   "note": ""
   },
   {
    "key": "baa",
@@ -175,5 +174,5 @@
    "stale": true
   }
  ],
- "updated": "2026-12-19T16:49:23Z"
+ "updated": "2026-12-19T17:41:40Z"
 }
