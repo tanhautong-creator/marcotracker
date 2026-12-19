@@ -848,7 +848,7 @@
    "group": "ASEAN",
    "feed": "ASEA",
    "as_of": "2026-12-18",
-   "close": 17.98,
+   "close": 17.99,
    "base_1d": 18.02,
    "base_1d_date": "2026-12-17",
    "base_1w": 18.31,
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-19T02:01:48Z"
+ "updated": "2026-12-19T02:54:49Z"
 }

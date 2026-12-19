@@ -9023,7 +9023,7 @@
    ],
    [
     "2026-12-18",
-    10684.84
+    10684.8
    ]
   ],
   "cac": [
@@ -11071,6 +11071,6 @@
    ]
   ]
  },
- "updated": "2026-12-19T02:01:48Z",
+ "updated": "2026-12-19T02:54:49Z",
  "note": "Daily closes over the last year, same feeds as indexes.json"
 }
