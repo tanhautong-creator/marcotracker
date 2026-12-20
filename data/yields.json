@@ -172,7 +172,8 @@
    "base_1y_date": "2025-12-17",
    "source": "ECB yield curve (AAA-rated, spot)",
    "url": "https://data.ecb.europa.eu/data/datasets/YC",
-   "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself"
+   "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself",
+   "stale": true
   },
   {
    "key": "gilt5",
@@ -259,5 +260,5 @@
    "note": ""
   }
  ],
- "updated": "2026-12-19T23:40:37Z"
+ "updated": "2026-12-20T01:10:21Z"
 }
