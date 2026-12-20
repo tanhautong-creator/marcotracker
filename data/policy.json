@@ -17,7 +17,7 @@
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
    "verified": "Primary (read automatically)",
    "auto": true,
-   "checked": "2026-12-20T03:53:16Z"
+   "checked": "2026-12-20T04:52:19Z"
   },
   {
    "key": "ecb",
@@ -37,7 +37,7 @@
    "verified": "Primary (read automatically)",
    "checked_value": "2.50% (Deposit facility rate, 2026-12-17)",
    "auto": true,
-   "checked": "2026-12-20T03:53:16Z"
+   "checked": "2026-12-20T04:52:19Z"
   },
   {
    "key": "boe",
@@ -57,7 +57,7 @@
    "verified": "Primary (read automatically)",
    "checked_value": "4.00% (Bank Rate, 2026-12-16)",
    "auto": true,
-   "checked": "2026-12-20T03:53:16Z"
+   "checked": "2026-12-20T04:52:19Z"
   },
   {
    "key": "boj",
@@ -76,7 +76,7 @@
    "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
    "verified": "Primary",
    "auto": false,
-   "checked": "2026-12-20T03:53:16Z",
+   "checked": "2026-12-20T04:52:19Z",
    "pending": {
     "date": "2026-12-18",
     "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
