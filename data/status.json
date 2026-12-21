@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-21T08:41:19Z",
+ "run_at": "2026-12-21T10:00:03Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3987.46 on 2026-12-21"
+   "detail": "Tencent sh000300 close 3987.46 on 2026-12-21"
   },
   "index:hsi": {
    "ok": true,
@@ -19,7 +19,7 @@
   },
   "index:nifty": {
    "ok": true,
-   "detail": "Yahoo ^NSEI close 25728.55 on 2026-12-18"
+   "detail": "Yahoo ^NSEI close 25553.7 on 2026-12-21"
   },
   "index:sxxp": {
    "ok": true,
@@ -95,19 +95,19 @@
   },
   "theme:in_it": {
    "ok": true,
-   "detail": "^CNXIT 32692.7 on 2026-12-18"
+   "detail": "^CNXIT 32668.15 on 2026-12-21"
   },
   "theme:in_bank": {
    "ok": true,
-   "detail": "^NSEBANK 63909.6 on 2026-12-18"
+   "detail": "^NSEBANK 62923.5 on 2026-12-21"
   },
   "theme:in_cons": {
    "ok": true,
-   "detail": "^CNXFMCG 49103.9 on 2026-12-18"
+   "detail": "^CNXFMCG 48569.65 on 2026-12-21"
   },
   "theme:in_pharma": {
    "ok": true,
-   "detail": "^CNXPHARMA 31693.9 on 2026-12-18"
+   "detail": "^CNXPHARMA 31194.65 on 2026-12-21"
   },
   "theme:jp_ai": {
    "ok": true,
@@ -127,7 +127,7 @@
   },
   "theme:sg_bank": {
    "ok": true,
-   "detail": "D05.SI + O39.SI + U11.SI 125.6 on 2026-12-18"
+   "detail": "D05.SI + O39.SI + U11.SI 127.71 on 2026-12-21"
   },
   "theme:asean": {
    "ok": true,
@@ -158,8 +158,8 @@
    "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2025-10-17: HTTP Error 403: Forbidden"
   },
   "yield:ust5": {
-   "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5&cosd=2025-10-17: HTTP Error 403: Forbidden"
+   "ok": true,
+   "detail": "4.82 on 2026-12-17"
   },
   "yield:ust10": {
    "ok": false,
@@ -183,11 +183,11 @@
   },
   "yield:gilt5": {
    "ok": true,
-   "detail": "4.5737 on 2026-12-16"
+   "detail": "4.6351 on 2026-12-17"
   },
   "yield:gilt10": {
    "ok": true,
-   "detail": "4.9287 on 2026-12-16"
+   "detail": "5.0 on 2026-12-17"
   },
   "yield:jgb2": {
    "ok": true,
@@ -206,8 +206,8 @@
    "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A1HYBB&cosd=2000-01-01: HTTP Error 403: Forbidden"
   },
   "spread:ccc": {
-   "ok": true,
-   "detail": "13.54 on 2026-12-17"
+   "ok": false,
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A3HYC&cosd=2000-01-01: HTTP Error 403: Forbidden"
   },
   "spread:ig": {
    "ok": false,
@@ -242,12 +242,12 @@
    "detail": "latest statement 2026-12-18"
   },
   "policy:pboc": {
-   "ok": true,
-   "detail": "3.00% / 3.50% (2026-12-21)"
+   "ok": false,
+   "detail": "https://www.chinamoney.com.cn/r/cms/www/chinamoney/data/currency/bk-lpr.json: HTTP Error 403: Forbidden"
   },
   "policy:rbi": {
-   "ok": true,
-   "detail": "6.00%"
+   "ok": false,
+   "detail": "https://www.rbi.org.in/home.aspx: HTTP Error 418: Unknown Code"
   },
   "fed_odds": {
    "ok": true,
@@ -285,212 +285,29 @@
    "ok": false,
    "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-12-19: HTTP Error 403: Forbidden"
   },
-  "news:spx": {
+  "news": {
    "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:csi": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:hsi": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:kospi": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:nifty": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:sxxp": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:sx5e": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:dax": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:ftse": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:cac": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:eem": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:rates": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:credit": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:bonds": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_fed": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_ecb": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_boe": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:cb_boj": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_pboc": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:cb_rbi": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_bok": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_mas": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_semis": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_tech": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_soft": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:th_us_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_disc": {
-   "ok": true,
-   "detail": "1 headlines"
-  },
-  "news:th_us_stap": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:th_us_ind": {
-   "ok": true,
-   "detail": "0 headlines"
-  },
-  "news:th_us_hc": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:th_us_esg": {
-   "ok": true,
-   "detail": "1 headlines"
-  },
-  "news:th_cn_tech": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_cn_cons": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_cn_bank": {
-   "ok": true,
-   "detail": "0 headlines"
-  },
-  "news:th_in_it": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_in_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_in_cons": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_in_pharma": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_jp_ai": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_jp_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_kr_chips": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_tw_ai": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_sg_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_asean": {
-   "ok": true,
-   "detail": "1 headlines"
-  },
-  "news:th_eu_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_eu_lux": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_eu_def": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_gl_clean": {
-   "ok": true,
-   "detail": "4 headlines"
+   "detail": "kept headlines from 2026-12-21T08:41:19Z (news is searched every 2 hours)"
   }
  },
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
  "failed": [
   "yield:ust3m",
   "yield:ust2",
-  "yield:ust5",
   "yield:ust10",
   "yield:ust30",
   "yield:tips10",
   "spread:hy",
   "spread:bb",
+  "spread:ccc",
   "spread:ig",
   "spread:bbb",
   "spread:baa",
   "ust_hist",
+  "policy:pboc",
+  "policy:rbi",
   "macro:unrate",
   "macro:nfp",
   "macro:cpi",
