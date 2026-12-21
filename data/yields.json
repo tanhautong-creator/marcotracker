@@ -63,7 +63,8 @@
    "base_1y_date": "2025-12-17",
    "source": "FRED (US Treasury constant maturity)",
    "url": "https://fred.stlouisfed.org/series/DGS5",
-   "note": ""
+   "note": "",
+   "stale": true
   },
   {
    "key": "ust10",
@@ -157,18 +158,18 @@
    "order": 8,
    "market": "Euro area AAA govt",
    "tenor": "10Y",
-   "yld": 3.214,
-   "as_of": "2026-12-17",
-   "base_1w": 3.201,
-   "base_1w_date": "2026-12-10",
-   "base_1m": 3.425,
-   "base_1m_date": "2026-11-17",
-   "base_3m": 3.488,
-   "base_3m_date": "2026-09-17",
+   "yld": 3.235,
+   "as_of": "2026-12-18",
+   "base_1w": 3.166,
+   "base_1w_date": "2026-12-11",
+   "base_1m": 3.41,
+   "base_1m_date": "2026-11-18",
+   "base_3m": 3.53,
+   "base_3m_date": "2026-09-18",
    "base_6m": 2.985,
-   "base_6m_date": "2026-06-17",
-   "base_1y": 2.946,
-   "base_1y_date": "2025-12-17",
+   "base_6m_date": "2026-06-18",
+   "base_1y": 2.949,
+   "base_1y_date": "2025-12-18",
    "source": "ECB yield curve (AAA-rated, spot)",
    "url": "https://data.ecb.europa.eu/data/datasets/YC",
    "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself"
@@ -258,5 +259,5 @@
    "note": ""
   }
  ],
- "updated": "2026-12-21T10:00:03Z"
+ "updated": "2026-12-21T10:55:17Z"
 }

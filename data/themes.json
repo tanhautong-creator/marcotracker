@@ -434,7 +434,7 @@
    "group": "India",
    "feed": "^CNXIT",
    "as_of": "2026-12-21",
-   "close": 32668.15,
+   "close": 32741.8,
    "base_1d": 32692.7,
    "base_1d_date": "2026-12-18",
    "base_1w": 33937.5,
@@ -467,7 +467,7 @@
    "group": "India",
    "feed": "^NSEBANK",
    "as_of": "2026-12-21",
-   "close": 62923.5,
+   "close": 62906.95,
    "base_1d": 63909.6,
    "base_1d_date": "2026-12-18",
    "base_1w": 64391.65,
@@ -500,7 +500,7 @@
    "group": "India",
    "feed": "^CNXFMCG",
    "as_of": "2026-12-21",
-   "close": 48569.65,
+   "close": 48556.65,
    "base_1d": 49103.9,
    "base_1d_date": "2026-12-18",
    "base_1w": 48800.55,
@@ -533,7 +533,7 @@
    "group": "India",
    "feed": "^CNXPHARMA",
    "as_of": "2026-12-21",
-   "close": 31194.65,
+   "close": 31227.5,
    "base_1d": 31693.9,
    "base_1d_date": "2026-12-18",
    "base_1w": 30623.25,
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-21T10:00:03Z"
+ "updated": "2026-12-21T10:55:17Z"
 }
