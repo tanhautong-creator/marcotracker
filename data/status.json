@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-20T23:49:40Z",
+ "run_at": "2026-12-21T01:29:49Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -91,7 +91,7 @@
   },
   "theme:cn_bank": {
    "ok": true,
-   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 156.38 on 2026-12-18"
+   "detail": "1398.HK + 0939.HK + 3988.HK + 1288.HK 156.7 on 2026-12-21"
   },
   "theme:in_it": {
    "ok": true,
@@ -111,23 +111,23 @@
   },
   "theme:jp_ai": {
    "ok": true,
-   "detail": "8035.T + 6857.T + 6146.T + 9984.T 200.52 on 2026-12-18"
+   "detail": "8035.T + 6857.T + 6146.T + 9984.T 201.68 on 2026-12-18"
   },
   "theme:jp_bank": {
    "ok": true,
-   "detail": "8306.T + 8316.T + 8411.T 172.8 on 2026-12-18"
+   "detail": "8306.T + 8316.T + 8411.T 172.53 on 2026-12-18"
   },
   "theme:kr_chips": {
    "ok": true,
-   "detail": "005930.KS + 000660.KS 495.99 on 2026-12-18"
+   "detail": "005930.KS + 000660.KS 527.59 on 2026-12-18"
   },
   "theme:tw_ai": {
    "ok": true,
-   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 168.47 on 2026-12-18"
+   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 167.85 on 2026-12-18"
   },
   "theme:sg_bank": {
    "ok": true,
-   "detail": "D05.SI + O39.SI + U11.SI 124.43 on 2026-12-18"
+   "detail": "D05.SI + O39.SI + U11.SI 125.6 on 2026-12-18"
   },
   "theme:asean": {
    "ok": true,
@@ -151,27 +151,27 @@
   },
   "yield:ust3m": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2025-10-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2025-10-17: HTTP Error 403: Forbidden"
   },
   "yield:ust2": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2025-10-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2025-10-17: HTTP Error 403: Forbidden"
   },
   "yield:ust5": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5&cosd=2025-10-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5&cosd=2025-10-17: HTTP Error 403: Forbidden"
   },
   "yield:ust10": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2025-10-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2025-10-17: HTTP Error 403: Forbidden"
   },
   "yield:ust30": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30&cosd=2025-10-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30&cosd=2025-10-17: HTTP Error 403: Forbidden"
   },
   "yield:tips10": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10&cosd=2025-10-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10&cosd=2025-10-17: HTTP Error 403: Forbidden"
   },
   "yield:eu2": {
    "ok": true,
@@ -191,19 +191,19 @@
   },
   "yield:jgb2": {
    "ok": true,
-   "detail": "1.865 on 2026-12-17"
+   "detail": "1.87 on 2026-12-18"
   },
   "yield:jgb10": {
    "ok": true,
-   "detail": "2.701 on 2026-12-17"
+   "detail": "2.733 on 2026-12-18"
   },
   "spread:hy": {
    "ok": false,
    "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2000-01-01: HTTP Error 403: Forbidden"
   },
   "spread:bb": {
-   "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A1HYBB&cosd=2000-01-01: HTTP Error 403: Forbidden"
+   "ok": true,
+   "detail": "2.22 on 2026-12-17"
   },
   "spread:ccc": {
    "ok": false,
@@ -223,7 +223,7 @@
   },
   "ust_hist": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2023-12-18: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO&cosd=2023-12-19: HTTP Error 403: Forbidden"
   },
   "policy:fed": {
    "ok": true,
@@ -243,7 +243,7 @@
   },
   "policy:pboc": {
    "ok": true,
-   "detail": "3.00% / 3.50% (2026-11-20)"
+   "detail": "3.00% / 3.50% (2026-12-21)"
   },
   "policy:rbi": {
    "ok": true,
@@ -255,39 +255,227 @@
   },
   "macro:unrate": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2021-12-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=2021-12-17: HTTP Error 403: Forbidden"
   },
   "macro:nfp": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2021-12-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS&cosd=2021-12-17: HTTP Error 403: Forbidden"
   },
   "macro:cpi": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2021-12-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2021-12-17: HTTP Error 403: Forbidden"
   },
   "macro:core_cpi": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL&cosd=2021-12-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL&cosd=2021-12-17: HTTP Error 403: Forbidden"
   },
   "macro:core_pce": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE&cosd=2021-12-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE&cosd=2021-12-17: HTTP Error 403: Forbidden"
   },
   "macro:wages": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES0500000003&cosd=2021-12-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CES0500000003&cosd=2021-12-17: HTTP Error 403: Forbidden"
   },
   "macro:gdp": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1&cosd=2021-12-16: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1&cosd=2021-12-17: HTTP Error 403: Forbidden"
   },
   "macro:fed_hist": {
    "ok": false,
-   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-12-18: HTTP Error 403: Forbidden"
+   "detail": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-12-19: HTTP Error 403: Forbidden"
   },
-  "news": {
+  "news:spx": {
    "ok": true,
-   "detail": "kept headlines from 2026-12-20T22:56:25Z (news is searched every 2 hours)"
+   "detail": "4 headlines"
+  },
+  "news:csi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:hsi": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:kospi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:nifty": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:sxxp": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:sx5e": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:dax": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:ftse": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:cac": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:eem": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:rates": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:credit": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:bonds": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_fed": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_ecb": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_boe": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_boj": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_pboc": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_rbi": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_bok": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:cb_mas": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_semis": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_tech": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_soft": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_us_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_disc": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:th_us_stap": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_us_ind": {
+   "ok": true,
+   "detail": "0 headlines"
+  },
+  "news:th_us_hc": {
+   "ok": true,
+   "detail": "2 headlines"
+  },
+  "news:th_us_esg": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:th_cn_tech": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_cn_cons": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_cn_bank": {
+   "ok": true,
+   "detail": "0 headlines"
+  },
+  "news:th_in_it": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_in_cons": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_in_pharma": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_jp_ai": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_jp_bank": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_kr_chips": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_tw_ai": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_sg_bank": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_asean": {
+   "ok": true,
+   "detail": "1 headlines"
+  },
+  "news:th_eu_bank": {
+   "ok": true,
+   "detail": "3 headlines"
+  },
+  "news:th_eu_lux": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_eu_def": {
+   "ok": true,
+   "detail": "4 headlines"
+  },
+  "news:th_gl_clean": {
+   "ok": true,
+   "detail": "4 headlines"
   }
  },
  "failed": [
@@ -298,7 +486,6 @@
   "yield:ust30",
   "yield:tips10",
   "spread:hy",
-  "spread:bb",
   "spread:ccc",
   "spread:ig",
   "spread:bbb",

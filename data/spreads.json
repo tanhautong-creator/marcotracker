@@ -55,8 +55,7 @@
    "window_start": "2023-12-19",
    "source": "FRED BAMLH0A1HYBB",
    "url": "https://fred.stlouisfed.org/series/BAMLH0A1HYBB",
-   "note": "",
-   "stale": true
+   "note": ""
   },
   {
    "key": "ccc",
@@ -175,5 +174,5 @@
    "stale": true
   }
  ],
- "updated": "2026-12-20T23:49:40Z"
+ "updated": "2026-12-21T01:29:49Z"
 }
