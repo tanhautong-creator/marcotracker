@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-23T22:23:36Z",
+ "run_at": "2026-12-23T22:29:43Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3929.45 on 2026-12-23"
+   "detail": "Tencent sh000300 close 3929.45 on 2026-12-23"
   },
   "index:hsi": {
    "ok": true,
@@ -246,8 +246,8 @@
    "detail": "3.00% / 3.50% (2026-12-21)"
   },
   "policy:rbi": {
-   "ok": true,
-   "detail": "6.00%"
+   "ok": false,
+   "detail": "https://www.rbi.org.in/home.aspx: HTTP Error 418: Unknown Code"
   },
   "fed_odds": {
    "ok": true,
@@ -480,7 +480,37 @@
  },
  "notes": [
   "spx: restored 2026-12-22 close(s) missing from the feed",
-  "eem: restored 2026-12-22 close(s) missing from the feed"
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)",
+  "hsi: restored 2026-12-22 close(s) missing from the feed",
+  "kospi: restored 2026-12-22 close(s) missing from the feed",
+  "nifty: restored 2026-12-22 close(s) missing from the feed",
+  "sxxp: restored 2026-12-22 close(s) missing from the feed",
+  "sx5e: restored 2026-12-22 close(s) missing from the feed",
+  "dax: restored 2026-12-22 close(s) missing from the feed",
+  "ftse: restored 2026-12-22 close(s) missing from the feed",
+  "cac: restored 2026-12-22 close(s) missing from the feed",
+  "eem: restored 2026-12-22 close(s) missing from the feed",
+  "us_semis: restored 2026-12-22 close(s) missing from the feed",
+  "us_tech: restored 2026-12-22 close(s) missing from the feed",
+  "us_soft: restored 2026-12-22 close(s) missing from the feed",
+  "us_bank: restored 2026-12-22 close(s) missing from the feed",
+  "us_disc: restored 2026-12-22 close(s) missing from the feed",
+  "us_stap: restored 2026-12-22 close(s) missing from the feed",
+  "us_ind: restored 2026-12-22 close(s) missing from the feed",
+  "us_hc: restored 2026-12-22 close(s) missing from the feed",
+  "us_esg: restored 2026-12-22 close(s) missing from the feed",
+  "cn_tech: restored 2026-12-22 close(s) missing from the feed",
+  "cn_cons: restored 2026-12-22 close(s) missing from the feed",
+  "in_it: restored 2026-12-22 close(s) missing from the feed",
+  "in_bank: restored 2026-12-22 close(s) missing from the feed",
+  "in_cons: restored 2026-12-22 close(s) missing from the feed",
+  "in_pharma: restored 2026-12-22 close(s) missing from the feed",
+  "asean: restored 2026-12-22 close(s) missing from the feed",
+  "eu_bank: restored 2026-12-22 close(s) missing from the feed",
+  "eu_def: restored 2026-12-22 close(s) missing from the feed",
+  "gl_clean: restored 2026-12-22 close(s) missing from the feed"
  ],
- "failed": []
+ "failed": [
+  "policy:rbi"
+ ]
 }
