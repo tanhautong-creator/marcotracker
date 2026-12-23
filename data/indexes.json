@@ -23,7 +23,8 @@
    "base_ytd": 6845.5,
    "base_ytd_date": "2025-12-31",
    "base_1y": 6878.49,
-   "base_1y_date": "2025-12-22"
+   "base_1y_date": "2025-12-22",
+   "stale": true
   },
   {
    "key": "csi",
@@ -278,8 +279,9 @@
    "base_ytd": 54.71,
    "base_ytd_date": "2025-12-31",
    "base_1y": 54.01,
-   "base_1y_date": "2025-12-22"
+   "base_1y_date": "2025-12-22",
+   "stale": true
   }
  ],
- "updated": "2026-12-23T13:38:50Z"
+ "updated": "2026-12-23T14:55:47Z"
 }

@@ -31,7 +31,8 @@
    "symbols": [
     "^SOX"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "us_tech",
@@ -64,7 +65,8 @@
    "symbols": [
     "^NDX"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "us_soft",
@@ -97,7 +99,8 @@
    "symbols": [
     "IGV"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "us_bank",
@@ -130,7 +133,8 @@
    "symbols": [
     "^BKX"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "us_disc",
@@ -163,7 +167,8 @@
    "symbols": [
     "XLY"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "us_stap",
@@ -196,7 +201,8 @@
    "symbols": [
     "XLP"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "us_ind",
@@ -229,7 +235,8 @@
    "symbols": [
     "XLI"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "us_hc",
@@ -262,7 +269,8 @@
    "symbols": [
     "IHF"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "us_esg",
@@ -295,7 +303,8 @@
    "symbols": [
     "ESGU"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "cn_tech",
@@ -328,7 +337,8 @@
    "symbols": [
     "KWEB"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "cn_cons",
@@ -361,7 +371,8 @@
    "symbols": [
     "CHIQ"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "cn_bank",
@@ -870,7 +881,8 @@
    "symbols": [
     "ASEA"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "eu_bank",
@@ -903,7 +915,8 @@
    "symbols": [
     "EUFN"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "eu_lux",
@@ -1005,7 +1018,8 @@
    "symbols": [
     "EUAD"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   },
   {
    "key": "gl_clean",
@@ -1038,8 +1052,9 @@
    "symbols": [
     "ICLN"
    ],
-   "is_basket": false
+   "is_basket": false,
+   "stale": true
   }
  ],
- "updated": "2026-12-23T13:38:50Z"
+ "updated": "2026-12-23T14:55:47Z"
 }
