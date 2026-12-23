@@ -98,7 +98,8 @@
    "base_ytd": 4214.17,
    "base_ytd_date": "2025-12-30",
    "base_1y": 4105.93,
-   "base_1y_date": "2025-12-22"
+   "base_1y_date": "2025-12-22",
+   "stale": true
   },
   {
    "key": "nifty",
@@ -276,5 +277,5 @@
    "base_1y_date": "2025-12-22"
   }
  ],
- "updated": "2026-12-22T23:39:31Z"
+ "updated": "2026-12-23T01:02:56Z"
 }
