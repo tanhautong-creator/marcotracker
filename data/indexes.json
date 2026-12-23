@@ -23,8 +23,7 @@
    "base_ytd": 6845.5,
    "base_ytd_date": "2025-12-31",
    "base_1y": 6878.49,
-   "base_1y_date": "2025-12-22",
-   "stale": true
+   "base_1y_date": "2025-12-22"
   },
   {
    "key": "csi",
@@ -33,7 +32,7 @@
    "market": "China",
    "currency": "CNY",
    "group": "Asia",
-   "feed": "Eastmoney 000300",
+   "feed": "Tencent sh000300",
    "as_of": "2026-12-23",
    "close": 3929.45,
    "base_1d": 3956.55,
@@ -60,7 +59,7 @@
    "group": "Asia",
    "feed": "Yahoo ^HSI",
    "as_of": "2026-12-23",
-   "close": 22619.23,
+   "close": 22593.49,
    "base_1d": 22214.8,
    "base_1d_date": "2026-12-21",
    "base_1w": 21956.81,
@@ -150,7 +149,8 @@
    "base_ytd": 592.78,
    "base_ytd_date": "2025-12-30",
    "base_1y": 586.75,
-   "base_1y_date": "2025-12-22"
+   "base_1y_date": "2025-12-22",
+   "stale": true
   },
   {
    "key": "sx5e",
@@ -175,7 +175,8 @@
    "base_ytd": 5796.22,
    "base_ytd_date": "2025-12-30",
    "base_1y": 5743.69,
-   "base_1y_date": "2025-12-22"
+   "base_1y_date": "2025-12-22",
+   "stale": true
   },
   {
    "key": "dax",
@@ -226,7 +227,8 @@
    "base_ytd": 9931.4,
    "base_ytd_date": "2025-12-31",
    "base_1y": 9866.0,
-   "base_1y_date": "2025-12-22"
+   "base_1y_date": "2025-12-22",
+   "stale": true
   },
   {
    "key": "cac",
@@ -251,7 +253,8 @@
    "base_ytd": 8149.5,
    "base_ytd_date": "2025-12-31",
    "base_1y": 8121.07,
-   "base_1y_date": "2025-12-22"
+   "base_1y_date": "2025-12-22",
+   "stale": true
   },
   {
    "key": "eem",
@@ -279,5 +282,5 @@
    "base_1y_date": "2025-12-22"
   }
  ],
- "updated": "2026-12-23T08:12:03Z"
+ "updated": "2026-12-23T09:25:21Z"
 }
