@@ -198,6 +198,20 @@ def index_row(i, spec, s):
     return r
 
 
+def fill_gaps(s, old_pts, key):
+    """Yahoo sometimes drops a recent daily bar (e.g. one session missing between two others). Put back any
+    session from the last 3 weeks that we saved on an earlier run, so 1D/1W always compare with the right close."""
+    if not s or not old_pts:
+        return s
+    have = {dt for dt, _ in s}
+    lo = s[-1][0] - timedelta(days=21)
+    add = [(d(x), c) for x, c in old_pts if lo <= d(x) < s[-1][0] and d(x) not in have]
+    if add:
+        STATUS.setdefault('notes', []).append(f"{key}: restored {', '.join(x.isoformat() for x, _ in add)} close(s) missing from the feed")
+        s = sorted(s + add)
+    return s
+
+
 def update_indexes():
     old = {r['key']: r for r in (load('indexes.json', {}) or {}).get('rows', [])}
     old_hist = load('index_hist.json', {}) or {}
@@ -207,6 +221,7 @@ def update_indexes():
         key, fetcher, sym = spec[0], spec[6], spec[7]
         try:
             s = yahoo_series(sym) if fetcher == 'yahoo' else eastmoney_series(sym)
+            s = fill_gaps(s, old_hist.get('series', {}).get(key), key)
             if len(s) < 200:
                 raise RuntimeError(f'only {len(s)} daily closes returned')
             r = index_row(i, spec, s)
@@ -333,10 +348,11 @@ def update_themes():
                     raise RuntimeError(f'{sym}: only {len(p)} daily closes')
             members = None
             if len(parts) == 1:
-                s = parts[0]
+                s = fill_gaps(parts[0], old_hist.get(key), key)
             else:
                 cutp = [[x for x in p if x[0] >= p[-1][0] - timedelta(days=760)] for p in parts]
                 s = basket(cutp)
+                s = fill_gaps(s, old_hist.get(key), key)
                 start = max(p[0][0] for p in cutp)
                 # per-stock last close and rebasing price, so the page can reprice the basket from live quotes
                 members = []
