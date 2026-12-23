@@ -565,22 +565,22 @@
    "currency": "JPY",
    "group": "Japan",
    "feed": "8035.T + 6857.T + 6146.T + 9984.T",
-   "as_of": "2026-12-22",
-   "close": 200.83,
-   "base_1d": 207.09,
-   "base_1d_date": "2026-12-21",
-   "base_1w": 177.99,
-   "base_1w_date": "2026-12-15",
+   "as_of": "2026-12-23",
+   "close": 194.22,
+   "base_1d": 200.83,
+   "base_1d_date": "2026-12-22",
+   "base_1w": 183.05,
+   "base_1w_date": "2026-12-16",
    "base_1m": 169.55,
    "base_1m_date": "2026-11-20",
    "base_3m": 246.78,
    "base_3m_date": "2026-09-18",
-   "base_6m": 304.87,
-   "base_6m_date": "2026-06-22",
+   "base_6m": 286.21,
+   "base_6m_date": "2026-06-23",
    "base_ytd": 168.46,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 168.45,
-   "base_1y_date": "2025-12-22",
+   "base_1y": 166.78,
+   "base_1y_date": "2025-12-23",
    "name": "Japan Chips & AI",
    "region": "Japan",
    "cat": "AI & Tech",
@@ -595,26 +595,26 @@
    "members": [
     {
      "sym": "8035.T",
-     "close": 8270.0,
-     "date": "2026-12-22",
+     "close": 8061.0,
+     "date": "2026-12-23",
      "base": 4721.0
     },
     {
      "sym": "6857.T",
-     "close": 28885.0,
-     "date": "2026-12-22",
+     "close": 27155.0,
+     "date": "2026-12-23",
      "base": 9000.0
     },
     {
      "sym": "6146.T",
-     "close": 46310.0,
-     "date": "2026-12-22",
+     "close": 45110.0,
+     "date": "2026-12-23",
      "base": 42500.0
     },
     {
      "sym": "9984.T",
      "close": 4429.0,
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "base": 2234.0
     }
    ]
@@ -627,22 +627,22 @@
    "currency": "JPY",
    "group": "Japan",
    "feed": "8306.T + 8316.T + 8411.T",
-   "as_of": "2026-12-22",
-   "close": 176.45,
-   "base_1d": 176.16,
-   "base_1d_date": "2026-12-21",
-   "base_1w": 168.14,
-   "base_1w_date": "2026-12-15",
+   "as_of": "2026-12-23",
+   "close": 174.79,
+   "base_1d": 176.45,
+   "base_1d_date": "2026-12-22",
+   "base_1w": 166.33,
+   "base_1w_date": "2026-12-16",
    "base_1m": 173.36,
    "base_1m_date": "2026-11-20",
    "base_3m": 203.42,
    "base_3m_date": "2026-09-18",
-   "base_6m": 192.46,
-   "base_6m_date": "2026-06-22",
+   "base_6m": 187.59,
+   "base_6m_date": "2026-06-23",
    "base_ytd": 141.81,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 142.1,
-   "base_1y_date": "2025-12-22",
+   "base_1y": 143.63,
+   "base_1y_date": "2025-12-23",
    "name": "Japan Megabanks",
    "region": "Japan",
    "cat": "Banks",
@@ -656,20 +656,20 @@
    "members": [
     {
      "sym": "8306.T",
-     "close": 3042.0,
-     "date": "2026-12-22",
+     "close": 3030.0,
+     "date": "2026-12-23",
      "base": 1800.0
     },
     {
      "sym": "8316.T",
-     "close": 2971.5,
-     "date": "2026-12-22",
+     "close": 2938.0,
+     "date": "2026-12-23",
      "base": 1847.0
     },
     {
      "sym": "8411.T",
-     "close": 7556.0,
-     "date": "2026-12-22",
+     "close": 7461.0,
+     "date": "2026-12-23",
      "base": 3788.0
     }
    ]
@@ -682,22 +682,22 @@
    "currency": "KRW",
    "group": "Korea & Taiwan",
    "feed": "005930.KS + 000660.KS",
-   "as_of": "2026-12-22",
-   "close": 515.66,
-   "base_1d": 541.09,
-   "base_1d_date": "2026-12-21",
-   "base_1w": 500.97,
-   "base_1w_date": "2026-12-15",
-   "base_1m": 499.25,
-   "base_1m_date": "2026-11-20",
-   "base_3m": 800.86,
-   "base_3m_date": "2026-09-22",
-   "base_6m": 1190.93,
-   "base_6m_date": "2026-06-22",
+   "as_of": "2026-12-23",
+   "close": 515.96,
+   "base_1d": 515.66,
+   "base_1d_date": "2026-12-22",
+   "base_1w": 509.31,
+   "base_1w_date": "2026-12-16",
+   "base_1m": 485.76,
+   "base_1m_date": "2026-11-23",
+   "base_3m": 815.76,
+   "base_3m_date": "2026-09-23",
+   "base_6m": 1042.96,
+   "base_6m_date": "2026-06-23",
    "base_ytd": 303.98,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 274.26,
-   "base_1y_date": "2025-12-22",
+   "base_1y": 276.38,
+   "base_1y_date": "2025-12-23",
    "name": "Korea AI Memory",
    "region": "Korea & Taiwan",
    "cat": "AI & Tech",
@@ -710,14 +710,14 @@
    "members": [
     {
      "sym": "005930.KS",
-     "close": 178900.0,
-     "date": "2026-12-22",
+     "close": 180800.0,
+     "date": "2026-12-23",
      "base": 53500.0
     },
     {
      "sym": "000660.KS",
-     "close": 1182000.0,
-     "date": "2026-12-22",
+     "close": 1177000.0,
+     "date": "2026-12-23",
      "base": 169600.0
     }
    ]
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-23T05:51:56Z"
+ "updated": "2026-12-23T07:03:11Z"
 }
