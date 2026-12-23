@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-23T02:03:10Z",
+ "run_at": "2026-12-23T02:53:19Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3956.55 on 2026-12-22"
+   "detail": "Tencent sh000300 close 3956.55 on 2026-12-22"
   },
   "index:hsi": {
    "ok": false,
@@ -285,13 +285,252 @@
    "ok": true,
    "detail": "148 points"
   },
-  "news": {
-   "ok": true,
-   "detail": "kept headlines from 2026-12-23T01:02:56Z (news is searched every 2 hours)"
+  "news:spx": {
+   "ok": false,
+   "detail": "https://news.google.com/rss/search?q=%22S%26P+500%22+OR+%22Wall+Street%22+stocks+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen: HTTP Error 503: Service Unavailable"
+  },
+  "news:csi": {
+   "ok": false,
+   "detail": "https://news.google.com/rss/search?q=%22CSI+300%22+OR+%22China+stocks%22+OR+%22Shanghai+Composite%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen: HTTP Error 503: Service Unavailable"
+  },
+  "news:hsi": {
+   "ok": false,
+   "detail": "https://news.google.com/rss/search?q=%22Hang+Seng%22+OR+%22Hong+Kong+stocks%22+when%3A3d&hl=en-US&gl=US&ceid=US%3Aen: HTTP Error 503: Service Unavailable"
+  },
+  "news:kospi": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:nifty": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:sxxp": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:sx5e": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:dax": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:ftse": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:cac": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:eem": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:rates": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:credit": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:bonds": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:cb_fed": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:cb_ecb": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:cb_boe": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:cb_boj": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:cb_pboc": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:cb_rbi": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:cb_bok": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:cb_mas": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_us_semis": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_us_tech": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_us_soft": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_us_bank": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_us_disc": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_us_stap": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_us_ind": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_us_hc": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_us_esg": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_cn_tech": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_cn_cons": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_cn_bank": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_in_it": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_in_bank": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_in_cons": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_in_pharma": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_jp_ai": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_jp_bank": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_kr_chips": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_tw_ai": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_sg_bank": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_asean": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_eu_bank": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_eu_lux": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_eu_def": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
+  },
+  "news:th_gl_clean": {
+   "ok": false,
+   "detail": "skipped: news search unavailable this run, earlier headlines kept"
   }
  },
+ "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
+ ],
  "failed": [
   "index:hsi",
-  "index:kospi"
+  "index:kospi",
+  "news:spx",
+  "news:csi",
+  "news:hsi",
+  "news:kospi",
+  "news:nifty",
+  "news:sxxp",
+  "news:sx5e",
+  "news:dax",
+  "news:ftse",
+  "news:cac",
+  "news:eem",
+  "news:rates",
+  "news:credit",
+  "news:bonds",
+  "news:cb_fed",
+  "news:cb_ecb",
+  "news:cb_boe",
+  "news:cb_boj",
+  "news:cb_pboc",
+  "news:cb_rbi",
+  "news:cb_bok",
+  "news:cb_mas",
+  "news:th_us_semis",
+  "news:th_us_tech",
+  "news:th_us_soft",
+  "news:th_us_bank",
+  "news:th_us_disc",
+  "news:th_us_stap",
+  "news:th_us_ind",
+  "news:th_us_hc",
+  "news:th_us_esg",
+  "news:th_cn_tech",
+  "news:th_cn_cons",
+  "news:th_cn_bank",
+  "news:th_in_it",
+  "news:th_in_bank",
+  "news:th_in_cons",
+  "news:th_in_pharma",
+  "news:th_jp_ai",
+  "news:th_jp_bank",
+  "news:th_kr_chips",
+  "news:th_tw_ai",
+  "news:th_sg_bank",
+  "news:th_asean",
+  "news:th_eu_bank",
+  "news:th_eu_lux",
+  "news:th_eu_def",
+  "news:th_gl_clean"
  ]
 }
