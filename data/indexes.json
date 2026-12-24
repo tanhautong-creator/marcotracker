@@ -73,7 +73,8 @@
    "base_ytd": 25630.54,
    "base_ytd_date": "2025-12-31",
    "base_1y": 25818.93,
-   "base_1y_date": "2025-12-24"
+   "base_1y_date": "2025-12-24",
+   "stale": true
   },
   {
    "key": "kospi",
@@ -276,5 +277,5 @@
    "base_1y_date": "2025-12-23"
   }
  ],
- "updated": "2026-12-24T07:03:34Z"
+ "updated": "2026-12-24T08:12:52Z"
 }
