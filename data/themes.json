@@ -566,20 +566,20 @@
    "group": "Japan",
    "feed": "8035.T + 6857.T + 6146.T + 9984.T",
    "as_of": "2026-12-23",
-   "close": 194.22,
-   "base_1d": 200.83,
+   "close": 195.64,
+   "base_1d": 202.29,
    "base_1d_date": "2026-12-22",
-   "base_1w": 183.05,
+   "base_1w": 184.33,
    "base_1w_date": "2026-12-16",
-   "base_1m": 169.55,
+   "base_1m": 170.67,
    "base_1m_date": "2026-11-20",
-   "base_3m": 246.78,
+   "base_3m": 248.62,
    "base_3m_date": "2026-09-18",
-   "base_6m": 286.21,
+   "base_6m": 288.19,
    "base_6m_date": "2026-06-23",
-   "base_ytd": 168.46,
+   "base_ytd": 169.75,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 166.78,
+   "base_1y": 168.07,
    "base_1y_date": "2025-12-23",
    "name": "Japan Chips & AI",
    "region": "Japan",
@@ -597,25 +597,25 @@
      "sym": "8035.T",
      "close": 8061.0,
      "date": "2026-12-23",
-     "base": 4721.0
+     "base": 4728.0
     },
     {
      "sym": "6857.T",
      "close": 27155.0,
      "date": "2026-12-23",
-     "base": 9000.0
+     "base": 8935.0
     },
     {
      "sym": "6146.T",
      "close": 45110.0,
      "date": "2026-12-23",
-     "base": 42500.0
+     "base": 42150.0
     },
     {
      "sym": "9984.T",
      "close": 4429.0,
      "date": "2026-12-23",
-     "base": 2234.0
+     "base": 2202.25
     }
    ]
   },
@@ -628,20 +628,20 @@
    "group": "Japan",
    "feed": "8306.T + 8316.T + 8411.T",
    "as_of": "2026-12-23",
-   "close": 174.79,
-   "base_1d": 176.45,
+   "close": 173.09,
+   "base_1d": 174.73,
    "base_1d_date": "2026-12-22",
-   "base_1w": 166.33,
+   "base_1w": 164.72,
    "base_1w_date": "2026-12-16",
-   "base_1m": 173.36,
+   "base_1m": 171.67,
    "base_1m_date": "2026-11-20",
-   "base_3m": 203.42,
+   "base_3m": 201.46,
    "base_3m_date": "2026-09-18",
-   "base_6m": 187.59,
+   "base_6m": 185.77,
    "base_6m_date": "2026-06-23",
-   "base_ytd": 141.81,
+   "base_ytd": 140.44,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 143.63,
+   "base_1y": 142.23,
    "base_1y_date": "2025-12-23",
    "name": "Japan Megabanks",
    "region": "Japan",
@@ -658,19 +658,19 @@
      "sym": "8306.T",
      "close": 3030.0,
      "date": "2026-12-23",
-     "base": 1800.0
+     "base": 1808.0
     },
     {
      "sym": "8316.T",
      "close": 2938.0,
      "date": "2026-12-23",
-     "base": 1847.0
+     "base": 1871.0
     },
     {
      "sym": "8411.T",
      "close": 7461.0,
      "date": "2026-12-23",
-     "base": 3788.0
+     "base": 3833.0
     }
    ]
   },
@@ -683,20 +683,20 @@
    "group": "Korea & Taiwan",
    "feed": "005930.KS + 000660.KS",
    "as_of": "2026-12-23",
-   "close": 515.96,
-   "base_1d": 515.66,
+   "close": 515.43,
+   "base_1d": 515.17,
    "base_1d_date": "2026-12-22",
-   "base_1w": 509.31,
+   "base_1w": 508.89,
    "base_1w_date": "2026-12-16",
-   "base_1m": 485.76,
+   "base_1m": 485.1,
    "base_1m_date": "2026-11-23",
-   "base_3m": 815.76,
+   "base_3m": 814.93,
    "base_3m_date": "2026-09-23",
-   "base_6m": 1042.96,
+   "base_6m": 1043.09,
    "base_6m_date": "2026-06-23",
-   "base_ytd": 303.98,
+   "base_ytd": 303.38,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 276.38,
+   "base_1y": 275.78,
    "base_1y_date": "2025-12-23",
    "name": "Korea AI Memory",
    "region": "Korea & Taiwan",
@@ -712,13 +712,13 @@
      "sym": "005930.KS",
      "close": 180800.0,
      "date": "2026-12-23",
-     "base": 53500.0
+     "base": 54400.0
     },
     {
      "sym": "000660.KS",
      "close": 1177000.0,
      "date": "2026-12-23",
-     "base": 169600.0
+     "base": 168500.0
     }
    ]
   },
@@ -731,20 +731,20 @@
    "group": "Korea & Taiwan",
    "feed": "2330.TW + 2317.TW + 2454.TW + 2382.TW",
    "as_of": "2026-12-23",
-   "close": 164.66,
-   "base_1d": 170.96,
+   "close": 164.71,
+   "base_1d": 171.03,
    "base_1d_date": "2026-12-22",
-   "base_1w": 160.4,
+   "base_1w": 160.47,
    "base_1w_date": "2026-12-16",
-   "base_1m": 162.32,
+   "base_1m": 162.4,
    "base_1m_date": "2026-11-23",
-   "base_3m": 213.85,
+   "base_3m": 213.97,
    "base_3m_date": "2026-09-23",
-   "base_6m": 205.24,
+   "base_6m": 205.31,
    "base_6m_date": "2026-06-23",
-   "base_ytd": 115.83,
+   "base_ytd": 115.76,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 112.21,
+   "base_1y": 112.14,
    "base_1y_date": "2025-12-23",
    "name": "Taiwan AI Supply Chain",
    "region": "Korea & Taiwan",
@@ -774,13 +774,13 @@
      "sym": "2454.TW",
      "close": 3510.0,
      "date": "2026-12-23",
-     "base": 1410.0
+     "base": 1405.0
     },
     {
      "sym": "2382.TW",
      "close": 289.5,
      "date": "2026-12-23",
-     "base": 289.0
+     "base": 291.0
     }
    ]
   },
@@ -793,20 +793,20 @@
    "group": "ASEAN",
    "feed": "D05.SI + O39.SI + U11.SI",
    "as_of": "2026-12-23",
-   "close": 128.13,
-   "base_1d": 127.42,
+   "close": 127.58,
+   "base_1d": 126.87,
    "base_1d_date": "2026-12-22",
-   "base_1w": 128.04,
+   "base_1w": 127.48,
    "base_1w_date": "2026-12-16",
-   "base_1m": 136.25,
+   "base_1m": 135.66,
    "base_1m_date": "2026-11-23",
-   "base_3m": 163.1,
+   "base_3m": 162.39,
    "base_3m_date": "2026-09-23",
-   "base_6m": 138.27,
+   "base_6m": 137.7,
    "base_6m_date": "2026-06-23",
-   "base_ytd": 115.51,
+   "base_ytd": 115.04,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 115.71,
+   "base_1y": 115.24,
    "base_1y_date": "2025-12-23",
    "name": "Singapore Banks",
    "region": "ASEAN",
@@ -823,19 +823,19 @@
      "sym": "D05.SI",
      "close": 60.84,
      "date": "2026-12-23",
-     "base": 43.36
+     "base": 43.6
     },
     {
      "sym": "O39.SI",
      "close": 24.78,
      "date": "2026-12-23",
-     "base": 16.49
+     "base": 16.59
     },
     {
      "sym": "U11.SI",
      "close": 34.0,
      "date": "2026-12-23",
-     "base": 36.25
+     "base": 36.24
     }
    ]
   },
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-23T23:41:02Z"
+ "updated": "2026-12-24T00:59:58Z"
 }

@@ -9019,7 +9019,7 @@
    ],
    [
     "2026-12-22",
-    10802.32
+    10802.3
    ],
    [
     "2026-12-23",
@@ -11071,6 +11071,6 @@
    ]
   ]
  },
- "updated": "2026-12-23T23:41:02Z",
+ "updated": "2026-12-24T00:59:58Z",
  "note": "Daily closes over the last year, same feeds as indexes.json"
 }
