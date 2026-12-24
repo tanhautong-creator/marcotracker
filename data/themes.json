@@ -522,8 +522,7 @@
    "symbols": [
     "^CNXFMCG"
    ],
-   "is_basket": false,
-   "stale": true
+   "is_basket": false
   },
   {
    "key": "in_pharma",
@@ -556,8 +555,7 @@
    "symbols": [
     "^CNXPHARMA"
    ],
-   "is_basket": false,
-   "stale": true
+   "is_basket": false
   },
   {
    "key": "jp_ai",
@@ -1043,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-24T12:18:30Z"
+ "updated": "2026-12-24T13:38:09Z"
 }
