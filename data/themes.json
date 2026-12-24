@@ -9,7 +9,7 @@
    "group": "United States",
    "feed": "^SOX",
    "as_of": "2026-12-23",
-   "close": 9831.26,
+   "close": 9831.27,
    "base_1d": 9662.64,
    "base_1d_date": "2026-12-22",
    "base_1w": 9369.93,
@@ -730,22 +730,22 @@
    "currency": "TWD",
    "group": "Korea & Taiwan",
    "feed": "2330.TW + 2317.TW + 2454.TW + 2382.TW",
-   "as_of": "2026-12-23",
-   "close": 164.71,
-   "base_1d": 171.03,
-   "base_1d_date": "2026-12-22",
-   "base_1w": 160.47,
-   "base_1w_date": "2026-12-16",
-   "base_1m": 162.4,
-   "base_1m_date": "2026-11-23",
-   "base_3m": 213.97,
-   "base_3m_date": "2026-09-23",
-   "base_6m": 205.31,
-   "base_6m_date": "2026-06-23",
+   "as_of": "2026-12-24",
+   "close": 167.37,
+   "base_1d": 164.71,
+   "base_1d_date": "2026-12-23",
+   "base_1w": 164.96,
+   "base_1w_date": "2026-12-17",
+   "base_1m": 178.48,
+   "base_1m_date": "2026-11-24",
+   "base_3m": 214.17,
+   "base_3m_date": "2026-09-24",
+   "base_6m": 198.03,
+   "base_6m_date": "2026-06-24",
    "base_ytd": 115.76,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 112.14,
-   "base_1y_date": "2025-12-23",
+   "base_1y": 112.03,
+   "base_1y_date": "2025-12-24",
    "name": "Taiwan AI Supply Chain",
    "region": "Korea & Taiwan",
    "cat": "AI & Tech",
@@ -760,26 +760,26 @@
    "members": [
     {
      "sym": "2330.TW",
-     "close": 2065.0,
-     "date": "2026-12-23",
+     "close": 2120.0,
+     "date": "2026-12-24",
      "base": 1080.0
     },
     {
      "sym": "2317.TW",
-     "close": 219.5,
-     "date": "2026-12-23",
+     "close": 225.0,
+     "date": "2026-12-24",
      "base": 185.5
     },
     {
      "sym": "2454.TW",
-     "close": 3510.0,
-     "date": "2026-12-23",
+     "close": 3515.0,
+     "date": "2026-12-24",
      "base": 1405.0
     },
     {
      "sym": "2382.TW",
-     "close": 289.5,
-     "date": "2026-12-23",
+     "close": 296.0,
+     "date": "2026-12-24",
      "base": 291.0
     }
    ]
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-24T04:55:51Z"
+ "updated": "2026-12-24T05:52:52Z"
 }
