@@ -8,12 +8,6 @@
     "published": "2026-12-24T21:39:47Z"
    },
    {
-    "title": "Stocks Rise After U.S., China Extend Trade Truce",
-    "source": "WSJ",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNb1hweEVvbFZLOXE2TjBPbTlzV0dmanlDVUx6enROdzBGUUdsZWF1SnhkRHVvMmpGS2pWb1V1aW1zNnVlbXJLXzBJNjREWXF5MzBEQ1dld0pGNXdmY1JiU29ia2tULTBGNGV1QmpST0ZhazM4enJmTlJPSFljWUhpN0x1bFNPRDFORkY1dXBGN2dldXEydzFuLWhCbXFJT2FHTU5ncEhiUQ?oc=5",
-    "published": "2026-12-24T20:16:44Z"
-   },
-   {
     "title": "U.S. Stocks Climb as Santa Rally Window Opens",
     "source": "WSJ",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOV2QyUHlIaTRfdUYzNWFSWXEzRXFHZXdaM0I3eXZVMm9wNTFydVhMdWdKb3dKYU9VQjRfLWhzM2dQb3pWUGs0OC1FTGF2S2NxZTl3dFh0OGZuMlJiUzN3aldsVGtreHd5VU1aYWxMeW1vMWROZlMwQmNTSUtvblg5d0RmMWtOTXNJMVdTXzZhQURPUQ?oc=5",
@@ -24,6 +18,12 @@
     "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2JoYUxrNGZQc01mSjZYdHJidlJPbDh6VkZ2UXVLczNVWnNGX2gxZDEtRVV1aGhnaDVpSUo5LVZVTDJsNWZxUUd3U09Eenl5c2JsR0tRcDBpdkt3QjNfSkFiNVBHakRobUo2N21FaWR0eUhpT1QyeG1EVlR5SWk4TlZIa3hrNXBCVjFYLUF2dTc5emtXV0tSbGhTVjVwU0FhUEVKWlljZ3I5Wl9NLWZzdkV3YUJSdw?oc=5",
     "published": "2026-12-24T18:35:32Z"
+   },
+   {
+    "title": "S&P 500 Year-End Rally: Why ‘Normal’ Is Good News for Stocks",
+    "source": "Barron's",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRktMWFlWOGNUMTd3RndFZkVPVmpBeGhtUHFHUlA4ZEV4YUxzd3hNUmo5UHhOcHRjLWtoSHRfQXJSektNaHhCeEx3aDAwYmFiYkE4SWZrY0JLRDFyM2VaNmpwZTVIM1lfVVExZTRuejYwVkt6U3RCangydTBqRXpveXlDdEJfNWFPOTU2eWJ4WktodUVfVWNSdg?oc=5",
+    "published": "2026-12-24T18:26:00Z"
    }
   ],
   "csi": [
@@ -158,16 +158,16 @@
     "published": "2026-12-24T09:58:17Z"
    },
    {
-    "title": "European shares gain on US-China trade truce optimism, lower oil",
-    "source": "Business Recorder",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5jLXJRTDFZT0lSbml2NDFzQmo5amVLSE1yWlJKam9YamtzN3ZOQVM0SnlqN0o4OVRHaVctOU5oN1I4RW5lUXhXWjE3QVB1bjZkUGVqTmln0gFWQVVfeXFMTmMtclFMMVlPSVJuaXY0MXNCajlqZUtITXJaUkpqb1hqa3M3dk5BUzRKeWo3Sjg5VEdpVy05Tmg3UjhFbmVReFdaMTdBUHVuNmRQZWpOaWc?oc=5",
-    "published": "2026-12-24T09:02:21Z"
-   },
-   {
     "title": "European shares extend winning run as defence sector gains",
     "source": "Business Recorder",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1NM20zSXpucWhiSnF3TDUtQTFDZXVCbEkwcDdESGM5VDZPZTNGcm8zb2x1SnB4RF9KVEgyWXZsUU05R3JxVDQwei1MZ29jVlBfMWlGMnNn0gFWQVVfeXFMTU0zbTNJem5xaGJKcXdMNS1BMUNldUJsSTBwN0RIYzlUNk9lM0ZybzNvbHVKcHhEX0pUSDJZdmxRTTlHcnFUNDB6LUxnb2NWUF8xaUYyc2c?oc=5",
     "published": "2026-12-23T23:40:49Z"
+   },
+   {
+    "title": "European stocks extend gains as oil’s pullback boosts cyclicals",
+    "source": "The Irish Times",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQeDRPNlNHZ3hOcU1ESDFyZldkdG54RjltZVFGTnU0cUppLVFIZzVQMUVuNDlvbHlLU1FtdFZLWnBFUXVlcjMzOWxJV0ZRR1M2bXhMLWNMeEJxaWJtRzU3S0d0Zk5rdGloMFdxUEpYVWYtTzdnWGFfaUV6WjFJcEtVQ1c4cE5MSEczdWdCQ0NGM1NleFZjZVU2N0p2X2VZSE16dUNXV0hKSVUyeHBMMW0w?oc=5",
+    "published": "2026-12-23T17:45:49Z"
    }
   ],
   "dax": [
@@ -304,10 +304,10 @@
     "published": "2026-12-24T05:37:38Z"
    },
    {
-    "title": "US Treasury yields advance as inflation data keeps hike bets intact",
-    "source": "Livemint",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMDVEZ2FZeVZyZWMtUjJtdzFBOTBTR0Y1RHhnMGRJOHdoUThJMlgtVEc2MUlORDJudkVEbE8wRVlXNEpWRjZ3a1F5emFRWnRQRF9OVlBhbkg3Z0tsazNSc2hFMWQzWFBhaHNLSVBGYlozNkI0LWVnUTZCT29PTnZqZDNtLVhxZW9TRXEtWWZEcXlWT3l3RHBZdXdyZmxBb0FNTkJSUmpOTks5Z0RCMEJfaVY2UFl1N2hFdkJR0gHAAUFVX3lxTFBoR2cybXM1dFNtYXFEZi1WbWxSeEpMUmRjOUVlT0Nib3RPSi1RekMwT2FjTjR0UHFVLS1NME1TX1hJWFEwQnpoS09pUW53b3UxVzFJQW1PdHUxMElabVU3QzFSeVREblBwWXpkTEpYbEJoa2IxVkF3SXpNQzNnWWtCRFlfSVBCUHJvcVFOeTRvaUxiMjZNaDI0a1NzZEloQlo2TVE3UGdYZktydkRPSGpDYk9qRjNaRVNSRkh1M3pRUw?oc=5",
-    "published": "2026-12-23T19:36:38Z"
+    "title": "Nifty, Sensex open flat ahead of Christmas amid subdued FII activity, elevated US bond yields | Business News",
+    "source": "Hindustan Times",
+    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQN2tpQ0dhRE5qU29hdDVyXzhZWDNJemQ4R1RoNUZyZTV3MlBBMl8xNzAzYThyUmRzOU83YVVGRURjNW1IblFRc2pvWHU4ZG9EMVZDRnFsa3VNMFR2dXBEa1NIYXNJOFhkWkJkS05DSm4ySnBpOHdmVVVCWngtSXp6c013dWI3UXM2MWpjWm1OTWc5YjU4RDJBUTFrcm41bVVhNDJ2aG1JdzBWRmtkR2QzN2Q5bmZ1azA4ajBpVThVeENnc1lMemRHUzJwZ3E1X2lwQ24zRUxsTnlQaHR5a3BrTFRlZ1fSAeoBQVVfeXFMTmhtUUdnYmZadkhlUDhWSXliaWNDeUtCX0tKX18yT2pVazhSUl9YSzJzdm1kX1U0OWxQNW96QUJYNmtpd1U1ZnNhMnZBQzJvNG83Z0JqN0s3UVhGVV94ZWRjZ2JrYkZOczBnV29jbUlKOHJKbG1iNlR3UXZIRXZpRUp1clV1LTk2M054dWlPUVBPSTk4ZUtjd0xldjBhbWFZRjFOVGFicGFMVXNlcE43dXpsNFZvZUxHSS1SWEl5UTQtSHU1dXpaaWc4ek1hV0NVR01ZRnhTektwSUhCdV9fUlV6STJqSE9jSk53?oc=5",
+    "published": "2026-12-24T04:29:17Z"
    }
   ],
   "cb_fed": [
@@ -398,7 +398,7 @@
    {
     "title": "Core inflation in Japan’s capital accelerates, cements case for more BOJ hikes",
     "source": "The Straits Times",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ3JVc3Q5M2taUWNsR3RBcGtWVllXc0xqNzB2WEJnOS0xbjc3cnFkLUtpNUVaMEVyYkVwTjFVZm1UM0h4dkNWVEowdlY0clgzaHFnWHBBY1VIdTdMN3JabHhiMUZqSDJvZEJNWjBnR1RaZ2w5eWJoTDE3am51SE1MVXpGMWttRklNYi1sNm92blpLTFM3Rlo1bGpsMXY1aWVWVDlEVjFkTUZBS1M0ZkJjRnlpM0g?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPRjVkbDA4QlladmFDd0tSUWl0NVhoWU9BNlc0ZUhFZjMwdWdjby1Yc0lYNERtVjczNUd2UmRkSUR4TmRYNngyV0wzVnlSdWdJcGpJSXdvMzdZY0Z3Ti1OMVBoUEFiM0dCM1FNZWN6cmExNGtfZjFhR2dFRnZQR3hHWDJKeXRSZTNBdmw1ZHl2U1RhWXNjdW1QY3V5QXRIZW1WT2wyRnlSUHN1NmR5N1RVWUJQcjA2dElpOGtYWjVTYmt4NW84OElETXFZTnFaTjRx?oc=5",
     "published": "2026-12-25T00:18:00Z"
    },
    {
@@ -415,12 +415,6 @@
    }
   ],
   "cb_pboc": [
-   {
-    "title": "Yuan set for biggest jump in a month on US-China trade truce extension",
-    "source": "Business Recorder",
-    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5zSzJnaktNbDZOSFNFSmQ0dWZUNGgxNmF5TC1vaDR4SVhVWG9XMzVQQ0RELS1UeGI1S01kTUxtY21adnZtUkR0TXNZVXJNSVpVOHBFTlRB0gFWQVVfeXFMTnNLMmdqS01sNk5IU0VKZDR1ZlQ0aDE2YXlMLW9oNHhJWFVYb1czNVBDREQtLVR4YjVLTWRNTG1jbVp2dm1SRHRNc1lVck1JWlU4cEVOVEE?oc=5",
-    "published": "2026-12-24T06:15:52Z"
-   },
    {
     "title": "Yuan edges higher against dollar ahead of US inflation data; China-US chip tensions in focus",
     "source": "The Economic Times",
@@ -476,16 +470,16 @@
     "published": "2026-12-23T08:30:16Z"
    },
    {
+    "title": "Singapore's MAS places financial sector on heightened alert as cyberattacks rise",
+    "source": "The Star",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQaXZKbHd4RGc5QVROTWl0T0UtTFRmYmhlTmwyMlBISVRYd3dQczFsVTMzTXVMcU90UDRmVFVnX3NaMnAxMUZGQUlNRDJmNXBOUzFfQXhRNml5UGRkbzNXZHY2c1RsaWhrMlV2MVoxZmk2QWRfeldOS0NhZnlCYmR2MzBpd1pwVjl6RVIyUmpvZWR3amtkYWRXZFpZMXBjcUNUa1BJMEhhaGl6eUlxdEVqUEcwajVjQllxUEg4MGZGNUg5SlpqTm1iZmFDcGpfSG4tMV9fU1BVQzFfSEk?oc=5",
+    "published": "2026-12-23T08:06:00Z"
+   },
+   {
     "title": "Singapore's core inflation rate rises to 1.9% in November, above forecast",
     "source": "Business Recorder",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9VdUt3eHFjZ3Q0QjhNZ3JweVBzWEVjajhUd01jQ2l5Z2JDaVl2aDNaSVRjWmkyYVQyYzhZV05IVXNhenlacDJVSk9NY0pzeDkzMlQ4V3Z30gFWQVVfeXFMT1V1S3d4cWNndDRCOE1ncnB5UHNYRWNqOFR3TWNDaXlnYkNpWXZoM1pJVGNaaTJhVDJjOFlXTkhVc2F6eVpwMlVKT01jSnN4OTMyVDhXdnc?oc=5",
     "published": "2026-12-23T06:31:53Z"
-   },
-   {
-    "title": "Singapore’s core inflation rises to 1.9% in November on services, food costs",
-    "source": "The Straits Times",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbXNtbHBlU3VPb2dJcU5QZExkTXBOYmsyTm1UU2tkMTdVZXVzeW9raW1STklwWTdlSmNSWjZtR3NvbHNGUWFFWFdlNjdyWmpfRnVaaEtxZlJoSWhvLU44ek0wUk5KUTh3N245bmtlZlV1R2FpNzV6ZS1kRmR3ck94YVBUc255ZnZpVUhHOXZFclY5d0dVaHU2SjRvcw?oc=5",
-    "published": "2026-12-23T05:25:00Z"
    }
   ],
   "th_us_semis": [
@@ -540,7 +534,14 @@
     "published": "2026-12-22T21:25:43Z"
    }
   ],
-  "th_us_soft": [],
+  "th_us_soft": [
+   {
+    "title": "In tomorrow’s markets, what will abide?",
+    "source": "The Business Times",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZFNUSXhUWXJtaGdsQ091eUdiakt3QXJKNE8zcDdKRklqYU5TOEpSU0VlLVlqU0FPMzJuaDBmV1RLRGN1dGI1Mk8yUnpvTnhlY2QteUh0Nm1md0dGSktkWi1uUVprTU1qdnFqS3RVQzJzeDdXRmFWbUd5bzAybzVwWV9tQm9ZeXp4bUMw?oc=5",
+    "published": "2026-12-24T05:00:00Z"
+   }
+  ],
   "th_us_bank": [
    {
     "title": "Top CD rates from major banks Dec. 24, 2026: Chase CDs, Bank of America CDs, Citibank CDs, and more",
@@ -604,16 +605,16 @@
   "th_us_ind": [],
   "th_us_hc": [
    {
-    "title": "HCA Healthcare Inc. stock outperforms competitors on strong trading day",
-    "source": "MarketWatch",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOUnpfZkpqSW5RWkRmVmdYTUpRR0xBUWczazcydTZqSjN2bS15cUR5RGZ2UURpalRWSDhuOUtsSHh6VTVmRThqUWotX2JKWDBUVEcwMTZyc2RiV1A3YjdFWjE3MkhIRmNnbzRqU0gtUTFrZUpNNUpqNWxkOC1nVkRDd05mZkYtVGNvQ2RpVmFYc0lJRUZwUmJPNWt5d2JsbWV5OVpVUHFtdkZYVTd0aEZkbmFHUjE2MEZNSWRiTVoyWWVUX3ZyRk9UX2x0Nmg5cU5aMktGb1prZ05TODlDWElUNVdn?oc=5",
-    "published": "2026-12-24T21:40:00Z"
-   },
-   {
     "title": "UnitedHealth Group Gets Dismissal of Oxygen Equipment Fraud Suit",
     "source": "Bloomberg Government News",
     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPLXR4Q3ZkS0lFYVVmdUp0TUZQVlR6RF9haHZ2djhTTU95d1dsNkRLMUNTeHZaWXRvUUNlcnJzMmVrZ2VpV1NoWlI4d3JaMXB0VVQ0UG1ncEkyaUZVRFd2TC1la1h1U1kxdlJocEhoMnJrTE05S3VjYm5zQUFEU0ZYM2t0M1hWMmJsc0FzZDdHWDZha3p5d1NGUmZLSVBSbkdfN1RnVkFhR2t6Zw?oc=5",
     "published": "2026-12-23T16:25:00Z"
+   },
+   {
+    "title": "HCA Healthcare Inc. stock outperforms competitors on strong trading day",
+    "source": "MarketWatch",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPQVZoQWtfVlVtcDUtR3RVVkJIdjBTMEVVMUZUeVFTaldsTndRMGFpdklEV3dLVW02WFNQTzljVDI2QVhZN3QtckRsUVFfX1hFODFKNnNoTVloVUxjSGp6YU9xZjlUNVk2RUhKOUZrdFR6aGQwOWM2MU9jNkVpVVFqV2dIY0lUenJWVm5uQTZLRFZhWWJZaGk5Z1owaFZqejQ4dVR0ZGdCRFI3b3FWWHU2SGd1UmNfdzN0cUUwdkc4ODZSMjQ4cWJ4R2JOU0VuZi1YMGkwbHVVcERXU0RtYURVV3Vn?oc=5",
+    "published": "2026-12-22T21:38:00Z"
    }
   ],
   "th_us_esg": [
@@ -638,16 +639,16 @@
     "published": "2026-12-24T04:00:38Z"
    },
    {
-    "title": "Faruqi & Faruqi, LLP Urges Alibaba Group Holding Limited (NYSE: BABA) Investors to Seek Counsel Before the January 19, 2027 Lead Plaintiff Deadline in the Securities Class Action",
-    "source": "Morningstar",
-    "url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxQMWVYekxlR1VqN21ZUXdUS3pyVFMtaWg5bE14Rmw3M0loWmJfckJ2dWNvNHJxaURGRDl0UXh4VXRUYkhiekNpVGRtaXl3clotazdoeEVxMGJNMGZEbTF6a2VqZF84Vjc1cmxCMTZTSDNBanNvMXU0eWdEV29wamRPakh2elhlcjhUU1V2Wk5hQUluSS1HNzh1SUJXQVdJbEVOUFl3R1JqYkg2bXJRdS1mV1ljYnJmUmtBaUozd0hYemdnRTBreVpsVG5tTmZ6ZVNFYTY5d1E5WWN0Vi1pRlV3R1M2S19xd3l3UkpHV1Y0Qk8zVHpwYWRpRFV4cnNISHZETjhCcFg5dFJWZDBEUFJ3UjdsN29qbm96dFlnVkk0ZHcwcm1maTd3MTJXMjZBT2lOMGtnRkVlcXJpdHFJNWpVeHRtNHRmN0dtX3pHNm5PTURTQQ?oc=5",
-    "published": "2026-12-23T14:08:00Z"
-   },
-   {
     "title": "Alibaba-backed AI Parkinson’s drug wins US FDA approval for clinical trials",
     "source": "South China Morning Post",
     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQOTlnVGFuQktQaEVEck9rd3FEclpDMkJKTHI4dUF1Q2Jzc3ppbUQ1S0NUZVpDcWJMYXFLYzRRSTVBWkZFWFZEbXFGMjN5ZktvX2FuSEZHb0dxRzFUSmMwV3NYTHpQXzF3MkZnaTNxaWVWSGhsMFRrc25haS0zMXRTbXhtclJYOWhlSFpVekFlQkxyUU5OOS1DT3AycjlWazZPZ09uT19RdWg3N3ZCbG1MamU2bWctaW40eUdHVnN0dmNmMk9sNGdsZm1pVU9maWVS0gHQAUFVX3lxTE84X05KNzVHbWg3X3ZGcFZuaFpyUEx5a0lnc3k0QTRSODNJMGZOUjBISHR1Q3VJeFhDRWQ5SlFnQUdkTFNMeDFYMkpzbTRhZFQwXzk1eVNLU3NJc21aREZtUEpfb05NMlpfN1ltUFM2ZGx0YnpscnhfdklQWkNBdHFzMzAxNWp0Uzh6Vm02X2FTaU9uV1B3dk5ZcW5aY2dOeDd1SHU2UERpQkkyaWcyNnBGRnZnWnJ4SFp1d0lUOTRrNXNxMHMxRzRRTHFzS1Mza00?oc=5",
     "published": "2026-12-23T11:36:14Z"
+   },
+   {
+    "title": "EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
+    "published": "2026-12-23T04:34:53Z"
    }
   ],
   "th_cn_cons": [
@@ -686,16 +687,16 @@
   ],
   "th_in_it": [
    {
+    "title": "AI disruption dents Shiv Nadar, Azim Premji, Narayana Murthy’s fortunes; Nandan Nilekani off Forbes India Rich List",
+    "source": "Livemint",
+    "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQRm5QTGJaMXo4X21EeFBGQmhwa080TWJTY2dlajIyTEdrMThPa3ZUTnRsZHNEZG9yZGcxOExNZDVXSVBrUnEzTEhINXFvZ3EzMUIwLWsxbmZ4VGxPdmdjLWVadW5vZ1lKMUpfZVhHMnBQc0E1aVctZ0VRWHBrZzFTX0Z6aEttdFF0czEzWnoxY2pwU0Zod1V6aENvUTZuQXF5ZXdLcEVQSFhEdnZvV3VJaFpuTmprd3IyMGM4dlhLZkJuRDZJSk11QUVPXzY0VExhUXlaYmhncklwb3c1azNFUkxWaXZZSnFyMXkyaDdTcjFLSG5QcWloMGVNM0xvUEwtZ0HSAYcCQVVfeXFMTUlrbkQtZFBPX3J3LWQ1SnkwSmhfQ2RsRkpmN0FXV2d2emlnNXMzT1I2Wl8tWkhtZFlqd29mSGJmVmw3ZWN1X2VuVFZuSXpVRlc1cTVjbGRSeTdDUEp1alE4MmwyNmotWV9tUENpeTEtMXcwWmgxTHMzOV9zV0RKSThObGJ1LXYxaDFEMTBfbHQwX2xaLUdLVmpSbkFmb3YyaGJ5dm91RDFJTVo2YnB3RjVpci1iSm9TSVlFNzVWdnRrenVHTXh5SUZQY0xQV3E1WnkwdlFjcGZlb2ZhZE1CZ0MyVTNzcUk3bDl6U1dsVzNVTm1ROVdMY3VtRVBfczFuUGRYZWJtODg?oc=5",
+    "published": "2026-12-25T11:49:42Z"
+   },
+   {
     "title": "TCS, TPG step up data centre bet with fresh ₹850 crore investment",
     "source": "Livemint",
     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMjV6RFZxUmVKeHlhNlNSRjJLeHFNaEFkUUQ0MUJhT0FpT2ZqSjBGOXBwdXFRZWpGNEctdEMzNHNtaVpady1IbTRvVC10Y21jaElEdDl1eWRncG84VTdMRzd5Uzc0d21sdnlBdE5IRUxLQ1BVZnJYQS1XMFh4Q3Vja1JST0xHMmF2Y3lKR0xZQTNPMzlMcExxczByd1JacjRIdXJ1ZGE1XzNuaFRsbXdfYURUaThEeldBTTVsenRBbVZmT2VaUkI1SmU1LUdVOUJkREHSAdcBQVVfeXFMT19kb0htZGdERktROXdHRkVHd0pac0pzRldTaEF2aWprbmdMSGxUaTdCMDFrQTBLbzNmd0xuWkRndTFKOFR1NEZjSmZfMWJWRnJfdjRLUHVNNzFhU1BudnJ5UzRLc2hETHg1SHZOeXExaF9ubWVySnZid2tNdjFNaTZ5c2Z5RHhyV2FJbGpkdmVWNDZIZTQ4cWZaTl9LQmI5NXUzQXluWWY5d0RPWGJacEFWRXlzc0ZzYzFWcTRhRV8yZXJZYlFnNkh6cmRfaHdGUDZ2R2FNUWM?oc=5",
     "published": "2026-12-25T08:10:04Z"
-   },
-   {
-    "title": "LIVE | Infosys Q2 results: Profit, revenue, guidance and management commentary",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1CV3pBTnRSVVNPWjY0clFFYmlTR0xwUTZQRDdueF9zc0RRZVlHSTNiUW53TUVfMkVEdHNaVjJHdHdCNVBpaldfVUJKSnJaZl94OGN1U1d3d0s2ZzEwTndzT3VR?oc=5",
-    "published": "2026-12-24T17:52:35Z"
    },
    {
     "title": "Nandan Nilekani To Lead Infosys Out Of Troubled Times: Mazumdar-Shaw",
@@ -757,6 +758,12 @@
    }
   ],
   "th_in_pharma": [
+   {
+    "title": "Pharma mutual funds performance: SBI Healthcare, HDFC Pharma, Nippon India Pharma and more | Returns comparison",
+    "source": "Livemint",
+    "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQMUhoMlp3dkdWbUpoZUtxOEl4Ymdzb2pxUGFNLWZnMFMzMzJyUFdqWENlZG8zTUNRNmFZRTNiYWt6VHhkMGM1TklmWWlEMWxmWUJiUFlOQlRGb0ZMRi1nMFc3N3dWbEQzZXVEcUFEX3hPd3YwVzdydXY4VU1CVEpWWmhGLVpFZks3RlZpTUhqNmF4Vl9VT2xLdUZtVnJtQ3lKVC1oRFBhWUhFWkNDN29jZi1pYWl2aklQbk1QTGVnRDR6TkoxSjJVZTl6LU5kV1VNajcyNDltaVZDNXhsM1Bkdlhha05DSWlYT3l5OFRxWndrRjdVMDdUd3ZuWTRpTk9LRFhPaNIBigJBVV95cUxNdjZkdU4tS2J1bl9zRDRGSjNXNUFsZzlDNVVYdEVfQnV1SjZhTW81RzdXWFhEZDNrNUJpanVtRDJ2NHFUOVV6UkcwTC1aaWVReTBJLUF1UGt5QkpWU2t0Y0lfNHdyblFmYzlKVHdKZ2JzMi1EenB4YUphX3I4QzRQVldsU2FQcXZPN3R1UlFYOEwwSUpoWDlwNzd3RVQzQ2ZRQ05YM1B0MnNHRWdUekFfeGgyRWJhMGVSaFVpNFRPZE13UmZIUjBEa3ZqMlF3TnRJbWgtcERDbkRRdVU4VFhUV2hMNDFGc2JFejY2aFFhd3FQa0NMOUFORTR3d2k1UEdpYURTaWpSanFhZw?oc=5",
+    "published": "2026-12-25T12:33:31Z"
+   },
    {
     "title": "Dividend kings: Coal India, NMDC, NALCO or Hindustan Zinc - which metal and mining stock paid the most in 2026?",
     "source": "Livemint",
@@ -946,6 +953,6 @@
    }
   ]
  },
- "updated": "2026-12-25T12:13:52Z",
+ "updated": "2026-12-25T14:23:34Z",
  "source": "Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)"
 }
