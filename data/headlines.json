@@ -2,6 +2,12 @@
  "items": {
   "spx": [
    {
+    "title": "Asian Stocks Mixed as Trump Expresses Skepticism on Chip Restrictions",
+    "source": "WSJ",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOejU1MXQ3Zk0xNS1mdkFMYWw2QzMxMk80bFJaQVRzZFBYRGMxbHpCZ2NLN3I3VGVhS3o0NW56ZkRSTDFXRm9yYS1IVXpHTEEzUGZMdFNYQzhUS0JiNzJwQkM2bnlLNUlGLVk0OXRmVUNJZVZTajRTYWtGMTFfZjg5ekpXR0NPUVZKU2JvV0drWnRzQWh6ek5mNXZnRE5MZV8wYTFuTkRUQXZLRkZxMmM1MXl6QQ?oc=5",
+    "published": "2026-12-25T19:15:16Z"
+   },
+   {
     "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3ZJV0FWVFd5VzAtN3EtRV8tTllKZkNSTmF5OHFMbkp4eVc5bUJLNGhLTWlzNVh1UXNXbUZsM0R3VEd2NTZ1SlNtMlZZN0FsNi11M2JyZjJoT21sZ1F0OXJTSVJ3MDE3MFd6S09fczFXa0c3dGxVeEN0bjhhYTQ2dUItczU3a0FvTUlJckFSR09GRUFIZ3J3Q2dhRk9xU1VKZnJWRjlETENIbzBCYXZlR2JPbw?oc=5",
@@ -11,19 +17,13 @@
     "title": "U.S. Stocks Climb as Santa Rally Window Opens",
     "source": "WSJ",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOV2QyUHlIaTRfdUYzNWFSWXEzRXFHZXdaM0I3eXZVMm9wNTFydVhMdWdKb3dKYU9VQjRfLWhzM2dQb3pWUGs0OC1FTGF2S2NxZTl3dFh0OGZuMlJiUzN3aldsVGtreHd5VU1aYWxMeW1vMWROZlMwQmNTSUtvblg5d0RmMWtOTXNJMVdTXzZhQURPUQ?oc=5",
-    "published": "2026-12-24T18:42:00Z"
+    "published": "2026-12-24T18:42:43Z"
    },
    {
     "title": "S&P 500 Eyes Back-to-Back Weekly Gains After China Truce Extends",
     "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2JoYUxrNGZQc01mSjZYdHJidlJPbDh6VkZ2UXVLczNVWnNGX2gxZDEtRVV1aGhnaDVpSUo5LVZVTDJsNWZxUUd3U09Eenl5c2JsR0tRcDBpdkt3QjNfSkFiNVBHakRobUo2N21FaWR0eUhpT1QyeG1EVlR5SWk4TlZIa3hrNXBCVjFYLUF2dTc5emtXV0tSbGhTVjVwU0FhUEVKWlljZ3I5Wl9NLWZzdkV3YUJSdw?oc=5",
     "published": "2026-12-24T18:35:32Z"
-   },
-   {
-    "title": "S&P 500 Year-End Rally: Why ‘Normal’ Is Good News for Stocks",
-    "source": "Barron's",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRktMWFlWOGNUMTd3RndFZkVPVmpBeGhtUHFHUlA4ZEV4YUxzd3hNUmo5UHhOcHRjLWtoSHRfQXJSektNaHhCeEx3aDAwYmFiYkE4SWZrY0JLRDFyM2VaNmpwZTVIM1lfVVExZTRuejYwVkt6U3RCangydTBqRXpveXlDdEJfNWFPOTU2eWJ4WktodUVfVWNSdg?oc=5",
-    "published": "2026-12-24T18:26:00Z"
    }
   ],
   "csi": [
@@ -312,7 +312,7 @@
    {
     "title": "Japan bond yields steady as government plans unchanged debt issuance",
     "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNS2hUSkp0VzJ1OTcyNGdrQXJFNFhLS3dsYWhJQnZKUndZODVDbEVrdmNEZjQzQXFHdk9jSjRaZllSdXVTN2NOcEVlT0ZyWldYX0E0LVowMXJGNEtuYVg3c1llYjl3RGdXN1BPMXdPc001UF90a2VPSkR1Ujl6VmZIdTUtbDN1TjYzSDd5X084aWhhY1RLZDNUZW0wMl9XSFBYd2NmZ3VxMlgwdmpIRkVFTml4UExxYVdneFB1dUZ5a1Y3eGJjMjhBX1QyZFZ6dXJxU2FOb0hqeVJtY0pFYXhxZW94SUQyY1M5THfSAeMBQVVfeXFMTUMxY1dfblRUVHAtbmlhdk1URzJTNHFTNnpvSTlNdmQ4ejM1dzRhRy1oODBISzJGdndjZE9OV2psMjA4UjRmNVJCTXNEYWh4WFNYX3ZCLUpHVEZEREl0Qm90Y1JsMlAwM2NEak94SmU4WHJEQnBUUFVENE9lR2dOY2VVUE9VZjBqUEZRTWhoc0d1TVFTWjBlWHFwVlhEMHFYUU1LU01BbkFvUWY1NEllM1lpaHhxbXJZYWRpeHpjMDhaWmZjbVBDTmVaM3RnR0Rsd3MtWFRwVGRTc244TEdGVXl2U2c?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPdFQtUGliSGdoRWRDV2N2T2wxcGdlQ2dZUXd3cFdzdjYxblRBRlU5R3ZLREtSSnFTYUdQSEdLNy1XM3hVcTlDSy05djZYbVQ1VmlxQ245OE43a1VxRG9HLTFGOGxrRy1WV2RUNDUwbTFET0o4Q1EzMFBzR21lQmtzcjlNc2Qxcl9pVFpyNkJNSTJxeDBPTURNYXdsdTlVcV9BUEtKNlM4T05xRlZ4Tkc5bVp2T3J3RC12Rk5ZcHNkRHlGbVk3T0JvcEFxNlp4djdaSE11MnVhZ0FsZURaWlHSAeMBQVVfeXFMTUMxY1dfblRUVHAtbmlhdk1URzJTNHFTNnpvSTlNdmQ4ejM1dzRhRy1oODBISzJGdndjZE9OV2psMjA4UjRmNVJCTXNEYWh4WFNYX3ZCLUpHVEZEREl0Qm90Y1JsMlAwM2NEak94SmU4WHJEQnBUUFVENE9lR2dOY2VVUE9VZjBqUEZRTWhoc0d1TVFTWjBlWHFwVlhEMHFYUU1LU01BbkFvUWY1NEllM1lpaHhxbXJZYWRpeHpjMDhaWmZjbVBDTmVaM3RnR0Rsd3MtWFRwVGRTc244TEdGVXl2U2c?oc=5",
     "published": "2026-12-24T05:37:38Z"
    },
    {
@@ -496,10 +496,10 @@
   ],
   "th_us_semis": [
    {
-    "title": "U.S. Chip Crackdown Could Buy Time in the A.I. Race With China",
-    "source": "The New York Times",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUGJCNFBQbEc2YXJLREJTMVpRLUxLQXJBOU5EWjlPN2RaVG9vYUxwbmp5ZTh4bk9jX3NHbDNvdk1LcnRod0VaTF9qMmVjRjM0VXhmSGNLeHBXcXY3S3hXRHNsOTd0dmh3N3F3cS1rbjRLWExvR2xmNWE1anRFc0pERWtrczZfdFlN?oc=5",
-    "published": "2026-12-25T15:49:03Z"
+    "title": "‘Not very good chips’: Trump responds to reports of Nvidia chips used for Iran drones | CNN Politics",
+    "source": "CNN",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9jTkF3RlB2aE5nS0tKdldnSk1rYmFLTVliOXBIQUVBQlduby03aGZFNU5ObzlkQUF2YnRmQVR3WS1MbE9pVXhnTnNmM09ObmtacTFXRmFDa3QzYXg3QVA1NThDUWRWUUs5OHJheVN2dVh5YXROWEwyN2x6LXd6VG8?oc=5",
+    "published": "2026-12-25T01:52:00Z"
    },
    {
     "title": "Chip stocks are way oversold, says Yorkville Ives' Dan Ives",
@@ -508,16 +508,16 @@
     "published": "2026-12-24T18:59:00Z"
    },
    {
-    "title": "Nvidia, Anthropic, MSTR, Coinbase, Generac, and More Stocks That Explain Today’s Market",
-    "source": "Barron's",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSXo3VkE3a2tPQ18yYWFVNnc2TnlleUNlOGVvZXNvUW9sVVFUeHBOWmRJb2Zwbkh2QXgwSGMzTDZUME9aRkFBWGFOc3NhQnR2Z3FHOVR5Uy1qc01xSkJ4VVIzLVBJV0l1MERYeWk1djBwWUlKSk9mc1N5TFBRbTRrUElMdUg3TC1kSmdZVWVDelJpQkRyXzJUZl91d1FIWXZzRmJqSVpJT3dhQ01GcExibWZPbXU?oc=5",
-    "published": "2026-12-24T18:31:00Z"
-   },
-   {
     "title": "Singapore to charge Megaspeed, cloud firm at centre of Nvidia chip-smuggling scandal",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbjZaT19aUWotZWlvS2QtUlNGamt5YVJsWkpHUUE2T3RUY3ZuNUVlcXhRSURFNkhqNXBVeVYtUzBSUFc0Uk5HaUticm5jbVpwOTF1bkZXd0FuRFJDTC1kWkFWNTAwa0JRN0JoREQ2eFZ3SGZ4a2ZZMW5hcGFRbHRjX3FXZElmX0NIN1dEZncwUmZrTzAzUFJYV2ZobnM1Qmo3SDVlX0s1eWctX25TcHZrTmR3?oc=5",
     "published": "2026-12-24T17:06:54Z"
+   },
+   {
+    "title": "4 Reasons Nvidia’s Biggest Fan on Wall Street Cut His Stock Target",
+    "source": "Barron's",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5EdnBVVEs0bVZzODFfZm5MNy1wQldVTjJBVGtOR3Q4TnlldWdEUFNlZVJ2QVR1QkV3SklpWHNHNkg2cm0yYlVfNXVkelhqOGU3QU9aczBaUjBKbWgwQjhlTXgtTUcwS0o2empsWnJ0dzRVdEFMUzN0UzRVZw?oc=5",
+    "published": "2026-12-24T15:07:00Z"
    }
   ],
   "th_us_tech": [
@@ -550,7 +550,7 @@
   ],
   "th_us_bank": [
    {
-    "title": "Top CD rates from major banks on December 24, 2026: Chase CDs, Bank of America CDs, Citibank CDs, and more",
+    "title": "Top CD rates from major banks Dec. 24, 2026: Chase CDs, Bank of America CDs, Citibank CDs, and more",
     "source": "Fortune",
     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8wSXZtVzdLcFF3QVRSd0NBLTBBdWVQMVoxaEtZQ1J2ZHREV0lGLW9rSjBzZFJidXhjZzRlV0NNb3BMWWFad1lRWEZVZFQ1cFlFUlNUbE1kZTdMV1JrS2RZV1ZHeW5KR2FuNGgw?oc=5",
     "published": "2026-12-24T17:42:10Z"
@@ -611,16 +611,16 @@
   "th_us_ind": [],
   "th_us_hc": [
    {
+    "title": "HCA Healthcare Inc. stock outperforms competitors on strong trading day",
+    "source": "MarketWatch",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOUnpfZkpqSW5RWkRmVmdYTUpRR0xBUWczazcydTZqSjN2bS15cUR5RGZ2UURpalRWSDhuOUtsSHh6VTVmRThqUWotX2JKWDBUVEcwMTZyc2RiV1A3YjdFWjE3MkhIRmNnbzRqU0gtUTFrZUpNNUpqNWxkOC1nVkRDd05mZkYtVGNvQ2RpVmFYc0lJRUZwUmJPNWt5d2JsbWV5OVpVUHFtdkZYVTd0aEZkbmFHUjE2MEZNSWRiTVoyWWVUX3ZyRk9UX2x0Nmg5cU5aMktGb1prZ05TODlDWElUNVdn?oc=5",
+    "published": "2026-12-24T21:40:00Z"
+   },
+   {
     "title": "UnitedHealth Group Gets Dismissal of Oxygen Equipment Fraud Suit",
     "source": "Bloomberg Government News",
     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPLXR4Q3ZkS0lFYVVmdUp0TUZQVlR6RF9haHZ2djhTTU95d1dsNkRLMUNTeHZaWXRvUUNlcnJzMmVrZ2VpV1NoWlI4d3JaMXB0VVQ0UG1ncEkyaUZVRFd2TC1la1h1U1kxdlJocEhoMnJrTE05S3VjYm5zQUFEU0ZYM2t0M1hWMmJsc0FzZDdHWDZha3p5d1NGUmZLSVBSbkdfN1RnVkFhR2t6Zw?oc=5",
     "published": "2026-12-23T16:25:00Z"
-   },
-   {
-    "title": "HCA Healthcare Inc. stock outperforms competitors on strong trading day",
-    "source": "MarketWatch",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPQVZoQWtfVlVtcDUtR3RVVkJIdjBTMEVVMUZUeVFTaldsTndRMGFpdklEV3dLVW02WFNQTzljVDI2QVhZN3QtckRsUVFfX1hFODFKNnNoTVloVUxjSGp6YU9xZjlUNVk2RUhKOUZrdFR6aGQwOWM2MU9jNkVpVVFqV2dIY0lUenJWVm5uQTZLRFZhWWJZaGk5Z1owaFZqejQ4dVR0ZGdCRFI3b3FWWHU2SGd1UmNfdzN0cUUwdkc4ODZSMjQ4cWJ4R2JOU0VuZi1YMGkwbHVVcERXU0RtYURVV3Vn?oc=5",
-    "published": "2026-12-22T21:38:00Z"
    }
   ],
   "th_us_esg": [
@@ -729,6 +729,12 @@
     "source": "The Economic Times",
     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA3d2lVaXhrUEVEcWhmZUdIdmlsT2NqNDNGZEZSc3o5TlFrVEt6QnBqSWdVRGptOGlKVlprd182R1ZSMEYzMzhQTHNsaGJTb1RKYXk2R3U5YW9zdHQyd1pXUmxCa2hUbktpZjJORkYxcXc?oc=5",
     "published": "2026-12-24T08:00:00Z"
+   },
+   {
+    "title": "HGS (India) Nine Monthly Results, Nine Monthly Earnings for HGS (India)",
+    "source": "The Economic Times",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBlOTVwbGp3NlVONS1xcmRDd2gwTThKa3kyMWFXaGRBRWJiSUFCZkszSzY1UmVsSjY2VXAyRHFfRVBpRmZvejFvbEg3aVNKWXduN3JlanZEZ3AwYk9wVXV6eGRkdGJBMnRBMkhlVFdyWE1wYVdzTnZWOTRuQkE2QQ?oc=5",
+    "published": "2026-12-24T03:02:54Z"
    },
    {
     "title": "Nifty Bank Live | NSE Nifty Bank Index Today - S&P CNX Nifty Bank",
@@ -959,6 +965,6 @@
    }
   ]
  },
- "updated": "2026-12-25T18:09:54Z",
+ "updated": "2026-12-25T20:13:43Z",
  "source": "Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)"
 }
