@@ -145,7 +145,8 @@
    "base_1y_date": "2025-12-23",
    "source": "ECB yield curve (AAA-rated, spot)",
    "url": "https://data.ecb.europa.eu/data/datasets/YC",
-   "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself"
+   "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself",
+   "stale": true
   },
   {
    "key": "eu10",
@@ -166,7 +167,8 @@
    "base_1y_date": "2025-12-23",
    "source": "ECB yield curve (AAA-rated, spot)",
    "url": "https://data.ecb.europa.eu/data/datasets/YC",
-   "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself"
+   "note": "ECB fitted curve for AAA euro govts (Bunds dominate); not the Bund benchmark itself",
+   "stale": true
   },
   {
    "key": "gilt5",
@@ -215,18 +217,18 @@
    "order": 11,
    "market": "Japan JGB",
    "tenor": "2Y",
-   "yld": 1.883,
-   "as_of": "2026-12-23",
-   "base_1w": 1.822,
-   "base_1w_date": "2026-12-16",
-   "base_1m": 1.826,
-   "base_1m_date": "2026-11-20",
-   "base_3m": 1.849,
-   "base_3m_date": "2026-09-18",
-   "base_6m": 1.426,
-   "base_6m_date": "2026-06-23",
+   "yld": 1.892,
+   "as_of": "2026-12-24",
+   "base_1w": 1.865,
+   "base_1w_date": "2026-12-17",
+   "base_1m": 1.783,
+   "base_1m_date": "2026-11-24",
+   "base_3m": 1.912,
+   "base_3m_date": "2026-09-24",
+   "base_6m": 1.432,
+   "base_6m_date": "2026-06-24",
    "base_1y": 1.111,
-   "base_1y_date": "2025-12-23",
+   "base_1y_date": "2025-12-24",
    "source": "Japan Ministry of Finance (JGB curve)",
    "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
    "note": ""
@@ -237,21 +239,21 @@
    "market": "Japan JGB",
    "tenor": "10Y",
    "yld": 2.774,
-   "as_of": "2026-12-23",
-   "base_1w": 2.614,
-   "base_1w_date": "2026-12-16",
-   "base_1m": 2.838,
-   "base_1m_date": "2026-11-20",
-   "base_3m": 2.981,
-   "base_3m_date": "2026-09-18",
-   "base_6m": 2.683,
-   "base_6m_date": "2026-06-23",
-   "base_1y": 2.039,
-   "base_1y_date": "2025-12-23",
+   "as_of": "2026-12-24",
+   "base_1w": 2.701,
+   "base_1w_date": "2026-12-17",
+   "base_1m": 2.781,
+   "base_1m_date": "2026-11-24",
+   "base_3m": 3.073,
+   "base_3m_date": "2026-09-24",
+   "base_6m": 2.674,
+   "base_6m_date": "2026-06-24",
+   "base_1y": 2.044,
+   "base_1y_date": "2025-12-24",
    "source": "Japan Ministry of Finance (JGB curve)",
    "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
    "note": ""
   }
  ],
- "updated": "2026-12-24T23:40:56Z"
+ "updated": "2026-12-25T01:00:34Z"
 }
