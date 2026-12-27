@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-27T08:55:00Z",
+ "run_at": "2026-12-27T09:51:42Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Tencent sh000300 close 3902.84 on 2026-12-25"
+   "detail": "Eastmoney 000300 close 3902.84 on 2026-12-25"
   },
   "index:hsi": {
    "ok": true,
@@ -290,8 +290,5 @@
    "detail": "kept headlines from 2026-12-27T08:01:53Z (news is searched every 2 hours)"
   }
  },
- "notes": [
-  "CSI 300 from Tencent quotes (Eastmoney unavailable)"
- ],
  "failed": []
 }
