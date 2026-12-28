@@ -75,7 +75,7 @@
    "group": "United States",
    "feed": "IGV",
    "as_of": "2026-12-28",
-   "close": 104.31,
+   "close": 104.21,
    "base_1d": 104.87,
    "base_1d_date": "2026-12-24",
    "base_1w": 104.61,
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-28T21:15:09Z"
+ "updated": "2026-12-28T22:15:40Z"
 }
