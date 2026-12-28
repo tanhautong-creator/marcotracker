@@ -1,9 +1,9 @@
 {
- "run_at": "2026-12-28T20:14:37Z",
+ "run_at": "2026-12-28T21:15:09Z",
  "sources": {
   "index:spx": {
    "ok": true,
-   "detail": "Yahoo ^GSPC close 7430.93 on 2026-12-24"
+   "detail": "Yahoo ^GSPC close 7418.97 on 2026-12-28"
   },
   "index:csi": {
    "ok": true,
@@ -43,51 +43,51 @@
   },
   "index:eem": {
    "ok": true,
-   "detail": "Yahoo EEM close 57.11 on 2026-12-24"
+   "detail": "Yahoo EEM close 56.77 on 2026-12-28"
   },
   "theme:us_semis": {
    "ok": true,
-   "detail": "^SOX 9743.25 on 2026-12-24"
+   "detail": "^SOX 9825.07 on 2026-12-28"
   },
   "theme:us_tech": {
    "ok": true,
-   "detail": "^NDX 28003.51 on 2026-12-24"
+   "detail": "^NDX 27924.63 on 2026-12-28"
   },
   "theme:us_soft": {
    "ok": true,
-   "detail": "IGV 104.87 on 2026-12-24"
+   "detail": "IGV 104.31 on 2026-12-28"
   },
   "theme:us_bank": {
    "ok": true,
-   "detail": "^BKX 155.59 on 2026-12-24"
+   "detail": "^BKX 155.27 on 2026-12-28"
   },
   "theme:us_disc": {
    "ok": true,
-   "detail": "XLY 119.01 on 2026-12-24"
+   "detail": "XLY 118.51 on 2026-12-28"
   },
   "theme:us_stap": {
    "ok": true,
-   "detail": "XLP 89.01 on 2026-12-24"
+   "detail": "XLP 89.29 on 2026-12-28"
   },
   "theme:us_ind": {
    "ok": true,
-   "detail": "XLI 169.66 on 2026-12-24"
+   "detail": "XLI 169.66 on 2026-12-28"
   },
   "theme:us_hc": {
    "ok": true,
-   "detail": "IHF 56.64 on 2026-12-24"
+   "detail": "IHF 56.83 on 2026-12-28"
   },
   "theme:us_esg": {
    "ok": true,
-   "detail": "ESGU 161.99 on 2026-12-24"
+   "detail": "ESGU 161.67 on 2026-12-28"
   },
   "theme:cn_tech": {
    "ok": true,
-   "detail": "KWEB 22.57 on 2026-12-24"
+   "detail": "KWEB 22.04 on 2026-12-28"
   },
   "theme:cn_cons": {
    "ok": true,
-   "detail": "CHIQ 15.94 on 2026-12-24"
+   "detail": "CHIQ 15.7 on 2026-12-28"
   },
   "theme:cn_bank": {
    "ok": true,
@@ -131,11 +131,11 @@
   },
   "theme:asean": {
    "ok": true,
-   "detail": "ASEA 18.29 on 2026-12-24"
+   "detail": "ASEA 18.29 on 2026-12-28"
   },
   "theme:eu_bank": {
    "ok": true,
-   "detail": "EUFN 37.08 on 2026-12-24"
+   "detail": "EUFN 36.83 on 2026-12-28"
   },
   "theme:eu_lux": {
    "ok": true,
@@ -143,11 +143,11 @@
   },
   "theme:eu_def": {
    "ok": true,
-   "detail": "EUAD 42.54 on 2026-12-24"
+   "detail": "EUAD 42.23 on 2026-12-28"
   },
   "theme:gl_clean": {
    "ok": true,
-   "detail": "ICLN 14.95 on 2026-12-24"
+   "detail": "ICLN 14.92 on 2026-12-28"
   },
   "yield:ust3m": {
    "ok": true,
