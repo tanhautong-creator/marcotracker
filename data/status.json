@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-27T23:44:06Z",
+ "run_at": "2026-12-28T01:07:44Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -111,23 +111,23 @@
   },
   "theme:jp_ai": {
    "ok": true,
-   "detail": "8035.T + 6857.T + 6146.T + 9984.T 193.18 on 2026-12-25"
+   "detail": "8035.T + 6857.T + 6146.T + 9984.T 188.85 on 2026-12-25"
   },
   "theme:jp_bank": {
    "ok": true,
-   "detail": "8306.T + 8316.T + 8411.T 174.17 on 2026-12-25"
+   "detail": "8306.T + 8316.T + 8411.T 171.41 on 2026-12-25"
   },
   "theme:kr_chips": {
    "ok": true,
-   "detail": "005930.KS + 000660.KS 518.4 on 2026-12-24"
+   "detail": "005930.KS + 000660.KS 511.35 on 2026-12-24"
   },
   "theme:tw_ai": {
    "ok": true,
-   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 167.37 on 2026-12-24"
+   "detail": "2330.TW + 2317.TW + 2454.TW + 2382.TW 166.61 on 2026-12-24"
   },
   "theme:sg_bank": {
    "ok": true,
-   "detail": "D05.SI + O39.SI + U11.SI 128.09 on 2026-12-24"
+   "detail": "D05.SI + O39.SI + U11.SI 127.39 on 2026-12-24"
   },
   "theme:asean": {
    "ok": true,
@@ -174,8 +174,8 @@
    "detail": "2.86 on 2026-12-22"
   },
   "yield:eu2": {
-   "ok": true,
-   "detail": "3.027 on 2026-12-23"
+   "ok": false,
+   "detail": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?startPeriod=2025-10-24&format=csvdata: The read operation timed out"
   },
   "yield:eu10": {
    "ok": true,
@@ -191,11 +191,11 @@
   },
   "yield:jgb2": {
    "ok": true,
-   "detail": "1.892 on 2026-12-24"
+   "detail": "1.892 on 2026-12-25"
   },
   "yield:jgb10": {
    "ok": true,
-   "detail": "2.774 on 2026-12-24"
+   "detail": "2.765 on 2026-12-25"
   },
   "spread:hy": {
    "ok": true,
@@ -285,198 +285,12 @@
    "ok": true,
    "detail": "148 points"
   },
-  "news:spx": {
+  "news": {
    "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:csi": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:hsi": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:kospi": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:nifty": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:sxxp": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:sx5e": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:dax": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:ftse": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:cac": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:eem": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:rates": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:credit": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:bonds": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:cb_fed": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:cb_ecb": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:cb_boe": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_boj": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:cb_pboc": {
-   "ok": true,
-   "detail": "0 headlines"
-  },
-  "news:cb_rbi": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:cb_bok": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:cb_mas": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_semis": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_tech": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_soft": {
-   "ok": true,
-   "detail": "1 headlines"
-  },
-  "news:th_us_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_disc": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_us_stap": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:th_us_ind": {
-   "ok": true,
-   "detail": "0 headlines"
-  },
-  "news:th_us_hc": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:th_us_esg": {
-   "ok": true,
-   "detail": "0 headlines"
-  },
-  "news:th_cn_tech": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:th_cn_cons": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:th_cn_bank": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:th_in_it": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_in_bank": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:th_in_cons": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:th_in_pharma": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:th_jp_ai": {
-   "ok": true,
-   "detail": "3 headlines"
-  },
-  "news:th_jp_bank": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_kr_chips": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_tw_ai": {
-   "ok": true,
-   "detail": "0 headlines"
-  },
-  "news:th_sg_bank": {
-   "ok": true,
-   "detail": "2 headlines"
-  },
-  "news:th_asean": {
-   "ok": true,
-   "detail": "0 headlines"
-  },
-  "news:th_eu_bank": {
-   "ok": true,
-   "detail": "1 headlines"
-  },
-  "news:th_eu_lux": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_eu_def": {
-   "ok": true,
-   "detail": "4 headlines"
-  },
-  "news:th_gl_clean": {
-   "ok": true,
-   "detail": "4 headlines"
+   "detail": "kept headlines from 2026-12-27T23:44:06Z (news is searched every 2 hours)"
   }
  },
- "failed": []
+ "failed": [
+  "yield:eu2"
+ ]
 }

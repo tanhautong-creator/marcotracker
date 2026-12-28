@@ -566,20 +566,20 @@
    "group": "Japan",
    "feed": "8035.T + 6857.T + 6146.T + 9984.T",
    "as_of": "2026-12-25",
-   "close": 193.18,
-   "base_1d": 196.51,
+   "close": 188.85,
+   "base_1d": 192.1,
    "base_1d_date": "2026-12-24",
-   "base_1w": 201.9,
+   "base_1w": 197.4,
    "base_1w_date": "2026-12-18",
-   "base_1m": 161.61,
+   "base_1m": 158.09,
    "base_1m_date": "2026-11-25",
-   "base_3m": 255.28,
+   "base_3m": 249.52,
    "base_3m_date": "2026-09-25",
-   "base_6m": 310.08,
+   "base_6m": 303.25,
    "base_6m_date": "2026-06-25",
-   "base_ytd": 168.69,
+   "base_ytd": 164.93,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 167.99,
+   "base_1y": 164.24,
    "base_1y_date": "2025-12-25",
    "name": "Japan Chips & AI",
    "region": "Japan",
@@ -597,25 +597,25 @@
      "sym": "8035.T",
      "close": 8022.0,
      "date": "2026-12-25",
-     "base": 4740.0
+     "base": 4837.0
     },
     {
      "sym": "6857.T",
      "close": 26625.0,
      "date": "2026-12-25",
-     "base": 8985.0
+     "base": 9198.0
     },
     {
      "sym": "6146.T",
      "close": 45630.0,
      "date": "2026-12-25",
-     "base": 42200.0
+     "base": 42730.0
     },
     {
      "sym": "9984.T",
      "close": 4439.0,
      "date": "2026-12-25",
-     "base": 2230.25
+     "base": 2296.25
     }
    ]
   },
@@ -628,20 +628,20 @@
    "group": "Japan",
    "feed": "8306.T + 8316.T + 8411.T",
    "as_of": "2026-12-25",
-   "close": 174.17,
-   "base_1d": 175.73,
+   "close": 171.41,
+   "base_1d": 172.94,
    "base_1d_date": "2026-12-24",
-   "base_1w": 171.48,
+   "base_1w": 168.76,
    "base_1w_date": "2026-12-18",
-   "base_1m": 176.06,
+   "base_1m": 173.25,
    "base_1m_date": "2026-11-25",
-   "base_3m": 205.87,
+   "base_3m": 202.58,
    "base_3m_date": "2026-09-25",
-   "base_6m": 183.93,
+   "base_6m": 181.01,
    "base_6m_date": "2026-06-25",
-   "base_ytd": 140.96,
+   "base_ytd": 138.72,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 141.2,
+   "base_1y": 138.95,
    "base_1y_date": "2025-12-25",
    "name": "Japan Megabanks",
    "region": "Japan",
@@ -658,19 +658,19 @@
      "sym": "8306.T",
      "close": 3040.0,
      "date": "2026-12-25",
-     "base": 1800.0
+     "base": 1846.0
     },
     {
      "sym": "8316.T",
      "close": 2945.0,
      "date": "2026-12-25",
-     "base": 1860.5
+     "base": 1882.0
     },
     {
      "sym": "8411.T",
      "close": 7477.0,
      "date": "2026-12-25",
-     "base": 3828.0
+     "base": 3873.0
     }
    ]
   },
@@ -683,20 +683,20 @@
    "group": "Korea & Taiwan",
    "feed": "005930.KS + 000660.KS",
    "as_of": "2026-12-24",
-   "close": 518.4,
-   "base_1d": 515.43,
+   "close": 511.35,
+   "base_1d": 508.34,
    "base_1d_date": "2026-12-23",
-   "base_1w": 527.73,
+   "base_1w": 520.16,
    "base_1w_date": "2026-12-17",
-   "base_1m": 517.7,
+   "base_1m": 510.96,
    "base_1m_date": "2026-11-24",
-   "base_3m": 814.93,
+   "base_3m": 803.69,
    "base_3m_date": "2026-09-23",
-   "base_6m": 1090.7,
+   "base_6m": 1073.61,
    "base_6m_date": "2026-06-24",
-   "base_ytd": 303.38,
+   "base_ytd": 299.86,
    "base_ytd_date": "2025-12-30",
-   "base_1y": 276.59,
+   "base_1y": 273.48,
    "base_1y_date": "2025-12-24",
    "name": "Korea AI Memory",
    "region": "Korea & Taiwan",
@@ -712,13 +712,13 @@
      "sym": "005930.KS",
      "close": 183700.0,
      "date": "2026-12-24",
-     "base": 54400.0
+     "base": 53200.0
     },
     {
      "sym": "000660.KS",
      "close": 1178000.0,
      "date": "2026-12-24",
-     "base": 168500.0
+     "base": 173900.0
     }
    ]
   },
@@ -731,20 +731,20 @@
    "group": "Korea & Taiwan",
    "feed": "2330.TW + 2317.TW + 2454.TW + 2382.TW",
    "as_of": "2026-12-24",
-   "close": 167.37,
-   "base_1d": 164.71,
+   "close": 166.61,
+   "base_1d": 163.95,
    "base_1d_date": "2026-12-23",
-   "base_1w": 164.96,
+   "base_1w": 164.16,
    "base_1w_date": "2026-12-17",
-   "base_1m": 178.48,
+   "base_1m": 177.58,
    "base_1m_date": "2026-11-24",
-   "base_3m": 214.17,
+   "base_3m": 213.05,
    "base_3m_date": "2026-09-24",
-   "base_6m": 198.03,
+   "base_6m": 197.14,
    "base_6m_date": "2026-06-24",
-   "base_ytd": 115.76,
+   "base_ytd": 115.49,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 112.03,
+   "base_1y": 111.77,
    "base_1y_date": "2025-12-24",
    "name": "Taiwan AI Supply Chain",
    "region": "Korea & Taiwan",
@@ -762,25 +762,25 @@
      "sym": "2330.TW",
      "close": 2120.0,
      "date": "2026-12-24",
-     "base": 1080.0
+     "base": 1090.0
     },
     {
      "sym": "2317.TW",
      "close": 225.0,
      "date": "2026-12-24",
-     "base": 185.5
+     "base": 185.0
     },
     {
      "sym": "2454.TW",
      "close": 3515.0,
      "date": "2026-12-24",
-     "base": 1405.0
+     "base": 1420.0
     },
     {
      "sym": "2382.TW",
      "close": 296.0,
      "date": "2026-12-24",
-     "base": 291.0
+     "base": 288.0
     }
    ]
   },
@@ -793,20 +793,20 @@
    "group": "ASEAN",
    "feed": "D05.SI + O39.SI + U11.SI",
    "as_of": "2026-12-24",
-   "close": 128.09,
-   "base_1d": 127.58,
+   "close": 127.39,
+   "base_1d": 126.88,
    "base_1d_date": "2026-12-23",
-   "base_1w": 124.7,
+   "base_1w": 124.02,
    "base_1w_date": "2026-12-17",
-   "base_1m": 136.58,
+   "base_1m": 135.83,
    "base_1m_date": "2026-11-24",
-   "base_3m": 161.8,
+   "base_3m": 160.91,
    "base_3m_date": "2026-09-24",
-   "base_6m": 137.46,
+   "base_6m": 136.72,
    "base_6m_date": "2026-06-24",
-   "base_ytd": 115.04,
+   "base_ytd": 114.43,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 115.01,
+   "base_1y": 114.39,
    "base_1y_date": "2025-12-24",
    "name": "Singapore Banks",
    "region": "ASEAN",
@@ -823,19 +823,19 @@
      "sym": "D05.SI",
      "close": 61.13,
      "date": "2026-12-24",
-     "base": 43.6
+     "base": 43.85
     },
     {
      "sym": "O39.SI",
      "close": 24.86,
      "date": "2026-12-24",
-     "base": 16.59
+     "base": 16.7
     },
     {
      "sym": "U11.SI",
      "close": 34.14,
      "date": "2026-12-24",
-     "base": 36.24
+     "base": 36.36
     }
    ]
   },
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-27T23:44:06Z"
+ "updated": "2026-12-28T01:07:44Z"
 }
