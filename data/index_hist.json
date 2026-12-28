@@ -4931,7 +4931,7 @@
    ],
    [
     "2026-12-28",
-    25352.0
+    25390.65
    ]
   ],
   "sxxp": [
@@ -11043,6 +11043,6 @@
    ]
   ]
  },
- "updated": "2026-12-28T10:01:42Z",
+ "updated": "2026-12-28T10:56:46Z",
  "note": "Daily closes over the last year, same feeds as indexes.json"
 }
