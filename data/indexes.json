@@ -108,22 +108,22 @@
    "currency": "INR",
    "group": "Asia",
    "feed": "Yahoo ^NSEI",
-   "as_of": "2026-12-28",
-   "close": 25390.65,
-   "base_1d": 25280.4,
-   "base_1d_date": "2026-12-24",
-   "base_1w": 25562.55,
-   "base_1w_date": "2026-12-21",
+   "as_of": "2026-12-29",
+   "close": 25274.85,
+   "base_1d": 25390.65,
+   "base_1d_date": "2026-12-28",
+   "base_1w": 25465.2,
+   "base_1w_date": "2026-12-22",
    "base_1m": 25607.2,
    "base_1m_date": "2026-11-27",
-   "base_3m": 22780.25,
-   "base_3m_date": "2026-09-28",
-   "base_6m": 24056.0,
-   "base_6m_date": "2026-06-25",
+   "base_3m": 22716.2,
+   "base_3m_date": "2026-09-29",
+   "base_6m": 23946.25,
+   "base_6m_date": "2026-06-29",
    "base_ytd": 26129.6,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 26042.3,
-   "base_1y_date": "2025-12-26"
+   "base_1y": 25942.1,
+   "base_1y_date": "2025-12-29"
   },
   {
    "key": "sxxp",
@@ -276,5 +276,5 @@
    "base_1y_date": "2025-12-26"
   }
  ],
- "updated": "2026-12-29T09:54:16Z"
+ "updated": "2026-12-29T10:54:11Z"
 }
