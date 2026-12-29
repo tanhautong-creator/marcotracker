@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-29T02:50:09Z",
+ "run_at": "2026-12-29T05:01:31Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -246,12 +246,12 @@
    "detail": "3.00% / 3.50% (2026-12-21)"
   },
   "policy:rbi": {
-   "ok": true,
-   "detail": "6.00%"
+   "ok": false,
+   "detail": "https://www.rbi.org.in/home.aspx: HTTP Error 418: Unknown Code"
   },
   "fed_odds": {
    "ok": true,
-   "detail": "next 2027-01-27: hike 88.0% hold 12.0% cut 0%"
+   "detail": "next 2027-01-27: hike 84.0% hold 16.0% cut 0%"
   },
   "macro:unrate": {
    "ok": true,
@@ -295,7 +295,7 @@
   },
   "news:hsi": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "3 headlines (second try)"
   },
   "news:kospi": {
    "ok": true,
@@ -307,7 +307,7 @@
   },
   "news:sxxp": {
    "ok": true,
-   "detail": "2 headlines"
+   "detail": "3 headlines"
   },
   "news:sx5e": {
    "ok": true,
@@ -427,15 +427,15 @@
   },
   "news:th_in_bank": {
    "ok": true,
-   "detail": "4 headlines"
+   "detail": "3 headlines"
   },
   "news:th_in_cons": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_in_pharma": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_jp_ai": {
    "ok": true,
@@ -455,7 +455,7 @@
   },
   "news:th_sg_bank": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "4 headlines"
   },
   "news:th_asean": {
    "ok": true,
@@ -471,7 +471,7 @@
   },
   "news:th_eu_def": {
    "ok": true,
-   "detail": "3 headlines"
+   "detail": "2 headlines"
   },
   "news:th_gl_clean": {
    "ok": true,
@@ -483,5 +483,7 @@
   "sxxp: restored 2026-12-24 close(s) missing from the feed",
   "sx5e: restored 2026-12-24 close(s) missing from the feed"
  ],
- "failed": []
+ "failed": [
+  "policy:rbi"
+ ]
 }
