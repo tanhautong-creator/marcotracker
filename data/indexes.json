@@ -32,7 +32,7 @@
    "market": "China",
    "currency": "CNY",
    "group": "Asia",
-   "feed": "Eastmoney 000300",
+   "feed": "Tencent sh000300",
    "as_of": "2026-12-31",
    "close": 3985.8,
    "base_1d": 3950.52,
@@ -208,12 +208,12 @@
    "currency": "GBP",
    "group": "Europe",
    "feed": "Yahoo ^FTSE",
-   "as_of": "2026-12-30",
-   "close": 10948.6,
-   "base_1d": 10945.5,
-   "base_1d_date": "2026-12-29",
-   "base_1w": 10907.4,
-   "base_1w_date": "2026-12-23",
+   "as_of": "2026-12-31",
+   "close": 10954.15,
+   "base_1d": 10948.6,
+   "base_1d_date": "2026-12-30",
+   "base_1w": 10938.0,
+   "base_1w_date": "2026-12-24",
    "base_1m": 10695.2,
    "base_1m_date": "2026-11-30",
    "base_3m": 10606.0,
@@ -222,8 +222,8 @@
    "base_6m_date": "2026-06-30",
    "base_ytd": 9931.4,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 9940.7,
-   "base_1y_date": "2025-12-30"
+   "base_1y": 9931.4,
+   "base_1y_date": "2025-12-31"
   },
   {
    "key": "cac",
@@ -276,5 +276,5 @@
    "base_1y_date": "2025-12-30"
   }
  ],
- "updated": "2026-12-31T12:19:11Z"
+ "updated": "2026-12-31T13:38:18Z"
 }
