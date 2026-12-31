@@ -914,7 +914,7 @@
    "group": "Europe",
    "feed": "MC.PA + RMS.PA + CFR.SW + KER.PA + MONC.MI",
    "as_of": "2026-12-30",
-   "close": 72.77,
+   "close": 72.42,
    "base_1d": 72.98,
    "base_1d_date": "2026-12-29",
    "base_1w": 72.89,
@@ -944,14 +944,14 @@
    "members": [
     {
      "sym": "MC.PA",
-     "close": 372.3,
-     "date": "2026-12-29",
+     "close": 370.75,
+     "date": "2026-12-30",
      "base": 635.5
     },
     {
      "sym": "RMS.PA",
-     "close": 1205.0,
-     "date": "2026-12-29",
+     "close": 1200.5,
+     "date": "2026-12-30",
      "base": 2322.0
     },
     {
@@ -962,8 +962,8 @@
     },
     {
      "sym": "KER.PA",
-     "close": 150.18,
-     "date": "2026-12-29",
+     "close": 147.06,
+     "date": "2026-12-30",
      "base": 238.25
     },
     {
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-31T08:29:50Z"
+ "updated": "2026-12-31T09:25:18Z"
 }
