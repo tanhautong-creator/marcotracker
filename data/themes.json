@@ -730,12 +730,12 @@
    "currency": "TWD",
    "group": "Korea & Taiwan",
    "feed": "2330.TW + 2317.TW + 2454.TW + 2382.TW",
-   "as_of": "2026-12-30",
-   "close": 172.12,
-   "base_1d": 171.25,
-   "base_1d_date": "2026-12-29",
-   "base_1w": 165.08,
-   "base_1w_date": "2026-12-23",
+   "as_of": "2026-12-31",
+   "close": 171.28,
+   "base_1d": 172.12,
+   "base_1d_date": "2026-12-30",
+   "base_1w": 167.76,
+   "base_1w_date": "2026-12-24",
    "base_1m": 178.69,
    "base_1m_date": "2026-11-30",
    "base_3m": 207.82,
@@ -744,8 +744,8 @@
    "base_6m_date": "2026-06-30",
    "base_ytd": 116.32,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 114.32,
-   "base_1y_date": "2025-12-30",
+   "base_1y": 116.32,
+   "base_1y_date": "2025-12-31",
    "name": "Taiwan AI Supply Chain",
    "region": "Korea & Taiwan",
    "cat": "AI & Tech",
@@ -760,26 +760,26 @@
    "members": [
     {
      "sym": "2330.TW",
-     "close": 2175.0,
-     "date": "2026-12-30",
+     "close": 2150.0,
+     "date": "2026-12-31",
      "base": 1075.0
     },
     {
      "sym": "2317.TW",
-     "close": 225.5,
-     "date": "2026-12-30",
+     "close": 224.5,
+     "date": "2026-12-31",
      "base": 184.0
     },
     {
      "sym": "2454.TW",
-     "close": 3720.0,
-     "date": "2026-12-30",
+     "close": 3740.0,
+     "date": "2026-12-31",
      "base": 1415.0
     },
     {
      "sym": "2382.TW",
-     "close": 289.0,
-     "date": "2026-12-30",
+     "close": 283.5,
+     "date": "2026-12-31",
      "base": 287.0
     }
    ]
@@ -1041,5 +1041,5 @@
    "is_basket": false
   }
  ],
- "updated": "2026-12-31T04:57:29Z"
+ "updated": "2026-12-31T05:55:07Z"
 }
