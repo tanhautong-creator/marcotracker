@@ -8,12 +8,12 @@
    "currency": "USD",
    "group": "Americas",
    "feed": "Yahoo ^GSPC",
-   "as_of": "2026-12-30",
-   "close": 7331.44,
-   "base_1d": 7393.4,
-   "base_1d_date": "2026-12-29",
-   "base_1w": 7378.44,
-   "base_1w_date": "2026-12-23",
+   "as_of": "2026-12-31",
+   "close": 7265.61,
+   "base_1d": 7331.44,
+   "base_1d_date": "2026-12-30",
+   "base_1w": 7430.93,
+   "base_1w_date": "2026-12-24",
    "base_1m": 7344.73,
    "base_1m_date": "2026-11-30",
    "base_3m": 7651.54,
@@ -22,8 +22,8 @@
    "base_6m_date": "2026-06-30",
    "base_ytd": 6845.5,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 6896.24,
-   "base_1y_date": "2025-12-30"
+   "base_1y": 6845.5,
+   "base_1y_date": "2025-12-31"
   },
   {
    "key": "csi",
@@ -258,12 +258,12 @@
    "currency": "USD",
    "group": "Emerging markets",
    "feed": "Yahoo EEM",
-   "as_of": "2026-12-30",
-   "close": 56.37,
-   "base_1d": 56.73,
-   "base_1d_date": "2026-12-29",
-   "base_1w": 56.94,
-   "base_1w_date": "2026-12-23",
+   "as_of": "2026-12-31",
+   "close": 56.42,
+   "base_1d": 56.37,
+   "base_1d_date": "2026-12-30",
+   "base_1w": 57.11,
+   "base_1w_date": "2026-12-24",
    "base_1m": 59.76,
    "base_1m_date": "2026-11-30",
    "base_3m": 66.79,
@@ -272,9 +272,9 @@
    "base_6m_date": "2026-06-30",
    "base_ytd": 54.71,
    "base_ytd_date": "2025-12-31",
-   "base_1y": 54.88,
-   "base_1y_date": "2025-12-30"
+   "base_1y": 54.71,
+   "base_1y_date": "2025-12-31"
   }
  ],
- "updated": "2026-12-31T20:42:17Z"
+ "updated": "2026-12-31T21:39:42Z"
 }
