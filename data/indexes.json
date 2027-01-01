@@ -32,7 +32,7 @@
    "market": "China",
    "currency": "CNY",
    "group": "Asia",
-   "feed": "Tencent sh000300",
+   "feed": "Eastmoney 000300",
    "as_of": "2026-12-31",
    "close": 3985.8,
    "base_1d": 3950.52,
@@ -108,22 +108,22 @@
    "currency": "INR",
    "group": "Asia",
    "feed": "Yahoo ^NSEI",
-   "as_of": "2026-12-31",
-   "close": 25309.9,
-   "base_1d": 25078.65,
-   "base_1d_date": "2026-12-30",
+   "as_of": "2027-01-01",
+   "close": 25275.5,
+   "base_1d": 25309.9,
+   "base_1d_date": "2026-12-31",
    "base_1w": 25280.4,
    "base_1w_date": "2026-12-24",
-   "base_1m": 26150.55,
-   "base_1m_date": "2026-11-30",
-   "base_3m": 22620.45,
-   "base_3m_date": "2026-09-30",
-   "base_6m": 23865.75,
-   "base_6m_date": "2026-06-30",
-   "base_ytd": 26129.6,
-   "base_ytd_date": "2025-12-31",
-   "base_1y": 26129.6,
-   "base_1y_date": "2025-12-31"
+   "base_1m": 25893.25,
+   "base_1m_date": "2026-12-01",
+   "base_3m": 22421.95,
+   "base_3m_date": "2026-10-01",
+   "base_6m": 24005.85,
+   "base_6m_date": "2026-07-01",
+   "base_ytd": 25309.9,
+   "base_ytd_date": "2026-12-31",
+   "base_1y": 26146.55,
+   "base_1y_date": "2026-01-01"
   },
   {
    "key": "sxxp",
@@ -276,5 +276,5 @@
    "base_1y_date": "2025-12-31"
   }
  ],
- "updated": "2027-01-01T09:51:48Z"
+ "updated": "2027-01-01T10:50:13Z"
 }
