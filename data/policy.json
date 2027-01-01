@@ -17,7 +17,7 @@
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
    "verified": "Primary (read automatically)",
    "auto": true,
-   "checked": "2027-01-01T20:41:41Z"
+   "checked": "2027-01-01T21:38:22Z"
   },
   {
    "key": "ecb",
@@ -37,7 +37,7 @@
    "verified": "Primary (read automatically)",
    "checked_value": "2.50% (Deposit facility rate, 2026-12-17)",
    "auto": true,
-   "checked": "2027-01-01T20:41:41Z"
+   "checked": "2027-01-01T21:38:22Z"
   },
   {
    "key": "boe",
@@ -57,7 +57,7 @@
    "verified": "Primary (read automatically)",
    "checked_value": "4.00% (Bank Rate, 2026-12-16)",
    "auto": true,
-   "checked": "2027-01-01T20:41:41Z"
+   "checked": "2027-01-01T21:38:22Z"
   },
   {
    "key": "boj",
@@ -99,7 +99,7 @@
    "url": "https://www.chinamoney.com.cn/english/bmklpr/",
    "verified": "Primary (read automatically)",
    "auto": true,
-   "checked": "2027-01-01T20:41:41Z"
+   "checked": "2027-01-01T21:38:22Z"
   },
   {
    "key": "rbi",
