@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-30",
- "run_at": "2026-12-31T23:38:41Z",
+ "run_at": "2027-01-01T01:04:53Z",
  "lower": 4.0,
  "upper": 4.25,
  "effr": 4.14,
@@ -535,7 +535,8 @@
   "ZQU27.CBT",
   "ZQV27.CBT",
   "ZQX27.CBT",
-  "ZQZ27.CBT"
+  "ZQZ27.CBT",
+  "ZQF28.CBT"
  ],
  "source": "CME 30-day Fed funds futures settlement prices (via Yahoo Finance), NY Fed EFFR, Federal Reserve FOMC calendar"
 }
