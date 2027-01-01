@@ -2,6 +2,18 @@
  "items": {
   "spx": [
    {
+    "title": "US stocks stumble to end 2026, down for fourth straight day",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRmtUc0VsQ25MdGJUTkFKSGVWWTVZUS1lVkFDWjVFMF95ekFhSV90cGJKZUtrcmZsSDlzLVF5V2h3ZHF1STRCeEU0WS1teU9WR0I2cTd1RUNnS2NkUUdWS09BazdMTjdxUnRhWWZiTVhNTnlIcjE0azBrdW1xNDRINDE4TzVwbUkzUjNWTGZXci1OdU1ERHBJdTNiUDE4ZVlMcEJNMUtqYXJEZ3A5UXYzRi1fd2tLdTg?oc=5",
+    "published": "2027-01-01T00:46:57Z"
+   },
+   {
+    "title": "S&P 500 advances for 2026 despite losses in final four months",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU3ZyTDhjSXQ3UmVoR01JcjA0SXBLdVNrd0FrSWtTQUpCUU1qWHpBV05vT1ZpZlpjQUM3aDNkYUdfVUl2Q0lOcldSVU5PLXdHeVpWVFA5NWh6bWUtQl9mUUxwUGJKN1R5eE5DbUQ3M1A1NE4wa0ctQTNDcjRWUUxYX1dOTEV6Ml92TUUxaWdXb2lGN2ZXSHpiYS1rUDVudzQ?oc=5",
+    "published": "2026-12-31T23:47:38Z"
+   },
+   {
     "title": "Wall Street just had its worst year since 2022. But there were plenty of market winners in 2026",
     "source": "CNN",
     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FY3RIZHFpVTdUUW90TDVfMVNRV1hCSWRUMU5LdEhqSl8yNzB1N1hQQzBZY1hYLXAyeU9NQ3pDbm94MWFoaFMwSmhuS2l3X2FZa2hxWWhUV2M5U2duQUZ3TXdDeGRDem80YXRGektB?oc=5",
@@ -9,21 +21,9 @@
    },
    {
     "title": "Spread-Your-Bets Investing Again Trails Stocks in Volatile Year",
-    "source": "Bloomberg",
+    "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdDk4bGR1X01QaXVfc2NSbS1JVHB1TGFwSzAyZGN3c0ZjUzlwZGVZSC1ZYlJqbmd4dkVXSzctNGFXeU1ndzY0VFZ6UWFybEVSLTkwYWVxdVJmM2p5a2g1emFPdFJsLUZHcXFZcmd6ZmhraEM1Zko2ODVvd3daM08zQ3k0bGVTMEUxUXl6ckpIdk1sMjJnb0Vua2RidnBtMVZsaVZLYld3RmJSMHJCYWptZGRDOHg?oc=5",
     "published": "2026-12-31T21:44:04Z"
-   },
-   {
-    "title": "AppLovin Stock Leads the S&P 500 in the Fourth Quarter. Why It Could Keep Rising.",
-    "source": "Barron's",
-    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb0dGSlFEalp2LXM4MHBBS1h6d05mUE1jRS14VEQzRXdjWUhfekhwVkl4RnJMSHM0Nld1MTZlXzVYeVNKSnF2c0t2aS1FMV9HM0NCZkl1ZUduMDZHWndGR0R5cUVoY1V5VXhCSEF1LUtNY2Z2b3ZPdzdtOFFqRV9MSU01N19kYUZ3Wm1XTV9Ba01EZmc?oc=5",
-    "published": "2026-12-31T21:41:00Z"
-   },
-   {
-    "title": "These 2 S&P 500 Stocks Battled It Out for the 2026 Booby Prize. FICO Won.",
-    "source": "Barron's",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWTdSQy1FM2NaOVNEbnh5QXhmVnJhQ0U0Sm5aQlVMOS1vMEN0al9vRTFmNXl5d2hadjhXRThnWVBjc3o1NTV2bUNhT0JxSmw3WDZ3RjBtSjBnUjdNUzhMQm5MbElwVVhDb2UtTXpSOVlqUVg2UktkQnc5SjQxUGR5cWxWM3BGZWt6TFE?oc=5",
-    "published": "2026-12-31T21:30:00Z"
    }
   ],
   "csi": [
@@ -82,8 +82,8 @@
    {
     "title": "[NEW YEAR SPECIAL] Global IBs see KOSPI reclaiming 7,000 in 2027 as Seoul stocks too cheap to stay down",
     "source": "The Korea Times",
-    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPcTBxb0V2QmRKY3JyVG1hd05wZW9TTllRU3k4Mk5GNXVqRzJ2a1NNSkZZUlRTVGhuNDVvRmpMYjdCemYwOXl1bHF0TEN5RExDZ1Bzcl84bDl2bDAtcE8wX1l5M3hmVTFKNlZjV1NWZWFYb3FkMTZwUUdmWGJmc2txazFYb3VHWlNiN3BLTC0wT0FIeEhuOTdjYlFOVW9SZWVPUEZ4Qy0tTTZtZmJveGR4aUR5eXoxX185TF9xVnR3M09WaWUyTzNpdWs4c3ZHZEt3TFp6RFY3ZWp2NTRwVUFxUWd3STPSAeQBQVVfeXFMT3EwcW9FdkJkSmNyclRtYXdOcGVvU05ZUVN5ODJORjV1akcydmtTTUpGWVJUU1RobjQ1b0ZqTGI3QnpmMDl5dWxxdExDeURMQ2dQc3JfOGw5dmwwLXBPMF9ZeTN4ZlUxSjZWY1dTVmVhWG9xZDE2cFFHZlhiZnNrcWsxWG91R1pTYjdwS0wtME9BSHhIbjk3Y2JRTlVvUmVlT1BGeEMtLU02bWZib3hkeGlEeXl6MV9fOUxfcVZ0dzNPVmllMk8zaXVrOHN2R2RLd0xaekRWN2VqdjU0cFVBcVFnd0kz?oc=5",
-    "published": "2026-12-31T22:00:18Z"
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOd0ZpdGZBSzdXTFd5aS1nWDlmVloxUDhrRkNORnVQQmJkSHo0djA1LW1jWWlyNlQ1Nl9qZXRYVzBkWDVJV2pyRmNfSVJ1cUZITkFQZkJBZV9Zanp1VmtOeTNkX0pzcGg0S0pIS0t1OG9Ndk9xdlBadFZzRThTb1FmZFk4QVM3Q0luV05WZE5CUWNaVDFPY1BoUk43RkNybkRxM3ZJVFR3RXdhY2YtNHNPLVYxdlFtQWNyWkVnNm14UVMwSFJjRTVwaXZhd1BKbl91M2VNTV81TENjUjZ3TTVN0gHkAUFVX3lxTE9xMHFvRXZCZEpjcnJUbWF3TnBlb1NOWVFTeTgyTkY1dWpHMnZrU01KRllSVFNUaG40NW9GakxiN0J6ZjA5eXVscXRMQ3lETENnUHNyXzhsOXZsMC1wTzBfWXkzeGZVMUo2VmNXU1ZlYVhvcWQxNnBRR2ZYYmZza3FrMVhvdUdaU2I3cEtMLTBPQUh4SG45N2NiUU5Vb1JlZU9QRnhDLS1NNm1mYm94ZHhpRHl5ejFfXzlMX3FWdHczT1ZpZTJPM2l1azhzdkdkS3dMWnpEVjdlanY1NHBVQXFRZ3dJMw?oc=5",
+    "published": "2026-12-31T22:00:00Z"
    },
    {
     "title": "4,000 to 9,300: Brokerages sharply divided over Kospi's 2027 outlook",
@@ -106,31 +106,37 @@
   ],
   "nifty": [
    {
-    "title": "Trade Setup For Jan 1: Nifty Needs 25,500 Breakout To Find New Year Momentum. Analysts Flag Key Levels",
-    "source": "NDTV Profit",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNRHJ1X3JsV0tkOUhuN29DVHVhOFJ4WXhwVHlnS2FHUWlzR1p4UzQ0MGxtVmp1X0tNRUkyVEx5N0YyVW5SQXpleFF2WEJCNG9BNm9Fano5U0tsZlpBSzZBQWdDMWJNQ283SmoycFFWNHJwMjhrcWp4c0VVWHZCT0ExVVhWbndPR2RIRlh6YWs5QXI1SzUyLU5tdm9tY0FtcU1sWWJPNlRTTVA4Z3FobGk1bV93TWhQVE9tTHRNQWpYNUF3MUN5U2FHMzhWZFpXWWhPMDI0QkxQVUPSAeABQVVfeXFMT3VqZmFoRHBzeEllckRQSUJlNTN0eEtOT1EyLVpfZWd0VkRnZHdGN1lhYzUwcV8zZ2JHMW1QN0p6VHdzSno2TE9zb0ktY0l3dXdTWXRFQUFXaVVJcS1GUGJZZlpBRmdCa0ZwdWNNUlg4dGd3TG14MkVVakhaNklNaWZFVWxkVWxZczJMTm1mcUM4MUc1ZUZ2cENmVVZMZEg1d1l0OTVIaTF4VU9FdW05eEk0UmJnalB2VGsyN3FIUnhPSzdpclhZTXFjUDM4aW5ySC14S3J2NUkyYktaZlJlVVY?oc=5",
-    "published": "2026-12-31T16:03:42Z"
-   },
-   {
-    "title": "D-Street's double-edged 2026: Equity market bruises, record IPO fundraising",
+    "title": "Markets in 2027: How to position portfolio in January? Experts guide",
     "source": "Business Standard",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTDYyY2RRNlJfVVREaUtFZmJzN1FKX21XZDhjWUw0RjFuMkx2ZFVtUWZKSHFGTkVxWU95bTZuUC1NNk1WdGhyNGY0czZBdWREWE9ta3hPZU9YQlBleUUzSzRhdnFPWU96WFQ0Tjh5X0RQNW8zYl9uTHJUdUFlSmtaNEo3UEZaTHJ3Nl9GNnlNVC1IOEZEN3RoUlphQUZ4ZUQzWmpBc2JzQnBrVGJTUWdKN0VrLURDTFcwVUdNOE9iSkE1djQ2ZmR5YmVsaXdXay1CWUJvMTRFQdIB3AFBVV95cUxQRHFZY0VSM0pDaXRLT3BKUTU2RFZlWms0bjl2SXhLVVdYQ0lLc21HUTh4RkY3cmp4N3hBZUVyR1QzMWd4YmRtN0Q2dHl4TkhBSWctenVlT1VOWERkcktZQl8yUVRYMjVQWHpGTlI0amdKUHNXdk9qR2o4bVY3QjlLSXhXX1plZExCU01JSlFBS2VvRkQ0elpHN2RleEFaeGptUXhtYkVDUk91VjNXc0g1Qi1ENThrYkVSNFlMOGsxQkJ2cGRFaEl6VWFicUlNVk1rLU8tRnRyS0tLcjlm?oc=5",
-    "published": "2026-12-31T16:00:09Z"
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONENDMy1LMjhlUk5KeXpsYjBEWWZUMjA0OVdEWGZZdFlkdUZxdXZUNDdkd0VLdGFMV1ZoYjZnOUcxRTV6TVJQMHFuYmFyZE1lNlZXNjl6OGtBV0Z2TmM0eXgwVHMwMG1qRHhlTEV6Q2JQNG9lNkVBdkJPY0dEMlF4N241aFVXSmlnY3c1blhieTlIZm1VNzBNaTlrdkZNa2RfbHZ1MlROMDJfN2ZGV2hhajBFVzRBbHFIWkVtWi10Z0Zqd3BpRHpYMlZZbmJTUQ?oc=5",
+    "published": "2027-01-01T02:01:32Z"
    },
    {
-    "title": "Ahead of Market: 10 things that will decide stock market action on Friday",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPT0U5Q0ttT0FSdDV2OHUtM2EyUlhIcV9WdUZhQjBWejRETEZMVDBvbXYzemlnYTNzal9VZzJoMEVzVEllRUplZktHWGk3SmZYakpwUmR0UkFDUlRMb09NaE5RelZNaWtYTXVhVUlvVEVGd0lOS2E4VmFKSU5tVC00MnRoMkNjSkRrNkVtXzgzNGd6bmJrb2MzanBzTGtidjVlU2cwS0dFVXFrQXFCTWM3QXg1cjI5SzZzamtNMGdXenNPRUl6cTNHZzZLUVZHakVXaTdPSlkyZWcxU0R0QWtR0gHkAUFVX3lxTE02Vkgya3dVZjVob0Q2RWlBOHNEejQtYm9sTUxsV05nczhaQUVxNHVyMDRsV3pqQjJaUHQwc29jWHdiNGpUZG5YdVBiN2hMb0dvd052cHJpNUR2VnNKdTN2cGRFcG1ySFhRM1dYU192d3M5alRROGprMFZlaDRTQVFyRXduYXdTM1kwaTJ2MkVQcWZ4eDlaelNwQ2MxUm9Vb0lPMGhaTDhqdEcxb19PRWlsdWM5RV95Y3FKSTZnTTBVTzg1WDEwS19zdlY0Q1ZtOUtwY1FJWE83WTdUVlBhZWw1S0FKUA?oc=5",
-    "published": "2026-12-31T15:27:47Z"
+    "title": "Stock market outlook today, Jan 1: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty cues",
+    "source": "Livemint",
+    "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQUk1iUW5XTUdXZWllTTVWRTlUdmlzOTB2QVJQa1YtTG0zU1FhMVQ3alZFRTNFQ2JvaGR3RU44cWRaa2NPRjgtZU9mNzBlR2VOSm1GVE80em9Yd3hfWmJZMlpWVk1OczZ5QjZ4SVJjRUpOS1pMMW81eFQ0M0F5QUVyOEtKR3pnWlFub1hNYXU2NzFuVURPQnM1ME0tdFhZX3dSMkl2S0tUdlpzcVZGX1pCblYxa0dyZzhsZEREc3B6VE9Jd1A2cGNfeUxGTlBISEpPRjNxQnJxVGtvQ3RxNHBuU2UxR0RzbWxOOTEwNlpIb9IB9AFBVV95cUxQWXBLRHhidnM5N3I0TXlwdDdUclViX19pVDF4VXhaR2tYNzBBZmM0WHF2d3Z2T3V6UGtIc2ozajR5SFd1R21rRmlfTkg1dDA0N3NjNDNxTHRHYVduXzdDbVg1cjNJRVV0N3d3UUVsbFdZMEp2Uy04R2RQWENvdGtfVTVjSkNvTkRNTHhIdkl2MTRjeGZNNkdGTnRpbUVqTFBzSVY4X0VQWWpuSk9fajFJS2xYN1BrTjQwd3I2QkhLRU1rUWVDWnpETG1KVG1mZE1qbm5yQnVzb3doankyd3NEMWEyc2xnRU1HOUZtaG5xZUUyR1Vp?oc=5",
+    "published": "2027-01-01T01:20:17Z"
    },
    {
-    "title": "BSE, Bajaj Auto, UltraTech Cement, Sun Pharma top gainers and losers on Nifty and Sensex on Thursday",
+    "title": "Stock Market Today: Gift Nifty, Fiscal Deficit To Oil Prices; Five Key Factors That May Drive Sensex, Nifty 50 On January 1",
+    "source": "NDTV Profit",
+    "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQQXIwRXBiSU04YUlNOEFsQWVUZWdoUE5iVGtaYmswVUNXVkt5eU9BbG9JOTZIdGNlbUlVU0x6cGZVNWpjYmNxcXdvcGVIX1J3S0x3LWlzWFFZQWFEdDgwTjRkY2JlcnFIdTdITV9jaEVfZlkybW8zZVRwY3ZacGxSVmJENjdmOHhjdHk1d1oteWV3bFpwWGxqSHZRSnFrWngyOTJ2SlNpMFBDLURkamI4Q291Rm1JSEtpa2Y3Mk8zUS1QWE9ua3hsaG56eWNfUURzbkxseHhTQzlxRmRhallSUjA1RE9YSl9xWVgySkRJMnU4dHRVOFHSAf4BQVVfeXFMT3dObFBjdC1pV3NRSjBuY2RnLU1Qd0I3NE5sZG4yR2sxR05wSTc0YmsyaG9YdXVZNllUcjRwSl9pMDhiaHA4cU9wNEUzOVZ6azFDbnR6Wm5JT0N4ZnFSS1FKMFd2bWJ5R2lNMlZCNDViM21yaGZiY090aS1NMkRTNzNFTGxQZDdaSHk2NXJUZEpqeHoxaWpSdFBQQmVsYzR3cU02NU5jT2xkSnNERlgxeEdsM2tZcXJtb2JuTkYzUmU3dThyMU1lajIxOFZLel94VjB3UVIxZDZObzkyNTAxTElnMTNkejItUG05Y0ZJRlFoREdpbF9ac3RZT2QzRVE?oc=5",
+    "published": "2027-01-01T01:16:19Z"
+   },
+   {
+    "title": "Nifty at 30,000, Sensex at 1 lakh: D-Street sets sights on new highs in 2027",
     "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNMmlYV1QtOTNUMFR2MDhJSjh3Z1dCRDNmUUI4VjhNdGlYMjVFTVhuc1VZV0pnaEJJVjc3YjNhYjFEOEhtMU8yMzVjUmxrV05na0lFRlYzaW5ISmFGNXFLMzRpVGFvTGwySU5QbmN1M3pCU05sT0htbjMwWW0xSnFmZkhBRmJDbVlqaUdmWTIteUNCcTNRS1M5d0dwOWxKQmlsaUc4Y1owQzhwV3R1Sm10WmR2ZUVqY3JCdE1sYmpIWG1GV1BtV2x1dUxzdzNTVmlLdmt2U1ViS2g4cG03eGtIMEFjR056S2FMMURoa3YybDFicE5ubTNSOTFLWXpjSW1H0gGGAkFVX3lxTE1ZMXd2eHRIYVdjWXNSRDFzUVY1cnlLWmhrWllxNTBQY0lvUm9UNjU2Wmc3SG5rcUZ0dkpMQVRXMEgxMTU5QXcxSFZqbEMzcFB4SXpqQ1NVb296RmI4eWFDOHNBZXBnTlNJME9aa01NVnN1Qk9wRnFBRUVvTGxKNEM5Z2NOamdqOUlySlRkSUZRdjBoNmZPb2VxRnBoMi1UVFdBZlJuOWdJaWlvak1mRDRDSGZQLWRFd1dLUXJxdHVxSTAwa0d4dHdTbWg0TWpNemJlZEFrNzktd0hUa1pQbk5uaGdYRnc0QXFaMnU5c0JBZWxNRjZZSl96S2JRYlFFR2VaeWl0Mnc?oc=5",
-    "published": "2026-12-31T12:57:19Z"
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQTTZnNnAyeTVMUzgyb3o5d2NmT29YLU5lTlFWaURzZDZXdVFjbkF2UUZDRXRybkRIVHFvOEdwUEtDeFhkZG5BLTF1Y2xqWmR3a3BFb1BEcHY5eFRsaVNILUhTZHE4eGZLRzQwdDdRdmhWazlkZGlnSmFkNjI4M3h5ZDFuSHZnemdqSERaZVpvN0R1ckJQd1poVjJ1QUR5MkhpTTUyOEtGaXRsbkhzaWlRZllJX0dCWnJ5a1EwSngtcUNaWUxt0gHKAUFVX3lxTE5oSnZDUFI0TGdQYjk4NTZIX0RoczBoYVNVT2Y1RXJpWV82eE9STlB3SjNFZFl6M2RVZzR6U0xTckZsZWU3dHBKZjRyRXp1VkN4RHl3Tm9DTHVWaE5rMkpiRTdXTlhqZFFIVkZUZWFfTS14TEZIcE9LazF1aHRnandraDY4T3hqRTB2eHE0NHAzVlpZUzhfRHBUWDMyVkU0YVdFU2NqSG00SFdRMElETWw2UHc3WFNMNDBqTEY0NUpGVlc4QThjdEZFSWc?oc=5",
+    "published": "2027-01-01T01:11:44Z"
    }
   ],
   "sxxp": [
+   {
+    "title": "Europe: Shares end 2026 with fourth straight annual gain",
+    "source": "The Business Times",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPejh4a2tzZTBOM1hoamEzck41RjlXTzBxaExHcm4wemRtLVViX1RwV19WNHNMTzdhWktfWTlwM0NGOThlXzd3enBpSmZpUGZKTTJPNDlNNW0zTnJBT0N0d0VTRjVIYlFsUzJTdFhMN0M5M182ZGNMRGh6Qm1BZ3R6R1NnMS1FNnhtLXdobGlELTRTQ1RSODJjSjFzdHFtQkh2RHJz?oc=5",
+    "published": "2027-01-01T01:00:00Z"
+   },
    {
     "title": "European shares little changed as energy prices, geopolitical risks weigh",
     "source": "The Economic Times",
@@ -148,12 +154,6 @@
     "source": "The Business Times",
     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOYmM5SGxwVVY5bXFpU3dlVk5XdlNlVzdNRVJFU016VnZ3RTVEQ2Q4Z01aVXJQS0NGeWxWNGdYUWRWbmZPVnQ2dGUyUUdWVWxjam9GVEhuLU5LNThPTTRpT0NqNTBzd2Nad0k1WU1qSFJtbkZvOHcyQzd6RTVralFpUHVsYkJuMzBpelRlWl9BODY5T1lOQmRGZ3hKSHRDMENjRUdLNGpmQ0xycTN0QVA0d0RmVnd6bFNOaWE3ZUk1WkRQRzR0UVNLRklrOA?oc=5",
     "published": "2026-12-30T11:32:00Z"
-   },
-   {
-    "title": "European shares edge higher, set for biggest monthly gain since April",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPRHB4STdGZUhFWXcxeTJycERrMHI0QmFtR1Y4VWFsLTBMdG9NTEIzTHpIT29na1hKMlB6STZPaWJlMEJ1enNHaWE1Z3ctcXUxSGNhQ0ctT1hkVnZPM0JoWUVweUpEdjR2Tm5ZZVdvU01LSllvVjBKdmVmdHdsTFhWNnBFbW1JVWFUNWtSR2lKWm9NN0xYcU5fUGQ2MURuMWZkd0N3Q2doZjFIUGFSSVRyRmJfcVlvREpIYi1QQ1AxRjZTZTlZdk5uWGRZXzl2ekUydTU5ZW1zS1Q2V2JiTkHSAeMBQVVfeXFMUFhEeDl1WTZpamhzWjZyam5TRkFyMFpBbktldGxiaGV5UU1LRXF5YVdFMXI2c0NZUklndmZSQWxvWFoyUFNBeWs5REVUQTJEcjJMajlfWGdHNEtyeF9MSGloWi1ZQXItM1ZITXNiOVVaMGNqZ1dveXdqc09UQkx6d3FGNW9wYUxNSFdYeVI3RUJWZzdtWXUtTmVDemllNWFtSlBJeGsybldKVWhtYlpNaXgzYUUtX1N5OTlfUWM2UDJRNXA0WUJTbU5NZ29zS1Z0c0UxZm1pNzZnaWptbGc2TVdfaVU?oc=5",
-    "published": "2026-12-30T09:58:32Z"
    }
   ],
   "sx5e": [
@@ -165,7 +165,7 @@
    },
    {
     "title": "UK Stocks Gain, French Shares Slide in Reduced European Trading",
-    "source": "Bloomberg",
+    "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdGdCZ2t6N082bmtrOHppcEJDSHpndEdiNEdnZzloR1pKWk5sdWc2cDJkLU12ak5aZlEzbkdBVXFfbUtaTllfTGdKN05kTTlkTjAya3R5VS12M21OQ3ZrX0tVa1ZrZ083M0kxRGU5U3ZvQlVVTld4eWE4WlFTNTNDOEZZZFpBcmJBa2NLRy00V29aVUFxVkFLR3hmZHBWWVNVWE1KakhtdWlhUXZxV0dxX0Rsaw?oc=5",
     "published": "2026-12-31T13:01:22Z"
    },
@@ -190,12 +190,6 @@
     "published": "2026-12-31T14:13:57Z"
    },
    {
-    "title": "Stocks rise in thin trading ahead of Fed minutes",
-    "source": "France 24",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYTJJYmJka1FhMHFEakZMSWZQdzRDamZQaC1LRmpfZ1IybWdpLUJxakVMRUE1VURyUVNMSXJwdzZlTExJaWlQaGVTU0NrejdWUGoyaVdNQjFPalFRekZfbzhDREU2SGRET0VjY09HUzNhcFpZMjBLSDI0MUh5TzB4S1JpVG53ODRTR0xBaDd0WEtLMUZudlQ0MF9HVmVSRWFnYlg2TUFvR3RWZw?oc=5",
-    "published": "2026-12-30T02:30:03Z"
-   },
-   {
     "title": "STOXX 600 closes flat but marks longest winning streak in 19 months",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObVZ4dmdsblpiZ1V0enRxNWpJWHAwb2FzSk9LeUVnWWQwUGZ5SUtURmFkQ0VPdnM5OEdZOER5U3p6bTJ5R1l4ZUxxYlZycDVKRDRlSmxtMmlXTjdhVms5ejk5NFBDUVNtWkRQeFU2TzJ2ZGRPVzlnQjBJdE9OMEYxVGU0UWdxTTFRSVFhQmRJMUxQb2g2eHVyd2JPZmV5ZFNBV2hVTUQwUmZhelk?oc=5",
@@ -206,6 +200,12 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVzdtTGxvbzF3R25xM0d0MUgwSGgwNVdhYkcxQU1tdjJvN3pMMFFzNk5NbEJQUHlYbFI0aGRFMUdCQVJtRGw4eWJqMWNfSW1yTW1ONVl6ZzNQTGZ4ekNhcDdOMWN4RDktRDBvOWZVb293Y21ZQmZtMC1LZGRpdGFWN3VEOA?oc=5",
     "published": "2026-12-29T16:49:06Z"
+   },
+   {
+    "title": "Stocks stable as Cuba uncertainty subsides",
+    "source": "France 24",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMWZrc25nZ2tjckZ1VlN5RG1jbjJlT1dLcUYyTjVMaXZJTWRScHY4eUprdDJ4cHF2cHBCSmE1aU1wVDdMOEFvSkVMb25ESGgyZVFFM0NmWWk0TGFpbXZVRkVwTm9ublg2elNQWXZzUVlQYVhXVEllYUdKMzFHVFpVNEVtdjUwOERNOV9EVzhzNUdvM2cta254ZXNkNms5U1ozVFVla0RiUTVVdjJjUlgwMQ?oc=5",
+    "published": "2026-12-29T02:30:03Z"
    }
   ],
   "ftse": [
@@ -237,12 +237,18 @@
   "cac": [
    {
     "title": "UK Stocks Gain, French Shares Slide in Reduced European Trading",
-    "source": "Bloomberg",
+    "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdGdCZ2t6N082bmtrOHppcEJDSHpndEdiNEdnZzloR1pKWk5sdWc2cDJkLU12ak5aZlEzbkdBVXFfbUtaTllfTGdKN05kTTlkTjAya3R5VS12M21OQ3ZrX0tVa1ZrZ083M0kxRGU5U3ZvQlVVTld4eWE4WlFTNTNDOEZZZFpBcmJBa2NLRy00V29aVUFxVkFLR3hmZHBWWVNVWE1KakhtdWlhUXZxV0dxX0Rsaw?oc=5",
     "published": "2026-12-31T13:01:22Z"
    }
   ],
   "eem": [
+   {
+    "title": "D-Street ends decade-long winning streak in 2026",
+    "source": "The Economic Times",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOajZ0STZ4VWdPWENVNUt3MXB5ei1wVUdmLUFUQVNZX3RkQWdKOHhWZHpuRE9hbEM0Qlg2cXpzUllZajF2akRtU0ZTT1l6bFU4OFRxOEtHU0dKMmQ5R0NlMGNZTlhweEJmZEt6QzMxUHlYYi1Uc1hxTWhGdlI5VkpLeTA3bmxrUEpHdkt6YjhITFMzZS1QTUtRX3FuemhHTFNULU13anFNVGF3TFg4Z25RSTJjWEVSYlZnbm5xUlVwa9IBxAFBVV95cUxPb0U0dTZ1TXg1WDZja2lFT3p0T0FYRFZ0UGl5bmt2YjlwTE02ZjVSU2NhOEhTdDdrOEI2VXdsZ1lQTTc5MEMtb2V0cDhQQ2RBMUZtMG9neFRoc3B6cjNtbFRHVllzaWJwVUFUMkVJY2s2c3RjdGVTU1JTVXhRbVpjNGtkTEtqXzZxMUIyYlJldnFSWERmU3RjYWxtY0tjOTljQndweDZ4YkVNR2JRV0RRNllYWUhKcG8xTlFEOUZMTFN5VmpU?oc=5",
+    "published": "2027-01-01T00:27:55Z"
+   },
    {
     "title": "Emerging Asian stocks bid weak adieu to 2026, capping poorest year of gains in a decade",
     "source": "The Edge Malaysia",
@@ -284,6 +290,12 @@
   ],
   "credit": [
    {
+    "title": "India’s corporate bond market looks beyond top-rated borrowers",
+    "source": "Livemint",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVzN0MGdweEE0X3A1T1J0Y1VxUl94ZndWY2doZnlfNWlpNXQtSDJaRE95MmpNY3Jkc1NodUhaeXFqMmI2dlBiUUY3Wnh4WWdGZU1rOUFCV1lxT1NiaVRVSVlVM2ZwTGNiMmc1RjduZ2tFNF9tSnJUbVM2ekI0a080bjBVNXFsWjBoU2dCZ21sRVRKVDdKX2NzNUtKOWR1SFo2cGVSdm9mM1RXRTZOYUd2T9IBtgFBVV95cUxQWjZWcURkU1ltTUFHVVQ4UWFfLWw4U3FwWWc3dHNxWUxiekZWdzJ4LVhaLWoxV3dta1RCTm53VEtIV0Rleld2dUtLNmNTWEo4YzhJTEphYWNKTjA5cnFORm1TdjNySmhsYmp4Y2RGYzdqcHloUnExTU9vTVQ3Y01nN2kwamlIaW45VHJ4X2NKNklVN3piQlVKVXlSeUFMM0Q4VUE0YW01SFc0XzBHaDVYWmwteXlXUQ?oc=5",
+    "published": "2027-01-01T00:30:14Z"
+   },
+   {
     "title": "Selective opportunities seen for bond market",
     "source": "The Star",
     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeTBIRlRQR29hV05RZFBnYzd2TzVVOGpsaU9qNm1zVnRpRGhCbWg1bWhlNmVCYXFfQWlxVm0wYTM2WUtLZ1N6aVhqd2FaVVFfZ1NHX3BxMk5IeGNIbTNpNkdzb0tDZVExeGQxUVdvd0RtWVg0cjlyRF8wa2FQT0hOXzM1aVdUVEFKNnVpUklNa0NXbW5KMDB5d09tTWp3Nmkxd20wUWlPWUs?oc=5",
@@ -301,7 +313,7 @@
     "title": "US 10-Year Yields Set to End Year Above 5% for First Time in Quarter Century",
     "source": "Bloomberg",
     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZzZwLXVqeExfR09OOEFBcWJYcjRaT2xEWk5lLXNkLU9XR2tBNXY2RUJ5TGdRcHo2Y3dJN2ttUUQ4aHB2TjZsQWlWZzBiYmxkaTRTN2pfSHVpdGd1UDh2aDdxLWFYNk5rU1BCYm1GdmtSWGFHd2U2Vkc0dXBhd1JSRmVlZnJJVDB2RmRKYzg1MEZJWkE3b1c1NUx1ZFJpYV9tOHNORnJHblQtaEZ4Mk9OcWYzXzlYZFBVdF9OMEZLam5Vd0pHMVVXZXRMNA?oc=5",
-    "published": "2026-12-31T22:28:07Z"
+    "published": "2027-01-01T01:28:07Z"
    },
    {
     "title": "Stocks Fall as Oil, Treasury Yields Jump on Prospect of Attack on Iran",
@@ -386,6 +398,12 @@
   ],
   "cb_pboc": [
    {
+    "title": "China's yuan poised for best year since 2020 as exports, FX inflows fuel gains",
+    "source": "Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcXd1VWJlOE8taDV4YlVJMTZ3ZzVOMy1uMDZFYkhFSUU2Nldza2VXNFprckQ2QnhxWkJNT1MyWDBOTlFOVVFCUFczX0t6aGUxVHZMOG1UWmlJX3NiRG1Ea1RqWGt1N0Q0VXFwUVc2dHI1WUs2R2dsWldXc3ZHbm8tY2hDN1AzVEw3WXBWVGdhTEN0QU15TWZBc1FIRnhjSlNGVURPNmJWNzdMZkRiam5Ta2FQeUFTT1o3anc?oc=5",
+    "published": "2026-12-31T04:12:28Z"
+   },
+   {
     "title": "China's yuan hits 3-week high as central bank fixing breaches key threshold",
     "source": "Business Recorder",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1paTFUQWRNVnlETExyVEhRMFBnbTd0OTJKQmdNZkpWcmw1bzFSN2NFcXF6bzgtREdIU2pxQ2U1X29tNmZ1ajJHSFZOVWRVQVdWdk9jMExn0gFWQVVfeXFMTWlpMVRBZE1WeURMTHJUSFEwUGdtN3Q5MkpCZ01mSlZybDVvMVI3Y0VxcXpvOC1ER0hTanFDZTVfb202ZnVqMkdIVk5VZFVBV1Z2T2MwTGc?oc=5",
@@ -402,12 +420,6 @@
     "source": "Business Recorder",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9XMjk4dnpGNHpEeThqZmJKM082ZW5UM0pvMHBqVlZ1bUNyMDdkZzBWSzB0V0hEbzJUYkNXV05QWnc2eXY5UnFiVVJuQ0FITnAtbWtPTk1n0gFWQVVfeXFMT1cyOTh2ekY0ekR5OGpmYkozTzZlblQzSm8wcGpWVnVtQ3IwN2RnMFZLMHRXSERvMlRiQ1dXTlBadzZ5djlScWJVUm5DQUhOcC1ta09OTWc?oc=5",
     "published": "2026-12-29T08:39:39Z"
-   },
-   {
-    "title": "Yuan rises to two-week high against dollar on strong PBOC guidance",
-    "source": "The Economic Times",
-    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQMzJFZ3RnYnJlSWxnLUVmdlZHaW9scnJVQ0pMODNTNUJBaVdFOEozZDkyWFRYWHZlNlEzLXFiTFlzb3M2Y1dxTHhxTkJSWmVvc0czZ2lab2d3TXI2TkhiZHdfWWtuTHIyYTBPdXBoUHdaRk9haXc0blZNYXkzY1d5Z1Ridm1FRmlBWGgyU1c0d1pMcGpXNDNnN1NNVHkzbWhNU0FGbzlPVC10ajdnMy1EUnVSakFZTUhhMWw1Mmh4SDQ3VzZqYVdHcXlsQURwY2dTR3R3VklTR1Y1eHPSAeABQVVfeXFMUFQ0SGFEMGRfRkRvd1RZSTU0bzZBT3JRSXNSVnY3VVlfSTM4Qkc0ZTFBMlFXd2lhT2ZEdDVZX2lVQUVCOVNESTdOakNrT19sTTh4SWpGcEh4c2pXYzRPWjhaQUZjT3BwUnkwT2t6VFpRc0ZXQWV4RDk3UEMxd2NPLXFDRjNSYjlwU2gxN3hFdlQyM2pZY2JobTloY3J4U1NBSklpdHNOTjlGYVA2eWdsM3JrVHMwaG52eUoya3AzQkdoZWJYQlEybUs1Zm9mZjJxRDVIR19VOXpDdEczVndVUlc?oc=5",
-    "published": "2026-12-29T04:46:58Z"
    }
   ],
   "cb_rbi": [
@@ -452,6 +464,12 @@
   ],
   "cb_mas": [
    {
+    "title": "MAS fines CIMB, CGSI, Raffles Family Office S$5.5 million for AML/CFT breaches",
+    "source": "The Business Times",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSjBSRjRlcmJuY2ZOc3dKLXZYdjQ1LWlQQnlHRU9WVWtwTTFMeTI2cS1ENjBxSUlxNkxVaTJHUzNRRUJtQm9tTkV3aHpfbTJ1NldSTWlnOEw1alF0QTFUU3VkZHdfT3ZTZ1VveloycTlSMlF2azZzb25Ob2lxdXNva0QyMGhRdGhtUmN3aXJCM216UVJhS2JPSXNpRzBobjJiRWktaHlHQzhXWUhPMXk3elFWR1B3a3ZuMVZXT0NRX1FieFNnSGk1dXVn?oc=5",
+    "published": "2026-12-31T05:51:51Z"
+   },
+   {
     "title": "Singapore fines CIMB US$1.7 mil for anti-laundering lapses",
     "source": "The Edge Singapore",
     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNN3R4Nm5aTDlVenhWZTdCb2V4a2M4dko0U1pmd2gtd3VYNVlWZmJvRTVROHB1LXFMRjZGUVdzazNvSzc5cl9weHVLRjA3OTJEWjVxdnNPVHV5M0RTeENNRzhrclRwSUFVdWlMOGtWbFI2clJEejRINUY1R2pnU3c4U0VKRk10N0ViQktZeUk2WnhUVllGVTNEVlM3TmdGTzNhRzdPVVZXejM?oc=5",
@@ -462,12 +480,6 @@
     "source": "The Business Times",
     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNTkhkendhZkViaHhLWDRTZDlqcU84S2RmQXNfR00waVBiWnhrU09wVmpCNFFQZGpoaFRuNzFITnJWNXE0LXNGTzlOd19JVVV4Q05HVnBnWXBvRzJ0bDF6UGdvR2NHeHJ2YTlldzJOczMtcFhDUHhjbGFQbHpXOXF1SDVjYlpsZ280bXktZFpUNGZQaWt4ajlpOUlsQnhJcC1XaWtob0VRd0VUQ0lZeVc0Mk5rRG1lb3ZPdThYNmJQaE41c2o5YjFEQmpZWmJMRk5IZDhOLVV1RDU?oc=5",
     "published": "2026-12-30T15:01:00Z"
-   },
-   {
-    "title": "Maybank cyberattack arose from weaknesses specific to bank app's authentication process: MAS, CSA",
-    "source": "The Business Times",
-    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQWRfTEJtLVVoOXVLanlSZk9LeFNxYkR6YUVxM1BIQ3pXb1ZOVHR1TnlxNGFHU1JqMkpFWGxPdm1pd2J3T2ZjRjF4Q3k4NWZ2NWswZkFsYXJQVE5ha3NVelUwZmFlN2Fmc0FwTHFRUFQycHlHdEl2aS1nRkJPTTZQamNsTTV4NEhWQWpRaEExckFBenUtVHV1T2E5aV9TU09leHljaXkyZDl2ZjBrMHlPZ29OeWlXcUdWWl8tS3NGdVdrcEt3bWxZU25VNzdHS0s5M1NIOGVkQnR4UnRwMTZ4Ty01OENuVmtE?oc=5",
-    "published": "2026-12-30T14:51:00Z"
    }
   ],
   "th_us_semis": [
@@ -484,16 +496,16 @@
     "published": "2026-12-31T19:17:04Z"
    },
    {
-    "title": "This Was the Year Trump’s Spell Broke",
-    "source": "Bloomberg",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQR2ptMEJwX0tFcHJYU294eTZTTW9Ja0tEMENCdHdKVFJRYk93SktubUJkZnFtZTVoMzZDeHNJU1Z4ZElaZGZNWkFJajViek5DR3VmTDVKSXBoY1Bfd2xJWEFwd25lSW5uMnpQNnRONi1KM1pCbm8wVElibDNidGNBcExSd1dhMC1UUkY2RHNrRXBDVUZBTUZ4dHlsQ256SVpaaU9lQ3Fib04tYzZReXFSMWxGcjJqWVMwcTdVRm13c2kwYU9HdkFSQXRDVQ?oc=5",
-    "published": "2026-12-31T17:46:48Z"
-   },
-   {
     "title": "Groq seeks to dismiss employee lawsuit over $20bn Nvidia licensing deal",
     "source": "Financial Times",
     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRzdfWWRxRUgzLVllcHF5Qkh5eUdPYXlONGxXcF9xTEZZUFpONGVScGRuMmFwamdvNE9GYkJCYkw1UVl6aGp3T25lOWd4UjlDaTVLcURQOXY5N2djMnpybWN4VHRvZmJPbVhLUGdja0wzQXR4OGZTWlpUeUh6bGV0T2dDSG0?oc=5",
     "published": "2026-12-31T17:32:38Z"
+   },
+   {
+    "title": "Nvidia Stock Hasn’t Been So Unloved in Years. It Can Have a Better 2027.",
+    "source": "Barron's",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQdlh6RlZpLVk5SUg2Q1U5bjJ4WnJsS2hkRENuY0d1c0F5Wm5ycnJiTVphcl9uNVVKbzd3SWtraGdJMTRBV3hHY01fOUx2UEI3R2F4SzNZRmpUUzdvSTRHNlktVE9tbm5RYjZsbW9uLTNUV0xUN0NrLVVzV2ZjUGVGUjlB?oc=5",
+    "published": "2026-12-31T14:58:00Z"
    }
   ],
   "th_us_tech": [
@@ -546,7 +558,7 @@
   "th_us_disc": [
    {
     "title": "Watch 2026 Consumer Spending Holds Firm",
-    "source": "Bloomberg",
+    "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeVFqTjNLMnVMeHp1VXF2RGdzd0dDZmw1bWgzMUFnTWI0X1lyc25Cdy1vQ1NpSzV6NjZtZVgwLWp6MEU5RnAwQ3RyVVFlNThJNW5fMnB5Wko5ejFrQkx2VDVPVDJxQjFKVDB2cDYyRGRqQ2VsSGNnYTJRZFY5MzJld0lwOUU3UmFMU1BYVU5XcEJCZw?oc=5",
     "published": "2026-12-31T00:00:00Z"
    }
@@ -589,6 +601,12 @@
   "th_us_esg": [],
   "th_cn_tech": [
    {
+    "title": "Alibaba and 5 Other Chinese Stocks Ready to Rally in 2027",
+    "source": "Barron's",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdDY4dmw5VmNSb3QxeFNqb1d5VV9GZUVPeXFnVHJ6RnI1R3RoSW84cVlXZHdKTVRGWm1lQVVhWWNTNm9zbTJQZHhQcFJaVTJPai1oWjBEa0RSV3p3WXVHblNpTVBGNzQtc1UyUF9IZnA5SjA2LUJ0S0M1SEtyMUZBNUVJSFdWYV92SVFjRkVLYw?oc=5",
+    "published": "2026-12-31T11:40:44Z"
+   },
+   {
     "title": "Tencent vows company-wide AI overhaul in 2027 to keep pace with rivals",
     "source": "South China Morning Post",
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOeWpiTGNraGhWaEJPQ3JZTm0wanhzMHBXemVjOEgzUlJrNWFVTkNTQzdFMU00bE40bEJkZEhjY24wWmZNOVMwYVZieHg2bWpwMlR5bUkzTlYtQ2ROSHNNZDBLSldUN05qam1PNzFMVkxaak9HVFN1emNUVFd3MHg5d1hhZzFjd1gtNlphM2V4bWtxOTM3c3EwNmlCRTVGR1BsbHVzTWlfSlVfeHlUOXd2YTA2QdIBswFBVV95cUxPMEpjS0RPUFdNeXBNQlhqd2stS2dwa2Y4S3llcXVadEhDV0FmMXZ1NndacnhZVEVIOG04ZjJrbm1md3NkMnVsdGZzb1ppZFEwb0hQQVM3Q2hOWnhOcmhsUmpQMG1wcWFNeEZoZFd3TWVzQmFfdXlSX2swaklOZVJYRHVDSHlBdTNKS191TkdGODhCVmFqWlZBZTJQTkRDMW10dHljLWJHVi1uOVI0UFBxcFlHUQ?oc=5",
@@ -599,12 +617,6 @@
     "source": "Caixin Global",
     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdThGTWxRWHhmM2pmTk9pbktaMnU3MFFQczdxeFZmVkFJMTA0NHpDcnVJanhJWlJuWkdTbFduLVJGb2M1Q3k2TnBMT2toZnk2dG5yTXdCaDZRbW15dEp1VzBQLXlralVBWGYyQVViSXg1VTJzaGdBeUt4NlFsLU5GaEdxR3E5d2lGSTA5RFFKOG5md0lma0Rv?oc=5",
     "published": "2026-12-31T07:05:00Z"
-   },
-   {
-    "title": "Alibaba and 5 Other Chinese Stocks Ready to Rally in 2027",
-    "source": "Barron's",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdDY4dmw5VmNSb3QxeFNqb1d5VV9GZUVPeXFnVHJ6RnI1R3RoSW84cVlXZHdKTVRGWm1lQVVhWWNTNm9zbTJQZHhQcFJaVTJPai1oWjBEa0RSV3p3WXVHblNpTVBGNzQtc1UyUF9IZnA5SjA2LUJ0S0M1SEtyMUZBNUVJSFdWYV92SVFjRkVLYw?oc=5",
-    "published": "2026-12-30T09:30:00Z"
    },
    {
     "title": "The Start of the Affair: Jensen Huang, Alice Huang and China’s Chip Pipeline",
@@ -619,12 +631,6 @@
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQX05WeXVYZTdhTk9Kdm1tTFhhMEVJcXlMWnpHOUVlSHFDempEaDcyX0RCMWhNcnY0TVBWVmNJeC1DVV9sMWdjcWZFbkpMZklBcmpKUWlwU3hNUDJGNXlCT0dMMFVkZ0xYYUg4VGpyUDU1M3RXS09RS0EtLThLdXNLTUxBU1dXR1NNTHNwVG9sRzJ4MFlrRVlVdjRCdlV4Qm5GeUZPOTJvekU1NkVhUVE3Z2stTi13b3N6aEE1c3dhbk9YZWhHSjRIVk1PeWw?oc=5",
     "published": "2026-12-31T03:38:42Z"
-   },
-   {
-    "title": "Big Problem for Consumer Brands in China—Luxury Isn’t Selling",
-    "source": "Barron's",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQY18xX2lZb09QX2V3cGg1bkNhVHBsOU9CUXN4b1FQLXdjdUVFNWt1T0FSd212WEhpWWlyTUZnMTNUOFItNGJpdkEzdV9WYzFkQlpNWGlpRGtvUzJSWFNWVGduOFM3YjJMdjVOM0Q1NHNuSlp4d1Z1ZFVSTDdqeXVpS01LLVZ3ODVsOGhHRkhwZw?oc=5",
-    "published": "2026-12-26T12:00:00Z"
    }
   ],
   "th_cn_bank": [
@@ -733,16 +739,16 @@
     "published": "2026-12-31T08:13:38Z"
    },
    {
-    "title": "The sectors that stood out in a turbulent year for the Nifty",
-    "source": "Livemint",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONV9IdVE0cEEzU2w5QkdkX2xxQy1NczJ5QnhQSzUxaGVWUWdPcGVUcVY1aGFJOVIxZldrVU1ha1R2bzFOZTYwSVJqMFh6TDZmSzVoMVFCOEFJNWIxX2VvTUpfVGh2UGhWWFJ2U0Z1VWxILTlzVlJaUURla0c3WjVYLVNSbnBDSFVhR2o2NUF1UmhaVGFIOEU5Vnh3dHBGaEw2eEpjN1FtbWo1WXp4NXJRaUJ30gG3AUFVX3lxTE41Mnl0Zm9ZUG4tT0M0bTdRaVk0YWRDMHFSbDdDeW16RVBOZFZIR0c5cldjVndRbFJFTWNRQUNsYUg4V2NCZk1ZTjNkZk5xRTh2Z2hRVVhES2sxT25jaDRrNUxIMzVReUs3UGVqTEp3MnF3OG1Qa0JzbFhZNmp0ajQyeWphazFyWWFiVVMtdkZ3VFhYS0VqazZ1ekpZRW9VeVFjbkc3empSLV9DRVBYM1FPUFJxNnd2WQ?oc=5",
-    "published": "2026-12-31T03:00:11Z"
-   },
-   {
     "title": "Nifty IT Live | NSE Nifty IT Index Today - S&P CNX Nifty IT",
     "source": "The Economic Times",
     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBnS091SmlIQ0NWMXJ5SmhrR2p5aDY4cUxtSlhJZ3hseVlNNGQyYXlOQnFoTXZEa2lpZGdPQXM0WFJ3Q01vTUNzWmcxcFN3WXhua0p5NXpfM0RHY3V1eFNyLUIxYVRLQzY5R0Z6UUFVZ1c?oc=5",
     "published": "2026-12-30T08:51:38Z"
+   },
+   {
+    "title": "Investors seek new winners on D-Street as blue-chip bets unravel",
+    "source": "The Economic Times",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNY1pBMUF4XzJvNVdLSUhZUGx4TmFORi1DMG01SkdqZGRWN0RSWTZjUU10dVVWdGxvSDNjMk43VDU2aC1mYU44cGJnTGZJOTNFUm9JakVzVnNiV1B6RUFNSVNXRXpQWmdhN0lHTmJxakUxeEU5em0zRnhCNmN2TkpPWlA0a3drVFEtX1VBQzMyTWdCdXJiZzFQeHNfNk1UUk50aFBrdU9WYjdod3BPczZ6QTFJY1NoLUNPVmI5M0lrZFczZFJmNW5DdEUxNnNoV0xVWGdIatIB2gFBVV95cUxPcWtHQXZicmxWWlZsT05JN204bnM1aVdfb0Z1ZXR0WXhaaXZpOVFKbmJ0SGNrUFNoVTRRR05IZjhCaTFoME84eDJMWG91QkowYmZKellUSHpNaU4yenp5SGNCV3AwbmtRaWxTYlRldG51QWdlX0kyT19LNS12WGdRSnJzbUpmZFEzSnFkU1ZKSWV3MnoxUEpEdnpBNHQtREM2UkwtQjU2U0lMa2dOYWZmWFRkbkptc3Zhanptd2g1YWRBcWlScHNBZ19KZnJOR0Q4QnRuRUlHQXJLZw?oc=5",
+    "published": "2026-12-30T04:58:44Z"
    }
   ],
   "th_jp_ai": [
@@ -786,7 +792,7 @@
    },
    {
     "title": "Japan’s SMFG to Get Control of Yes Bank in $5.7 Billion Deal",
-    "source": "Bloomberg",
+    "source": "Bloomberg.com",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRXF2UWowSzhabm5Xbk9GcllhSjZoSG9nNTRnYTNSOFE1SGtvUENnRUdLTWFubHlYLWswYkxoTzVhQ2p0aG95N2tacWFqRkptWngycFIzUmJTWFM5MXVteVJsdnFKcmN2Unl6U0FDNDMwVndzcmlKMTJLQmhlTzN3R2gxS1Y1NVgzZDFHZnkySGZDZFpMa1N5X0hlZVFpT3lPXzFhVHk4VWpRSWo1R21SR1pQU2g?oc=5",
     "published": "2026-12-30T11:49:47Z"
    }
@@ -864,7 +870,7 @@
     "title": "Some loyal Gucci customers shun brand as company stands by CEO",
     "source": "Reuters",
     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdmE3eGRpZHFvWXVoNVUwam1mc0pyLTlyVjdjQ1FBbkJudXNZMHdHOG5SaVNyUlh1ZWcyQnJWT0QyTDdlVUVkRW5iSndTV25razdHOXY5TU5zcm1ZUHRNdld2Ym54UzMtRnBRUDRsaWZld3VhYnNUS3RCS25vUTdmR2tHcEN5T0NYN3FuWkV6R3U3bEFOZjB4VkdQNm8xSXk5NFlUZ0ZhemtSWDdMTW80UUYwd2Foc0Fjal9hSw?oc=5",
-    "published": "2026-12-31T19:24:51Z"
+    "published": "2026-12-31T22:38:53Z"
    },
    {
     "title": "Kering Scrapped 157,000 Unsold Luxury Products in 2025",
@@ -907,6 +913,6 @@
   ],
   "th_gl_clean": []
  },
- "updated": "2026-12-31T23:38:41Z",
+ "updated": "2027-01-01T02:10:14Z",
  "source": "Google News RSS search, reputable outlets only, last 3 days (7 if fewer than 2 found)"
 }
