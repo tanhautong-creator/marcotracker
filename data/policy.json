@@ -17,7 +17,7 @@
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
    "verified": "Primary (read automatically)",
    "auto": true,
-   "checked": "2027-01-02T00:50:51Z"
+   "checked": "2027-01-02T01:05:27Z"
   },
   {
    "key": "ecb",
@@ -37,7 +37,7 @@
    "verified": "Primary (read automatically)",
    "checked_value": "2.50% (Deposit facility rate, 2026-12-17)",
    "auto": true,
-   "checked": "2027-01-02T00:50:51Z"
+   "checked": "2027-01-02T01:05:27Z"
   },
   {
    "key": "boe",
@@ -57,7 +57,7 @@
    "verified": "Primary (read automatically)",
    "checked_value": "4.00% (Bank Rate, 2026-12-16)",
    "auto": true,
-   "checked": "2027-01-02T00:50:51Z"
+   "checked": "2027-01-02T01:05:27Z"
   },
   {
    "key": "boj",
@@ -69,14 +69,14 @@
    "rate_num": 1.5,
    "last_move": "+25bp",
    "last_move_date": "2026-12-18",
-   "last_decision": "Hike (7–2)",
+   "last_decision": "Hold (7–2)",
    "last_decision_date": "2026-12-18",
-   "headline": "Guideline: overnight call rate at around 1.50%, effective December 21, 2026.",
+   "headline": "Guideline: overnight call rate at around 1.50%.",
    "source": "BoJ statement, 2026-12-18",
    "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
    "verified": "Primary (read automatically)",
    "auto": true,
-   "checked": "2027-01-02T00:50:51Z"
+   "checked": "2027-01-02T01:05:27Z"
   },
   {
    "key": "pboc",
@@ -95,7 +95,7 @@
    "url": "https://www.chinamoney.com.cn/english/bmklpr/",
    "verified": "Primary (read automatically)",
    "auto": true,
-   "checked": "2027-01-02T00:50:51Z"
+   "checked": "2027-01-02T01:05:27Z"
   },
   {
    "key": "rbi",
@@ -133,7 +133,8 @@
    "source": "Bank of Korea (decision); Yahoo Finance, 26 Nov 2026 (detail)",
    "url": "https://www.bok.or.kr/eng/main/main.do",
    "verified": "Primary (rate); press (detail)",
-   "auto": false
+   "auto": true,
+   "checked": "2027-01-02T01:05:27Z"
   },
   {
    "key": "mas",
@@ -151,7 +152,8 @@
    "source": "MAS Monetary Policy Statement, 14 Oct 2026",
    "url": "https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-14oct26",
    "verified": "Primary",
-   "auto": false
+   "auto": true,
+   "checked": "2027-01-02T01:05:27Z"
   }
  ],
  "meta": [

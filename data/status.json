@@ -1,5 +1,5 @@
 {
- "run_at": "2027-01-02T00:50:51Z",
+ "run_at": "2027-01-02T01:05:27Z",
  "sources": {
   "index:spx": {
    "ok": true,
@@ -7,7 +7,7 @@
   },
   "index:csi": {
    "ok": true,
-   "detail": "Eastmoney 000300 close 3985.8 on 2026-12-31"
+   "detail": "Tencent sh000300 close 3985.8 on 2026-12-31"
   },
   "index:hsi": {
    "ok": true,
@@ -239,7 +239,7 @@
   },
   "policy:boj": {
    "ok": true,
-   "detail": "Hike (7–2) ~1.50% (2026-12-18, BoJ statement)"
+   "detail": "Hold (7–2) ~1.50% (2026-12-18, BoJ statement)"
   },
   "policy:pboc": {
    "ok": true,
@@ -247,7 +247,15 @@
   },
   "policy:rbi": {
    "ok": false,
-   "detail": "RBI home page: Policy Repo Rate not found"
+   "detail": "BIS: no daily policy rate for IN"
+  },
+  "policy:bok": {
+   "ok": true,
+   "detail": "3.25% since 2026-11-26"
+  },
+  "policy:mas": {
+   "ok": true,
+   "detail": "latest statement 2026-10-14"
   },
   "fed_odds": {
    "ok": true,
@@ -479,6 +487,7 @@
   }
  },
  "notes": [
+  "CSI 300 from Tencent quotes (Eastmoney unavailable)",
   "sxxp: restored 2026-12-24 close(s) missing from the feed",
   "sx5e: restored 2026-12-24 close(s) missing from the feed"
  ],
