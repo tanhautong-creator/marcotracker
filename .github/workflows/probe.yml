@@ -1,0 +1,19 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -q pypdf
+          cd scripts && python3 - <<'PY' || true
+          import update as u, io, re
+          from pypdf import PdfReader
+          for f in ['mpr_2026/k261218a.pdf','mpr_2026/k261030a.pdf','mpr_2026/k260918a.pdf']:
+              b=u.get('https://www.boj.or.jp/en/mopo/mpmdeci/'+f)
+              t=' '.join(p.extract_text() for p in PdfReader(io.BytesIO(b)).pages[:2]); t=re.sub(r'\s+',' ',t)
+              print('PDF',f,t[:1500])
+          PY
