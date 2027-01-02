@@ -926,7 +926,10 @@ def pol_rbi(r):
     try:
         return pol_rbi_home(r)
     except Exception as e:  # noqa: BLE001
-        return pol_rbi_bis(r) + f' (RBI site unavailable: {str(e)[:60]})'
+        try:
+            return pol_rbi_bis(r) + f' (RBI site unavailable: {str(e)[:60]})'
+        except Exception as e2:  # noqa: BLE001
+            raise RuntimeError(f'RBI site: {str(e)[:80]}; {e2}') from e2
 
 
 def pol_rbi_home(r):
@@ -1006,6 +1009,8 @@ def bis_policy(area):
 
 def pol_rbi_bis(r):
     sr = bis_policy('IN')
+    if (NOW.date() - sr[-1][0]).days > 10:
+        raise RuntimeError(f'RBI site unreadable and BIS data only runs to {sr[-1][0]}; keeping the last confirmed rate')
     v, eff, prev = last_change(sr)
     if eff.isoformat() >= (r.get('last_decision_date') or '') and (r.get('rate_num') is None or abs(v - r['rate_num']) > 1e-6):
         pol_step(r, sr, 'Policy repo rate', 'BIS central bank policy rates (from RBI)', 'https://data.bis.org/topics/CBPOL')
@@ -1071,6 +1076,7 @@ def update_policy():
             r['checked'] = STATUS['run_at']
             ok('policy:' + r['key'], detail)
         except Exception as e:  # noqa: BLE001
+            r['auto'] = False  # shown as a hand entry until an automatic check succeeds again
             fail('policy:' + r['key'], e)
     save('policy.json', doc)
 
