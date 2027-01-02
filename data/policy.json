@@ -17,7 +17,7 @@
    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
    "verified": "Primary (read automatically)",
    "auto": true,
-   "checked": "2027-01-02T00:12:16Z"
+   "checked": "2027-01-02T00:50:51Z"
   },
   {
    "key": "ecb",
@@ -37,7 +37,7 @@
    "verified": "Primary (read automatically)",
    "checked_value": "2.50% (Deposit facility rate, 2026-12-17)",
    "auto": true,
-   "checked": "2027-01-02T00:12:16Z"
+   "checked": "2027-01-02T00:50:51Z"
   },
   {
    "key": "boe",
@@ -57,7 +57,7 @@
    "verified": "Primary (read automatically)",
    "checked_value": "4.00% (Bank Rate, 2026-12-16)",
    "auto": true,
-   "checked": "2027-01-02T00:12:16Z"
+   "checked": "2027-01-02T00:50:51Z"
   },
   {
    "key": "boj",
@@ -65,22 +65,18 @@
    "bank": "Bank of Japan",
    "econ": "Japan",
    "instrument": "Overnight call rate target",
-   "rate": "~1.25%",
-   "rate_num": 1.25,
-   "last_move": "Raised to 1.25%",
-   "last_move_date": "2026-09-18",
-   "last_decision": "Hold (8–1)",
-   "last_decision_date": "2026-10-30",
-   "headline": "Held at around 1.25% on 30 Oct; Takata dissented for 1.5%, arguing underlying inflation has reached the 2% target. Also decided to speed up ETF sales from Jan 2027.",
-   "source": "BoJ Statement on Monetary Policy, 30 Oct 2026",
-   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
-   "verified": "Primary",
-   "auto": false,
-   "checked": "2026-12-31T23:38:41Z",
-   "pending": {
-    "date": "2026-12-18",
-    "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
-   }
+   "rate": "~1.50%",
+   "rate_num": 1.5,
+   "last_move": "+25bp",
+   "last_move_date": "2026-12-18",
+   "last_decision": "Hike (7–2)",
+   "last_decision_date": "2026-12-18",
+   "headline": "Guideline: overnight call rate at around 1.50%, effective December 21, 2026.",
+   "source": "BoJ statement, 2026-12-18",
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "verified": "Primary (read automatically)",
+   "auto": true,
+   "checked": "2027-01-02T00:50:51Z"
   },
   {
    "key": "pboc",
@@ -99,7 +95,7 @@
    "url": "https://www.chinamoney.com.cn/english/bmklpr/",
    "verified": "Primary (read automatically)",
    "auto": true,
-   "checked": "2027-01-02T00:12:16Z"
+   "checked": "2027-01-02T00:50:51Z"
   },
   {
    "key": "rbi",
