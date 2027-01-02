@@ -1,0 +1,21 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd scripts && python3 - <<'PY' || true
+          import update as u
+          for c in ['IN','KR']:
+              for url in [f'https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.{c}?startPeriod=2026-09-01&format=csv',
+                          f'https://stats.bis.org/api/v1/data/WS_CBPOL/D.{c}/all?startPeriod=2026-09-01&format=csv']:
+                  try: t=u.get(url).decode(); print('BIS',c,url[25:60],t[:200].replace('\n',' | '),'...',t[-300:].replace('\n',' | '))
+                  except Exception as e: print('ERR',url,e)
+          for url in ['https://www.bok.or.kr/eng/singl/baseRate/list.do?dataSeCd=01&menuNo=400069','https://www.bok.or.kr/eng/bbs/E0000634/list.do?menuNo=400069',
+                      'https://www.mas.gov.sg/news/monetary-policy-statements','https://www.mas.gov.sg/rss/news']:
+              try:
+                  t=u.page_text(url); i=t.find('2026'); print('PAGE',url,len(t),t[max(0,i-200):i+500])
+              except Exception as e: print('ERR',url,e)
+          PY
