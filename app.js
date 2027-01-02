@@ -580,7 +580,7 @@
     draw();
   })();
   (() => {
-    const autoBanks = POL.filter((r) => r.auto).map((r) => ({ fed: 'Fed', ecb: 'ECB', boe: 'BoE', pboc: 'PBoC', rbi: 'RBI' }[r.key] || r.key.toUpperCase()));
+    const autoBanks = POL.filter((r) => r.auto).map((r) => ({ fed: 'Fed', ecb: 'ECB', boe: 'BoE', boj: 'BoJ', pboc: 'PBoC', rbi: 'RBI' }[r.key] || r.key.toUpperCase()));
     $('pol-dates').textContent = (autoBanks.length ? autoBanks.join(', ') + ' are checked against official sources about every 30 minutes; the others are entered by hand from their releases.' : '') + (reviewed('policy') ? ' Hand entries last reviewed ' + dLong(reviewed('policy')) + '.' : '');
     const box = $('pol-list');
     for (const r of rows('policy').sort((a, b) => a.order - b.order)) {

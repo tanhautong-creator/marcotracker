@@ -937,19 +937,41 @@ def pol_rbi(r):
 
 
 def pol_boj(r):
-    # The BoJ publishes decisions as PDFs only: flag a decision newer than the row so it is visible, never guess the rate
-    y = NOW.year % 100
-    t = get(f'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_{NOW.year}/index.htm').decode('utf-8', 'replace')
-    ds = sorted(set(re.findall(rf'k({y:02d}\d{{4}})a\.pdf', t)))
-    if not ds:
-        return 'no decision list found'
-    last = ds[-1]
+    """BoJ decisions come only as PDF statements: read the newest one and take the call-rate guideline from it."""
+    from pypdf import PdfReader
+    found = None
+    for yr in (NOW.year, NOW.year - 1):
+        try:
+            t = get(f'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_{yr}/index.htm').decode('utf-8', 'replace')
+        except Exception:  # noqa: BLE001
+            continue
+        ds = sorted(set(re.findall(rf'k({yr % 100:02d}\d{{4}})a\.pdf', t)))
+        if ds:
+            found = (yr, ds[-1]); break
+    if not found:
+        raise RuntimeError('no BoJ statement list found')
+    yr, last = found
     dt = f'20{last[:2]}-{last[2:4]}-{last[4:]}'
-    if dt > (r.get('last_decision_date') or ''):
-        r['pending'] = {'date': dt, 'url': f'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_{NOW.year}/k{last}a.pdf'}
-    else:
-        r.pop('pending', None)
-    return 'latest statement ' + dt
+    url = f'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_{yr}/k{last}a.pdf'
+    if dt < (r.get('last_decision_date') or ''):
+        return 'latest statement ' + dt
+    pdf = PdfReader(io.BytesIO(get(url)))
+    t = re.sub(r'\s+', ' ', ' '.join((pg.extract_text() or '') for pg in pdf.pages[:2]))
+    m = re.search(r'overnight call rate to remain at around ([\d.]+) percent', t)
+    if not m:
+        raise RuntimeError('call-rate guideline not found in ' + url)
+    v = float(m[1])
+    old = r.get('rate_num')
+    act = 'Hold' if not isinstance(old, (int, float)) or abs(v - old) < 1e-6 else ('Hike' if v > old else 'Cut')
+    vote = re.search(r'(?:by )?an? (\d+)-(\d+) majority vote', t)
+    if vote:
+        act += f' ({vote[1]}–{vote[2]})'
+    eff = re.search(r'effective from ([A-Z][a-z]+ \d{1,2}, \d{4})', t)
+    head = f'Guideline: overnight call rate at around {v:.2f}%' + (f', effective {eff[1]}.' if eff and not act.startswith('Hold') else '.')
+    set_decision(r, act, v, dt, url, f'BoJ statement, {dt}', head)
+    r['rate'] = f'~{v:.2f}%'
+    r.pop('pending', None)
+    return f'{act} ~{v:.2f}% ({dt}, BoJ statement)'
 
 
 POLICY_AUTO = {'fed': pol_fed, 'ecb': pol_ecb, 'boe': pol_boe, 'pboc': pol_pboc, 'rbi': pol_rbi, 'boj': pol_boj}
@@ -964,7 +986,7 @@ def update_policy():
             continue
         try:
             detail = fn(r)
-            r['auto'] = r['key'] != 'boj'
+            r['auto'] = True
             r['checked'] = STATUS['run_at']
             ok('policy:' + r['key'], detail)
         except Exception as e:  # noqa: BLE001

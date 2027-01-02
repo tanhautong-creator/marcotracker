@@ -24,7 +24,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Fetch market data
-        run: python scripts/update.py
+        run: |
+          pip install -q pypdf
+          python scripts/update.py
       - name: Commit if changed
         run: |
           git config user.name "macro-tracker-bot"
