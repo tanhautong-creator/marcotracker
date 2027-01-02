@@ -961,7 +961,7 @@ def pol_boj(r):
     yr, last = found
     dt = f'20{last[:2]}-{last[2:4]}-{last[4:]}'
     url = f'https://www.boj.or.jp/en/mopo/mpmdeci/mpr_{yr}/k{last}a.pdf'
-    if dt < (r.get('last_decision_date') or ''):
+    if dt <= (r.get('last_decision_date') or '') and not r.get('pending'):
         return 'latest statement ' + dt
     pdf = PdfReader(io.BytesIO(get(url)))
     t = re.sub(r'\s+', ' ', ' '.join((pg.extract_text() or '') for pg in pdf.pages[:2]))
@@ -990,7 +990,7 @@ def bis_policy(area):
         z = zipfile.ZipFile(io.BytesIO(get('https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip', tries=2)))
         CACHE['_bis'] = z.read(z.namelist()[0]).decode('utf-8', 'replace')
     rd = csv.DictReader(io.StringIO(CACHE['_bis']))
-    col = lambda row, name: next((v for k, v in row.items() if k and k.split(':')[0].strip().upper() == name), None)  # noqa: E731
+    col = lambda row, name: next(((v or '').split(':')[0].strip() for k, v in row.items() if k and k.split(':')[0].strip().upper() == name), None)  # noqa: E731
     out = []
     for row in rd:
         if col(row, 'REF_AREA') != area or col(row, 'FREQ') != 'D':
@@ -999,7 +999,8 @@ def bis_policy(area):
         if tp and v not in (None, '', 'NaN'):
             out.append((d(tp[:10]), float(v)))
     if not out:
-        raise RuntimeError(f'BIS: no daily policy rate for {area}')
+        hdr = CACHE['_bis'][:300].replace('\n', ' | ')
+        raise RuntimeError(f'BIS: no daily policy rate for {area}; file starts: {hdr}')
     return sorted(out)
 
 
