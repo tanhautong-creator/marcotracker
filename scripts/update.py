@@ -24,6 +24,7 @@ DATA = os.path.join(ROOT, 'data')
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/131.0 Safari/537.36')
 NOW = datetime.now(timezone.utc)
+CACHE = {}
 STATUS = {'run_at': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'sources': {}}
 
 
@@ -922,6 +923,13 @@ def pol_pboc(r):
 
 
 def pol_rbi(r):
+    try:
+        return pol_rbi_home(r)
+    except Exception as e:  # noqa: BLE001
+        return pol_rbi_bis(r) + f' (RBI site unavailable: {str(e)[:60]})'
+
+
+def pol_rbi_home(r):
     t = page_text('https://www.rbi.org.in/home.aspx')
     m = re.search(r'Policy Repo Rate\s*:\s*([\d.]+)\s*%', t)
     if not m:
@@ -974,7 +982,79 @@ def pol_boj(r):
     return f'{act} ~{v:.2f}% ({dt}, BoJ statement)'
 
 
-POLICY_AUTO = {'fed': pol_fed, 'ecb': pol_ecb, 'boe': pol_boe, 'pboc': pol_pboc, 'rbi': pol_rbi, 'boj': pol_boj}
+
+def bis_policy(area):
+    """Daily central bank policy rates from the BIS (bulk file), as (date, rate) steps."""
+    import zipfile
+    if '_bis' not in CACHE:
+        z = zipfile.ZipFile(io.BytesIO(get('https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip', tries=2)))
+        CACHE['_bis'] = z.read(z.namelist()[0]).decode('utf-8', 'replace')
+    rd = csv.DictReader(io.StringIO(CACHE['_bis']))
+    col = lambda row, name: next((v for k, v in row.items() if k and k.split(':')[0].strip().upper() == name), None)  # noqa: E731
+    out = []
+    for row in rd:
+        if col(row, 'REF_AREA') != area or col(row, 'FREQ') != 'D':
+            continue
+        tp, v = col(row, 'TIME_PERIOD'), col(row, 'OBS_VALUE')
+        if tp and v not in (None, '', 'NaN'):
+            out.append((d(tp[:10]), float(v)))
+    if not out:
+        raise RuntimeError(f'BIS: no daily policy rate for {area}')
+    return sorted(out)
+
+
+def pol_rbi_bis(r):
+    sr = bis_policy('IN')
+    v, eff, prev = last_change(sr)
+    if eff.isoformat() >= (r.get('last_decision_date') or '') and (r.get('rate_num') is None or abs(v - r['rate_num']) > 1e-6):
+        pol_step(r, sr, 'Policy repo rate', 'BIS central bank policy rates (from RBI)', 'https://data.bis.org/topics/CBPOL')
+    r['checked_value'] = f'{v:.2f}% (BIS, data to {sr[-1][0]})'
+    return f'{v:.2f}% (BIS, data to {sr[-1][0]})'
+
+
+def pol_bok(r):
+    t = page_text('https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643')
+    m = re.findall(r'(20\d\d) (\d{2})월 (\d{2})일 ([\d.]+)', t)
+    if len(m) < 2:
+        raise RuntimeError('BoK base rate table not found')
+    (y, mo, dd, v), (_, _, _, pv) = m[0], m[1]
+    v, pv, dt = float(v), float(pv), f'{y}-{mo}-{dd}'
+    if dt >= (r.get('last_move_date') or '') and (r.get('rate_num') is None or abs(v - r['rate_num']) > 1e-6 or dt > (r.get('last_decision_date') or '')):
+        set_decision(r, 'Hike' if v > pv else 'Cut', v, dt, 'https://www.bok.or.kr/eng/main/main.do',
+                     f'Bank of Korea base rate history, change on {dt}', f'Base Rate changed to {v:.2f}% from {pv:.2f}% on {dt}.', prev=pv)
+    return f'{v:.2f}% since {dt}'
+
+
+def pol_mas(r):
+    j = json.loads(get('https://www.mas.gov.sg/api/v1/search?q=monetary%20policy%20statement&rows=20'))
+    links = sorted(set(re.findall(r'/news/monetary-policy-statements/(20\d\d)/mas-monetary-policy-statement-(\d{1,2})([a-z]{3})(\d{2})', json.dumps(j))),
+                   key=lambda x: (x[0], ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].index(x[2]), int(x[1])))
+    if not links:
+        raise RuntimeError('no MAS policy statements found')
+    yr, dd, mon, yy = links[-1]
+    dt = date(int(yr), ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].index(mon) + 1, int(dd)).isoformat()
+    url = f'https://www.mas.gov.sg/news/monetary-policy-statements/{yr}/mas-monetary-policy-statement-{dd}{mon}{yy}'
+    if dt <= (r.get('last_decision_date') or ''):
+        return 'latest statement ' + dt
+    t = page_text(url)
+    low = t.lower()
+    if re.search(r'maintain the (?:prevailing )?rate of appreciation', low) and not re.search(r'(re-?cent|re-?centre)', low.split('rate of appreciation')[0][-300:]):
+        act, head = 'Hold', 'Kept the slope, width and centre of the S$NEER policy band unchanged.'
+    elif re.search(r'(reduce|lower|decrease)[^.]{0,80}rate of appreciation', low):
+        act, head = 'Eased', 'Reduced the slope of the S$NEER policy band (easing).'
+    elif re.search(r'(increase|raise)[^.]{0,80}rate of appreciation', low):
+        act, head = 'Tightened', 'Increased the slope of the S$NEER policy band (tightening).'
+    else:
+        raise RuntimeError('MAS decision wording not recognised in ' + url)
+    r.update(last_decision=act, last_decision_date=dt, url=url, source=f'MAS Monetary Policy Statement, {dt}', verified='Primary (read automatically)', headline=head)
+    if act != 'Hold':
+        r.update(rate='Band adjusted', last_move=head.split(' (')[0], last_move_date=dt)
+    else:
+        r['rate'] = 'Band unchanged'
+    return f'{act} ({dt})'
+
+
+POLICY_AUTO = {'fed': pol_fed, 'ecb': pol_ecb, 'boe': pol_boe, 'pboc': pol_pboc, 'rbi': pol_rbi, 'boj': pol_boj, 'bok': pol_bok, 'mas': pol_mas}
 
 
 def update_policy():
